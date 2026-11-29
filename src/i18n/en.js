@@ -153,6 +153,8 @@ export default {
   "imagen.noLeer": "Couldn't read the file",
   "imagen.noImagen": "The file isn't an image",
   "imagen.noAbrir": "Couldn't open the image",
+  "imagen.pesada": "This image weighs {mb} MB and may fill the browser storage. Better use a smaller one or its URL.",
+  "imagen.muyPesada": "The image weighs {mb} MB and the limit is {max} MB. Use a smaller one or paste its URL.",
   "efectos.nada": "This element has no effects to copy.",
   "efectos.vacio": "No copied effects. Copy first (Ctrl+Alt+C).",
   "efectos.sinDestino": "There are no other elements to paste into.",

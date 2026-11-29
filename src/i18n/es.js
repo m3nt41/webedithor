@@ -155,6 +155,8 @@ export default {
   "imagen.noLeer": "No se pudo leer el archivo",
   "imagen.noImagen": "El archivo no es una imagen",
   "imagen.noAbrir": "No se pudo abrir la imagen",
+  "imagen.pesada": "Esta imagen pesa {mb} MB y puede llenar el guardado del navegador. Mejor una más pequeña o su URL.",
+  "imagen.muyPesada": "La imagen pesa {mb} MB y el máximo son {max} MB. Usa una más pequeña o pega su URL.",
   "efectos.nada": "Este elemento no tiene efectos que copiar.",
   "efectos.vacio": "No hay efectos copiados. Copia primero (Ctrl+Alt+C).",
   "efectos.sinDestino": "No hay otros elementos donde pegar.",

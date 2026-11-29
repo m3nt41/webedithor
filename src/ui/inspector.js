@@ -8,7 +8,7 @@
 import { t as tr } from '../i18n/index.js';
 import { getState, subscribe, gestoActivo, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
 import { findNode, findParent, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
-import { reducirImagen } from './imagen.js';
+import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
 import { PRESETS_SOMBRA, SOMBRA_PERSONALIZADA, leerSombraUi, colorSombra, armarSombra } from '../core/sombra.js';
 import { modoSombra } from '../animations/base.js';
 import { effectiveStyles, TIPOS_TEXTO } from '../render/renderer.js';
@@ -64,6 +64,8 @@ function avisoCss(key, v) {
 
 /** Mensaje de aviso con su triángulo SVG (el texto va escapado). */
 const avisoHtml = (msg) => `${SVG_AVISO}${esc(msg)}`;
+// ¿La imagen subida pesa tanto que puede estorbar al autoguardado? (las URL normales no cuentan)
+const imagenPesada = (src) => typeof src === 'string' && src.startsWith('data:') && src.length > IMAGEN_AVISO;
 
 /** Etiqueta de un campo; en móvil marca con ● los que tienen un valor propio (pisan el de escritorio). */
 const etiqueta = (texto, ov) => `<label${ov ? ` class="ov" title="${tr('insp.soloMovil')}"` : ''}>${texto}</label>`;
@@ -275,6 +277,7 @@ export function initInspector(host) {
     if (nodo.type === 'image') {
       cont += `<div class="campo"><label>URL</label><input data-c="src" value="${esc(c.src?.startsWith('data:') ? '' : c.src)}" placeholder="https://..."></div>
         <div class="campo v"><label>${tr('insp.archivo')}</label><input type="file" accept="image/*" data-file></div>
+        <p class="fondo-msg" data-img-msg ${imagenPesada(c.src) ? '' : 'hidden'}>${imagenPesada(c.src) ? avisoHtml(tr('imagen.pesada', { mb: pesoMB(c.src) })) : ''}</p>
         <div class="campo"><label>${tr('insp.alt')}</label><input data-c="alt" value="${esc(c.alt)}"></div>`;
     }
     if (nodo.type === 'section' || nodo.type === 'container') {
@@ -680,9 +683,14 @@ export function initInspector(host) {
       return;
     }
     if (t.dataset.file !== undefined && t.files[0]) {
-      const lector = new FileReader();
-      lector.onload = () => { forzar = true; setContent(idDibujado, 'src', lector.result); };
-      lector.readAsDataURL(t.files[0]);
+      const id = idDibujado, archivo = t.files[0]; // el id se fija ANTES de leer: la selección puede cambiar mientras tanto
+      const msg = (txt, aviso = false) => { const p = idDibujado === id && host.querySelector('[data-img-msg]'); if (p) { if (aviso) p.innerHTML = avisoHtml(txt); else p.textContent = txt; p.hidden = !txt; } };
+      msg(tr('insp.procesando'));
+      prepararImagen(archivo).then((url) => {
+        if (!findNode(getState().page, id)) return; // se borró mientras se procesaba
+        forzar = true;
+        setContent(id, 'src', url);
+      }).catch((err) => { msg(err.message, true); t.value = ''; }); // value '' = se puede volver a elegir el mismo archivo
     }
   });
 

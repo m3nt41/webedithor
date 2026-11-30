@@ -26,6 +26,13 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 **Decisión abierta**
 - `!important` en los estados (variants): aplicar o no la alternativa (a) (estados cargar/entrar como transición con clase en vez de `@keyframes … forwards`; quitaría el `!important` y el "entra de golpe", pero cambia el export). Análisis en `docs/historial.md`, Etapa 6.
 
+**Fallos por arreglar** (auditoría propia del 2026-11-29, medida: `docs/auditoria-2026-11-29.md`; sustituye a la lista de Antigravity, que ya no es referencia). Orden propuesto:
+1. **F1 (grave):** el lienzo salta al editar si hay imágenes por encima (es el viejo "el scroll sube solo").
+2. **F2** zona muerta al arrastrar secciones en Capas · **F3** duplicar una sección repite el ancla.
+3. Cortos: **F8** hamburguesa según el nombre · **F7** nombre al exportar · **F6** re-seleccionar al deshacer · **F10** pasos huérfanos al quitar la escena · **F11** color heredado del editor · **F9** × en móvil quita también en escritorio · **F12** audit de fondos · **M2** Esc/clic fuera para deseleccionar · **M5** textos cortados.
+4. Teclado: **F4** Capas · **F5** listas que pierden el foco.
+5. **M1** zoom del lienzo (función nueva, por decidir).
+
 **Funciones apuntadas**
 - **Escenas:** botones Añadir/Quitar paso, texto que se revela, zoom de imagen, fondo que cambia entre pasos, contador de pasos; que el plan de la IA ajuste duración y transición. Ver cada paso dentro del editor.
 - **Ocultar en móvil / escritorio.** **Hover para todos los hijos** de una vez. **Contador animado** para cifras.
@@ -36,9 +43,6 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 - **IA dentro del editor**: camino 2 (clave propia) y 3 (público con servidor). **Playground público** (marca de agua, subdominio, `noindex`).
 - **CLI:** guardar desde el editor directo en la carpeta; plantillas con contenido real; el detalle de un `page.json` inválido sale en español.
 - **Docs:** regenerar el GIF del README cuando m3nt41 apruebe a ojo las escenas en secuencia; capturas del README en inglés; idea sin decidir: issue para más idiomas.
-
-**Por revisar**
-- Hovers que se ven distinto en el editor y en el export. El scroll sube solo en el editor móvil y en la Vista previa (cuándo y por qué).
 
 **Baja prioridad**
 - Marquesina: las letras tiemblan un poco en el Firefox de m3nt41 a 125 % (también la clásica en CSS puro). Scroll suave se siente raro (también la demo oficial de Lenis); apagado por defecto.

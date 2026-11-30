@@ -29,6 +29,7 @@ try {
 
   // 1) escritorio, con el título del hero seleccionado
   await d.findElement(By.css('#preview h1')).click();
+  await d.findElement(By.css('#insp-tab-estilo')).click(); // la pestaña con más controles a la vista
   await esperar(500);
   guardar('editor.png', await d.takeScreenshot());
 

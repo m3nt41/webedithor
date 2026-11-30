@@ -125,7 +125,7 @@ export const SCRIPT_CLIC = `document.querySelectorAll('[data-vc]').forEach((el)=
 
 export default {
   id: 'variants',
-  estado: true, // hover/press/focus se ven siempre en el preview; el resto solo en Vista previa
+  estado: true, // interactivo (hover/press/focus). En el lienzo del editor nada se mueve: se ve en la Vista previa
   propio: true, // el inspector lo dibuja con su propia sección (lista de estados), no con el formato genérico
   titulo: t('anim.estados_variants'),
   principal: null,
@@ -136,8 +136,8 @@ export default {
    *  opts.forzar = { id, estado } → aplica ese estado fijo (botón "Ver este estado"). */
   css(lista, sel, node, opts = {}) {
     if (!Array.isArray(lista)) return '';
-    const { scroll = true, forzar } = opts;
-    const activos = lista.filter((s) => declaraciones(s.props));
+    const { scroll = true, forzar, soloForzar = false } = opts; // soloForzar: el lienzo quieto; solo la foto fija de "Ver este estado"
+    const activos = soloForzar ? [] : lista.filter((s) => declaraciones(s.props));
     const out = [];
 
     const trTiempo = (s, retraso) =>

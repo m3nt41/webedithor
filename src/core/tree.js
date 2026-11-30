@@ -74,6 +74,20 @@ export function contarAncla(root, anchor, exceptoId = null) {
   return total;
 }
 
+/** Ancla libre a partir de `a`: la misma si nadie la usa; si no, a-2, a-3… */
+export function anclaLibre(root, a) {
+  if (!contarAncla(root, a)) return a;
+  const base = a.replace(/-\d+$/, '');
+  let n = 2;
+  while (contarAncla(root, `${base}-${n}`)) n++;
+  return `${base}-${n}`;
+}
+
+/** Deja sin anclas repetidas lo que se va a meter en la página (copia o bloque nuevo): dos iguales harían que el menú llevara siempre a la primera. */
+export function anclasUnicas(root, nodo) {
+  walk(nodo, (n) => { if (n.content?.anchor) n.content.anchor = anclaLibre(root, n.content.anchor); });
+}
+
 /** Qué puede contener cada tipo: la página solo secciones; sección y contenedor,
  *  cualquier elemento menos secciones; los elementos hoja (título, texto...) nada. */
 export function canContain(parentType, childType) {

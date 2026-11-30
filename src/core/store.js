@@ -4,7 +4,7 @@
 // guarda la versión anterior en el historial (undo/redo) y notifica.
 // El árbol se autoguarda en localStorage.
 
-import { createPage, createNode, findNode, findParent, cloneWithNewIds, normalizePage, canContain } from './tree.js';
+import { createPage, createNode, findNode, findParent, cloneWithNewIds, normalizePage, canContain, anclasUnicas } from './tree.js';
 import { DEFAULTS, PRINCIPAL } from '../animations/index.js';
 import { crearEstado } from '../animations/variants.js';
 import { copiarAnimacion, efectosParaNodo } from '../animations/copiar.js';
@@ -470,6 +470,7 @@ export function duplicateNode(id) {
     const i = padre.children.findIndex((n) => n.id === id);
     const copia = cloneWithNewIds(padre.children[i]);
     copia.name += ' (copia)';
+    anclasUnicas(page, copia);
     padre.children.splice(i + 1, 0, copia);
     nuevoId = copia.id;
   });
@@ -503,6 +504,7 @@ export function addNode(node, parentId, index) {
   mutate((page) => {
     const d = findNode(page, parentId);
     const i = index == null ? d.children.length : Math.max(0, Math.min(index, d.children.length));
+    anclasUnicas(page, node); // p. ej. un segundo bloque Precios: su ancla pasa a precios-2
     d.children.splice(i, 0, node);
   });
   select(node.id);

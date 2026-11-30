@@ -222,15 +222,12 @@ try {
     const ed = await cssEd(k); const ex = exVals[k];
     v(ed.bs === ex.bs && ed.ts === ex.ts && ed.f === ex.f, `${k}: lienzo del editor = export (bs=${ed.bs} ts=${ed.ts} f=${ed.f})`);
   }
-  // hover en el lienzo del editor también reemplaza
+  // en el lienzo el hover no hace nada (la página está quieta): la sombra de reposo se queda
   {
     await js('document.querySelector(arguments[0]).scrollIntoView({block:"center"})', liEd('h-caja')); await esperar(150);
-    const el = await d.findElement(By.css(liEd('h-caja')));
-    await d.actions({ async: true }).move({ origin: el }).perform(); await esperar(600);
-    const s = (await cssEd('h-caja')).bs;
-    v(s.includes('0.28') && !s.includes('0.22'), `editor: el hover reemplaza la sombra de reposo (${s})`);
-    await d.actions({ async: true }).move({ x: 2, y: 2 }).perform(); await esperar(600);
-    v((await cssEd('h-caja')).bs.includes('0.22'), 'editor: al salir vuelve a la de reposo');
+    await d.actions({ async: true }).move({ origin: await d.findElement(By.css(liEd('h-caja'))) }).perform(); await esperar(600);
+    v((await cssEd('h-caja')).bs.includes('0.22'), 'editor: con el ratón encima sigue la sombra de reposo (lienzo quieto)');
+    await d.actions({ async: true }).move({ x: 2, y: 2 }).perform();
   }
   // vista móvil del editor
   await js('document.querySelector("#vista-mobile").click()'); await esperar(500);

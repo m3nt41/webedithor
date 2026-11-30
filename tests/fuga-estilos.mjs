@@ -21,7 +21,9 @@ pagina.children.push(n('section', { name: 'Sec', children: [boton] }));
 
 // Sin navegador: todo selector de nodo del CSS del preview cuelga de .stage
 const css = cssPagina(pagina);
-v(css.includes(`.stage [data-id="${boton.id}"]:hover`) && !/(^|[\n}])\[data-id=/.test(css), 'cssPagina acota los selectores a .stage');
+v(!css.includes(':hover') && !/(^|[\n}])\[data-id=/.test(css), 'cssPagina: el lienzo no lleva hover y nada se escribe fuera de .stage');
+const vivo = cssPagina(pagina, { scroll: true });
+v(vivo.includes(`.stage [data-id="${boton.id}"]:hover`) && !/(^|[\n}])\[data-id=/.test(vivo), 'cssPagina acota los selectores a .stage');
 
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
 try {
@@ -47,7 +49,7 @@ try {
 
   await d.actions({ async: true }).move({ origin: lienzo }).perform();
   await esperar(600);
-  v((await tr(lienzo)) !== 'none', 'hover sobre el botón del lienzo: SÍ se eleva (' + await tr(lienzo) + ')');
+  v((await tr(lienzo)) === 'none', 'hover sobre el botón del lienzo: tampoco se mueve (el lienzo está quieto)');
   const dentro = await d.executeScript('return !!document.querySelector("#preview .stage [data-id]") || !!document.querySelector(".stage")');
   v(dentro, 'el lienzo conserva la clase .stage');
 

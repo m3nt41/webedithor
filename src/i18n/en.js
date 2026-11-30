@@ -670,4 +670,5 @@ export default {
   "escena.antesDe": "Shows before",
   "escena.soloEn": "Shows only in",
   "lienzo.vacio": "Your page is empty. Pick a section in “Add”, on the left.",
+  "campo.notaFijo": "In the editor it stays in place. See it fixed in Preview.",
 };

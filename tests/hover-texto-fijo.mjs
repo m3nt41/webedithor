@@ -74,8 +74,8 @@ if (!process.env.SOLO_NAV) { // SOLO_NAV=1 salta esta parte (para comprobar que 
   const cssM = cssDe(crea([m]));
   v(/@media \(max-width:768px\)\{\.n\d+::before\{display:block;background:#0000ff;/.test(cssM), 'export: si el móvil cambia el fondo, el ::before lo cambia en un @media (768 px)');
   const pm = crea([m]); const idM = pm.children[0].children[0].id;
-  v(/background:#0000ff/.test(cssPagina(pm, { viewMode: 'mobile' })) && !/@media/.test(cssPagina(pm, { viewMode: 'mobile' })), 'lienzo móvil: usa el fondo móvil sin @media');
-  v(/background:#ff0000/.test(cssPagina(pm, { viewMode: 'desktop' })), 'lienzo escritorio: usa el fondo de escritorio');
+  v(/background:#0000ff/.test(cssPagina(pm, { scroll: true, viewMode: 'mobile' })) && !/@media/.test(cssPagina(pm, { scroll: true, viewMode: 'mobile' })), 'CSS para una vista móvil: usa el fondo móvil sin @media');
+  v(/background:#ff0000/.test(cssPagina(pm, { scroll: true, viewMode: 'desktop' })), 'CSS para una vista de escritorio: usa el fondo de escritorio');
   void idM;
   // imagen de fondo del editor (fondoImagen) y degradado: se copian al ::before
   const fi = boton('fi', { effect: 'grow', textoFijo: 'si' }, { padding: '20px', fondoImagen: 'https://example.com/f.jpg', fondoCapa: 40 });
@@ -195,7 +195,6 @@ try {
   await d.get(url);
   await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
   await d.get(url); await esperar(900);
-  await probar(d, 'lienzo', S((id) => `#preview [data-id="${ids[id]}"]`));
 
   // Inspector
   const sel = async (id) => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(250); };
@@ -218,8 +217,6 @@ try {
   v((await lee('growViejo')).animation.hover.textoFijo === 'si', "inspector: elegir Sí guarda textoFijo:'si'");
   ns = await notas();
   v(!ns.some((t) => /Firefox/.test(t)) && !ns.some((t) => /Necesita fondo o borde/.test(t)), 'inspector: con Sí y con caja no sale ningún aviso');
-  const css = await d.executeScript(`return [...document.querySelectorAll('style')].map(s=>s.textContent).join('\\n')`);
-  v(css.includes(`.stage [data-id="${ids.growViejo}"]::before`) && css.includes(`.stage [data-id="${ids.growViejo}"]:hover::before{transform:scale(1.03)}`), 'lienzo: al elegir Sí el CSS del lienzo pasa al ::before');
   await d.executeScript(`document.body.focus()`);
   await d.actions({ async: true }).keyDown(Key.CONTROL).sendKeys('z').keyUp(Key.CONTROL).perform(); await esperar(700);
   v((await lee('growViejo')).animation.hover.textoFijo !== 'si', 'inspector: Ctrl+Z deshace el interruptor');

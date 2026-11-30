@@ -33,9 +33,26 @@ export function initPreview(host) {
     stage.classList.toggle('movil', viewMode === 'mobile'); // ancho 390px en vista móvil
     estilo.textContent = cssPagina(page, { forzar: getState().verEstado, viewMode }) + '\n' + CSS_MENU_EDITOR;
     if (viewMode !== 'mobile') estadoMenu.abiertos.clear(); // al volver a escritorio el menú se cierra
-    stage.replaceChildren(estilo, renderNode(page, viewMode));
+    const nuevo = renderNode(page, viewMode);
+    conservarImagenes(nuevo);
+    stage.replaceChildren(estilo, nuevo);
     marcarSeleccion();
     medirLineas(stage);
+  }
+
+  // Una <img> recién creada mide 0 px hasta que carga, aunque sea la misma foto: la página se encogía un instante y el scroll saltaba.
+  // Se reutiliza el elemento ya cargado (mismo nodo, misma foto) y solo se le ponen los atributos nuevos.
+  function conservarImagenes(raiz) {
+    const viejas = new Map();
+    stage.querySelectorAll('img[data-id]').forEach((v) => viejas.set(v.dataset.id, v));
+    if (!viejas.size) return;
+    raiz.querySelectorAll('img[data-id]').forEach((n) => {
+      const v = viejas.get(n.dataset.id);
+      if (!v || !v.complete || v.getAttribute('src') !== n.getAttribute('src')) return;
+      for (const a of [...v.attributes]) if (a.name !== 'src' && !n.hasAttribute(a.name)) v.removeAttribute(a.name);
+      for (const a of n.attributes) if (a.name !== 'src') v.setAttribute(a.name, a.value); // el src no se toca: volver a ponerlo recarga la foto
+      n.replaceWith(v);
+    });
   }
 
   function marcarSeleccion() {

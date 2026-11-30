@@ -9,7 +9,7 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 ## Fallos
 
 ### Grave
-**F1. El lienzo salta al editar si hay imágenes por encima.** Título de "Precios": se cambia el color y el elemento pasa de 452 a −777 px (fuera de pantalla). También con Deshacer, al terminar de escribir y en móvil. **Ya pasaba antes del rediseño** (452 → −436 con la versión anterior).
+**F1 (ARREGLADO el 2026-11-29). El lienzo salta al editar si hay imágenes por encima.** Título de "Precios": se cambia el color y el elemento pasa de 452 a −777 px (fuera de pantalla). También con Deshacer, al terminar de escribir y en móvil. **Ya pasaba antes del rediseño** (452 → −436 con la versión anterior).
 - *Causa confirmada:* cada cambio redibuja la página entera (`preview.js`, `replaceChildren`); las `<img>` nuevas miden 0 px hasta que cargan, la página se encoge de 8260 a 6472 px y el scroll se recorta. Sin imágenes o con "Proporción" puesta no salta.
 - *Explica* el pendiente viejo "el scroll sube solo en el editor móvil". En la Vista previa quieta no se reprodujo (2500 → 2500 en 4 s).
 - *Arreglo probable:* conservar las `<img>` ya cargadas al redibujar y reponer la posición del elemento seleccionado. Pequeño-medio.
@@ -17,7 +17,7 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 ### Medios
 **F2 (rebajado a molestia opcional: m3nt41 lo ve lógico, porque la rayita ya marca dónde se puede soltar). Zona muerta al arrastrar secciones en Capas.** Soltar en el 30 % de arriba o de abajo funciona; en el 40 % central de otra sección, o encima de cualquier elemento de dentro, no pasa nada. Es lo que se siente como "no reordena". Elementos sueltos: bien (antes, después y dentro). Arreglo: en secciones, media fila = antes y media = después, y que un hijo cuente como su sección.
 
-**F3. Duplicar una sección repite su ancla.** El export sale con dos `id="proceso"`: el menú siempre lleva a la primera. El inspector lo avisa, pero solo si se mira. Arreglo: al duplicar, quitar o renumerar el ancla de la copia.
+**F3 (ARREGLADO el 2026-11-29). Duplicar una sección repite su ancla.** El export sale con dos `id="proceso"`: el menú siempre lleva a la primera. El inspector lo avisa, pero solo si se mira. Arreglo: al duplicar, quitar o renumerar el ancla de la copia.
 
 **F4. Capas no se puede usar con teclado.** 0 de 12 filas alcanzables con Tab.
 
@@ -44,7 +44,7 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 
 ## No son problemas (comprobado)
 - **Lienzo = export:** demo y 9 bloques con sus variantes, escritorio y móvil: 0 diferencias de posición, tamaño, color y letra (marquesinas aparte: en el editor van quietas a propósito).
-- **Hover lienzo = export:** los 11 efectos en botón, más Elevar + estado hover, dan lo mismo. La queja de que "el hover no reacciona en el lienzo" es **falsa**. En imagen y título solo difería el color heredado de una página de prueba sin color (F11).
+- **Hover lienzo = export** (medido antes de dejar el lienzo quieto: desde el 2026-11-29 el lienzo no tiene hover a propósito)**:** los 11 efectos en botón, más Elevar + estado hover, dan lo mismo. La queja de que "el hover no reacciona en el lienzo" es **falsa**. En imagen y título solo difería el color heredado de una página de prueba sin color (F11).
 - Supr no borra el elemento mientras se escribe; un Ctrl+Z quita el texto escrito entero; Ctrl+Z dentro de un campo va bien.
 - Guardar JSON contiene exactamente la página. Duplicar, Alt+↑/↓, añadir (queda visible), × en Fijo en móvil (solo móvil): bien.
 - `Paso` sin tope y "Paso de escena" fuera de escena: a propósito (hay aviso; se deja para poder quitarlo). H1–H4: suficiente. `motion` sin usar: decidido (Etapa 8), no viaja en el export.

@@ -75,14 +75,6 @@ try {
   const ic = (await d.findElements(By.css('svg')))[0]; // el efecto va en el contenedor del svg
   const icBox = ic && await d.executeScript('return arguments[0].parentElement', ic);
   if (icBox) { const r = await medirEl(icBox); v(hay(r.f) && !hay(r.ts), `export icono: drop-shadow (${r.f})`); }
-  // 2) Lienzo del editor
-  const url = pathToFileURL(resolve('dist/editor.html')).href;
-  await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(pagina));
-  await d.get(url); await esperar(800);
-  await revisar('lienzo Elevar', `#preview [data-id="${ids.liftTexto}"]`, 'texto');
-  await revisar('lienzo Resplandor', `#preview [data-id="${ids.glowTexto}"]`, 'texto', false);
-  await revisar('lienzo con fondo', `#preview [data-id="${ids.liftCaja}"]`, 'caja');
   console.log(`\n${ok} comprobaciones OK`);
 } finally {
   await d.quit();

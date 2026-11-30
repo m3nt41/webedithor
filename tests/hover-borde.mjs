@@ -1,5 +1,6 @@
 // Anti-parpadeo del hover: con el mouse en el borde (abajo / lado) de un botón con Elevar, Encoger o Inclinar,
-// el estado :hover NO debe oscilar. Firefox real, sobre el HTML exportado y el lienzo del editor.
+// el estado :hover NO debe oscilar. Firefox real, sobre el HTML exportado.
+// (En el lienzo no hay hover: la página está quieta. Lo vigila tests/lienzo-quieto.mjs.)
 // Control negativo: con el ::after anulado, "Elevar" sí oscila (así se sabe que la prueba detecta el fallo).
 // Ejecutar: npm run build && node tests/hover-borde.mjs
 import assert from 'node:assert/strict';
@@ -75,16 +76,6 @@ try {
   v(neg.n >= 2, `control negativo (sin ::after) Elevar oscila: ${neg.n} cambios`);
   await d.executeScript(`document.getElementById('neg').remove()`);
 
-  // Lienzo del editor
-  const url = pathToFileURL(resolve('dist/editor.html')).href;
-  await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(pagina));
-  await d.get(url); await esperar(800);
-  for (const [k, borde] of [['Elevar', 'abajo'], ['Encoger', 'abajo'], ['Inclinar', 'lado']]) {
-    const el = await d.findElement(By.css(`#preview [data-id="${nodos[k].id}"]`));
-    const r = await oscila(el, borde);
-    v(r.n <= 1 && r.fin, `lienzo ${k} (borde ${borde}): hover estable (cambios ${r.n})`);
-  }
   console.log(`\n${ok} comprobaciones OK`);
 } finally {
   await d.quit();

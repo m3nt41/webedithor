@@ -131,7 +131,8 @@ export function cssNodo(node, sel, { scroll = true, forzar = null, padre = null,
   ].filter(Boolean).join('\n');
 }
 
-/** CSS de toda la página para el PREVIEW (selector `.stage [data-id]`). scroll=false → solo hover.
+/** CSS de toda la página para el PREVIEW (selector `.stage [data-id]`). scroll=false (el lienzo del editor) → la página está QUIETA:
+ *  ni hover, ni presionar, ni enfocar, ni transiciones; el movimiento solo se ve en la Vista previa. Queda la sombra en reposo.
  *  forzar = { id, estado }: muestra fijo ese estado de un nodo ("Ver este estado"). */
 export function cssPagina(page, { scroll = false, forzar = null, viewMode = 'desktop' } = {}) {
   const reglas = [];
@@ -141,7 +142,9 @@ export function cssPagina(page, { scroll = false, forzar = null, viewMode = 'des
     const est = viewMode === 'mobile' ? { ...n.styles.base, ...n.styles.mobile } : n.styles.base;
     const sh = Object.entries(declaracionesSombra(n, est)).map(([k, v]) => `${kebab(k)}:${v}`).join(';');
     if (sh) reglas.push(`.stage [data-id="${n.id}"]{${sh}}`);
-    const r = cssNodo(n, `.stage [data-id="${n.id}"]`, { scroll, forzar, padre, viewMode });
+    const sel = `.stage [data-id="${n.id}"]`;
+    const r = scroll ? cssNodo(n, sel, { scroll, forzar, padre, viewMode })
+      : forzar?.id === n.id ? variants.css(n.animation?.variants, sel, n, { soloForzar: true, forzar }) : '';
     if (r) reglas.push(r);
     n.children.forEach((h) => recorre(h, n));
   };

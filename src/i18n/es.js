@@ -672,4 +672,5 @@ export default {
   "escena.antesDe": "Se ve antes del",
   "escena.soloEn": "Se ve solo en el",
   "lienzo.vacio": "Tu página está vacía. Elige una sección en «Añadir», a la izquierda.",
+  "campo.notaFijo": "En el editor se queda en su sitio. Míralo fijo en la Vista previa.",
 };

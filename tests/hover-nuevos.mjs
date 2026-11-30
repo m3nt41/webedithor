@@ -203,11 +203,6 @@ try {
   await d.manage().window().setRect({ width: 1200, height: 900 });
   await d.get(pathToFileURL(resolve('tests/out/hover-nuevos.html')).href); await esperar(500);
   await revisar('export', async (t) => (await d.findElements(By.xpath(`//*[self::a or self::button][normalize-space()="${t}"]`)))[0]);
-  const url = pathToFileURL(resolve('dist/editor.html')).href;
-  await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(pagina));
-  await d.get(url); await esperar(800);
-  await revisar('lienzo', async (t) => d.findElement(By.css(`#preview [data-id="${ids[t]}"]`)));
   console.log(`\n${ok} comprobaciones OK`);
 } finally {
   await d.quit();

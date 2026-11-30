@@ -54,7 +54,7 @@ const crea = (hijos) => { const p = n('page', { name: 'P', content: { title: 'T'
   v(efectosParaNodo(JSON.parse(JSON.stringify(orig.animation)), imgD, null).omitidos.length === 1, 'Copiar/pegar lo omite en una imagen (y avisa)');
 }
 
-// ---------- 2) Firefox: ratón real sobre el export y sobre el lienzo ----------
+// ---------- 2) Firefox: ratón real sobre el export ----------
 const medida = (d, sel) => d.executeScript(`const e=document.querySelector(arguments[0]);const r=e.getBoundingClientRect();const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect();
   const cs=getComputedStyle(e),b=getComputedStyle(e,'::before');
   return {caja:[r.left,r.top,r.width,r.height].map(x=>+x.toFixed(3)),texto:[t.left,t.top,t.width,t.height].map(x=>+x.toFixed(3)),
@@ -113,7 +113,6 @@ try {
   await d.get(url);
   await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
   await d.get(url); await esperar(900);
-  await probar(d, 'lienzo del editor', `#preview [data-id="${ids.crece}"]`, `#preview [data-id="${ids.grow}"]`);
   // Inspector
   const sel = async (id) => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(250); };
   const opciones = () => d.executeScript(`return [...document.querySelectorAll('#inspector select[data-a="hover.effect"] option')].map(o=>o.textContent)`);

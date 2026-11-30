@@ -137,6 +137,7 @@ export const GRUPOS = [
       { key: 'top', label: t('campo.distArriba'), kind: 'text', placeholder: '0', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
       { key: 'bottom', label: t('campo.distAbajo'), kind: 'text', placeholder: '0', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
       { key: 'zIndex', label: t('campo.zindex'), kind: 'text', placeholder: '50', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
+      { kind: 'nota', cuando: (s) => s.position === 'sticky', texto: t('campo.notaFijo') },
     ],
   },
   {

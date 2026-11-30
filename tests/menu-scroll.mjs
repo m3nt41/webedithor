@@ -87,7 +87,7 @@ try {
       // el contenedor con scroll del preview: el ancestro desplazable de .stage
       const SC = `const st=document.querySelector('#preview .stage'); let e=st; while(e && !(e.scrollHeight>e.clientHeight+5 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e=e.parentElement;`;
       const tope = await js(`${SC} return e? e.scrollHeight-e.clientHeight : 0`);
-      await js(`${SC} e.scrollTop=${posDe(caso, tope)}`); await esperar(250);
+      await js(`${SC} e.scrollTop=${posDe("sin sticky", tope)}`) /* en el lienzo el navbar no se pega: siempre como uno normal */; await esperar(250);
       const y0 = await js(`${SC} return e.scrollTop`);
       const leer = () => js(`${SC} return e.scrollTop`);
       const lect = await ciclos('#preview .mm-btn', leer);

@@ -28,7 +28,7 @@ export function effectiveStyles(node, viewMode) {
 /** Menús hamburguesa abiertos en el editor (ids de navbar). Solo en memoria: no se guarda en el JSON. */
 export const estadoMenu = { abiertos: new Set() };
 
-/** Construye el DOM de un nodo y sus hijos (modo edición: sin animaciones de scroll ni texto partido; eso se ve en la Vista previa). */
+/** Construye el DOM de un nodo y sus hijos (modo edición: todo quieto, sin animaciones, sticky ni texto partido; eso se ve en la Vista previa). */
 export function renderNode(node, viewMode = 'desktop') {
   const el = document.createElement(tagFor(node));
   el.dataset.id = node.id;
@@ -41,6 +41,8 @@ export function renderNode(node, viewMode = 'desktop') {
     el.innerHTML = iconoSvg(node.content.name);
   }
   Object.assign(el.style, Object.fromEntries(Object.entries(est).filter(([k]) => !CLAVES_PROPIAS.includes(k))));
+  // "Fijo al hacer scroll" no se pega en el editor (la página está quieta): ocupa su sitio normal. relative conserva su capa y lo que cuelga de él.
+  if (est.position === 'sticky') Object.assign(el.style, { position: 'relative', top: 'auto', bottom: 'auto' });
   Object.assign(el.style, fondoDeclaraciones(est)); // imagen de fondo (después del color: la imagen va encima)
 
   if (TIPOS_TEXTO.includes(node.type)) {

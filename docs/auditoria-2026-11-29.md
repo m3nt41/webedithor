@@ -55,7 +55,7 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 - Arrastre cancelado: el panel no se queda colgado (cancelación simulada).
 
 ## No se pudo comprobar
-- **Soltar de verdad en Capas.** Ni Firefox sin ventana ni el navegador integrado completan el "soltar" nativo (tampoco en una página de control). El arranque y el paso por encima son reales; el soltar se simuló. Prueba de 10 segundos para m3nt41: arrastrar una sección al borde de otra.
+- ~~Soltar de verdad en Capas~~ **Confirmado por m3nt41 en su Firefox (2026-11-29):** al borde de otra sección sale la rayita y se mueve. Las herramientas automáticas no completan el "soltar" nativo. La zona muerta del centro (F2) sigue en pie: está medida con eventos, no con su ratón.
 - Firefox con ventana y GPU (fluidez, nitidez), zoom 125 % real, Chrome a fondo (solo se vio que carga y se dibuja), teléfono, marquesina y escenas en movimiento, si la interfaz es cómoda.
 
 ## Orden que propongo

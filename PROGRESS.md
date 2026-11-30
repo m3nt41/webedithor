@@ -7,7 +7,7 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.5.0` en npm, verificada bajándola.
 - **Suite:** 51 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno) el 2026-11-29.
 
-- **2026-11-29, sin push:** lienzo quieto, el scroll ya no salta al editar (las `<img>` cargadas se conservan al redibujar, `preview.js`) y anclas sin repetir. Test `lienzo-quieto` (23 comprobaciones; se pone rojo quitando cada cambio por separado).
+- **2026-11-29 (pusheado; la CLI 0.5.0 aún no lo lleva):** lienzo quieto, el scroll ya no salta al editar (las `<img>` cargadas se conservan al redibujar, `preview.js`) y anclas sin repetir. Test `lienzo-quieto` (23 comprobaciones; se pone rojo quitando cada cambio por separado).
 
 **Qué hay hecho además de las etapas** (una línea cada cosa; detalle en `docs/historial.md`)
 - **Interfaz rediseñada (2026-11-29):** barra con menú Archivo; panel izquierdo Añadir (miniaturas) / Capas (distintivos de fijo, escena y animado); inspector con ruta de padres, "Activo aquí", buscador y pestañas Contenido / Estilo / Animación / Todo; editor de pasos en la propia escena; guía sin selección. Antes/después en `docs/rediseno-interfaz/`. Test `tareas-basicas`.

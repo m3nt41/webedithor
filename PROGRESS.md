@@ -28,7 +28,7 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 
 **Fallos por arreglar** (auditoría propia del 2026-11-29, medida: `docs/auditoria-2026-11-29.md`; sustituye a la lista de Antigravity, que ya no es referencia). Orden propuesto:
 1. **F1 (grave):** el lienzo salta al editar si hay imágenes por encima (es el viejo "el scroll sube solo").
-2. **F2** zona muerta al arrastrar secciones en Capas · **F3** duplicar una sección repite el ancla.
+2. **F3** duplicar una sección repite el ancla. (F2, zona muerta en Capas: no se toca, m3nt41 lo ve lógico.)
 3. Cortos: **F8** hamburguesa según el nombre · **F7** nombre al exportar · **F6** re-seleccionar al deshacer · **F10** pasos huérfanos al quitar la escena · **F11** color heredado del editor · **F9** × en móvil quita también en escritorio · **F12** audit de fondos · **M2** Esc/clic fuera para deseleccionar · **M5** textos cortados.
 4. Teclado: **F4** Capas · **F5** listas que pierden el foco.
 5. **M1** zoom del lienzo (función nueva, por decidir).

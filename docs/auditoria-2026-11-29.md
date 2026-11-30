@@ -3,7 +3,7 @@
 Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 sin ventana (Selenium, ratón y teclado reales salvo donde se dice), con la landing de muestra "Órbita". **Sin cambiar `src/`.** Cada punto está medido; lo que no se pudo medir va al final. Aviso: la interfaz auditada la hizo el mismo Claude, así que en comodidad no es neutral.
 
 ## Resumen
-- **1 fallo grave, 4 medios y 7 leves.** Ninguno pierde datos.
+- **1 fallo grave, 3 medios y 7 leves** (F2 rebajado a molestia tras hablarlo con m3nt41)**.** Ninguno pierde datos.
 - **Lo que sale del editor está bien:** lienzo y export coinciden al píxel.
 
 ## Fallos
@@ -15,7 +15,7 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 - *Arreglo probable:* conservar las `<img>` ya cargadas al redibujar y reponer la posición del elemento seleccionado. Pequeño-medio.
 
 ### Medios
-**F2. Zona muerta al arrastrar secciones en Capas.** Soltar en el 30 % de arriba o de abajo funciona; en el 40 % central de otra sección, o encima de cualquier elemento de dentro, no pasa nada. Es lo que se siente como "no reordena". Elementos sueltos: bien (antes, después y dentro). Arreglo: en secciones, media fila = antes y media = después, y que un hijo cuente como su sección.
+**F2 (rebajado a molestia opcional: m3nt41 lo ve lógico, porque la rayita ya marca dónde se puede soltar). Zona muerta al arrastrar secciones en Capas.** Soltar en el 30 % de arriba o de abajo funciona; en el 40 % central de otra sección, o encima de cualquier elemento de dentro, no pasa nada. Es lo que se siente como "no reordena". Elementos sueltos: bien (antes, después y dentro). Arreglo: en secciones, media fila = antes y media = después, y que un hijo cuente como su sección.
 
 **F3. Duplicar una sección repite su ancla.** El export sale con dos `id="proceso"`: el menú siempre lleva a la primera. El inspector lo avisa, pero solo si se mira. Arreglo: al duplicar, quitar o renumerar el ancla de la copia.
 
@@ -60,7 +60,7 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 
 ## Orden que propongo
 1. **F1** (salto del lienzo): pasa a cada rato y es lo que más estorba.
-2. **F2 + F3** (arrastrar secciones y anclas repetidas).
+2. **F3** (anclas repetidas). F2 solo si algún día molesta.
 3. **F8, F7, F6, F10, F11, M2, M5**: arreglos cortos, una tanda.
 4. **F4 + F5** (teclado).
 5. **M1** (zoom del lienzo): es función nueva; conviene decidirla antes de la Etapa 8.

@@ -7,6 +7,7 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.5.0` en npm, verificada bajándola.
 - **Suite:** 52 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno) el 2026-11-29.
 
+- **CLI `webedithor@0.6.0` preparada y probada en carpeta limpia, SIN publicar:** lleva el lienzo quieto, los arreglos cortos y el `audit` de fondos. Falta `npm login` y `npm publish` desde `cli/` (m3nt41, 2FA), verificarla bajándola y hacer push.
 - **2026-11-29, arreglos cortos de la auditoría (pusheado; la CLI 0.5.0 no los lleva):** deshacer un borrado re-selecciona (`selDe`, `store.js`) · Exportar y Guardar usan el título sin tildes (`orbita-….html`) · hamburguesa en cualquier sección que parezca barra (`pareceBarra`) · aviso al quitar una animación desde móvil y en un "Paso de escena" sin escena · el lienzo no hereda color ni letra del editor · Esc o clic en el margen deselecciona · textos cortados · `audit` de la CLI mira fondos. Test `arreglos-auditoria` (35) y CLI 11 ok.
 - **2026-11-29 (pusheado; la CLI 0.5.0 aún no lo lleva):** lienzo quieto, el scroll ya no salta al editar (las `<img>` cargadas se conservan al redibujar, `preview.js`) y anclas sin repetir. Test `lienzo-quieto` (23 comprobaciones; se pone rojo quitando cada cambio por separado).
 

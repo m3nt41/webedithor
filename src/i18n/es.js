@@ -413,6 +413,7 @@ export default {
   "anim.paso_de_escena": "Paso de escena",
   "anim.que_hace": "Qué hace",
   "anim.paso": "Paso",
+  "escena.pasoDeMas": "La escena tiene {n} pasos: este elemento no se comportará como esperas.",
   "anim.movimiento": "Movimiento",
   "anim.distancia_px_o_zoom": "Distancia (px) o zoom (%)",
   "anim.aparece_en_el_paso": "Aparece en el paso",

@@ -1,5 +1,6 @@
 // Ronda de bugs de la Etapa 7: validación de datos de scroll/escena en normalizePage y combinaciones. Ejecutar: node tests/ronda7.mjs
 import assert from 'node:assert/strict';
+import scenestep from '../src/animations/scenestep.js';
 import { normalizarAnimacion } from '../src/animations/normalizar.js';
 import { createNode as n, normalizePage } from '../src/core/tree.js';
 import { exportHTML } from '../src/export/exporter.js';
@@ -28,7 +29,8 @@ t('escena: Transición (% del tramo) se limita a 20–80, basura cae al valor de
   assert.equal(T(40), 40); assert.equal(T(5), 20); assert.equal(T(200), 80); assert.equal(T('x'), 50); assert.equal(T(''), 50); assert.equal(T(undefined), 50);
 });
 
-t('escena sin el campo Transición: el export es IDÉNTICO al de antes (tests/golden, hecho con el código anterior)', () => {
+// El golden se regeneró el 2026-11-29 con los relevos en secuencia: solo cambiaron las reglas .sc [data-es] > hijo
+t('escena sin el campo Transición: usa el 50 % y el export coincide con tests/golden', () => {
   const dir = new URL('./golden/', import.meta.url);
   const p = normalizePage(JSON.parse(readFileSync(new URL('escena-sin-transicion.json', dir), 'utf8'))); // pasa por el normalizador, como al abrir un .json
   assert.equal(p.children[1].animation.scene.transition, 50);
@@ -36,14 +38,53 @@ t('escena sin el campo Transición: el export es IDÉNTICO al de antes (tests/go
   assert.equal(igual(exportHTML(p)), igual(readFileSync(new URL('escena-sin-transicion.html', dir), 'utf8')));
 });
 
-t('escena: con Transición 40 el export lleva * 2.5 (y con 50 sigue * 2); preview y export usan el mismo valor', () => {
+t('escena: con Transición 40 el relevo lleva * 5 (y con 50, * 4); preview y export usan el mismo valor', () => {
   const mk = (tr) => { const p = n('page', {}); const e = createBlock('scene', 'textos'); e.animation.scene.transition = tr; p.children.push(e); return p; };
   const h40 = exportHTML(mk(40)), h50 = exportHTML(mk(50));
-  assert.ok(h40.includes('* 2.5),1)') && !h40.includes('* 2),1)'));
-  assert.ok(h50.includes('* 2),1)') && !h50.includes('* 2.5)'));
+  assert.ok(h40.includes('* 5),1)') && h40.includes('* 5 - 1),1)') && !h40.includes('* 4),1)'));
+  assert.ok(h50.includes('* 4),1)') && h50.includes('* 4 - 1),1)') && !h50.includes('* 5),1)'));
   const css = cssPagina(mk(40), { scroll: true });
-  assert.ok(css.includes('* 2.5),1)') && !css.includes('* 2),1)'));
+  assert.ok(css.includes('* 5),1)') && css.includes('* 5 - 1),1)') && !css.includes('* 4),1)'));
   assert.ok(createBlock('scene', 'textos').animation.scene.length === 4 && createBlock('scene', 'imagenes').animation.scene.transition === 40);
+});
+
+// Opacidad de cada hijo de una escena para un progreso --ep dado: se evalúa el mismo CSS que viaja en el export
+const opacidades = (escena, ep) => {
+  const n = +escena.animation.scene.steps;
+  return escena.children.map((h) => {
+    const css = scenestep.css(h.animation.scenestep, '.x', h, { padre: escena });
+    const valor = (v) => Function('clamp', 'calc', `return ${css.match(new RegExp(`--${v}:([^;]+);`))[1].replaceAll('var(--ep,0)', ep).replaceAll('var(--n,3)', n)}`)((a, x, b) => Math.min(b, Math.max(a, x)), (x) => x);
+    return valor('qi') * (1 - valor('qo'));
+  });
+};
+const escenaCon = (pasos, transition = 40) => {
+  const s = n('section'); s.animation = { scene: { steps: '3', length: 4, transition } };
+  s.children = pasos.map(([effect, step]) => { const h = n('text', { content: { text: 'x' } }); h.animation = { scenestep: { effect, step, move: 'up', distance: 40 } }; return h; });
+  return s;
+};
+
+t('escena con relevos: nunca se ven dos pasos a la vez, y al terminar cada cambio se ve el que toca', () => {
+  for (const tr of [20, 40, 50, 80]) {
+    const e = escenaCon([['out', 2], ['inout', 2], ['in', 3]], tr);
+    for (let i = 0; i <= 3000; i++) {
+      const op = opacidades(e, i / 3000);
+      assert.ok(op.filter((o) => o > 1e-9).length <= 1, `transición ${tr}, ep ${i / 3000}: ${op}`);
+    }
+    const quieto = (ep) => opacidades(e, ep).map((o) => Math.round(o));
+    assert.deepEqual(quieto(0), [1, 0, 0]); assert.deepEqual(quieto(0.65), [0, 1, 0]); assert.deepEqual(quieto(1), [0, 0, 1]);
+  }
+});
+
+t('escena sin relevo (se van acumulando, o solo sale uno): el cambio usa el tramo entero, como antes', () => {
+  const css = (pasos) => { const e = escenaCon(pasos, 50); return e.children.map((h) => scenestep.css(h.animation.scenestep, '.x', h, { padre: e })).join(''); };
+  for (const c of [css([['in', 1], ['in', 2], ['in', 3]]), css([['out', 2], ['out', 3]])]) {
+    assert.ok(c.includes('* 2),1)') && !c.includes('* 4),1)') && !c.includes('* 4 - 1'), c);
+  }
+  // el relevo es por paso: en el 2 hay relevo y en el 3 (solo entra uno más) no
+  const e = escenaCon([['out', 2], ['in', 2], ['in', 3]], 50);
+  const [, segundo, tercero] = e.children.map((h) => scenestep.css(h.animation.scenestep, '.x', h, { padre: e }));
+  assert.ok(segundo.includes('* 4 - 1),1)'), segundo);
+  assert.ok(tercero.includes('- 2) * 2),1)'), tercero);
 });
 
 t('export: parallax + estado hover no deja que la transición suavice el scroll', () => {

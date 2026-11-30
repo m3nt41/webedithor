@@ -108,14 +108,16 @@ test('escena por scroll: sticky + grid + pasos', async ({ page }) => {
   const top0 = await page.evaluate(() => { const e = document.querySelector('[data-ew]'); return e.getBoundingClientRect().top + scrollY; });
   const range = d.ewH - d.capaH;
   const res = [];
-  for (const f of [0.05, 0.4, 0.6, 0.95]) {
+  for (const f of [0.05, 0.4, 0.6, 0.95, 0.45]) { // 0.4 y 0.45 = las dos mitades del cambio al paso 2
     await irA(page, top0 - d.nav + range * f); await page.waitForTimeout(300);
     res.push(await page.evaluate(() => { const ew = document.querySelector('[data-ew]'); const c = ew.firstElementChild; return { ep: +(+ew.style.getPropertyValue('--ep')).toFixed(2), top: Math.round(c.getBoundingClientRect().top), op: [...c.children].map((k) => +(+getComputedStyle(k).opacity).toFixed(2)) }; }));
   }
   console.log('   ', JSON.stringify(res));
   res.forEach((r) => expect(r.top).toBe(d.nav)); // la capa queda pegada justo debajo del navbar
   expect(res[0].op).toEqual([1, 0, 0]);
-  expect(res[1].op[1]).toBeGreaterThan(0); expect(res[1].op[0]).toBeGreaterThan(0); // fundido cruzado
+  // en secuencia: primero sale el paso 1 (el 2 aún no se ve) y luego entra el 2 (el 1 ya no se ve)
+  expect(res[1].op[0]).toBeGreaterThan(0); expect(res[1].op[0]).toBeLessThan(1); expect(res[1].op[1]).toBe(0);
+  expect(res[4].op[0]).toBe(0); expect(res[4].op[1]).toBeGreaterThan(0); expect(res[4].op[1]).toBeLessThan(1);
   expect(res[2].op).toEqual([0, 1, 0]);
   expect(res[3].op[2]).toBeGreaterThan(0.8);
 });

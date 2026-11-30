@@ -165,7 +165,7 @@ const proceso = n('section', {
   ],
 });
 proceso.content.anchor = 'proceso';
-proceso.animation = { scene: { steps: '3', length: 4, transition: 22 } }; // corta a propósito: durante el cambio se ven dos pasos montados
+proceso.animation = { scene: { steps: '3', length: 4, transition: 40 } };
 
 // ------------------------------------------------------------------ 6. Trabajo (parallax en columnas)
 const pieza = (arte, alt) => hover(imagen(arte, alt, {}, alt), 'lift', { duration: 0.35 });

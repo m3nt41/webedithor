@@ -68,6 +68,7 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['seo-pagina', 'node tests/seo-pagina.mjs', 180],
   ['demo-inicial', 'node tests/demo-inicial.mjs', 240],
   ['persistencia','node tests/inspector-persistencia.mjs', 180],
+  ['escena-paso', 'node tests/escena-paso.mjs', 180],
   ['fondo', 'node tests/fondo.mjs', 180],
   ['imagen-elemento', 'node tests/imagen-elemento.mjs', 180],
   ['sidebar', 'node tests/sidebar-pestanas.mjs', 180],

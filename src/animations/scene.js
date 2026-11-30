@@ -30,10 +30,13 @@ export const CSS_ESCENA = [
 /** ¿La sección es una escena? */
 export const usaEscena = (node) => node.type === 'section' && Boolean(node.animation?.scene?.steps);
 
+/** Cuántos pasos tiene la escena (2–4; falta o inválido = 3). */
+export const pasosEscena = (node) => Math.min(4, Math.max(2, Math.round(+node.animation?.scene?.steps) || 3));
+
 /** Variables del contenedor alto: { style: '--len:3;--n:3[;--arr:64px]', auto: true si el navbar se mide solo }. */
 export function varsEscena(node) {
   const g = node.animation.scene;
-  const n = Math.min(4, Math.max(2, Math.round(+g.steps) || 3));
+  const n = pasosEscena(node);
   const len = Math.max(1, +g.length || 3);
   const top = g.top === '' || g.top == null ? NaN : +g.top;
   const fijo = Number.isFinite(top);

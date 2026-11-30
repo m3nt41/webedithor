@@ -5,6 +5,8 @@
 //   step: número de paso (1..pasos de la escena). El cambio ocupa la primera mitad de ese tramo de scroll.
 //   move: movimiento que acompaña al fundido (nada, subir, bajar, izquierda, derecha o zoom)
 //   distance: px del movimiento (o % de zoom)
+// RELEVO: si en un mismo paso un hijo SALE y otro hermano ENTRA, el cambio va en secuencia (la 1ª mitad para salir y la
+// 2ª para entrar) para que no se vean montados. Sin relevo (p. ej. elementos que se van acumulando) cada uno usa el cambio entero.
 // CSS puro sobre --ep (progreso de la escena, lo escribe el motor de scroll) y --n (nº de pasos). La duración del cambio
 // dentro de cada tramo la fija la escena padre ("Transición (% del tramo)"); aquí se hornea en el número, igual en escritorio y móvil.
 // Las reglas solo valen dentro de una escena (`.sc [data-es] > hijo`): fuera de una escena no hacen nada.
@@ -14,6 +16,19 @@ import { t } from '../i18n/index.js';
 
 // Progreso del cambio del paso j (0..1). `k` = 1 / (fracción del tramo que dura el cambio): con 50 % es 2 (como siempre).
 const Q = (j, k = '2') => `clamp(0,calc((var(--ep,0) * var(--n,3) - ${j - 1}) * ${k}),1)`;
+// 2ª mitad del cambio del paso j (`k2` = el doble de k): empieza justo cuando la 1ª mitad, Q(j, k2), termina.
+const Q2 = (j, k2) => `clamp(0,calc((var(--ep,0) * var(--n,3) - ${j - 1}) * ${k2} - 1),1)`;
+
+/** Número de paso de un "Paso de escena" (falta o inválido = 2). */
+const pasoDe = (g) => Math.max(1, Math.round(+g.step || 2));
+const entraEn = (g, j) => (g?.effect === 'in' || g?.effect === 'inout') && pasoDe(g) === j;
+const saleEn = (g, j) => (g?.effect === 'out' && pasoDe(g) === j) || (g?.effect === 'inout' && pasoDe(g) + 1 === j);
+
+/** ¿En el paso j hay relevo entre los hijos de la escena (uno sale y otro entra)? */
+export function hayRelevo(padre, j) {
+  const pasos = (padre?.children ?? []).map((h) => h.animation?.scenestep);
+  return pasos.some((g) => saleEn(g, j)) && pasos.some((g) => entraEn(g, j));
+}
 
 /** Factor k de la escena padre: campo "Transición (% del tramo)" de scene.js. Falta o inválido = 50 % -> '2' (export idéntico al de antes). */
 export function factorTransicion(padre) {
@@ -37,10 +52,13 @@ export default {
   css(g, sel, node, op = {}) {
     if (!g?.effect) return '';
     const kk = factorTransicion(op.padre);
-    const k = Math.max(1, Math.round(+g.step || 2));
+    const k = pasoDe(g);
     const d = Math.max(0, +(g.distance ?? 40));
-    const qi = g.effect === 'out' ? '1' : Q(k, kk); // entrada
-    const qo = g.effect === 'out' ? Q(k, kk) : g.effect === 'inout' ? Q(k + 1, kk) : '0'; // salida
+    const k2 = String(+(2 * kk).toFixed(4));
+    const entrada = (j) => (hayRelevo(op.padre, j) ? Q2(j, k2) : Q(j, kk));
+    const salida = (j) => Q(j, hayRelevo(op.padre, j) ? k2 : kk);
+    const qi = g.effect === 'out' ? '1' : entrada(k);
+    const qo = g.effect === 'out' ? salida(k) : g.effect === 'inout' ? salida(k + 1) : '0';
     // recorrido: llega desde (1-qi)·d y se va hasta -qo·d
     const off = `calc((1 - var(--qi)) * ${d}px - var(--qo) * ${d}px)`;
     const mov = {

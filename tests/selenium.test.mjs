@@ -177,7 +177,7 @@ test('escena por scroll: sticky + grid + pasos', opts, async () => {
   const top0 = await driver.executeScript('const e=document.querySelector("[data-ew]");return e.getBoundingClientRect().top+scrollY');
   const range = d.ewH - d.capaH;
   const res = [];
-  for (const f of [0.05, 0.4, 0.6, 0.95]) {
+  for (const f of [0.05, 0.4, 0.6, 0.95, 0.45]) { // 0.4 y 0.45 = las dos mitades del cambio al paso 2
     await irA(top0 - d.nav + range * f); await esperar(300);
     res.push(await driver.executeScript(`const ew=document.querySelector('[data-ew]'),c=ew.firstElementChild;
       return {ep:+(+ew.style.getPropertyValue('--ep')).toFixed(2),top:Math.round(c.getBoundingClientRect().top),op:[...c.children].map((k)=>+(+getComputedStyle(k).opacity).toFixed(2))}`));
@@ -185,7 +185,9 @@ test('escena por scroll: sticky + grid + pasos', opts, async () => {
   console.log('   ', JSON.stringify(res));
   res.forEach((r) => assert.equal(r.top, d.nav)); // la capa queda pegada justo debajo del navbar
   assert.deepEqual(res[0].op, [1, 0, 0]);
-  assert.ok(res[1].op[0] > 0 && res[1].op[1] > 0); // fundido cruzado
+  // en secuencia: primero sale el paso 1 (el 2 aún no se ve) y luego entra el 2 (el 1 ya no se ve)
+  assert.ok(res[1].op[0] > 0 && res[1].op[0] < 1 && res[1].op[1] === 0);
+  assert.ok(res[4].op[0] === 0 && res[4].op[1] > 0 && res[4].op[1] < 1);
   assert.deepEqual(res[2].op, [0, 1, 0]);
   assert.ok(res[3].op[2] > 0.8);
 });

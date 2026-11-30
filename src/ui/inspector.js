@@ -9,6 +9,7 @@ import { t as tr } from '../i18n/index.js';
 import { getState, subscribe, gestoActivo, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
 import { findNode, findParent, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
 import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
+import { pasosEscena } from '../animations/scene.js';
 import { PRESETS_SOMBRA, SOMBRA_PERSONALIZADA, leerSombraUi, colorSombra, armarSombra } from '../core/sombra.js';
 import { modoSombra } from '../animations/base.js';
 import { effectiveStyles, TIPOS_TEXTO } from '../render/renderer.js';
@@ -64,6 +65,13 @@ function avisoCss(key, v) {
 
 /** Mensaje de aviso con su triángulo SVG (el texto va escapado). */
 const avisoHtml = (msg) => `${SVG_AVISO}${esc(msg)}`;
+/** Aviso del campo Paso si pasa del número de pasos de la escena padre ('' si está bien o el padre no es una escena). */
+function avisoPaso(page, nodo, paso) {
+  const escena = findParent(page, nodo.id);
+  if (!escena?.animation?.scene?.steps) return '';
+  const n = pasosEscena(escena);
+  return Math.round(+paso) > n ? avisoHtml(tr('escena.pasoDeMas', { n })) : '';
+}
 // ¿La imagen subida pesa tanto que puede estorbar al autoguardado? (las URL normales no cuentan)
 const imagenPesada = (src) => typeof src === 'string' && src.startsWith('data:') && src.length > IMAGEN_AVISO;
 
@@ -425,6 +433,7 @@ export function initInspector(host) {
           h += `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
         } else {
           h += `<div class="campo"><label>${f.label}</label><input type="number" ${a} data-num step="${f.step ?? 1}" min="${f.min ?? 0}"${f.max != null ? ` max="${f.max}"` : ''} value="${v}"></div>`;
+          if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); h += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }
         }
       }
       N.movimiento += h;
@@ -522,6 +531,12 @@ export function initInspector(host) {
       const [grupo, key] = t.dataset.a.split('.');
       const num = t.dataset.num !== undefined;
       setAnimation(id, grupo, key, num ? (t.value === '' ? '' : +t.value) : t.value);
+      if (grupo === 'scenestep' && key === 'step') { // el panel no se redibuja mientras se teclea: el aviso se pone al día aquí
+        const p = host.querySelector('[data-aviso-paso]');
+        const { page } = getState();
+        const nodo = findNode(page, id);
+        if (p && nodo) { p.innerHTML = avisoPaso(page, nodo, t.value); p.hidden = !p.innerHTML; }
+      }
     } else if (t.dataset.c) setContent(id, t.dataset.c, t.dataset.bool !== undefined ? (t.value === 'si' ? true : undefined) : t.dataset.num !== undefined ? +t.value : t.value);
     else if (t.dataset.pick) {
       // el selector de color rellena la caja de texto vecina

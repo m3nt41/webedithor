@@ -42,7 +42,7 @@ try {
   await d.get(url); await esperar(700);
 
   const abrirTodo = async () => {
-    for (const sm of await d.findElements(By.css('#inspector details.nivel:not([open]) > summary'))) await sm.click();
+    await d.executeScript(`document.querySelector('#insp-tab-todo').click()`);
     await esperar(200);
   };
   const seleccionar = async (id) => {

@@ -25,7 +25,7 @@ try {
   await d.manage().window().setRect({ width: 1300, height: 1000 });
   const url = pathToFileURL(resolve('dist/editor.html')).href;
   await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:niveles','{"esencial":true,"estilo":true,"avanzado":true}');localStorage.setItem("editor-landings:pagina", arguments[0])`, JSON.stringify(pagina));
+  await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem("editor-landings:pagina", arguments[0])`, JSON.stringify(pagina));
   await d.get(url);
   await esperar(800);
   await d.executeScript(`window.__err=[];addEventListener('error',e=>__err.push(e.message));`);
@@ -95,7 +95,7 @@ try {
   await abrir(); await cerca('abierta a 900x700');
   const der = await rect('#vp-reiniciar'), ojo = await rect('#vp-ojo'), izq = await rect('#vp-mobile');
   assert.ok(der[0] > ojo[0] + ojo[2] && izq[0] + izq[2] <= ojo[0], 'Reiniciar a la derecha del ojo y Escritorio/Móvil a la izquierda');
-  assert.ok(der[0] + der[2] < 900 / 2, 'nada en el extremo derecho');
+  assert.ok(der[0] + der[2] <= 900, 'los botones de la derecha caben en la ventana');
   await d.findElement(By.css('body')).sendKeys(Key.ESCAPE); await esperar(200);
   assert.equal(await abierta(), false, 'Esc no cerró');
   await d.manage().window().setRect({ width: 1300, height: 1000 }); await esperar(300);

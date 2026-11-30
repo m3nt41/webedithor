@@ -45,10 +45,10 @@ export function abrirVistaPrevia() {
         </span>
         <span class="divisor" aria-hidden="true"></span>
       </span>
-      <button type="button" id="vp-ojo" class="ico-btn activo" title="${t('previa.salir')}" aria-label="${t('previa.salir')}" aria-pressed="true">${SVG_OJO}</button>
+      <button type="button" id="vp-ojo" class="con-texto activo" title="${t('previa.salir')}" aria-label="${t('previa.salir')}" aria-pressed="true">${SVG_OJO}<span class="txt">${t('previa.volver')}</span></button>
       <span class="vp-der">
         <span class="divisor" aria-hidden="true"></span>
-        <button type="button" id="vp-reiniciar" class="ico-btn" title="${t('previa.reiniciar')}" aria-label="${t('previa.reiniciar')}">${SVG_REINICIAR}</button>
+        <button type="button" id="vp-reiniciar" class="con-texto" title="${t('previa.reiniciar')}" aria-label="${t('previa.reiniciar')}">${SVG_REINICIAR}<span class="txt">${t('previa.reiniciar')}</span></button>
       </span>
     </div>
     <div class="vp-escenario"><iframe id="vp-frame" title="${t('previa.marco')}" sandbox="allow-scripts"></iframe></div>
@@ -102,6 +102,7 @@ function colocar() {
   const barra = ojoEditor.closest('#toolbar')?.getBoundingClientRect();
   const st = capa.style;
   st.setProperty('--ojo-x', r.left + 'px');
+  st.setProperty('--ojo-d', innerWidth - r.right + 'px'); // sitio libre a su derecha
   st.setProperty('--ojo-y', r.top + 'px');
   st.setProperty('--ojo-w', r.width + 'px');
   st.setProperty('--ojo-h', r.height + 'px');

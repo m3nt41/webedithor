@@ -30,7 +30,7 @@ try {
   await d.manage().window().setRect({ width: 1500, height: 1000 });
   const url = pathToFileURL(resolve('dist/editor.html')).href;
   await d.get(url);
-  await d.executeScript(`localStorage.removeItem('editor-landings:tiradores'); localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(pagina));
+  await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo'); localStorage.removeItem('editor-landings:tiradores'); localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(pagina));
   await d.get(url); await esperar(700);
 
   const guardada = async () => { await esperar(450); return JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)); };

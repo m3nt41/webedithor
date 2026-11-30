@@ -7,7 +7,7 @@
 // trae su ancla puesta (campo "Ancla (id)" del inspector).
 //
 // El navbar nace NORMAL (sin sticky). Para pegarlo arriba: selecciona el navbar ->
-// Inspector -> "Posición" -> "Pegado" (y pon la distancia, ej. 0).
+// Inspector -> Contenido -> "Fijo al hacer scroll".
 
 import { t as tr } from '../i18n/index.js';
 import { n, texto, boton, fondoModo } from './util.js';

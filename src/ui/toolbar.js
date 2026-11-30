@@ -1,41 +1,57 @@
-// BARRA SUPERIOR: deshacer/rehacer, escritorio/móvil, nuevo/abrir/guardar JSON, exportar HTML.
+// BARRA SUPERIOR: menú Archivo (nuevo/abrir/guardar/IA/idioma), deshacer/rehacer, escritorio/móvil, tiradores,
+// ajustes de la página, vista previa y exportar HTML.
 // También registra los atajos Ctrl+Z / Ctrl+Y (o Ctrl+Shift+Z).
 
 import { t as tr, idioma, IDIOMAS, NOMBRES, guardarIdioma } from '../i18n/index.js';
-import { getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMode, replacePage, newPage } from '../core/store.js';
+import { getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMode, replacePage, newPage, select } from '../core/store.js';
 import { exportHTML, descargar } from '../export/exporter.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
-import { toast } from './plania.js';
+import { toast, copiarGuia, abrirDialogoPlan } from './plania.js';
 import { avisoQuitados } from '../core/seguridad.js';
 import { PAGINA_DEMO } from '../core/demo.js';
 
 import { tiradoresEncendidos, alternarTiradores, alCambiarTiradores } from './tiradores-pref.js';
-import { SVG_TIRADORES, SVG_OJO, SVG_DESHACER, SVG_REHACER } from './iconos.js'; // iconos compartidos con la Vista previa
+import { SVG_TIRADORES, SVG_OJO, SVG_DESHACER, SVG_REHACER, SVG_PAGINA, SVG_FLECHA } from './iconos.js'; // iconos compartidos con la Vista previa
 
 // La T del nombre en forma de rayo: se dibuja ENCIMA de la letra "T", que queda transparente (el texto sigue diciendo WebEdiThor).
 // Polígono = la silueta; path = el borde claro de la barra de arriba. Tamaño y posición: .rayo-t en app.css.
 const SVG_RAYO_T = '<svg viewBox="0 0 126.4 175.6" aria-hidden="true"><polygon points="16,0 126.4,0 111,28 83.6,28 62.8,71.6 93,71.6 24.6,175.6 44.6,99.2 15.2,99.2 49,28 0,28"/><path d="M0 28 16 0H126.4L111 28"/></svg>';
 
 export function initToolbar(host) {
+  // Izquierda: archivo e historial · centro: qué pantalla se edita · derecha: página, vista previa y exportar.
+  // Lo que no es de uso constante (nuevo, abrir, guardar, IA, idioma) vive en el menú Archivo, con su nombre completo.
   host.innerHTML = `
     <strong class="marca">WebEdi<span class="rayo-t">T${SVG_RAYO_T}</span>hor</strong>
+    <details class="menu" id="menu-archivo">
+      <summary>${tr('barra.archivo')} ${SVG_FLECHA}</summary>
+      <div class="menu-caja">
+        <button id="btn-nuevo">${tr('barra.nuevo')}</button>
+        <button id="btn-abrir">${tr('barra.abrir')}</button>
+        <button id="btn-guardar">${tr('barra.guardar')}</button>
+        ${PAGINA_DEMO ? `<button id="btn-demo">${tr('barra.verDemo')}</button>` : ''}
+        <hr>
+        <span class="menu-titulo">${tr('ia.titulo')}</span>
+        <button id="btn-ia-copiar">${tr('ia.copiar')}</button>
+        <button id="btn-ia-pegar">${tr('ia.pegar')}</button>
+        <hr>
+        <label class="menu-campo">${tr('barra.idioma')}
+          <select id="sel-idioma" aria-label="Idioma / Language" title="Idioma / Language">
+            ${Object.keys(IDIOMAS).map((c) => `<option value="${c}" ${c === idioma ? 'selected' : ''}>${NOMBRES[c]}</option>`).join('')}
+          </select></label>
+        <p class="menu-nota">${tr('barra.notaGuardado')}</p>
+      </div>
+    </details>
     <button id="btn-undo" class="ico-btn" title="${tr('barra.deshacerTitulo')}" aria-label="${tr('barra.deshacer')}">${SVG_DESHACER}</button>
     <button id="btn-redo" class="ico-btn" title="${tr('barra.rehacerTitulo')}" aria-label="${tr('barra.rehacer')}">${SVG_REHACER}</button>
+    <span class="espacio"></span>
     <span class="grupo" role="group" aria-label="${tr('barra.modoEdicion')}">
       <button id="vista-desktop" class="vista" title="${tr('comun.escritorio')}" aria-label="${tr('comun.escritorio')}" aria-pressed="true">${tr('comun.escritorio')}</button>
       <button id="vista-mobile" class="vista" title="${tr('comun.movil')}" aria-label="${tr('comun.movil')}" aria-pressed="false">${tr('comun.movil')}</button>
     </span>
-    <span class="divisor" aria-hidden="true"></span>
-    <button id="btn-vista-previa" class="ico-btn" title="${tr('barra.vistaPreviaTitulo')}" aria-label="${tr('comun.vistaPrevia')}">${SVG_OJO}</button>
-    <button id="btn-tiradores" class="ico-btn" aria-pressed="true">${SVG_TIRADORES}</button>
+    <button id="btn-tiradores" class="con-texto" aria-pressed="true">${SVG_TIRADORES}<span class="txt">${tr('barra.tiradores')}</span></button>
     <span class="espacio"></span>
-    <select id="sel-idioma" aria-label="Idioma / Language" title="Idioma / Language">
-      ${Object.keys(IDIOMAS).map((c) => `<option value="${c}" ${c === idioma ? 'selected' : ''}>${NOMBRES[c]}</option>`).join('')}
-    </select>
-    ${PAGINA_DEMO ? `<button id="btn-demo">${tr('barra.verDemo')}</button>` : ''}
-    <button id="btn-nuevo">${tr('barra.nuevo')}</button>
-    <button id="btn-abrir">${tr('barra.abrir')}</button>
-    <button id="btn-guardar">${tr('barra.guardar')}</button>
+    <button id="btn-pagina" class="con-texto" aria-pressed="false" title="${tr('lateral.ajustesPagina')}" aria-label="${tr('lateral.ajustesPagina')}">${SVG_PAGINA}<span class="txt">${tr('lateral.ajustesPagina')}</span></button>
+    <button id="btn-vista-previa" class="con-texto" title="${tr('barra.vistaPreviaTitulo')}" aria-label="${tr('comun.vistaPrevia')}">${SVG_OJO}<span class="txt">${tr('comun.vistaPrevia')}</span></button>
     <button id="btn-exportar" class="primario">${tr('barra.exportar')}</button>
     <input type="file" id="archivo-json" accept=".json,application/json" hidden>
   `;
@@ -49,6 +65,16 @@ export function initToolbar(host) {
   $('#btn-vista-previa').addEventListener('click', abrirVistaPrevia);
   $('#vista-desktop').addEventListener('click', () => setViewMode('desktop'));
   $('#vista-mobile').addEventListener('click', () => setViewMode('mobile'));
+
+  $('#btn-pagina').addEventListener('click', () => select(getState().page.id));
+  $('#btn-ia-copiar').addEventListener('click', copiarGuia);
+  $('#btn-ia-pegar').addEventListener('click', abrirDialogoPlan);
+
+  // Menú Archivo: se cierra al elegir algo, al hacer clic fuera o con Esc
+  const menu = $('#menu-archivo');
+  menu.addEventListener('click', (e) => { if (e.target.closest('.menu-caja button')) menu.open = false; });
+  document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
   $('#btn-nuevo').addEventListener('click', () => {
     if (confirm(tr('barra.confirmaNueva'))) newPage();
@@ -122,6 +148,9 @@ export function initToolbar(host) {
     $('#btn-undo').disabled = !puedeDeshacer();
     $('#btn-redo').disabled = !puedeRehacer();
     const movil = getState().viewMode === 'mobile';
+    const enPagina = getState().selectedId === getState().page.id;
+    $('#btn-pagina').classList.toggle('activo', enPagina); // marcado cuando lo seleccionado es la página
+    $('#btn-pagina').setAttribute('aria-pressed', String(enPagina));
     $('#vista-desktop').classList.toggle('activo', !movil);
     $('#vista-mobile').classList.toggle('activo', movil);
     $('#vista-desktop').setAttribute('aria-pressed', String(!movil));

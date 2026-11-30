@@ -1,46 +1,44 @@
-// SIDEBAR (izquierda): árbol de capas + paletas para añadir bloques y elementos.
-// Árbol: clic = seleccionar, ▸/▾ = plegar, ⧉ = duplicar, ✕ = borrar (Ctrl+Z lo recupera).
+// SIDEBAR (izquierda): dos pestañas.
+//   Añadir = elementos sueltos (título, imagen…) + secciones ya hechas (bloques, con miniatura de cada variante).
+//   Capas  = árbol de la página. Clic = seleccionar (y el lienzo va hasta ahí), ▸/▾ = plegar, duplicar y borrar en la fila (Ctrl+Z lo recupera).
+//            Los distintivos dicen qué tiene cada capa sin abrirla: chincheta = fija al hacer scroll, claqueta = escena, chispa = animada.
 // Arrastrar una fila: suéltala en el borde de arriba/abajo de otra (= antes/después)
 // o en el centro de un contenedor/sección (= dentro). Funciona entre contenedores.
 
 import { t as tr } from '../i18n/index.js';
-import { getState, subscribe, select, addNode, addElement, removeNode, duplicateNode, moveNode, puedeMover } from '../core/store.js';
-import { findNode, findParent, canContain } from '../core/tree.js';
+import { getState, subscribe, select, addElement, removeNode, duplicateNode, moveNode, puedeMover } from '../core/store.js';
+import { findNode, findParent, canContain, walk } from '../core/tree.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { ELEMENTS } from '../blocks/elements.js';
 import { iconoSvg } from '../core/icono.js';
-
-// Etiqueta corta del tipo que se ve junto al nombre en Capas (los títulos muestran su nivel: h1, h2…)
-const ETIQUETAS = { section: 'sec', container: 'div', text: 'p', button: 'btn', image: 'img', icon: 'svg' };
+import { renderNode, effectiveStyles } from '../render/renderer.js';
+import { usaMarquesina } from '../core/marquesina.js';
+import { SVG_MAS, SVG_CAPAS, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_DUPLICAR, SVG_BASURA } from './iconos.js';
+import { irAGrupo } from './inspector.js';
 
 // Estado de la vista (solo mientras la página esté abierta; no va a localStorage con la landing)
 let pestanaActiva = 'capas';
 
-const svg = (d) => `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-// Hoja con la esquina doblada y tres líneas de texto = "ajustes de esta página"
-const SVG_AJUSTES = svg('<path d="M3.5 1.8h6l3 3v9.4h-9Z"/><path d="M9.5 1.8v3h3"/><path d="M5.5 8h5M5.5 10.2h5M5.5 12.2h3"/>');
 const PESTANAS = [
-  { id: 'bloques', texto: tr('lateral.bloques') },
-  { id: 'capas', texto: tr('lateral.capas') },
-  { id: 'elementos', texto: tr('lateral.elementos') },
+  { id: 'anadir', texto: tr('lateral.anadir'), svg: SVG_MAS },
+  { id: 'capas', texto: tr('lateral.capas'), svg: SVG_CAPAS },
 ];
+const NODOS_PARA_PLEGAR = 40; // una página más grande que esto arranca con las secciones plegadas: se ve entera de un vistazo
 
 export function initSidebar(host) {
   host.innerHTML = `
     <div class="sb-contenido">
-      <div class="sb-barra">
-        <div class="sb-tabs" role="tablist" aria-label="${tr('lateral.paneles')}"></div>
-        <button type="button" id="btn-pagina" class="sb-icono" title="${tr('lateral.ajustesPagina')}" aria-label="${tr('lateral.ajustesPagina')}">${SVG_AJUSTES}</button>
+      <div class="sb-barra"><div class="sb-tabs" role="tablist" aria-label="${tr('lateral.paneles')}"></div></div>
+      <div class="sb-panel" role="tabpanel" id="panel-anadir" aria-labelledby="tab-anadir">
+        <p class="sb-hint" id="hint-elemento"></p>
+        <h2>${tr('lateral.elementos')}</h2>
+        <div class="bloques paleta" id="botones-elementos"></div>
+        <h2>${tr('lateral.bloques')}</h2>
+        <div id="botones-bloques"></div>
       </div>
       <div class="sb-panel" role="tabpanel" id="panel-capas" aria-labelledby="tab-capas">
+        <div class="capas-cab"><span>${tr('lateral.capasAyuda')}</span><button type="button" id="btn-plegar-todo"></button></div>
         <ul class="lista arbol" id="arbol"></ul>
-      </div>
-      <div class="sb-panel" role="tabpanel" id="panel-elementos" aria-labelledby="tab-elementos">
-        <p class="sb-hint" id="hint-elemento"></p>
-        <div class="bloques dos" id="botones-elementos"></div>
-      </div>
-      <div class="sb-panel" role="tabpanel" id="panel-bloques" aria-labelledby="tab-bloques">
-        <div id="botones-bloques"></div>
       </div>
     </div>
   `;
@@ -48,15 +46,6 @@ export function initSidebar(host) {
   const botonesEl = host.querySelector('#botones-elementos');
   const botonesBl = host.querySelector('#botones-bloques');
   const hint = host.querySelector('#hint-elemento');
-  const btnPagina = host.querySelector('#btn-pagina');
-  btnPagina.addEventListener('click', () => select(getState().page.id));
-  // Marcado (activo) cuando lo seleccionado es la página
-  function marcarPagina() {
-    const { page, selectedId } = getState();
-    const on = selectedId === page.id;
-    btnPagina.classList.toggle('activo', on);
-    btnPagina.setAttribute('aria-pressed', String(on));
-  }
 
   // ---- Pestañas ----
   const listaTabs = host.querySelector('.sb-tabs');
@@ -67,7 +56,7 @@ export function initSidebar(host) {
     b.id = `tab-${p.id}`;
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-controls', `panel-${p.id}`);
-    b.textContent = p.texto;
+    b.innerHTML = `${p.svg}<span>${p.texto}</span>`;
     b.addEventListener('click', () => activar(p.id));
     b.addEventListener('keydown', (e) => {
       const i = PESTANAS.findIndex((x) => x.id === pestanaActiva);
@@ -90,13 +79,14 @@ export function initSidebar(host) {
       tabs[i].tabIndex = on ? 0 : -1;
       host.querySelector(`#panel-${p.id}`).hidden = !on;
     });
+    if (id === 'capas') verActiva();
   }
-  activar(pestanaActiva);
 
   // ---- Elementos sueltos ----
   ELEMENTS.forEach((e) => {
     const btn = document.createElement('button');
-    btn.textContent = `+ ${e.label}`;
+    btn.type = 'button';
+    btn.innerHTML = `${SVG_TIPO[e.id] ?? SVG_TIPO[e.type]}<span>${e.label}</span>`;
     btn.addEventListener('click', () => addElement(e.crear()));
     botonesEl.appendChild(btn);
   });
@@ -116,7 +106,7 @@ export function initSidebar(host) {
   // botón + un cuerpo que se anima con grid-template-rows 0fr -> 1fr (CSS); abrir B y cerrar A es un
   // solo cambio síncrono, y se anima a la vez.
   const bloques = [];
-  const panelBl = host.querySelector('#panel-bloques'); // el que hace scroll
+  const panelBl = host.querySelector('#panel-anadir'); // el que hace scroll
   const sinAnim = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   let anclaRaf = 0;
 
@@ -129,6 +119,7 @@ export function initSidebar(host) {
 
   function alternar(bl) {
     const abrir = !bl.el.classList.contains('abierto');
+    if (abrir) bl.miniaturas();
     const top0 = bl.btn.getBoundingClientRect().top;
     bloques.forEach((o) => fijar(o, o === bl && abrir));
     // Mantener el título pulsado donde estaba mientras el otro se cierra/abre
@@ -144,6 +135,26 @@ export function initSidebar(host) {
     anclaRaf = requestAnimationFrame(paso);
   }
 
+  // Miniatura: la variante real dibujada a 1100 px y encogida. Va en un shadow DOM (ni los estilos del editor entran, ni los suyos salen)
+  // y solo se dibuja la primera vez que se abre su bloque.
+  const ANCHO_MINI = 1100, ALTO_MINI = 130;
+  function miniatura(nodo) {
+    const caja = document.createElement('span');
+    caja.className = 'mini-caja';
+    caja.setAttribute('aria-hidden', 'true');
+    caja.inert = true;
+    const raiz = caja.attachShadow({ mode: 'open' });
+    raiz.innerHTML = `<style>:host{display:block;overflow:hidden;pointer-events:none}.m{width:${ANCHO_MINI}px;transform-origin:0 0;background:#fff;color:#111;font:16px system-ui,sans-serif;line-height:normal;text-align:left}img{max-width:100%;display:block}</style><div class="m"></div>`;
+    const m = raiz.querySelector('.m');
+    m.appendChild(renderNode(nodo, 'desktop'));
+    requestAnimationFrame(() => {
+      const k = caja.clientWidth / ANCHO_MINI;
+      m.style.transform = `scale(${k})`;
+      caja.style.height = `${Math.max(34, Math.min(ALTO_MINI, m.offsetHeight * k))}px`;
+    });
+    return caja;
+  }
+
   BLOCKS.forEach((b) => {
     const el = document.createElement('div');
     el.className = 'bloque';
@@ -155,16 +166,21 @@ export function initSidebar(host) {
     cuerpo.className = 'bloque-cuerpo';
     const vars = document.createElement('div');
     vars.className = 'variantes';
+    const pendientes = [];
     Object.entries(b.variants).forEach(([clave, v]) => {
       const vb = document.createElement('button');
-      vb.textContent = `+ ${v.label}`;
+      vb.type = 'button';
+      const nombre = document.createElement('span');
+      nombre.textContent = `+ ${v.label}`;
+      vb.append(nombre);
+      pendientes.push(() => vb.prepend(miniatura(createBlock(b.id, clave))));
       // los bloques son secciones: se añaden tras la sección seleccionada (o al final)
       vb.addEventListener('click', () => addElement(createBlock(b.id, clave)));
       vars.appendChild(vb);
     });
     cuerpo.appendChild(vars);
     el.append(btn, cuerpo);
-    const bl = { el, btn, cuerpo };
+    const bl = { el, btn, cuerpo, miniaturas: () => pendientes.splice(0).forEach((f) => f()) };
     btn.addEventListener('click', () => alternar(bl));
     fijar(bl, false);
     bloques.push(bl);
@@ -201,50 +217,75 @@ export function initSidebar(host) {
     return null;
   }
 
-  function fila(nodo, nivel, selectedId) {
+  /** Distintivos de la fila: [svg, título, grupo del inspector al que lleva]. */
+  function distintivos(nodo, viewMode) {
+    const d = [];
+    const a = nodo.animation ?? {};
+    if (effectiveStyles(nodo, viewMode).position === 'sticky') d.push([SVG_FIJO, tr('capa.fija'), 'pegado']);
+    if (a.scene?.steps) d.push([SVG_ESCENA, tr('capa.escena'), 'scene']);
+    if (a.scenestep?.effect) d.push([SVG_ESCENA, tr('capa.paso'), 'scenestep']);
+    const otras = Object.keys(a).filter((k) => k !== 'scene' && k !== 'scenestep');
+    if (otras.length || usaMarquesina(nodo)) d.push([SVG_CHISPA, tr('capa.animada'), otras[0] ?? 'marquesina']);
+    return d;
+  }
+
+  function fila(nodo, nivel, selectedId, viewMode) {
     const li = document.createElement('li');
     li.className = nodo.id === selectedId ? 'activa' : '';
     li.dataset.id = nodo.id;
     li.draggable = true;
-    li.style.paddingLeft = `${6 + nivel * 14}px`;
+    li.style.paddingLeft = `${4 + nivel * 13}px`;
 
     const plegar = document.createElement('button');
     plegar.className = 'plegar';
     plegar.textContent = nodo.children.length ? (plegados.has(nodo.id) ? '▸' : '▾') : '';
+    plegar.setAttribute('aria-label', tr('capa.plegar', { nombre: nodo.name }));
+    plegar.setAttribute('aria-expanded', String(!plegados.has(nodo.id)));
+    if (!nodo.children.length) plegar.disabled = true;
     plegar.addEventListener('click', (e) => {
       e.stopPropagation();
       if (plegados.has(nodo.id)) plegados.delete(nodo.id); else plegados.add(nodo.id);
       dibujar();
     });
 
+    const icono = document.createElement('i');
+    icono.innerHTML = nodo.type === 'icon' ? iconoSvg(nodo.content.name, 14) : SVG_TIPO[usaMarquesina(nodo) ? 'marquesina' : nodo.type]; // en un Icono se ve el elegido
     const nombre = document.createElement('span');
     nombre.textContent = nodo.name;
     nombre.title = nodo.name;
-    const etiqueta = document.createElement('em');
-    etiqueta.className = 'etq';
-    etiqueta.textContent = nodo.type === 'heading' ? `h${nodo.content.level || 2}` : ETIQUETAS[nodo.type] ?? nodo.type;
+
+    const marcas = document.createElement('em');
+    marcas.className = 'marcas';
+    for (const [svg, titulo, grupo] of distintivos(nodo, viewMode)) {
+      const m = document.createElement('button');
+      m.type = 'button';
+      m.className = 'marca-capa';
+      m.innerHTML = svg;
+      m.title = titulo;
+      m.setAttribute('aria-label', `${titulo}: ${nodo.name}`);
+      m.addEventListener('click', (e) => { e.stopPropagation(); select(nodo.id); irAGrupo(grupo); });
+      marcas.appendChild(m);
+    }
 
     const dup = document.createElement('button');
-    dup.textContent = '⧉';
+    dup.innerHTML = SVG_DUPLICAR;
+    dup.className = 'accion';
     dup.title = tr('comun.duplicar');
+    dup.setAttribute('aria-label', `${tr('comun.duplicar')}: ${nodo.name}`);
     dup.addEventListener('click', (e) => { e.stopPropagation(); duplicateNode(nodo.id); });
 
     const borrar = document.createElement('button');
-    borrar.textContent = '✕';
+    borrar.innerHTML = SVG_BASURA;
     borrar.title = tr('comun.borrar');
-    borrar.className = 'borrar';
+    borrar.setAttribute('aria-label', `${tr('comun.borrar')}: ${nodo.name}`);
+    borrar.className = 'accion borrar';
     borrar.addEventListener('click', (e) => { e.stopPropagation(); removeNode(nodo.id); });
 
-    li.append(plegar, nombre, etiqueta, dup, borrar);
-    if (nodo.type === 'icon') { // en capas se ve el icono elegido
-      const icono = document.createElement('i');
-      icono.innerHTML = iconoSvg(nodo.content.name, 14);
-      nombre.before(icono);
-    }
+    li.append(plegar, icono, nombre, dup, borrar, marcas); // los distintivos van al final: no se mueven cuando aparecen duplicar y borrar
     for (let n = 0; n < nivel; n++) { // una línea por cada nivel de profundidad
       const guia = document.createElement('b');
       guia.className = 'guia';
-      guia.style.left = `${13 + n * 14}px`;
+      guia.style.left = `${11 + n * 13}px`;
       li.appendChild(guia);
     }
     li.addEventListener('click', () => select(nodo.id));
@@ -279,29 +320,51 @@ export function initSidebar(host) {
     return li;
   }
 
+  /** La fila seleccionada siempre a la vista (al elegir algo en el lienzo, Capas lo sigue). */
+  function verActiva() { arbol.querySelector('li.activa')?.scrollIntoView({ block: 'nearest' }); }
+
+  // Plegar / desplegar todas las secciones
+  const btnPlegar = host.querySelector('#btn-plegar-todo');
+  const conHijos = () => { const ids = []; getState().page.children.forEach((s) => walk(s, (n) => { if (n.children.length) ids.push(n.id); })); return ids; };
+  const todoPlegado = () => getState().page.children.filter((s) => s.children.length).every((s) => plegados.has(s.id));
+  btnPlegar.addEventListener('click', () => {
+    const plegar = !todoPlegado();
+    conHijos().forEach((id) => (plegar ? plegados.add(id) : plegados.delete(id)));
+    dibujar();
+  });
+
   function dibujar() {
-    const { page, selectedId } = getState();
+    const { page, selectedId, viewMode } = getState();
     // Al CAMBIAR la selección se despliegan sus ancestros para que se vea.
     // Si la selección es la misma (p. ej. al plegar a mano), se respeta lo plegado.
-    if (selectedId && selectedId !== reveladoId) {
+    const cambio = selectedId !== reveladoId;
+    if (selectedId && cambio) {
       for (let p = findParent(page, selectedId); p; p = findParent(page, p.id)) plegados.delete(p.id);
     }
     reveladoId = selectedId;
 
     arbol.replaceChildren();
+    host.querySelector('.capas-cab').hidden = !page.children.length;
+    btnPlegar.textContent = tr(todoPlegado() ? 'capa.desplegarTodo' : 'capa.plegarTodo');
     if (!page.children.length) {
       arbol.innerHTML = `<li class="vacio">${tr('lateral.sinSecciones')}</li>`;
       return;
     }
     const recorrer = (nodos, nivel) => nodos.forEach((n) => {
-      arbol.appendChild(fila(n, nivel, selectedId));
+      arbol.appendChild(fila(n, nivel, selectedId, viewMode));
       if (n.children.length && !plegados.has(n.id)) recorrer(n.children, nivel + 1);
     });
     recorrer(page.children, 0);
+    if (cambio) verActiva();
   }
 
-  subscribe(() => { dibujar(); actualizarHint(); marcarPagina(); });
+  // Arranque: página vacía -> Añadir (lo único que se puede hacer); página grande -> secciones plegadas
+  let total = 0;
+  walk(getState().page, () => { total++; });
+  if (total > NODOS_PARA_PLEGAR) getState().page.children.forEach((s) => walk(s, (n) => { if (n.children.length) plegados.add(n.id); }));
+  activar(getState().page.children.length ? 'capas' : 'anadir');
+
+  subscribe(() => { dibujar(); actualizarHint(); });
   dibujar();
   actualizarHint();
-  marcarPagina();
 }

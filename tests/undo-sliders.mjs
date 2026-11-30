@@ -36,7 +36,7 @@ try {
     for (let i = 0; i < c; i++) await d.executeScript(`document.querySelector('#btn-redo').click()`);
     return c;
   };
-  const abrirTodo = async () => { for (const sm of await d.findElements(By.css('#inspector details.nivel:not([open]) > summary'))) await sm.click(); await esperar(200); };
+  const abrirTodo = async () => { await d.executeScript(`document.querySelector('#insp-tab-todo').click()`); await esperar(200); };
   const seleccionar = async (id) => {
     await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
     await esperar(300); await abrirTodo();

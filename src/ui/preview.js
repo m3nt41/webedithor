@@ -1,8 +1,11 @@
 // PREVIEW (centro): dibuja la página, selecciona con clic y edita texto con doble clic.
 // - Cambia la página  -> se re-renderiza todo (simple y suficiente por ahora).
 // - Cambia selección  -> solo se marca/desmarca la clase .sel (no re-renderiza).
+// - Si se selecciona desde fuera (Capas, ruta del inspector, al añadir algo), el lienzo se desplaza hasta ese elemento.
+// - Doble clic en una imagen = elegir otra.
 // - Mientras se escribe (cambio 'text') NO se re-renderiza, para no perder el cursor.
 
+import { t } from '../i18n/index.js';
 import { getState, subscribe, select, setContent, refresh } from '../core/store.js';
 import { renderNode, TIPOS_TEXTO, estadoMenu } from '../render/renderer.js';
 import { cssPagina, medirLineas } from '../animations/index.js';
@@ -13,6 +16,7 @@ export function initPreview(host) {
   // 'stage' es la "pantalla"; en la Etapa 3 cambiará de ancho (móvil/escritorio)
   const stage = document.createElement('div');
   stage.className = 'stage';
+  stage.dataset.vacio = t('lienzo.vacio'); // mensaje de página vacía (lo pinta app.css; no es parte de la página)
   host.appendChild(stage);
 
   // El editor es solo de edición: la página queda quieta (escenas apiladas). Las animaciones se ven en Vista previa.
@@ -38,6 +42,22 @@ export function initPreview(host) {
     stage.querySelectorAll('.sel').forEach((el) => el.classList.remove('sel'));
     const { selectedId } = getState();
     if (selectedId) stage.querySelector(`[data-id="${selectedId}"]`)?.classList.add('sel');
+  }
+
+  // Lleva el lienzo a lo seleccionado si no se ve (nunca cuando se eligió con un clic en el propio lienzo).
+  let desdeLienzo = false;
+  let ultimaSel = getState().selectedId;
+  function revelar(siempre = false) {
+    const { selectedId, page } = getState();
+    const cambio = selectedId !== ultimaSel;
+    ultimaSel = selectedId;
+    if ((!cambio && !siempre) || desdeLienzo || !selectedId || selectedId === page.id) return;
+    const el = stage.querySelector(`[data-id="${selectedId}"]`);
+    if (!el || !el.getClientRects().length) return;
+    const r = el.getBoundingClientRect(), h = host.getBoundingClientRect();
+    const alto = Math.min(r.height, h.height * 0.6); // de algo muy alto basta con que se vea un buen trozo
+    if (r.top >= h.top && r.top + alto <= h.bottom) return;
+    el.scrollIntoView({ block: r.height > h.height * 0.8 ? 'start' : 'center', behavior: 'instant' });
   }
 
   // Menú hamburguesa del editor: se abre solo si lo seleccionado es un hijo del panel (o está dentro de uno); si no, se cierra.
@@ -101,7 +121,9 @@ export function initPreview(host) {
     const el = e.target.closest('[data-id]');
     const id = el?.dataset.id;
     // Clic en la raíz o en el vacío = deseleccionar
+    desdeLienzo = true;
     select(id && el.dataset.type !== 'page' ? id : null);
+    desdeLienzo = false;
   });
 
   stage.addEventListener('dblclick', (e) => {
@@ -109,6 +131,11 @@ export function initPreview(host) {
     if (el && TIPOS_TEXTO.includes(el.dataset.type)) {
       select(el.dataset.id);
       editar(el);
+    } else if (el?.dataset.type === 'image') { // el selector de archivo es el del inspector (ya está en pantalla: la imagen quedó seleccionada)
+      desdeLienzo = true;
+      select(el.dataset.id);
+      desdeLienzo = false;
+      document.querySelector('#inspector [data-file]')?.click();
     }
   });
 
@@ -127,9 +154,9 @@ export function initPreview(host) {
   document.fonts?.ready.then(remedir);
 
   subscribe((_, cambio) => {
-    if (cambio === 'selection') { marcarSeleccion(); abrirPorSeleccion(); }
-    else if (cambio === 'page' || cambio === 'verestado') dibujar();
-    else if (cambio === 'view') { dibujar(); abrirPorSeleccion(); }
+    if (cambio === 'selection') { marcarSeleccion(); abrirPorSeleccion(); revelar(); }
+    else if (cambio === 'page' || cambio === 'verestado') { dibujar(); revelar(); }
+    else if (cambio === 'view') { dibujar(); abrirPorSeleccion(); revelar(true); } // al cambiar Escritorio/Móvil no se pierde de vista lo seleccionado
     // 'text': no hacer nada
   });
   dibujar();

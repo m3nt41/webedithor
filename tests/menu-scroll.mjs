@@ -77,7 +77,7 @@ try {
   await d.manage().window().setRect({ width: 1400, height: 1000 });
   const urlEd = pathToFileURL(resolve('dist/editor.html')).href;
   const LS = 'editor-landings:pagina';
-  const cargar = async (p) => { await d.get(urlEd); await js(`localStorage.setItem('editor-landings:niveles','{"esencial":true,"estilo":true,"avanzado":true}');localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(p)); await d.get(urlEd); await esperar(800); };
+  const cargar = async (p) => { await d.get(urlEd); await js(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(p)); await d.get(urlEd); await esperar(800); };
   const guardada = async () => JSON.parse(await js(`return localStorage.getItem('${LS}')`));
   for (const [vari, etiqueta] of variantes) {
     for (const caso of Object.keys(casos)) {
@@ -100,6 +100,7 @@ try {
       const idEnlace = nav.children[1].children[1].id;
       const idHero = g.children[1].id;
       const lectC = [];
+      await js(`if (!document.querySelector('#arbol li[data-id="${idEnlace}"]')) document.querySelector('#btn-plegar-todo').click()`); // página grande: Capas arranca plegada
       for (let i = 0; i < 5; i++) {
         await js(`document.querySelector('#arbol li[data-id="${idEnlace}"]').click()`); await esperar(300);
         await js(`document.querySelector('#arbol li[data-id="${idHero}"]').click()`); await esperar(300);

@@ -25,7 +25,7 @@ try {
   await d.get(url); await esperar(700);
   await d.executeScript(`document.querySelector('#preview [data-id="${sec.id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
   await esperar(300);
-  for (const sm of await d.findElements(By.css('#inspector details.nivel:not([open]) > summary'))) await sm.click(); // abrir los 3 niveles
+  await d.executeScript(`document.querySelector('#insp-tab-todo').click()`); // abrir los 3 niveles
   await esperar(300);
   await d.executeScript(`
     const insp = document.getElementById('inspector'), c = insp.querySelector('.insp-cuerpo');

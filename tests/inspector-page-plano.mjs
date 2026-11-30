@@ -1,4 +1,4 @@
-// Nodo page: el inspector muestra TODO visible, sin niveles plegables ni <details> de nivel. Un nodo normal sigue con los 3 niveles.
+// Nodo page: el inspector muestra TODO seguido y visible, sin pestañas. Un nodo normal tiene sus pestañas.
 // Firefox real sobre dist/editor.html. Ejecutar: npm run build && node tests/inspector-page-plano.mjs
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -8,7 +8,7 @@ import { createNode as n, walk } from '../src/core/tree.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const LS = 'editor-landings:pagina', LSN = 'editor-landings:niveles';
+const LS = 'editor-landings:pagina', LSN = 'editor-landings:pestana';
 const pagina = n('page', { name: 'Página', content: { title: 'Mi página' } });
 pagina.children.push(n('section', { name: 'Sec', styles: { base: { padding: '10px' } }, children: [n('text', { name: 'Txt', content: { text: 'Hola' } })] }));
 
@@ -22,7 +22,7 @@ try {
 
   // page: sin niveles plegables, y todo lo suyo visible sin abrir nada
   await d.findElement(By.css('#btn-pagina')).click(); await esperar(250);
-  assert.equal(await d.executeScript(`return document.querySelectorAll('#inspector details.nivel').length`), 0, 'page no debe tener niveles plegables');
+  assert.equal(await d.executeScript(`return document.querySelectorAll('#inspector .nivel, #inspector [data-tab]').length`), 0, 'page no debe tener pestañas');
   const vis = (css) => d.executeScript(`const e=document.querySelector(arguments[0]); return !!e && e.getClientRects().length>0 && !e.closest('details:not([open])')`, css);
   for (const css of ['[data-c="title"]', '[data-c="smoothScroll"]', '[data-ia="copiar"]', '[data-s="fontSize"]', '[data-s="background"]', '[data-s="fontFamily"]', '[data-s="display"]']) {
     assert.ok(await vis(`#inspector ${css}`), `page: ${css} visible sin abrir nada`);
@@ -30,9 +30,9 @@ try {
   const t = await d.executeScript(`return [...document.querySelectorAll('#inspector h3')].map(h=>h.textContent)`);
   for (const h of ['Contenido', 'Landing con IA', 'Texto', 'Fondo, borde y esquinas', 'Disposición']) assert.ok(t.includes(h), `page: falta el grupo ${h}`);
 
-  // nodo normal: sigue con acordeones plegables (Contenido y Estilo abiertos, Movimiento cerrado)
+  // nodo normal: con pestañas, y solo Contenido a la vista
   const id = await d.executeScript(`return JSON.parse(localStorage.getItem('${LS}')).children[0].id`);
   await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(250);
-  assert.equal(await d.executeScript(`return [...document.querySelectorAll('#inspector details.nivel')].map(x=>x.dataset.nivel+':'+(x.open?1:0)).join(' ')`), 'contenido:1 estilo:1 movimiento:0', 'nodo normal con acordeones plegables');
+  assert.equal(await d.executeScript(`return [...document.querySelectorAll('#inspector .nivel')].map(x=>x.dataset.nivel+':'+(x.offsetParent?1:0)).join(' ')`), 'contenido:1 estilo:0 movimiento:0', 'nodo normal con pestañas');
   console.log('OK inspector-page-plano');
 } finally { await d.quit(); }

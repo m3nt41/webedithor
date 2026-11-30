@@ -111,7 +111,7 @@ try {
   const base = crea([boton('crece', { effect: 'bgrow' }), boton('grow', { effect: 'grow' }), (() => { const b = n('button', { name: 'libre', content: { text: 'Libre', href: '#', anchor: 'libre' } }); b.styles.base = { padding: '16px 32px', margin: '40px' }; return b; })()]);
   const ids = {}; walk(base, (x) => { ids[x.name] = x.id; });
   await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:niveles','{"contenido":true,"estilo":true,"movimiento":true}');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
+  await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
   await d.get(url); await esperar(900);
   await probar(d, 'lienzo del editor', `#preview [data-id="${ids.crece}"]`, `#preview [data-id="${ids.grow}"]`);
   // Inspector

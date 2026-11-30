@@ -21,7 +21,7 @@ try {
   await d.manage().window().setRect({ width: 1400, height: 1000 });
   const url = pathToFileURL(resolve('dist/editor.html')).href;
   await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:niveles','{"contenido":true,"estilo":false,"movimiento":true}');localStorage.setItem('${LS}',arguments[0])`, JSON.stringify(pagina));
+  await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('${LS}',arguments[0])`, JSON.stringify(pagina));
   await d.get(url); await esperar(700);
   await d.executeScript(`window.__err=[];addEventListener('error',e=>__err.push(e.message));`);
   const elegir = async () => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(300); };

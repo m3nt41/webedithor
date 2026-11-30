@@ -1,15 +1,12 @@
-// Resaltado del acordeón activo del inspector (Contenido / Estilo / Movimiento), Firefox real sobre dist/editor.html.
-//  - El acordeón ABIERTO tiene marcador (barra de acento a la izquierda, chevron girado, título más grueso y fondo distinto); el CERRADO no.
-//  - El marcador NO depende solo del color: la barra (existe/no existe), el chevron (otra transformación) y el peso del título cambian.
-//  - Con un campo enfocado dentro, ese acordeón queda marcado "en uso" (etiqueta de texto); los demás no.
-//  - Contraste (WCAG 2.1): texto del título ≥ 4,5:1 (criterio 1.4.3, nivel AA) en abierto y en cerrado; barra y chevron ≥ 3:1 frente al
-//    fondo del panel (criterio 1.4.11, componentes de interfaz). Usar el color como único medio queda descartado por el 1.4.1.
-//  - Lo abierto se recuerda entre sesiones (y lo guardado con los nombres viejos Esencial/Avanzado se migra).
+// Pestañas del inspector (Contenido / Estilo / Animación / Todo), Firefox real sobre dist/editor.html.
+//  - La elegida se distingue por la barra, aria-selected y su panel (no solo por el color, WCAG 1.4.1).
+//  - Contraste (WCAG 2.1): textos ≥ 4,5:1 (1.4.3); barra ≥ 3:1 frente al fondo del panel (1.4.11).
+//  - Flechas del teclado. Los grupos plegados se recuerdan entre sesiones.
 // Ejecutar: npm run build && node tests/inspector-acordeon.mjs
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Builder, By } from 'selenium-webdriver';
+import { Builder, By, Key } from 'selenium-webdriver';
 import { createNode as n, walk } from '../src/core/tree.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
 
@@ -35,66 +32,52 @@ try {
   const sel = async (id) => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`, id); await esperar(200); };
   await sel(btn.id);
 
-  // Datos visuales de un acordeón: lo que cambia entre abierto y cerrado
-  const visual = (nivel) => d.executeScript(`
-    const det = document.querySelector('#inspector details.nivel[data-nivel="'+arguments[0]+'"]');
-    const sm = det.querySelector(':scope > summary');
-    const cs = getComputedStyle(sm), dt = getComputedStyle(det), ch = getComputedStyle(sm, '::before'), pie = getComputedStyle(sm, '::after');
-    // fondo efectivo: el primer ancestro con color no transparente
-    let fondo = cs.backgroundColor, el = sm;
+  // Datos visuales de una pestaña: lo que distingue la elegida de las demás
+  const visual = (k) => d.executeScript(`
+    const b = document.querySelector('#insp-tab-' + arguments[0]), cs = getComputedStyle(b);
+    let fondo = cs.backgroundColor, el = b;
     while ((/rgba\\(.*, 0\\)|transparent/.test(fondo)) && el.parentElement) { el = el.parentElement; fondo = getComputedStyle(el).backgroundColor; }
-    return { abierto: det.open, texto: cs.color, fondo, peso: cs.fontWeight, barra: dt.borderLeftColor, barraAncho: dt.borderLeftWidth, chevron: ch.transform, enUso: pie.content };`, nivel);
+    return { sel: b.getAttribute('aria-selected'), tab: b.tabIndex, texto: cs.color, fondo, barra: cs.borderBottomColor, panel: !!document.getElementById(b.getAttribute('aria-controls'))?.offsetParent };`, k);
   const fondoPanel = await d.executeScript(`return getComputedStyle(document.querySelector('#inspector')).backgroundColor`);
 
-  // 1) De fábrica: Estilo abierto y Movimiento cerrado (el botón no tiene acordeón Contenido: su texto y enlace van arriba)
-  assert.equal(await d.executeScript(`return !!document.querySelector('#inspector details.nivel[data-nivel="contenido"]')`), false, 'un botón no tiene nada en Contenido: su texto y enlace van arriba');
-  const ab = await visual('estilo'), ce = await visual('movimiento');
-  assert.equal(ab.abierto, true); assert.equal(ce.abierto, false);
+  // 1) La elegida se distingue por la barra de abajo (no solo por el color del texto), aria-selected y su panel a la vista
+  const a = await visual('contenido'), b = await visual('estilo');
+  assert.deepEqual([a.sel, a.tab, a.panel], ['true', 0, true], 'Contenido elegida');
+  assert.deepEqual([b.sel, b.tab, b.panel], ['false', -1, false], 'Estilo no');
+  assert.ok(/, 0\)|transparent/.test(b.barra) && !/, 0\)|transparent/.test(a.barra), 'solo la elegida tiene barra');
 
-  // 2) El abierto tiene marcador; el cerrado no — y no solo por el color
-  assert.notEqual(ab.barraAncho, '0px', 'abierto: barra de acento');
-  assert.ok(/rgb\(/.test(ab.barra) && !/, 0\)/.test(ab.barra), 'abierto: barra con color visible');
-  assert.ok(/, 0\)|rgba\(0, 0, 0, 0\)/.test(ce.barra), `cerrado: sin barra visible (${ce.barra})`);
-  assert.notEqual(ab.chevron, ce.chevron, 'el chevron gira (otra forma, no solo otro color)');
-  assert.ok(+ab.peso > +ce.peso, `el título abierto es más grueso (${ab.peso} vs ${ce.peso})`);
-  assert.notEqual(ab.fondo, ce.fondo, 'el título abierto tiene otro fondo');
-  assert.notEqual(ab.texto, ce.texto, 'el título abierto tiene otro color');
+  // 2) Contraste WCAG: texto ≥ 4,5:1 (1.4.3) y barra ≥ 3:1 (1.4.11)
+  const rA = razon(rgb(a.texto), rgb(a.fondo)), rB = razon(rgb(b.texto), rgb(b.fondo)), rBarra = razon(rgb(a.barra), rgb(fondoPanel));
+  console.log(`  contraste: elegida ${rA.toFixed(2)}:1 · otra ${rB.toFixed(2)}:1 · barra ${rBarra.toFixed(2)}:1`);
+  assert.ok(rA >= 4.5 && rB >= 4.5 && rBarra >= 3, 'contraste de las pestañas');
+  // y de los textos pequeños del panel: etiquetas, ayudas y "Activo aquí"
+  await d.executeScript("document.querySelector('#insp-tab-todo').click()"); await esperar(150);
+  for (const css of ['.campo label', '.anim-que', '.modo', '.insp-tipo', '.ruta button', '.cat', 'details.grupo > summary h3']) {
+    const c = await d.executeScript(`const e=document.querySelector('#inspector ' + arguments[0]); if(!e) return null; let f=getComputedStyle(e).backgroundColor,x=e; while(/rgba\\(.*, 0\\)|transparent/.test(f)&&x.parentElement){x=x.parentElement;f=getComputedStyle(x).backgroundColor} return [getComputedStyle(e).color,f]`, css);
+    assert.ok(c, 'no existe ' + css);
+    const r = razon(rgb(c[0]), rgb(c[1]));
+    assert.ok(r >= 4.5, `${css}: contraste ${r.toFixed(2)}:1`);
+  }
 
-  // 3) Contraste WCAG: texto ≥ 4,5:1 (1.4.3) y barra/chevron ≥ 3:1 (1.4.11)
-  const rAb = razon(rgb(ab.texto), rgb(ab.fondo)), rCe = razon(rgb(ce.texto), rgb(ce.fondo));
-  const rBarra = razon(rgb(ab.barra), rgb(fondoPanel));
-  console.log(`  contraste: título abierto ${rAb.toFixed(2)}:1 · cerrado ${rCe.toFixed(2)}:1 · barra ${rBarra.toFixed(2)}:1`);
-  assert.ok(rAb >= 4.5, `texto abierto ${rAb}`); assert.ok(rCe >= 4.5, `texto cerrado ${rCe}`);
-  assert.ok(rBarra >= 3, `barra vs fondo del panel ${rBarra}`);
-  // el chevron usa currentColor (el color del título): mismo contraste que el texto, ya comprobado ≥ 4,5 ≥ 3
+  // 3) Teclado: flechas entre pestañas, con el foco en la elegida
+  await d.executeScript("const t=document.querySelector('#insp-tab-contenido');t.click();t.focus()"); await esperar(100);
+  await d.actions().sendKeys(Key.ARROW_RIGHT).perform(); await esperar(150);
+  assert.equal((await visual('estilo')).sel, 'true', 'flecha derecha: Estilo');
+  assert.equal(await d.executeScript('return document.activeElement.id'), 'insp-tab-estilo', 'el foco sigue a la pestaña');
+  await d.actions().sendKeys(Key.ARROW_LEFT, Key.ARROW_LEFT).perform(); await esperar(150);
+  assert.equal((await visual('todo')).sel, 'true', 'flecha izquierda desde la primera: Todo');
 
-  // 4) Sin foco dentro: nadie está "en uso"
-  await d.executeScript('document.activeElement && document.activeElement.blur()');
-  assert.equal((await visual('estilo')).enUso, 'none', 'sin foco dentro, Estilo no está en uso');
-
-  // 5) Foco en un campo de Estilo: Estilo "en uso"; Movimiento (cerrado) no
-  const campo = await d.findElement(By.css('#inspector details.nivel[data-nivel="estilo"] [data-s="border"]'));
-  await campo.click(); await esperar(120);
-  const uso = await visual('estilo');
-  assert.equal(uso.enUso, '"en uso"', `Estilo debe quedar "en uso" (${uso.enUso})`);
-  assert.equal((await visual('movimiento')).enUso, 'none', 'Movimiento no está en uso');
-  assert.notEqual(uso.barra, ab.barra, 'la barra "en uso" es más clara que la de abierto');
-  assert.ok(razon(rgb(uso.barra), rgb(fondoPanel)) >= 3, 'barra en uso ≥ 3:1');
-
-  // 6) Abrir Movimiento y enfocar un campo suyo: pasa a "en uso" y Estilo deja de estarlo
-  await d.findElement(By.css('#inspector details.nivel[data-nivel="movimiento"] > summary')).click(); await esperar(150);
-  await d.executeScript('document.querySelector("#inspector details.nivel[data-nivel=movimiento] select").focus()'); await esperar(150);
-  assert.equal((await visual('movimiento')).enUso, '"en uso"', 'Movimiento "en uso" al enfocar su campo');
-  assert.equal((await visual('estilo')).enUso, 'none', 'Estilo deja de estar en uso');
-
-  // 7) Se recuerda lo abierto; los nombres viejos (Esencial/Avanzado) se migran
-  assert.equal(await d.executeScript(`return localStorage.getItem('${LSN}')`), '{"contenido":true,"estilo":true,"movimiento":true}', 'lo abierto se guarda con los nombres nuevos');
-  await d.executeScript(`localStorage.setItem('${LSN}','{"esencial":false,"estilo":true,"avanzado":true}')`);
+  // 4) Plegar un grupo se recuerda entre elementos y sesiones
+  await d.executeScript("document.querySelector('#insp-tab-estilo').click()"); await esperar(100);
+  await d.findElement(By.css('#inspector [data-grupo="medidas"] > summary')).click(); await esperar(150);
+  assert.equal(await d.executeScript("return localStorage.getItem('editor-landings:grupos')"), '["medidas"]');
   await d.get(url); await esperar(800); await sel(btn.id);
-  const estados = await d.executeScript(`return [...document.querySelectorAll('#inspector details.nivel')].map(x=>x.dataset.nivel+':'+(x.open?1:0)).join(' ')`);
-  assert.equal(estados, 'estilo:1 movimiento:1', 'lo guardado como esencial/avanzado se migra a contenido/movimiento');
-  await sel((() => { let c = null; walk(pagina, (x) => { if (x.name === 'Cont') c = x; }); return c.id; })());
-  assert.equal(await d.executeScript(`return [...document.querySelectorAll('#inspector details.nivel')].map(x=>x.dataset.nivel+':'+(x.open?1:0)).join(' ')`), 'contenido:0 estilo:1 movimiento:1', 'contenedor: Contenido (ancla) cerrado según lo migrado');
+  assert.equal(await d.executeScript("return document.querySelector('#inspector [data-grupo=\"medidas\"]').open"), false, 'sigue plegado tras recargar');
 
-  console.log('OK resaltado del acordeón: abierto con barra, chevron girado, título grueso y fondo propio; cerrado sin nada; "en uso" con el foco dentro; contraste ≥ 4,5:1 (texto) y ≥ 3:1 (barra); se recuerda y migra lo guardado');
+  // 5) Un valor raro guardado (o el de la versión vieja) no rompe nada
+  await d.executeScript("localStorage.setItem('editor-landings:grupos','{\"a\":1}');localStorage.setItem('editor-landings:pestana','xx');localStorage.setItem('editor-landings:niveles','{\"esencial\":false}')");
+  await d.get(url); await esperar(800); await sel(btn.id);
+  assert.equal((await visual('contenido')).sel, 'true', 'arranca en Contenido');
+
+  console.log('OK pestañas del inspector: la elegida se distingue sin depender del color, contraste ≥ 4,5:1 (texto) y ≥ 3:1 (barra), teclado, grupos plegados que se recuerdan y valores raros que no rompen');
 } finally { await d.quit(); }

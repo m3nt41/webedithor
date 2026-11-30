@@ -65,7 +65,7 @@ try {
 
   // Los botones del inspector existen
   await seleccionar(b1.id);
-  for (const sm of await d.findElements(By.css('#inspector details.nivel:not([open]) > summary'))) await sm.click();
+  await d.executeScript(`document.querySelector('#insp-tab-todo').click()`);
   await esperar(200);
   const botones = await d.executeScript(`return [...document.querySelectorAll('#inspector [data-efectos]')].map(b => b.textContent)`);
   v(botones.length === 3 && /Copiar efectos/.test(botones[0]) && /Pegar efectos/.test(botones[1]), `el inspector tiene "Copiar efectos" y "Pegar efectos" (${botones.join(' | ')})`);

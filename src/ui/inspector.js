@@ -1,21 +1,27 @@
-// INSPECTOR (derecha): edita el nodo seleccionado.
-// - Contenido (texto, enlace, imagen) + grupos de estilos definidos en fields.js.
+// INSPECTOR (derecha): edita el nodo seleccionado. De arriba abajo:
+//   1. Cabecera fija: ruta de padres (clic = subir a ese elemento), nombre, tipo y acciones.
+//   2. "Activo aquí": una etiqueta por cada cosa encendida (fijo, escena, hover…); clic = ir a sus opciones, × = quitarla.
+//   3. Buscador y pestañas Contenido / Estilo / Animación (y "Todo" para verlas seguidas).
+//   4. La pestaña: grupos plegables (fields.js) o tarjetas de animación (src/animations/).
+//   Sin nada seleccionado muestra la guía de inicio (qué hay fijo, qué escenas e imágenes tiene la página).
 // - Cada cambio llama a setStyle/setContent del store; el preview se redibuja.
 // - Para no perder el foco al escribir, NO se reconstruye el panel en cambios de
 //   página mientras el foco está dentro (salvo que cambie la selección o un
 //   select altere qué campos se muestran: ahí se fuerza).
 
 import { t as tr } from '../i18n/index.js';
-import { getState, subscribe, gestoActivo, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
-import { findNode, findParent, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
+import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
+import { findNode, findParent, walk, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
 import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
 import { pasosEscena } from '../animations/scene.js';
 import { PRESETS_SOMBRA, SOMBRA_PERSONALIZADA, leerSombraUi, colorSombra, armarSombra } from '../core/sombra.js';
 import { modoSombra } from '../animations/base.js';
 import { effectiveStyles, TIPOS_TEXTO } from '../render/renderer.js';
+import { srcSeguro } from '../core/seguridad.js';
 import { GRUPOS } from './fields.js';
-import { SVG_AVISO, SVG_COPIAR, SVG_PEGAR } from './iconos.js';
-import { copiarGuia, abrirDialogoPlan } from './plania.js';
+import { SVG_AVISO, SVG_COPIAR, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR } from './iconos.js';
+import { copiarGuia, abrirDialogoPlan, toast } from './plania.js';
+import { abrirVistaPrevia } from './vistaprevia.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
@@ -25,28 +31,31 @@ import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos } from '
 import { ancestrosConScroll } from '../animations/parallax.js';
 import { DISPAROS_VARIANT, CAMPOS_PROPS, CAMPOS_TIEMPO, DEF_TIEMPO } from '../animations/variants.js';
 
-// Los 3 acordeones del panel, por TAREA: Contenido (qué dice/muestra), Estilo (cómo se ve) y Movimiento (cómo se mueve).
-// Contenido y Estilo abiertos de fábrica; Movimiento plegado. Lo que el usuario deja abierto se guarda.
-// (El texto y el enlace del elemento van fijos arriba, fuera de los acordeones.)
-const ACORDEONES = [['contenido', tr('insp.contenido')], ['estilo', tr('insp.estilo')], ['movimiento', tr('insp.movimiento')]];
-const LS_NIVELES = 'editor-landings:niveles';
-const NIVELES_DEF = { contenido: true, estilo: true, movimiento: false };
-function leerNiveles() {
-  try {
-    const o = JSON.parse(localStorage.getItem(LS_NIVELES));
-    const g = o && typeof o === 'object' ? { ...o } : {};
-    // Lo guardado con los nombres viejos (Esencial / Avanzado) pasa a los nuevos (Contenido / Movimiento)
-    if ('esencial' in g && !('contenido' in g)) g.contenido = g.esencial;
-    if ('avanzado' in g && !('movimiento' in g)) g.movimiento = g.avanzado;
-    return { ...NIVELES_DEF, contenido: g.contenido ?? NIVELES_DEF.contenido, estilo: g.estilo ?? NIVELES_DEF.estilo, movimiento: g.movimiento ?? NIVELES_DEF.movimiento };
-  } catch { return { ...NIVELES_DEF }; }
-}
-function guardarNiveles(o) { try { localStorage.setItem(LS_NIVELES, JSON.stringify(o)); } catch { /* sin localStorage: no pasa nada */ } }
+// Las pestañas del panel, por TAREA: Contenido (qué dice/muestra), Estilo (cómo se ve) y Animación (cómo se mueve).
+// "Todo" las pone seguidas. Se recuerda la última pestaña usada con cada tipo de elemento (en memoria) y si se quiere "Todo" (localStorage).
+const PESTANAS = [['contenido', tr('insp.contenido')], ['estilo', tr('insp.estilo')], ['movimiento', tr('insp.movimiento')]];
+const LS_PESTANA = 'editor-landings:pestana';
+const LS_GRUPOS = 'editor-landings:grupos'; // ids de los grupos que el usuario plegó
+const leerLS = (k, def) => { try { return localStorage.getItem(k) ?? def; } catch { return def; } };
+const guardarLS = (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin localStorage: no pasa nada */ } };
+function leerPlegados() { try { const a = JSON.parse(leerLS(LS_GRUPOS, '[]')); return new Set(Array.isArray(a) ? a : []); } catch { return new Set(); } }
+
+// Las animaciones se agrupan por lo que las dispara. 'pegado' es el grupo de fields.js (Fijo al hacer scroll).
+const CATEGORIAS = [
+  ['entrada', ['appear', 'text', 'stagger']],
+  ['raton', ['hover', 'press', 'focus']],
+  ['scroll', ['scenestep', 'scene', 'pegado', 'parallax', 'scrolllink']],
+  ['estados', ['variants']],
+];
+const ICONO_GRUPO = { scene: SVG_ESCENA, scenestep: SVG_ESCENA, pegado: SVG_FIJO, fondoImagen: SVG_TIPO.image };
+
+// Saltar a un grupo desde fuera (distintivos de Capas). Lo rellena initInspector.
+let saltar = () => {};
+export const irAGrupo = (grupo) => saltar(grupo);
+
 // Cabecera del panel: nombre del tipo y su icono (los mismos glifos del árbol de capas)
 const TIPO_ES = { page: tr('tipo.pagina'), section: tr('tipo.seccion'), container: tr('tipo.contenedor'), heading: tr('tipo.titulo'), text: tr('tipo.texto'), button: tr('tipo.boton'), image: tr('tipo.imagen'), icon: tr('tipo.icono') };
-const GLIFO_TIPO = { page: '▤', section: '▭', container: '▢', heading: 'H', text: '¶', button: '⬭', image: '▣', icon: '✦' };
-
-const esc =(s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** '#abc' -> '#aabbcc'; si no es hex devuelve null (el picker no admite rgba/gradientes). */
 function aHex(v) {
@@ -62,6 +71,13 @@ function avisoCss(key, v) {
   const ok = key === 'aspectRatio' || key === 'hijosAspectRatio' ? aspectoValido(v) : typeof CSS === 'undefined' || CSS.supports(kebab(key), v);
   return ok ? '' : tr('insp.cssInvalido');
 }
+
+/** Explicación larga, plegada detrás de "¿Cómo funciona?" (para no tapar los controles). */
+const ayuda = (texto) => `<details class="ayuda"><summary>${tr('insp.comoFunciona')}</summary><p class="modo">${texto}</p></details>`;
+
+/** Grupo plegable con título. `id` sirve para saltar a él; data-kw son palabras que también lo encuentran en el buscador. */
+const kw = (id) => { const c = `buscar.${id}`; const txt = tr(c); return txt === c ? '' : txt; };
+const grupo = (id, titulo, cuerpo) => `<details class="grupo" data-grupo="${id}" data-kw="${esc(kw(id))}" open><summary><h3>${titulo}</h3></summary><div class="grupo-cuerpo">${cuerpo}</div></details>`;
 
 /** Mensaje de aviso con su triángulo SVG (el texto va escapado). */
 const avisoHtml = (msg) => `${SVG_AVISO}${esc(msg)}`;
@@ -149,8 +165,7 @@ function htmlMarq(mq, abierto) {
   const fila = (label, botones, extra = '') => `<div class="campo ctl"><label>${label}</label><div class="botones">${botones}${extra}</div></div>`;
   const velPreset = MQ_VELOCIDADES.some(([, , seg]) => seg === mq.vel);
   const reps = MQ_COPIAS.map((n) => b('copias', n, n, mq.copias === n)).join('');
-  return `<h3>${tr('tipo.marquesina')}</h3>` +
-    fila(tr('insp.movimiento'), b('mov', 1, tr('mq.conMov'), mq.mov) + b('mov', 0, tr('mq.sinMov'), !mq.mov)) +
+  return fila(tr('insp.movimiento'), b('mov', 1, tr('mq.conMov'), mq.mov) + b('mov', 0, tr('mq.sinMov'), !mq.mov)) +
     (mq.mov ? fila(tr('mq.velocidad'), MQ_VELOCIDADES.map(([, txt, seg]) => b('vel', seg, txt, mq.vel === seg, tr('mq.segPorVuelta', { seg }))).join('')) +
       `<div class="campo"><label>${tr('mq.segundos')}</label><input type="number" min="${MQ_VEL_MIN}" max="${MQ_VEL_MAX}" step="1" data-mq-num="vel" value="${mq.vel}" class="${velPreset ? '' : 'on'}"></div>` +
       fila(tr('comun.direccion'), b('dir', 'izq', tr('mq.izq'), mq.dir === 'izq') + b('dir', 'der', tr('mq.der'), mq.dir === 'der')) +
@@ -159,7 +174,7 @@ function htmlMarq(mq, abierto) {
     (mq.mov ? `<details class="avanzado" data-g="Marquesina"${abierto ? ' open' : ''}><summary>${tr('insp.masOpciones')}</summary>` +
       fila(tr('mq.repeticion'), reps) +
       `<p class="modo">${tr('mq.notaRepeticion')}</p></details>` : '') +
-    `<p class="modo">${tr('mq.notaEditor')}</p>`;
+    ayuda(tr('mq.notaEditor'));
 }
 
 /** Sección "Estados (variants)": lista de estados con su disparo, lo que cambian y su tiempo. */
@@ -167,8 +182,7 @@ function htmlEstados(nodo, verActual) {
   const lista = nodo.animation?.variants ?? [];
   // "Enfocar" solo tiene sentido en botones (los únicos que reciben foco de teclado)
   const disparos = DISPAROS_VARIANT.filter(([v]) => v !== 'focus' || nodo.type === 'button');
-  let h = `<h3>${tr('estados.titulo')}</h3>
-    <p class="modo"><strong>${tr('estados.reposo')}</strong> ${tr('estados.ayuda')}</p>`;
+  let h = `<p class="modo"><strong>${tr('estados.reposo')}</strong> ${tr('estados.ayuda')}</p>`;
   lista.forEach((s, i) => {
     const viendo = verActual?.id === nodo.id && verActual.estado === s.id;
     const opts = disparos.map(([v, t]) => `<option value="${v}" ${v === s.trigger ? 'selected' : ''}>${t}</option>`).join('');
@@ -217,7 +231,91 @@ function avisoAncla(page, nodo, valor) {
   return `${tr('ancla.enlace')} <code>#${esc(valor)}</code>`;
 }
 
+/** Todo lo que está encendido en este elemento: [{ grupo, texto, svg, quitar }] (quitar = false si no tiene un "apagar" simple). */
+function activos(nodo, estilos) {
+  const l = [];
+  if (estilos.position === 'sticky') l.push({ grupo: 'pegado', texto: tr('campo.grupoPegado'), svg: SVG_FIJO, quitar: true });
+  for (const g of GRUPOS_ANIM) {
+    const datos = nodo.animation?.[g.id];
+    if (!datos || (Array.isArray(datos) && !datos.length)) continue;
+    if (g.propio) { l.push({ grupo: g.id, texto: tr('activo.estados', { n: datos.length }), svg: SVG_CHISPA, quitar: false }); continue; }
+    const f = g.campos.find((c) => c.key === g.principal);
+    const op = (f?.opcionesNodo ? f.opcionesNodo(nodo) : f?.options ?? []).find(([v]) => v === String(datos[g.principal]));
+    l.push({ grupo: g.id, texto: `${g.titulo}: ${op ? op[1] : ''}`, svg: ICONO_GRUPO[g.id] ?? SVG_CHISPA, quitar: true });
+  }
+  if (usaMarquesina(nodo)) l.push({ grupo: 'marquesina', texto: tr('tipo.marquesina'), svg: SVG_TIPO.marquesina, quitar: false });
+  if (estilos.fondoImagen) l.push({ grupo: 'fondoImagen', texto: tr('campo.fondoImagen'), svg: SVG_TIPO.image, quitar: false });
+  return l;
+}
+
+/** Lo que le afecta desde arriba: un padre fijo o una escena (clic = ir a ese padre y a su grupo). */
+function heredados(page, nodo, viewMode) {
+  const l = [];
+  for (let p = findParent(page, nodo.id); p && p.type !== 'page'; p = findParent(page, p.id)) {
+    if (effectiveStyles(p, viewMode).position === 'sticky') l.push({ id: p.id, grupo: 'pegado', texto: tr('activo.dentroFijo', { nombre: p.name }), svg: SVG_FIJO });
+    if (p.animation?.scene?.steps) l.push({ id: p.id, grupo: 'scene', texto: tr('activo.dentroEscena', { nombre: p.name }), svg: SVG_ESCENA });
+  }
+  return l;
+}
+
+/** Franja "Activo aquí" de la cabecera (vacía si no hay nada). */
+function htmlActivos(page, nodo, estilos, viewMode) {
+  const propios = activos(nodo, estilos).map((a) => `<span class="chip"><button type="button" data-ir="${a.grupo}" title="${tr('activo.ver')}">${a.svg}<span>${esc(a.texto)}</span></button>${a.quitar ? `<button type="button" class="chip-x" data-quitar="${a.grupo}" title="${tr('activo.quitar')}" aria-label="${tr('activo.quitar')}: ${esc(a.texto)}">${SVG_CERRAR}</button>` : ''}</span>`);
+  const padres = heredados(page, nodo, viewMode).map((a) => `<span class="chip padre"><button type="button" data-ir="${a.grupo}" data-sel="${a.id}" title="${tr('activo.irPadre')}">${a.svg}<span>${esc(a.texto)}</span></button></span>`);
+  return propios.length + padres.length ? `<div class="chips" aria-label="${tr('activo.titulo')}"><span class="chips-t">${tr('activo.titulo')}</span>${propios.join('')}${padres.join('')}</div>` : '';
+}
+
+/** Ruta de padres: Página › Sección › … (cada uno se puede pulsar). */
+function htmlRuta(page, nodo) {
+  const padres = [];
+  for (let p = findParent(page, nodo.id); p; p = findParent(page, p.id)) padres.unshift(p);
+  return padres.length ? `<nav class="ruta" aria-label="${tr('insp.ruta')}">${padres.map((p) => `<button type="button" data-sel="${p.id}" title="${tr('insp.irA', { nombre: esc(p.name) })}">${esc(p.type === 'page' ? tr('tipo.pagina') : p.name)}</button>`).join('<span aria-hidden="true">›</span>')}</nav>` : '';
+}
+
+/** Editor de los pasos de una escena, en la propia sección: una fila por hijo con en qué pasos se ve y qué hace. */
+function htmlPasosEscena(nodo) {
+  const n = pasosEscena(nodo);
+  const opciones = [['', tr('escena.siempre')], ['in', tr('escena.desde')], ['out', tr('escena.antesDe')], ['inout', tr('escena.soloEn')]];
+  const filas = nodo.children.map((h) => {
+    const g = h.animation?.scenestep;
+    const ef = g?.effect ?? '', paso = Math.max(1, Math.round(+(g?.step ?? 2)) || 2);
+    const visible = (i) => (ef === 'in' ? i >= paso : ef === 'out' ? i < paso : ef === 'inout' ? i === paso : true);
+    const barras = Array.from({ length: n }, (_, i) => `<i class="${visible(i + 1) ? 'on' : ''}" title="${tr('escena.pasoN', { n: i + 1 })}">${i + 1}</i>`).join('');
+    const sel = opciones.map(([v, txt]) => `<option value="${v}" ${v === ef ? 'selected' : ''}>${txt}</option>`).join('');
+    // si el paso guardado no cabe en la escena se muestra igual (leer no escribe; el aviso del campo Paso lo explica)
+    const pasos = Array.from({ length: Math.max(n, paso) }, (_, i) => `<option value="${i + 1}" ${i + 1 === paso ? 'selected' : ''}>${tr('escena.pasoN', { n: i + 1 })}</option>`).join('');
+    return `<div class="paso" data-hijo="${h.id}"><div class="paso-cab"><button type="button" class="paso-nom" data-sel="${h.id}" title="${tr('insp.irA', { nombre: esc(h.name) })}">${SVG_TIPO[h.type] ?? ''}<span>${esc(h.name)}</span></button><span class="paso-barras" aria-hidden="true">${barras}</span></div>
+      <div class="paso-ctl"><select data-hijo-k="effect" aria-label="${esc(h.name)}: ${tr('anim.que_hace')}">${sel}</select>${ef ? `<select data-hijo-k="step" aria-label="${esc(h.name)}: ${tr('anim.paso')}">${pasos}</select>` : ''}</div></div>`;
+  }).join('');
+  return `<div class="pasos"><p class="modo">${tr('escena.pasosAyuda')}</p>${filas || `<p class="modo">${tr('escena.sinHijos')}</p>`}</div>`;
+}
+
+/** Panel sin selección: cómo se usa y accesos directos a lo fijo, las escenas y las imágenes de la página. */
+function htmlGuia(page, viewMode) {
+  const fijos = [], escenas = [], imagenes = [];
+  walk(page, (x) => {
+    if (x.type === 'page') return;
+    if (effectiveStyles(x, viewMode).position === 'sticky') fijos.push(x);
+    if (x.animation?.scene?.steps) escenas.push(x);
+    if (x.type === 'image') imagenes.push({ x, src: x.content.src });
+    else if (effectiveStyles(x, viewMode).fondoImagen) imagenes.push({ x, src: effectiveStyles(x, viewMode).fondoImagen, ir: 'fondoImagen' });
+  });
+  const lista = (titulo, arr, svg, grupoIr) => (arr.length ? `<h3>${titulo}</h3><div class="guia-lista">${arr.slice(0, 12).map((x) => `<button type="button" data-sel="${x.id}"${grupoIr ? ` data-ir="${grupoIr}"` : ''}>${svg}<span>${esc(x.name)}</span></button>`).join('')}</div>` : '');
+  return `<div class="guia">
+    <h2>${tr('guia.titulo')}</h2>
+    <ul class="guia-pasos"><li><b>${tr('guia.clic')}</b> ${tr('guia.clicQue')}</li><li><b>${tr('guia.doble')}</b> ${tr('guia.dobleQue')}</li><li><b>${tr('insp.movimiento')}</b> ${tr('guia.animarQue')}</li></ul>
+    <div class="guia-acciones"><button type="button" data-guia="anadir">${SVG_MAS}${tr('guia.anadir')}</button><button type="button" data-guia="pagina">${SVG_PAGINA}${tr('lateral.ajustesPagina')}</button><button type="button" data-guia="previa">${SVG_OJO}${tr('guia.previa')}</button></div>
+    ${lista(tr('guia.fijos'), fijos, SVG_FIJO, 'pegado')}${lista(tr('guia.escenas'), escenas, SVG_ESCENA, 'scene')}${imagenes.length ? `<h3>${tr('guia.imagenes')}</h3><div class="guia-fotos">${imagenes.slice(0, 24).map(({ x, src, ir }) => `<button type="button" data-sel="${x.id}"${ir ? ` data-ir="${ir}"` : ''} title="${esc(x.name)}"><img src="${esc(srcSeguro(src))}" alt=""><span>${esc(ir ? tr('guia.fondoDe', { nombre: x.name }) : x.name)}</span></button>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+const normal = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 export function initInspector(host) {
+  let todo = leerLS(LS_PESTANA, '') === 'todo'; // "Todo": las pestañas seguidas
+  const pestanaDe = {}; // última pestaña usada con cada tipo de nodo (en memoria)
+  let salto = null; // { id, nivel }: pestaña abierta por un salto (etiqueta, distintivo); vale solo mientras siga ese elemento
+  let buscando = ''; // texto del buscador ('' = no se busca)
   let idDibujado = null; // id del nodo para el que está construido el panel
   let huboGesto = false; // un arrastre de tirador actualizó el panel sin reconstruirlo
   let forzar = false; // un select pidió reconstruir el panel
@@ -227,15 +325,17 @@ export function initInspector(host) {
 
   function dibujar() {
     const { page, selectedId, viewMode } = getState();
+    host.classList.toggle('movil', viewMode === 'mobile');
     const nodo = selectedId ? findNode(page, selectedId) : null;
     const idPrevio = idDibujado;
-    if ((nodo?.id ?? null) !== idDibujado) abiertos.clear();
+    if ((nodo?.id ?? null) !== idDibujado) { abiertos.clear(); buscando = ''; salto = null; }
     idDibujado = nodo?.id ?? null;
     if (!nodo) {
-      host.innerHTML = `<div class="insp-cuerpo"><h2>${tr('html.propiedades')}</h2><p class="vacio">${tr('insp.haz')}<br><br>${tr('insp.dobleClic')}</p></div>`;
+      host.innerHTML = `<div class="insp-cuerpo">${htmlGuia(page, viewMode)}</div>`;
       return;
     }
     const estilos = effectiveStyles(nodo, viewMode);
+    const mqDe = usaMarquesina(nodo);
     const scrollPrevio = idPrevio === idDibujado ? (host.querySelector('.insp-cuerpo')?.scrollTop ?? 0) : 0;
 
     // ---- Cabecera fija: icono + nombre + tipo (+ modo) y las acciones ----
@@ -244,34 +344,33 @@ export function initInspector(host) {
       const padre = findParent(page, nodo.id);
       const i = padre.children.indexOf(nodo);
       acciones = `<div class="acciones">
-        <button data-act="up" title="${tr('insp.subir')}" ${i === 0 ? 'disabled' : ''}>↑</button>
-        <button data-act="down" title="${tr('insp.bajar')}" ${i === padre.children.length - 1 ? 'disabled' : ''}>↓</button>
-        <button data-act="dup" title="${tr('insp.duplicar')}">⧉</button>
-        <button data-act="del" class="borrar" title="${tr('insp.borrar')}">✕</button>
+        <button data-act="up" title="${tr('insp.subir')}" aria-label="${tr('insp.subir')}" ${i === 0 ? 'disabled' : ''}>${SVG_ARRIBA}</button>
+        <button data-act="down" title="${tr('insp.bajar')}" aria-label="${tr('insp.bajar')}" ${i === padre.children.length - 1 ? 'disabled' : ''}>${SVG_ABAJO}</button>
+        <button data-act="dup" title="${tr('insp.duplicar')}" aria-label="${tr('insp.duplicar')}">${SVG_DUPLICAR}</button>
+        <button data-act="del" class="borrar" title="${tr('insp.borrar')}" aria-label="${tr('insp.borrar')}">${SVG_BASURA}</button>
       </div>`;
     }
-    const cabecera = `<header class="insp-cab"><span class="insp-ico" aria-hidden="true">${GLIFO_TIPO[nodo.type] ?? '▭'}</span>
+    const cabecera = `<header class="insp-cab">${htmlRuta(page, nodo)}<div class="insp-fila"><span class="insp-ico" aria-hidden="true">${SVG_TIPO[mqDe ? 'marquesina' : nodo.type] ?? SVG_TIPO.section}</span>
       <div class="insp-nom"><input data-name value="${esc(nodo.name)}" aria-label="${tr('insp.nombre')}" title="${tr('insp.nombre')}">
-      <span class="insp-tipo">${TIPO_ES[nodo.type] ?? nodo.type} · <b>${viewMode === 'mobile' ? tr('comun.movil') : tr('comun.escritorio')}</b></span></div>${acciones}</header>`;
+      <span class="insp-tipo">${mqDe ? tr('tipo.marquesina') : TIPO_ES[nodo.type] ?? nodo.type} · <b>${viewMode === 'mobile' ? tr('comun.movil') : tr('comun.escritorio')}</b></span></div>${acciones}</div>
+      ${viewMode === 'mobile' ? `<p class="aviso-movil">${tr('insp.avisoMovil')}</p>` : ''}${htmlActivos(page, nodo, estilos, viewMode)}</header>`;
 
-    // ---- Los 3 acordeones (Contenido / Estilo / Movimiento): cada pieza se añade al que le toca ----
+    // ---- Las 3 pestañas (Contenido / Estilo / Animación): cada pieza se añade a la que le toca ----
     const N = { contenido: '', estilo: '', movimiento: '' };
-    let cima = ''; // texto y enlace del elemento: SIEMPRE arriba, fuera de los acordeones
+    let cima = ''; // texto, enlace e imagen del elemento: lo primero de Contenido, sin título de grupo
 
     // Contenido (texto, enlace, imagen, icono)
     const c = nodo.content;
-    let cont = '', contAv = '';
+    let cont = '', contAv = '', anclaH = '';
     if (nodo.type === 'page') {
       cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>`;
-      contAv += `<h3>${tr('tipo.pagina')}</h3><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
-        <p class="modo">${tr('pagina.notaScroll')}</p>
-        <h3>${tr('pagina.seo')}</h3>
-        <div class="campo v"><label>${tr('pagina.descripcion')}</label><textarea data-c="description" rows="3" maxlength="500" placeholder="${tr('pagina.descripcionEj')}">${esc(c.description)}</textarea></div>
+      contAv += grupo('pagina', tr('tipo.pagina'), `<div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
+        <p class="modo">${tr('pagina.notaScroll')}</p>`) + grupo('seo', tr('pagina.seo'), `<div class="campo v"><label>${tr('pagina.descripcion')}</label><textarea data-c="description" rows="3" maxlength="500" placeholder="${tr('pagina.descripcionEj')}">${esc(c.description)}</textarea></div>
         <p class="modo">${tr('pagina.notaDescripcion')}</p>
         <div class="campo"><label>${tr('pagina.ogImage')}</label><input data-c="ogImage" value="${esc(c.ogImage)}" placeholder="https://..."></div>
         <p class="modo">${tr('pagina.notaOg')}</p>
         <div class="campo"><label>${tr('pagina.idioma')}</label><input data-c="lang" list="idiomas-pagina" maxlength="12" value="${esc(c.lang)}" placeholder="es"><datalist id="idiomas-pagina"><option value="es"><option value="en"><option value="pt"><option value="fr"><option value="de"><option value="it"><option value="ca"></datalist></div>
-        <p class="modo">${tr('pagina.notaIdioma')}</p>`;
+        <p class="modo">${tr('pagina.notaIdioma')}</p>`);
     }
     if (nodo.type === 'icon') {
       const botones = Object.entries(ICONOS).map(([k, ic]) => `<button type="button" data-icono="${k}" title="${esc(ic.t)}" aria-label="${esc(ic.t)}" aria-pressed="${c.name === k}" class="${c.name === k ? 'on' : ''}">${iconoSvg(k, 18)}</button>`).join('');
@@ -283,43 +382,41 @@ export function initInspector(host) {
     }
     if (nodo.type === 'button') cima += `<div class="campo"><label>${tr('insp.enlace')}</label><input data-c="href" value="${esc(c.href)}" placeholder="https://wa.me/506..."></div>`;
     if (nodo.type === 'image') {
-      cont += `<div class="campo"><label>URL</label><input data-c="src" value="${esc(c.src?.startsWith('data:') ? '' : c.src)}" placeholder="https://..."></div>
-        <div class="campo v"><label>${tr('insp.archivo')}</label><input type="file" accept="image/*" data-file></div>
+      cima += `<div class="img-pick">${c.src ? `<img src="${esc(srcSeguro(c.src))}" alt="">` : ''}<label class="subir">${SVG_TIPO.image}${tr('insp.cambiarImagen')}<input type="file" accept="image/*" data-file class="oculto"></label></div>
         <p class="fondo-msg" data-img-msg ${imagenPesada(c.src) ? '' : 'hidden'}>${imagenPesada(c.src) ? avisoHtml(tr('imagen.pesada', { mb: pesoMB(c.src) })) : ''}</p>
-        <div class="campo"><label>${tr('insp.alt')}</label><input data-c="alt" value="${esc(c.alt)}"></div>`;
+        <div class="campo v"><label>${tr('insp.pegaUrl')}</label><input data-c="src" value="${esc(c.src?.startsWith('data:') ? '' : c.src)}" placeholder="${c.src?.startsWith('data:') ? tr('insp.imagenSubida') : 'https://...'}"></div>
+        <div class="campo v"><label>${tr('insp.alt')}</label><input data-c="alt" value="${esc(c.alt)}"></div>`;
     }
+    if (nodo.type === 'section' && nodo.animation?.scene?.steps) cima += `<button type="button" class="ir-escena" data-ir="scene">${SVG_ESCENA}${tr('escena.editar', { n: pasosEscena(nodo) })}</button>`;
     if (nodo.type === 'section' || nodo.type === 'container') {
-      contAv += `<h3>${tr('ancla.titulo')}</h3><div class="campo"><label>${tr('ancla.id')}</label><input data-anchor value="${esc(c.anchor)}" placeholder="${tr('ancla.ejemplo')}"></div>
-        <p class="modo" data-aviso-ancla>${avisoAncla(page, nodo, c.anchor ?? '')}</p>`;
+      anclaH = grupo('ancla', tr('ancla.titulo'), `<div class="campo"><label>${tr('ancla.id')}</label><input data-anchor value="${esc(c.anchor)}" placeholder="${tr('ancla.ejemplo')}"></div>
+        <p class="modo" data-aviso-ancla>${avisoAncla(page, nodo, c.anchor ?? '')}</p>`);
     }
-    if (cont && nodo.type !== 'page') N.contenido += cont;
     let iaPage = '';
     if (nodo.type === 'page') {
-      iaPage = `<h3>${tr('ia.titulo')}</h3>
-        <p class="modo">${tr('ia.ayuda')}</p>
-        <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`;
+      iaPage = grupo('ia', tr('ia.titulo'), `<p class="modo">${tr('ia.ayuda')}</p>
+        <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
     }
     // Menú hamburguesa en móvil: solo en el Navbar (sección con "nav" en el nombre o que ya lo tiene activado)
     if (nodo.type === 'section' && (c.menuMovil === true || /nav/i.test(nodo.name))) {
-      contAv += `<h3>${tr('menu.titulo')}</h3><div class="campo"><label>${tr('menu.campo')}</label><select data-c="menuMovil" data-bool><option value="no" ${c.menuMovil ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.menuMovil ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
-        <p class="modo">${tr('menu.nota')}</p>`;
+      contAv += grupo('menu', tr('menu.titulo'), `<div class="campo"><label>${tr('menu.campo')}</label><select data-c="menuMovil" data-bool><option value="no" ${c.menuMovil ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.menuMovil ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
+        ${ayuda(tr('menu.nota'))}`);
     }
 
-    // El nodo page NO usa acordeones: vista plana con todo visible (Contenido, Página, IA y luego los grupos de estilo en orden)
+    // El nodo page NO usa pestañas: vista plana con todo seguido (Contenido, Página, IA y luego los grupos de estilo en orden)
     const planoPage = nodo.type === 'page';
     let planoCab = '', planoEstilos = '';
-    if (planoPage) planoCab = (cont ? `<h3>${tr('insp.contenido')}</h3>${cont}` : '') + contAv + iaPage;
-    else N.contenido += contAv; // ancla y menú móvil (solo secciones/contenedores) van en el acordeón Contenido
+    if (planoPage) planoCab = (cont ? grupo('contenido', tr('insp.contenido'), cont) : '') + contAv + iaPage;
 
-    const mq = usaMarquesina(nodo);
-    if (mq) N.movimiento += htmlMarq(mq, abiertos.has('Marquesina')); // la marquesina ES movimiento
+    if (mqDe) N.movimiento += grupo('marquesina', tr('tipo.marquesina'), htmlMarq(mqDe, abiertos.has('Marquesina'))); // la marquesina ES movimiento
 
-    // ---- Estilos: cada grupo va ENTERO al acordeón que dice su `acordeon` en fields.js ----
-    let gruposMov = ''; // grupos de fields.js que viven en Movimiento (hoy: Pegado al hacer scroll)
+    // ---- Estilos: cada grupo va ENTERO a la pestaña que dice su `acordeon` en fields.js ----
+    const tarjetas = {}; // Animación: id de grupo -> HTML de su tarjeta (se montan por categorías)
+    let gruposCont = ''; // grupos de fields.js que viven en Contenido
     for (const g of GRUPOS) {
       if (!g.tipos.includes(nodo.type)) continue;
       const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilos)));
-      const acordeon = g.acordeon ?? 'estilo'; // el grupo entero vive en UN acordeón
+      const acordeon = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo'; // el grupo entero vive en UNA pestaña
       let G = ''; // HTML de este grupo
       let filaAbierta = null; // fila de columnas pendiente: { id, items }
       const cerrarFila = () => { const r = filaAbierta; if (!r) return; G += `<div class="fila" style="--n:${r.items.length}">${r.items.join('')}</div>`; filaAbierta = null; };
@@ -335,10 +432,10 @@ export function initInspector(host) {
         const ov = viewMode === 'mobile' && f.key in nodo.styles.mobile; // en móvil: ¿tiene valor propio?
         let h = '';
         if (f.kind === 'fondoImagen') {
-          const quitar = `<button type="button" class="quitar" data-ctl="fondoImagen" data-val="">${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitarMayus')}</button>`;
-          h = `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${viewMode === 'mobile' && !ov ? ' heredado' : ''}">` +
-            `<label class="subir">${tr('insp.subirImagen')}<input type="file" accept="image/*" data-fondo-file style="position:absolute;width:1px;height:1px;opacity:0"></label>${quitar}</div></div>` +
-            `<div class="campo"><label>${tr('insp.pegaUrl')}</label><input data-fondo-url value="${esc(v.startsWith('data:') ? '' : v)}" placeholder="${v.startsWith('data:') ? tr('insp.imagenSubida') : 'https://…'}"></div>` +
+          const quitar = `<button type="button" class="quitar" data-ctl="fondoImagen" data-val=""${v || ov ? '' : ' hidden'}>${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitarMayus')}</button>`;
+          h = `<div class="campo ctl">${etiqueta(ov ? f.label : v ? '&nbsp;' : '', ov)}<div class="botones${viewMode === 'mobile' && !ov ? ' heredado' : ''}">` +
+            `<div class="img-pick">${v ? `<img src="${esc(srcSeguro(v))}" alt="">` : ''}<label class="subir">${SVG_TIPO.image}${v ? tr('insp.cambiarImagen') : tr('insp.subirImagen')}<input type="file" accept="image/*" data-fondo-file class="oculto"></label></div>${quitar}</div></div>` +
+            `<div class="campo v"><label>${tr('insp.pegaUrl')}</label><input data-fondo-url value="${esc(v.startsWith('data:') ? '' : v)}" placeholder="${v.startsWith('data:') ? tr('insp.imagenSubida') : 'https://…'}"></div>` +
             '<p class="fondo-msg" data-fondo-msg hidden></p>';
         } else if (f.kind === 'iconoTamano') {
           const px = parseFloat(v) || TAMANO_ICONO_DEFECTO; // efectivo (en móvil: ya mezclado con escritorio)
@@ -401,9 +498,10 @@ export function initInspector(host) {
           conControl.map((c) => crudosDe(c).map((r) => htmlTexto(r.key, r.v, r.placeholder, r.label, r.ov)).join('')).join('') + '</details>';
       }
       if (!G) continue;
-      if (planoPage) planoEstilos += `<h3>${g.titulo}</h3>` + G; // vista plana: todos los grupos seguidos
-      else if (acordeon === 'movimiento') gruposMov += `<h3>${g.titulo}</h3>` + G; // se añade después de las animaciones
-      else N[acordeon] += `<h3>${g.titulo}</h3>` + G;
+      if (planoPage) planoEstilos += grupo(g.id, g.titulo, G); // vista plana: todos los grupos seguidos
+      else if (acordeon === 'movimiento') tarjetas[g.id] = grupo(g.id, g.titulo, G);
+      else if (acordeon === 'contenido') gruposCont = (g.id === 'pegado' ? grupo(g.id, g.titulo, G) + gruposCont : gruposCont + grupo(g.id, g.titulo, G));
+      else N.estilo += grupo(g.id, g.titulo, G);
     }
 
     // ---- Animaciones (los grupos viven en src/animations/) ----
@@ -411,10 +509,10 @@ export function initInspector(host) {
       if (!g.tipos.includes(nodo.type)) continue;
       // "Paso de escena" solo se ofrece a hijos directos de una escena (o si ya lo tienen puesto)
       if (g.soloEnEscena && !nodo.animation?.[g.id] && !findParent(page, nodo.id)?.animation?.scene?.steps) continue;
-      if (g.propio) { N.movimiento += htmlEstados(nodo, getState().verEstado); continue; } // los estados tienen su propia sección
+      if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
       const datos = nodo.animation?.[g.id]; // undefined = grupo apagado
-      let h = `<h3>${g.titulo}</h3>`;
-      if (g.id === 'scene' && datos) h += `<p class="modo">${tr('escena.nota')}</p>`;
+      let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta
+      if (g.id === 'scene' && datos) h += htmlPasosEscena(nodo);
       // Parallax: si un ancestro tiene scroll real (overflow auto/scroll) el efecto nativo no se mueve ahí (solo se avisa)
       if (g.id === 'parallax' && datos?.effect && ancestrosConScroll(page, nodo.id, viewMode).length) {
         h += `<p class="modo aviso-parallax">${SVG_AVISO} ${tr('insp.notaParallax')}</p>`;
@@ -428,7 +526,8 @@ export function initInspector(host) {
         if (f.kind === 'select') {
           const vSel = f.key === g.principal ? (datos?.[f.key] ?? '') : v;
           const opts = (f.opcionesNodo ? f.opcionesNodo(nodo) : f.options).map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
-          h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
+          if (f.key === g.principal) sel = `<select ${a} aria-label="${g.titulo}: ${f.label}">${opts}</select>`;
+          else h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
         } else if (f.kind === 'color') {
           h += `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
         } else {
@@ -436,32 +535,117 @@ export function initInspector(host) {
           if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); h += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }
         }
       }
-      N.movimiento += h;
+      if (g.id === 'scene' && datos) h += ayuda(tr('escena.nota'));
+      tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}" data-grupo="${g.id}" data-kw="${esc(kw(g.id))}"><div class="anim-cab"><div><h3>${g.titulo}</h3><p class="anim-que">${tr(`que.${g.id}`)}</p></div>${sel}</div>${h ? `<div class="anim-cuerpo">${h}</div>` : ''}</section>`;
     }
-    N.movimiento += gruposMov; // Pegado al hacer scroll
-    if (nodo.type !== 'page') N.movimiento += `<h3>${tr('efectos.titulo')}</h3><div class="efectos-acciones">`
+    for (const [cat, ids] of CATEGORIAS) {
+      const dentro = ids.map((k) => tarjetas[k] ?? '').join('');
+      if (dentro) N.movimiento += `<h4 class="cat">${tr(`cat.${cat}`)}</h4>${dentro}`;
+    }
+    if (nodo.type !== 'page') N.movimiento += grupo('efectos', tr('efectos.titulo'), '<div class="efectos-acciones">'
       + `<button type="button" data-efectos="copiar" title="Ctrl+Alt+C">${tr('efectos.copiar')}</button>`
       + `<button type="button" data-efectos="pegar" title="Ctrl+Alt+V">${tr('efectos.pegar')}</button>`
-      + `<button type="button" data-efectos="hermanos" title="${tr('efectos.hermanosAyuda')}">${tr('efectos.hermanos')}</button></div>`;
+      + `<button type="button" data-efectos="hermanos" title="${tr('efectos.hermanosAyuda')}">${tr('efectos.hermanos')}</button></div>`);
+    if (N.movimiento) N.movimiento = `<div class="previa-aviso"><span>${tr('insp.animQuieta')}</span><button type="button" data-guia="previa">${SVG_OJO}${tr('comun.vistaPrevia')}</button></div>` + N.movimiento;
+    if (nodo.type !== 'page') N.contenido += (cima || cont ? `<div class="insp-cima grupo" data-grupo="principal">${cima}${cont}</div>` : '') + gruposCont + contAv + anclaH;
 
-    // JSON del nodo, plegado (útil para depurar); fuera de los acordeones, al final
+    // JSON del nodo, plegado (útil para depurar); fuera de las pestañas, al final
     const { children, ...resto } = nodo;
     const jsonNodo = `<details class="json"><summary>${tr('insp.json')}</summary><pre>${esc(JSON.stringify(resto, null, 2))}</pre></details>`;
 
-    // ---- Montaje: texto/enlace fijos arriba, luego un <details> por acordeón (se recuerda cuáles dejó abiertos el usuario) ----
-    const niveles = leerNiveles();
-    let cuerpo = '';
+    // ---- Montaje: buscador + pestañas (fijos) y una <section> por pestaña ----
+    const buscador = `<label class="buscar">${SVG_LUPA}<input type="search" data-buscar placeholder="${tr('insp.buscar')}" aria-label="${tr('insp.buscar')}" value="${esc(buscando)}"></label>`;
+    let cuerpo = '', barra = '';
     if (planoPage) cuerpo = `<div class="nivel-plano" data-plano>${planoCab}${planoEstilos}${jsonNodo}</div>`;
     else {
-      if (cima) cuerpo += `<div class="insp-cima">${cima}</div>`;
-      for (const [k, titulo] of ACORDEONES) {
-        if (!N[k]) continue;
-        cuerpo += `<details class="nivel nivel-${k}" data-nivel="${k}"${niveles[k] ? ' open' : ''}><summary>${titulo}</summary><div class="nivel-cuerpo">${N[k]}</div></details>`;
-      }
+      const hay = PESTANAS.filter(([k]) => N[k]);
+      const nActivos = activos(nodo, estilos).filter((a) => a.grupo !== 'fondoImagen' && !(a.grupo === 'pegado' && nodo.type === 'section')).length;
+      barra = `<div class="insp-tabs" role="tablist" aria-label="${tr('insp.pestanas')}">${[...hay, ['todo', tr('insp.todo')]].map(([k, txt]) => `<button type="button" role="tab" id="insp-tab-${k}" data-tab="${k}" aria-controls="insp-nivel-${k}">${txt}${k === 'movimiento' && nActivos ? `<b class="cuenta">${nActivos}</b>` : ''}</button>`).join('')}</div>`;
+      for (const [k, titulo] of hay) cuerpo += `<section class="nivel nivel-${k}" id="insp-nivel-${k}" data-nivel="${k}" role="tabpanel" aria-labelledby="insp-tab-${k}"><h2 class="nivel-t">${titulo}</h2><div class="nivel-cuerpo">${N[k]}</div></section>`;
       cuerpo += `<div class="insp-pie">${jsonNodo}</div>`;
     }
-    host.innerHTML = cabecera + `<div class="insp-cuerpo">${cuerpo}</div>`;
+    barra = `<div class="insp-barra">${buscador}${barra}</div>`;
+    host.innerHTML = cabecera + barra + `<div class="insp-cuerpo">${cuerpo}</div>`;
+    const plegados = leerPlegados(); // los grupos que el usuario dejó plegados
+    if (plegados.size) host.querySelectorAll('details.grupo').forEach((g) => { if (plegados.has(g.dataset.grupo)) g.open = false; });
+    mostrarPestana();
+    if (buscando) filtrar();
     if (scrollPrevio) host.querySelector('.insp-cuerpo').scrollTo({ top: scrollPrevio, behavior: 'instant' }); // 'instant': el scroll-behavior:smooth del CSS lo animaba desde 0 (rebote)
+  }
+
+  /** Pestaña que toca: "Todo", la última usada con este tipo de nodo, o Contenido. */
+  function pestana() {
+    if (todo || buscando) return 'todo';
+    if (salto?.id === idDibujado) return salto.nivel;
+    const tipo = findNode(getState().page, idDibujado)?.type;
+    const p = pestanaDe[tipo] ?? 'contenido';
+    return host.querySelector(`[data-nivel="${p}"]`) ? p : host.querySelector('[data-nivel]')?.dataset.nivel;
+  }
+  function mostrarPestana() {
+    const p = pestana();
+    host.classList.toggle('ver-todo', p === 'todo');
+    host.querySelectorAll('[data-nivel]').forEach((n) => { n.hidden = p !== 'todo' && n.dataset.nivel !== p; });
+    host.querySelectorAll('[data-tab]').forEach((b) => {
+      const on = b.dataset.tab === (todo ? 'todo' : p);
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+  }
+  function elegirPestana(p) {
+    const antes = todo;
+    salto = null;
+    todo = p === 'todo';
+    if (todo !== antes) guardarLS(LS_PESTANA, todo ? 'todo' : '');
+    if (!todo) pestanaDe[findNode(getState().page, idDibujado)?.type] = p;
+    if (buscando) { buscando = ''; dibujar(); return; }
+    mostrarPestana();
+    host.querySelector('.insp-cuerpo').scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  /** Lleva a un grupo: abre su pestaña, lo despliega, lo centra y lo resalta un momento. */
+  saltar = (id) => {
+    if (buscando) { buscando = ''; dibujar(); }
+    const g = host.querySelector(`[data-grupo="${id}"]`);
+    if (!g) return;
+    const nivel = g.closest('[data-nivel]')?.dataset.nivel;
+    if (nivel && !todo) { salto = { id: idDibujado, nivel }; mostrarPestana(); }
+    if (g.tagName === 'DETAILS') g.open = true;
+    const cuerpo = host.querySelector('.insp-cuerpo');
+    cuerpo.scrollTo({ top: cuerpo.scrollTop + g.getBoundingClientRect().top - cuerpo.getBoundingClientRect().top - 12, behavior: 'instant' });
+    g.classList.remove('destello');
+    void g.offsetWidth; // reinicia la animación del resalte
+    g.classList.add('destello');
+  };
+
+  /** Buscador: deja solo los grupos cuyo texto (o sus palabras clave) contiene lo escrito. */
+  function filtrar() {
+    const q = normal(buscando).trim();
+    mostrarPestana();
+    let n = 0;
+    host.querySelectorAll('[data-grupo]').forEach((g) => {
+      const si = !q || normal(g.textContent + ' ' + (g.dataset.kw ?? '')).includes(q);
+      g.hidden = !si;
+      if (si) n++;
+      if (si && q && g.tagName === 'DETAILS') g.open = true;
+    });
+    host.querySelectorAll('.cat, .previa-aviso, .insp-pie').forEach((e) => { e.hidden = !!q; });
+    host.querySelectorAll('[data-nivel]').forEach((e) => { e.hidden = !!q && !e.querySelector('[data-grupo]:not([hidden])'); });
+    let vacio = host.querySelector('.sin-resultados');
+    if (!n && q) {
+      if (!vacio) { vacio = document.createElement('p'); vacio.className = 'sin-resultados modo'; host.querySelector('.insp-cuerpo').prepend(vacio); }
+      vacio.textContent = tr('insp.sinResultados', { q: buscando });
+    } else vacio?.remove();
+  }
+
+  /** × de una etiqueta "Activo aquí": apaga ese grupo (un paso de Undo). */
+  function quitarActivo(id, g) {
+    const { page, viewMode } = getState();
+    const nodo = findNode(page, id);
+    if (!nodo) return;
+    forzar = true;
+    if (g === 'pegado') setPosicion(id, viewMode === 'mobile' && nodo.styles.base.position === 'sticky' ? 'static' : '');
+    else setAnimation(id, g, GRUPOS_ANIM.find((x) => x.id === g).principal, '');
+    toast(tr('activo.quitado'));
   }
 
   // Clave de gesto del slider: la misma de la primera `input` hasta `change`. Empieza por "gesto:" -> sin tope de tiempo y sin reconstruir el panel.
@@ -472,6 +656,18 @@ export function initInspector(host) {
     const t = e.target;
     const id = idDibujado;
     if (!id) return;
+    if (t.dataset.buscar !== undefined) { // buscador: no toca la página; al vaciarlo se vuelve al panel normal
+      const antes = buscando;
+      buscando = t.value;
+      if (antes && !buscando) { dibujar(); host.querySelector('[data-buscar]')?.focus(); } else filtrar();
+      return;
+    }
+    const hijo = t.closest('[data-hijo]')?.dataset.hijo;
+    if (hijo) { // pasos de la escena, desde la propia sección
+      forzar = true;
+      setAnimation(hijo, 'scenestep', t.dataset.hijoK, t.dataset.hijoK === 'step' ? +t.value : t.value);
+      return;
+    }
     // Mínimo (px) del modo Auto de Columnas: escribe repeat(auto-fit, minmax(Npx, 1fr)); no se reconstruye el panel (se pierde el foco)
     if (t.dataset.ctlMin) {
       if (+t.value > 0) setStyle(id, t.dataset.ctlMin, columnasAuto(+t.value));
@@ -609,13 +805,47 @@ export function initInspector(host) {
     setStyle(idDibujado, b.dataset.ctl, b.dataset.val);
   });
 
-  // Recuerda qué acordeones (Contenido / Estilo / Movimiento) dejó abiertos el usuario
+  // Recuerda qué grupos dejó plegados el usuario (mientras busca no cuenta: el buscador abre grupos por su cuenta)
   host.addEventListener('toggle', (e) => {
     const det = e.target;
-    if (!det.matches?.('details.nivel')) return;
-    const n = leerNiveles();
-    if (n[det.dataset.nivel] !== det.open) { n[det.dataset.nivel] = det.open; guardarNiveles(n); }
+    if (!det.matches?.('details.grupo') || buscando) return;
+    const p = leerPlegados();
+    if (p.has(det.dataset.grupo) === !det.open) return;
+    if (det.open) p.delete(det.dataset.grupo); else p.add(det.dataset.grupo);
+    guardarLS(LS_GRUPOS, JSON.stringify([...p]));
   }, true);
+
+  // Pestañas, etiquetas "Activo aquí", ruta de padres y guía de inicio
+  host.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab) return elegirPestana(tab.dataset.tab);
+    const x = e.target.closest('[data-quitar]');
+    if (x && idDibujado) return quitarActivo(idDibujado, x.dataset.quitar);
+    const ir = e.target.closest('[data-sel], [data-ir]');
+    if (ir) {
+      if (ir.dataset.sel) select(ir.dataset.sel);
+      if (ir.dataset.ir) saltar(ir.dataset.ir);
+      return;
+    }
+    const g = e.target.closest('[data-guia]')?.dataset.guia;
+    if (g === 'previa') abrirVistaPrevia();
+    else if (g === 'pagina') select(getState().page.id);
+    else if (g === 'anadir') document.getElementById('tab-anadir')?.click();
+  });
+  host.addEventListener('keydown', (e) => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab) { // flechas entre pestañas
+      const tabs = [...host.querySelectorAll('[data-tab]')], i = tabs.indexOf(tab);
+      const j = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : -1;
+      if (j < 0) return;
+      e.preventDefault();
+      const k = tabs[j].dataset.tab;
+      elegirPestana(k);
+      host.querySelector(`[data-tab="${k}"]`)?.focus();
+    } else if (e.key === 'Escape' && e.target.dataset.buscar !== undefined && buscando) {
+      buscando = ''; dibujar(); host.querySelector('[data-buscar]')?.focus();
+    }
+  });
 
   // Recuerda qué "Avanzado" abrió el usuario (el evento toggle no burbujea: se escucha en captura)
   host.addEventListener('toggle', (e) => {

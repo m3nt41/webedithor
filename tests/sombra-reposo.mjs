@@ -257,7 +257,7 @@ try {
   v(await js('return !!document.querySelector(\'#inspector [data-ctl="sombra"]\')'), 'inspector: aparece el campo Sombra con sus presets');
   const nombres = await js('return [...document.querySelectorAll(\'#inspector [data-ctl="sombra"]:not(.quitar)\')].map(b=>b.textContent)');
   v(['Ninguna', 'Suave', 'Media', 'Elevada', 'Contorno'].every((x) => nombres.includes(x)), `inspector: presets ${nombres.join(' · ')}`);
-  v(await js('return !!document.querySelector(\'#inspector details.nivel[data-nivel="estilo"] [data-ctl="sombra"]\')'), 'inspector: Sombra vive en el acordeón Estilo');
+  v(await js('return !!document.querySelector(\'#inspector .nivel[data-nivel="estilo"] [data-ctl="sombra"]\')'), 'inspector: Sombra vive en el acordeón Estilo');
   for (const k of ['suave', 'media', 'elevada', 'contorno']) {
     await js('document.querySelector(arguments[0]).click()', btn(P[k])); await esperar(450);
     v((await lee('caja-sin')) === P[k], `inspector: preset ${k} escribe su valor`);

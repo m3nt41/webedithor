@@ -22,13 +22,13 @@ const clic = async (css) => { await d.findElement(By.css(css)).click(); await es
 
 // Todo el texto de la INTERFAZ (no la página que se edita, ni lo que son datos: nombres de capas, valores, JSON).
 const TEXTOS = `
-  const fuera = '.stage, #arbol span, pre, textarea, #sel-idioma, #hint-elemento';
+  const fuera = '.stage, #arbol span, pre, textarea, #sel-idioma, #hint-elemento, .ruta, .chip.padre, .paso-nom, .guia-lista, .guia-fotos';
   const out = new Set();
   for (const raiz of document.querySelectorAll('#toolbar, #sidebar, #inspector, #vista-previa, dialog, #toast-ia, .tir-capa, #aviso-pestanas, #aviso-guardado')) {
     const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) if (!n.parentElement.closest(fuera) && n.textContent.trim()) out.add(n.textContent.trim());
     for (const el of [raiz, ...raiz.querySelectorAll('*')]) {
-      if (el.closest('.stage, #arbol span, #sel-idioma')) continue;
+      if (el.closest('.stage, #arbol li, #sel-idioma, .ruta, .chip.padre, .paso, .guia-fotos')) continue;
       for (const a of ['title', 'aria-label', 'placeholder']) if (el.getAttribute(a)) out.add(el.getAttribute(a));
     }
   }
@@ -40,7 +40,7 @@ const malos = new Map();
 const revisar = async (donde) => {
   for (const s of await js(TEXTOS)) if ((SOLO_ES.has(s) || SOSPECHOSO.test(s.replace('(Del)', '')) || CLAVE.test(s)) && !malos.has(s)) malos.set(s, donde); // (Del) = la tecla
 };
-const abrirTodo = () => js(`document.querySelectorAll('#inspector details').forEach((x) => { x.open = true; })`);
+const abrirTodo = () => js(`document.querySelector('#insp-tab-todo')?.click(); document.querySelectorAll('#inspector details').forEach((x) => { x.open = true; })`);
 
 try {
   await d.manage().window().setRect({ width: 1300, height: 900 });
@@ -53,7 +53,7 @@ try {
   await revisar('arranque vacío');
 
   // Paleta: todos los bloques y elementos
-  for (const tab of ['bloques', 'elementos', 'capas']) { await clic(`#tab-${tab}`); await revisar('pestaña ' + tab); }
+  for (const tab of ['anadir', 'capas']) { await clic(`#tab-${tab}`); await revisar('pestaña ' + tab); }
   // Un bloque de cada tipo con partes distintas del inspector + todos los elementos sueltos
   await js(`const t = [...document.querySelectorAll('.bloque')]; for (const b of t) b.querySelector('.variantes button').click();`);
   await esperar(500);

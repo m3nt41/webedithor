@@ -3,7 +3,7 @@
 // persistencia, fondo, sidebar, iconos, tema, plan-ia, plan-ia-ui, menu-movil, menu-scroll, marquesina, marquesina-ui, editor-file, firefox).
 //
 // CÓMO AÑADIR UNA ENTRADA: una línea en MAPA con la ruta (con barras `/`, desde la raíz del proyecto) y la lista de tests.
-//   - 'src/ui/fields.js': [...]   -> ese archivo exacto.
+//   - 'src/ui/fields.js': ['tareas-basicas', ...]   -> ese archivo exacto.
 //   - 'src/blocks/': [...]        -> una carpeta entera (la ruta termina en `/`).
 //   - Gana la coincidencia MÁS ESPECÍFICA (archivo > carpeta; carpeta más larga > carpeta más corta).
 //   - TODOS = "esto es compartido, corre la suite completa". NINGUNO = no hace falta correr nada.
@@ -41,7 +41,7 @@ export const MAPA = {
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
   'src/ui/fields.js': ['controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado'],
-  'src/ui/inspector.js': ['escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos'],
+  'src/ui/inspector.js': ['tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos'],
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   'src/ui/efectos.js': ['copiar-efectos'],
@@ -51,8 +51,8 @@ export const MAPA = {
   'src/ui/espaciado.js': ['tiradores'],
   'src/ui/imagen.js': ['fondo', 'imagen-elemento'],
   'src/ui/iconos.js': ['inspector', 'vistaprevia', 'sidebar', 'iconos'],
-  'src/ui/toolbar.js': ['vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders'],
-  'src/ui/sidebar.js': ['sidebar', 'editor-file', 'fuga-estilos'],
+  'src/ui/toolbar.js': ['tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders'],
+  'src/ui/sidebar.js': ['tareas-basicas', 'sidebar', 'editor-file', 'fuga-estilos'],
   'src/ui/vistaprevia.js': ['vistaprevia', 'xss-import'],
 
   // ---- IA: guía y plan ----
@@ -95,6 +95,7 @@ export const MAPA = {
   'tools/gen-guia-ia.mjs': ['plan-ia'],
   'tools/inventario-inspector.mjs': ['inspector-inventario'],
   'tools/capturas-inspector.mjs': NINGUNO,
+  'tools/capturas-rediseno.mjs': NINGUNO, // capturas del editor para comparar la interfaz (docs/rediseno-interfaz/)
   'tools/capturas-readme.mjs': NINGUNO,   // genera docs/assets/*.png para el README (necesita npm run build)
   'tools/gen-gif-readme.mjs': NINGUNO,   // genera docs/assets/demo.gif (el GIF del README; necesita ffmpeg)
   'tools/banco-texto.html': NINGUNO,      // banco de comparación a ojo, no lo usa el editor ni ningún test

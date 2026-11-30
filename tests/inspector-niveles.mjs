@@ -1,5 +1,5 @@
-// Inspector en 3 acordeones por tarea (Contenido / Estilo / Movimiento), Firefox real sobre dist/editor.html.
-// Comprueba: Contenido y Estilo abiertos y Movimiento plegado de fábrica, que se recuerda lo que el usuario abre, que cada tipo
+// Inspector en pestañas por tarea (Contenido / Estilo / Animación, y "Todo"), Firefox real sobre dist/editor.html.
+// Comprueba: arranca en Contenido, recuerda la pestaña de cada tipo de elemento y el modo "Todo" (sobrevive a recargar), que cada tipo
 // muestra solo lo suyo (una sección no tiene opciones de botón) y que editar un campo de cada tipo sigue escribiendo.
 // Ejecutar: npm run build && node tests/inspector-niveles.mjs
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ import { opcionesFirefox } from '../tools/lib-tests.mjs';
 
 const FIREFOX = process.env.FIREFOX_BIN || 'C:/Program Files/Mozilla Firefox/firefox.exe';
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
-const LS = 'editor-landings:pagina', LSN = 'editor-landings:niveles';
+const LS = 'editor-landings:pagina', LSN = 'editor-landings:pestana';
 
 const pagina = n('page', { name: 'Página', content: { title: 'Mi página' } });
 pagina.children.push(n('section', { name: 'Sec', styles: { base: { padding: '10px' } }, children: [
@@ -40,13 +40,13 @@ try {
     await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
     await esperar(150);
   };
-  const estado = () => d.executeScript(`return [...document.querySelectorAll('#inspector details.nivel')].map(x=>x.dataset.nivel+':'+(x.open?1:0)).join(' ')`);
+  const estado = () => d.executeScript(`return [...document.querySelectorAll('#inspector .nivel')].map(x=>x.dataset.nivel+':'+(x.offsetParent?1:0)).join(' ')`);
   const titulos = () => d.executeScript(`return [...document.querySelectorAll('#inspector h3')].map(h=>h.textContent)`);
   const teclear = async (css, txt) => { const el = await d.findElement(By.css(css)); await el.click(); await el.sendKeys(Key.chord(Key.CONTROL, 'a'), Key.BACK_SPACE); await el.sendKeys(txt); };
 
-  // 1. De fábrica: Contenido y Estilo abiertos, Movimiento plegado; la cabecera dice nombre y tipo
+  // 1. De fábrica: solo Contenido a la vista; la cabecera dice nombre y tipo
   await seleccionar('Sec');
-  assert.equal(await estado(), 'contenido:1 estilo:1 movimiento:0', 'estado de fábrica');
+  assert.equal(await estado(), 'contenido:1 estilo:0 movimiento:0', 'estado de fábrica');
   assert.match(await d.executeScript(`return document.querySelector('#inspector .insp-cab').textContent`), /Sección/, 'cabecera con el tipo');
   assert.equal(await d.executeScript(`return document.querySelector('#inspector .insp-cab [data-name]').value`), 'Sec');
 
@@ -55,14 +55,17 @@ try {
   await seleccionar('Btn');
   assert.ok((await titulos()).includes('Botón'), 'el botón muestra su grupo');
 
-  // 3. Se recuerda lo que el usuario abre (y sobrevive a recargar)
-  await d.findElement(By.css('#inspector details.nivel-movimiento > summary')).click(); await esperar(200);
-  assert.equal(await estado(), 'estilo:1 movimiento:1', 'el botón no tiene acordeón Contenido');
-  assert.equal(await d.executeScript(`return localStorage.getItem('${LSN}')`), '{"contenido":true,"estilo":true,"movimiento":true}');
+  // 3. Cada tipo recuerda su pestaña; "Todo" se guarda y sobrevive a recargar
+  await d.findElement(By.css('#insp-tab-movimiento')).click(); await esperar(150);
+  assert.equal(await estado(), 'contenido:0 estilo:0 movimiento:1', 'pestaña Animación');
+  await seleccionar('Img');
+  assert.equal(await estado(), 'contenido:1 estilo:0 movimiento:0', 'otro tipo empieza en Contenido');
+  await seleccionar('Btn');
+  assert.equal(await estado(), 'contenido:0 estilo:0 movimiento:1', 'el botón vuelve a su última pestaña');
+  await d.findElement(By.css('#insp-tab-todo')).click(); await esperar(150);
+  assert.equal(await d.executeScript(`return localStorage.getItem('${LSN}')`), 'todo');
   await d.get(url); await esperar(700); await seleccionar('Tit');
-  assert.equal(await estado(), 'estilo:1 movimiento:1', 'tras recargar (un título no tiene nada en Contenido: su texto va arriba)');
-  await d.executeScript(`localStorage.setItem('${LSN}','{"contenido":true,"estilo":true,"movimiento":true}')`);
-  await d.get(url); await esperar(700);
+  assert.equal(await estado(), 'contenido:1 estilo:1 movimiento:1', '"Todo" tras recargar');
 
   // 4. Editar un campo de cada tipo sigue escribiendo (y leer no escribe: Undo sigue apagado al abrir)
   await seleccionar('Sec');
@@ -85,5 +88,5 @@ try {
   await teclear('#inspector [data-c="title"]', 'Otro título');
   assert.equal((await guardada()).content.title, 'Otro título', 'page título');
 
-  console.log('OK inspector en acordeones: Contenido y Estilo abiertos de fábrica, se recuerda lo abierto, cada tipo muestra lo suyo y editar un campo de cada tipo escribe');
+  console.log('OK inspector en pestañas: arranca en Contenido, cada tipo recuerda la suya, "Todo" se guarda, cada tipo muestra lo suyo y editar un campo de cada tipo escribe');
 } finally { await d.quit(); }

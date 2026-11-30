@@ -46,12 +46,11 @@ try {
   // 3) el cuerpo plano no pega sus campos al borde: relleno lateral >= 12px
   const pad = await d.executeScript(`return parseFloat(getComputedStyle(document.querySelector('#inspector .nivel-plano')).paddingRight)`);
   assert.ok(pad >= 12, `relleno derecho del cuerpo plano ${pad}px < 12px`);
-  // 4) los h3 de la vista plana tienen el mismo tamaño y peso que los de un nivel de un nodo normal
+  // 4) los h3 de la vista plana tienen el mismo tamaño y peso que los de un nodo normal
   const h3 = () => d.executeScript(`const h=document.querySelector('#inspector h3'); const s=getComputedStyle(h); return s.fontSize+' '+s.fontWeight`);
   const plano = await h3();
   const id = await d.executeScript(`return JSON.parse(localStorage.getItem('${LS}')).children[0].id`);
   await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(250);
-  await d.executeScript(`document.querySelectorAll('#inspector details.nivel').forEach(x=>x.open=true)`); await esperar(100);
-  assert.equal(plano, await h3(), 'h3 de la vista plana distinto al de un nivel normal');
+  assert.equal(plano, await h3(), 'h3 de la vista plana distinto al de un nodo normal');
   console.log('OK inspector-page-espaciado');
 } finally { await d.quit(); }

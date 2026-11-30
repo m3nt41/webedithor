@@ -134,7 +134,7 @@ try {
   const buscar = (p, f) => { let r = null; walk(p, (x) => { if (!r && f(x)) r = x; }); return r; };
   const marq = async () => buscar(await guardada(), (x) => x.content?.marquesina)?.content.marquesina;
   const p0 = pag(createBlock('marquesina', 'cintaClaro'), createBlock('marquesina', 'contornoOscuro'));
-  await d.get(urlEd); await js(`localStorage.setItem('editor-landings:niveles','{"esencial":true,"estilo":true,"avanzado":true}');localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(p0)); await d.get(urlEd); await esperar(700);
+  await d.get(urlEd); await js(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(p0)); await d.get(urlEd); await esperar(700);
   const idMq = (await guardada()).children[0].children[0].id;
 
   const ed = await js(`const pv=document.querySelector('#preview'); const fr=pv.querySelector('[data-id="${idMq}"]'); const cs=getComputedStyle(fr); const hijos=[...fr.children]; return { pistas: pv.querySelectorAll('.mq-p,.mq-g').length, anim: pv.getAnimations({subtree:true}).length, wrap: cs.flexWrap, n: hijos.length, visibles: hijos.filter(h=>h.getBoundingClientRect().width>0 && h.getBoundingClientRect().right<=innerWidth).length, edit: hijos.every(h=>h.dataset.id) }`);
@@ -182,14 +182,14 @@ try {
   ver(vp.n === 2 && vp.run && vp.sw <= vp.cw, 'C14. Vista previa: 2 marquesinas animadas y sin desborde', JSON.stringify(vp));
   await salir(); await d.findElement(By.css('#vp-ojo')).click(); await esperar(300);
 
-  // Elem.: añadir una marquesina suelta dentro de una sección
+  // Añadir: una marquesina; añadir una marquesina suelta dentro de una sección
   await js(`document.querySelector('#preview [data-type="section"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(200);
-  await js(`document.querySelector('#tab-elementos').click()`); await esperar(200);
+  await js(`document.querySelector('#tab-anadir').click()`); await esperar(200);
   const nAntes = (await guardada()).children.length;
-  await js(`[...document.querySelectorAll('#botones-elementos button')].find(b=>b.textContent.trim()==='+ Marquesina').click()`); await esperar(300);
+  await js(`[...document.querySelectorAll('#botones-elementos button')].find(b=>b.textContent.trim()==='Marquesina').click()`); await esperar(300);
   const tras = await guardada();
   let cuenta = 0; walk(tras, (x) => { if (x.content?.marquesina) cuenta++; });
-  ver(cuenta === 3 && tras.children.length === nAntes, 'C15. Elem. → Marquesina añade un contenedor con content.marquesina', `marquesinas: ${cuenta}`);
+  ver(cuenta === 3 && tras.children.length === nAntes, 'C15. Añadir → Marquesina añade un contenedor con content.marquesina', `marquesinas: ${cuenta}`);
 } catch (e) {
   fallas++; console.log('FALLA excepción:', e.message);
 } finally {

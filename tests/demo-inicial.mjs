@@ -46,17 +46,20 @@ try {
   comprueba(await guardado() === null, 'solo mirar no guarda nada');
   comprueba(await d.findElement(By.css('#btn-undo')).getAttribute('disabled') !== null, 'la demo no cuenta como un cambio que deshacer');
 
+  // Nuevo y Ver demo viven en el menú Archivo
+  const enMenu = async (css) => { await d.findElement(By.css('#menu-archivo > summary')).click(); await d.findElement(By.css(css)).click(); };
+
   // 2. Nuevo = página vacía guardada; la demo no se vuelve a meter
-  await d.findElement(By.css('#btn-nuevo')).click(); await confirmar(true);
+  await enMenu('#btn-nuevo'); await confirmar(true);
   comprueba(await secciones() === 0 && (await guardado()) !== null, 'Nuevo deja la página vacía y la guarda');
   await d.navigate().refresh(); await esperar(900);
   comprueba(await secciones() === 0 && !(await hayDemo()), 'al recargar, la página vacía se respeta');
   const vacia = await guardado();
 
   // 3. Ver demo: cancelar, aceptar y deshacer
-  await d.findElement(By.css('#btn-demo')).click(); await confirmar(false);
+  await enMenu('#btn-demo'); await confirmar(false);
   comprueba(await secciones() === 0 && await guardado() === vacia, 'Ver demo cancelado no cambia nada');
-  await d.findElement(By.css('#btn-demo')).click(); await confirmar(true);
+  await enMenu('#btn-demo'); await confirmar(true);
   comprueba(await hayDemo(), 'Ver demo aceptado carga la landing');
   await d.findElement(By.css('#btn-undo')).click(); await esperar(700);
   comprueba(await secciones() === 0, 'Deshacer devuelve la página anterior');

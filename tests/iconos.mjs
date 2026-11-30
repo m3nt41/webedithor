@@ -68,15 +68,16 @@ try {
   v(emoji(textoUi).length === 0, 'la interfaz del editor no muestra ningún emoji');
   v(await js(`return !!document.querySelector('#btn-undo svg') && !!document.querySelector('#btn-redo svg') && document.querySelector('#btn-undo').getAttribute('aria-label')==='Deshacer'`), 'Deshacer y Rehacer son SVG con aria-label');
 
-  // 1. Añadir desde Elem.
-  await $('#tab-elementos').click();
+  // 1. Añadir
+  await $('#tab-anadir').click();
   const botones = await js(`return [...document.querySelectorAll('#botones-elementos button')].map(b=>b.textContent)`);
-  v(botones.includes('+ Icono'), 'Elem. tiene "+ Icono": ' + botones.join(' | '));
-  await js(`[...document.querySelectorAll('#botones-elementos button')].find(b=>b.textContent==='+ Icono').click()`);
+  v(botones.includes('Icono'), 'Añadir tiene "Icono": ' + botones.join(' | '));
+  await js(`[...document.querySelectorAll('#botones-elementos button')].find(b=>b.textContent==='Icono').click()`);
   await esperar(250);
   let c = await caja();
   v(c.svg && c.aria === 'true', 'aparece un SVG aria-hidden en el preview');
   v(Math.round(c.w) === 32 && Math.round(c.h) === 32, `tamaño por defecto 32px (${c.w}x${c.h})`);
+  await js(`document.querySelector('#insp-tab-todo').click()`); // todas las opciones seguidas
   const grid = await $$('#inspector .icono-grid button');
   v(grid.length === Object.keys(ICONOS).length, `cuadrícula con ${grid.length} iconos`);
   v(await js(`return document.querySelector('#inspector .icono-grid button.on').title`) === 'Estrella', 'el actual es Estrella (title con nombre)');

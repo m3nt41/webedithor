@@ -1,4 +1,4 @@
-// Prueba: panel izquierdo con pestañas, "Se añadirá dentro de", orden y teclado. Firefox real, editor compilado.
+// Prueba: panel izquierdo con pestañas, "Se añadirá dentro de", miniaturas, distintivos y teclado. Firefox real, editor compilado.
 // Ejecutar: npm run test:sidebar  (hace build antes)
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -23,22 +23,21 @@ try {
   await d.get(url); await d.executeScript('localStorage.clear()'); await d.get(url); await esperar(600);
   await d.executeScript(`window.__err=[];addEventListener('error',e=>__err.push(e.message));`);
 
-  // 1. Empieza en Capas, con 3 pestañas y solo su panel visible
-  v((await $$('[role=tab]')).length === 3, '3 pestañas');
-  v(await sel('#tab-capas') === 'true' && await visible('#arbol') && !(await visible('#botones-elementos')) && !(await visible('#botones-bloques')), 'arranca en Capas');
-  v(await ancho('#sidebar') === 232, 'panel de 232px: ' + await ancho('#sidebar'));
-  v(await visible('#btn-pagina'), 'icono de ajustes visible junto a las pestañas');
-  const orden = await d.executeScript('return [...document.querySelectorAll("[role=tab]")].map(t=>t.id).join()');
-  v(orden === 'tab-bloques,tab-capas,tab-elementos', 'orden de pestañas: Bloques, Capas, Elem.: ' + orden);
-  v(await d.executeScript('const t=document.querySelector("#tab-elementos").getBoundingClientRect(),b=document.querySelector("#btn-pagina").getBoundingClientRect();return b.left>=t.right'), 'el icono queda a la derecha de las pestañas');
-
-  // 2. Elementos: línea de destino
-  await $('#tab-elementos').click();
-  v(await visible('#botones-elementos') && !(await visible('#arbol')), 'pestaña Elem. muestra solo sus botones');
+  // 1. Página vacía: empieza en Añadir (lo único que se puede hacer), con 2 pestañas y solo su panel visible
+  v((await $$('#sidebar [role=tab]')).length === 2, '2 pestañas');
+  v(await sel('#tab-anadir') === 'true' && !(await visible('#arbol')) && await visible('#botones-elementos') && await visible('#botones-bloques'), 'con la página vacía arranca en Añadir: elementos y secciones a la vista');
+  const ANCHO = await ancho('#sidebar');
+  v(ANCHO >= 220 && ANCHO <= 280, 'ancho del panel: ' + ANCHO);
+  v(await visible('#btn-pagina'), 'Ajustes de la página visible en la barra');
   v((await $('#hint-elemento').getText()) === 'Se añadirá al final de la página', 'sin selección: al final de la página');
+  await $('#tab-capas').click();
+  v(await visible('#arbol') && !(await visible('#botones-elementos')), 'Capas muestra solo su árbol');
+  await $('#tab-anadir').click();
+
+  // 2. Cada elemento de la paleta tiene icono y nombre
+  v(await d.executeScript('return [...document.querySelectorAll("#botones-elementos button")].every(b=>b.querySelector("svg")&&b.textContent.trim())'), 'cada elemento tiene icono y nombre');
 
   // 3. Añadir bloques sin que cambie la pestaña
-  await $('#tab-bloques').click();
   const dets = await $$('#botones-bloques .bloque');
   const abiertos = () => d.executeScript('return [...document.querySelectorAll("#botones-bloques .bloque")].map(x=>x.classList.contains("abierto")?1:0).join("")');
   const expandidos = () => d.executeScript('return [...document.querySelectorAll("#botones-bloques .bloque-titulo")].map(x=>x.getAttribute("aria-expanded")).join()');
@@ -51,25 +50,26 @@ try {
   v(await d.executeScript('const c=document.querySelectorAll("#botones-bloques .bloque-cuerpo");return c[0].inert===true&&c[0].getAttribute("aria-hidden")==="true"&&c[1].inert===false'), 'el bloque cerrado es inert/aria-hidden, el abierto no');
   await esperar(400);
   v(await d.executeScript('const c=document.querySelectorAll("#botones-bloques .bloque-cuerpo");return c[0].getBoundingClientRect().height===0&&c[1].getBoundingClientRect().height>20'), 'tras la animación: A mide 0 y B tiene altura');
-  v(await d.executeScript('const b=document.querySelector("#botones-bloques .bloque.abierto .variantes button:nth-child(2)");return !!b&&b.getBoundingClientRect().left>document.querySelector("#botones-bloques .bloque.abierto .variantes button:nth-child(1)").getBoundingClientRect().left+20'), 'variantes en 2 columnas');
+  v(await d.executeScript('return [...document.querySelectorAll("#botones-bloques .bloque.abierto .variantes button")].every(b=>{const c=b.querySelector(".mini-caja");return c&&c.shadowRoot.querySelector(".m").children.length>0&&c.getBoundingClientRect().height>20})'), 'cada variante enseña su miniatura');
+  v(await d.executeScript('return document.querySelectorAll("#botones-bloques .bloque:not(.abierto):last-child .mini-caja").length===0'), 'las miniaturas de un bloque cerrado no se dibujan');
   await dets[1].findElement(By.css('.variantes button')).click();
   await dets[1].findElement(By.css('.variantes button')).click(); // dos seguidos
   await esperar(200);
-  v(await sel('#tab-bloques') === 'true', 'añadir bloques no cambia de pestaña');
+  v(await sel('#tab-anadir') === 'true', 'añadir bloques no cambia de pestaña');
   await $('#tab-capas').click();
   v((await $$('#arbol li')).length > 4, 'los bloques aparecen en Capas');
 
   // 4. Elemento: queda seleccionado y la línea nombra el destino
-  await $('#tab-elementos').click();
+  await $('#tab-anadir').click();
   const botonesEl = await $$('#botones-elementos button');
   const etiquetas = []; for (const b of botonesEl) etiquetas.push(await b.getText());
   const iCont = etiquetas.findIndex((t) => /Contenedor/.test(t));
   await botonesEl[iCont].click(); // contenedor: queda seleccionado
   await esperar(200);
-  v(await sel('#tab-elementos') === 'true', 'añadir elemento no cambia de pestaña');
+  v(await sel('#tab-anadir') === 'true', 'añadir elemento no cambia de pestaña');
   await $('#tab-capas').click();
   const nombre = await d.executeScript('return document.querySelector("#arbol li.activa span").textContent');
-  await $('#tab-elementos').click();
+  await $('#tab-anadir').click();
   v((await $('#hint-elemento').getText()) === `Se añadirá dentro de: ${nombre}`, `línea "Se añadirá dentro de: ${nombre}"`);
   const iTit = etiquetas.findIndex((t) => /Título/.test(t));
   await botonesEl[iTit].click(); await esperar(200);
@@ -77,24 +77,33 @@ try {
   v(hintTit.startsWith('Se añadirá dentro de: '), 'con un título seleccionado la línea apunta a su contenedor: ' + hintTit);
 
   // 5. Teclado: flechas
-  await $('#tab-elementos').click();
-  await $('#tab-elementos').sendKeys(Key.ARROW_RIGHT);
-  v(await sel('#tab-bloques') === 'true' && await d.executeScript('return document.activeElement.id') === 'tab-bloques', 'flecha derecha desde la última (Elem.) vuelve a Bloques (con foco)');
-  await $('#tab-bloques').sendKeys(Key.ARROW_RIGHT);
-  v(await sel('#tab-capas') === 'true', 'flecha derecha: Bloques → Capas');
+  await $('#tab-anadir').click();
+  await $('#tab-anadir').sendKeys(Key.ARROW_RIGHT);
+  v(await sel('#tab-capas') === 'true' && await d.executeScript('return document.activeElement.id') === 'tab-capas', 'flecha derecha: Añadir → Capas (con foco)');
   await $('#tab-capas').sendKeys(Key.ARROW_RIGHT);
-  v(await sel('#tab-elementos') === 'true', 'flecha derecha: Capas → Elem.');
-  await $('#tab-elementos').sendKeys(Key.ARROW_LEFT);
-  v(await sel('#tab-capas') === 'true', 'flecha izquierda: Elem. → Capas');
-  await $('#tab-capas').sendKeys(Key.ARROW_LEFT);
-  await $('#tab-bloques').sendKeys(Key.ARROW_LEFT);
-  v(await sel('#tab-elementos') === 'true', 'flecha izquierda desde la primera (Bloques) va a Elem.');
+  v(await sel('#tab-anadir') === 'true', 'flecha derecha desde la última vuelve a Añadir');
+  await $('#tab-anadir').sendKeys(Key.ARROW_LEFT);
+  v(await sel('#tab-capas') === 'true', 'flecha izquierda desde la primera va a Capas');
 
-  // 6. Ya no hay plegado
+  // 5b. Plegar / desplegar todo, y los distintivos no se mueven al pasar el ratón (si no, el clic caería en la papelera)
+  const filas = async () => (await $$('#arbol li')).length;
+  const total = await filas();
+  await $('#btn-plegar-todo').click();
+  const pleg = await filas();
+  v(pleg < total && /Desplegar/.test(await $('#btn-plegar-todo').getText()), `Plegar todo: ${total} → ${pleg} filas`);
+  await $('#btn-plegar-todo').click();
+  v(await filas() === total, 'Desplegar todo las devuelve');
+  await d.executeScript('document.querySelectorAll("#botones-bloques .bloque")[6].querySelector(".variantes button").click()'); await esperar(200); // una Escena: sus filas llevan distintivo
+  const conMarca = await $('#arbol li:not(.activa) .marca-capa');
+  const x0 = (await conMarca.getRect()).x;
+  await d.actions().move({ origin: conMarca }).perform(); await esperar(150);
+  v(Math.abs((await conMarca.getRect()).x - x0) < 1, 'el distintivo no se mueve al pasar el ratón por su fila');
+
+  // 6. El panel no se pliega entero
   v((await $$('#btn-plegar, #btn-desplegar, .sb-tira')).length === 0, 'no existen los botones de plegar/desplegar');
 
   // 7. Ajustes de la página + vista móvil + Vista previa no rompen el layout
-  v(!(await d.executeScript('return document.querySelector("#btn-pagina").classList.contains("activo")')), 'sin página seleccionada el icono no está marcado');
+  v(!(await d.executeScript('return document.querySelector("#btn-pagina").classList.contains("activo")')), 'sin página seleccionada el botón no está marcado');
   await $('#btn-pagina').click(); await esperar(150);
   v(await d.executeScript('return document.querySelector("#btn-pagina").classList.contains("activo")'), 'el icono de página queda marcado al seleccionar la página');
   v((await d.executeScript('return document.querySelector("#inspector").textContent')).length > 20, 'el icono abre los ajustes de la página');
@@ -102,7 +111,7 @@ try {
   v(await d.executeScript('const s=document.querySelector("#sidebar").getBoundingClientRect(),p=document.querySelector("#preview").getBoundingClientRect(),i=document.querySelector("#inspector").getBoundingClientRect();return s.right<=p.left+1&&p.right<=i.left+1&&document.documentElement.scrollWidth<=innerWidth'), 'vista móvil: las 3 columnas no se pisan y no hay scroll horizontal');
   await $('#btn-vista-previa').click(); await esperar(700);
   await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(300);
-  v(await ancho('#sidebar') === 232, 'tras abrir/cerrar Vista previa el panel sigue en 232px');
+  v(await ancho('#sidebar') === ANCHO, 'tras abrir/cerrar Vista previa el panel mide lo mismo');
 
   v(!(await d.executeScript('return localStorage.getItem("editor-landings:pagina")||""')).includes('pestana'), 'la pestaña activa no se guarda con la landing');
   const errs = await d.executeScript('return __err');

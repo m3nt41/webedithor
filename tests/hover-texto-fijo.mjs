@@ -193,7 +193,7 @@ try {
   const base = crea([...pagina.children[0].children, libre, lift, imgN]);
   const ids = {}; walk(base, (x) => { ids[x.name] = x.id; });
   await d.get(url);
-  await d.executeScript(`localStorage.setItem('editor-landings:niveles','{"contenido":true,"estilo":true,"movimiento":true}');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
+  await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
   await d.get(url); await esperar(900);
   await probar(d, 'lienzo', S((id) => `#preview [data-id="${ids[id]}"]`));
 

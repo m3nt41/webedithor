@@ -1,9 +1,10 @@
 // Reorganización del inspector por tarea (Contenido / Estilo / Movimiento): NINGÚN campo se pierde ni se duplica,
-// cada grupo vive entero en un solo acordeón y editar sigue escribiendo lo mismo que antes.
+// cada grupo vive entero en una sola pestaña y editar sigue escribiendo lo mismo que antes.
 //  1) Inventario de controles por tipo de nodo (y por estado: flex, grid, sticky, imagen de fondo, marquesina, escena, con y sin
 //     animaciones) = EXACTAMENTE el de antes de reorganizar (tests/golden/inspector-inventario.json, ids por atributo data-*, sin etiquetas).
-//  2) Cada grupo de fields.js (h3) aparece una sola vez en el panel y todos sus controles caen en el acordeón que dice `acordeon`.
-//  3) Texto y enlace del elemento fuera de los acordeones; ancla y menú móvil en Contenido; animaciones, estados y copiar/pegar en Movimiento.
+//  2) Cada grupo de fields.js (h3) aparece una sola vez en el panel y todos sus controles caen en la pestaña que dice `acordeon`.
+//  3) Texto, enlace, imagen (también la de fondo), ancla y menú móvil en Contenido; animaciones, estados y copiar/pegar en Animación;
+//     "Fijo al hacer scroll" en Contenido para las secciones (navbar) y en Animación para el resto.
 //  4) Mismo comportamiento: se edita cada campo de estilo/contenido de cada caso y se guarda en la misma clave que su data-s / data-c.
 // Ejecutar: npm run build && node tests/inspector-inventario.mjs     (regenerar el inventario base: node tools/inventario-inspector.mjs tests/golden/inspector-inventario.json)
 import assert from 'node:assert/strict';
@@ -38,7 +39,7 @@ try {
 
     // ---- 2) cada grupo una sola vez; sus controles en el acordeón de su grupo ----
     const info = await d.executeScript(`
-      const h3 = [...document.querySelectorAll('#inspector h3')].map((h) => ({ t: h.textContent, nivel: h.closest('details.nivel')?.dataset.nivel ?? (h.closest('.nivel-plano') ? 'plano' : 'fuera') }));
+      const h3 = [...document.querySelectorAll('#inspector h3')].map((h) => ({ t: h.textContent, nivel: h.closest('.nivel')?.dataset.nivel ?? (h.closest('.nivel-plano') ? 'plano' : 'fuera') }));
       return h3;`);
     const titulos = info.map((x) => x.t);
     const repetidos = titulos.filter((t, i) => titulos.indexOf(t) !== i);
@@ -48,7 +49,8 @@ try {
       for (const g of GRUPOS) {
         const h = info.find((x) => x.t === g.titulo);
         if (!h) continue;
-        assert.equal(h.nivel, g.acordeon ?? 'estilo', `${caso}: el grupo "${g.titulo}" debe estar en ${g.acordeon ?? 'estilo'}`);
+        const debe = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo';
+        assert.equal(h.nivel, debe, `${caso}: el grupo "${g.titulo}" debe estar en ${debe}`);
         comprobaciones++;
       }
     }
@@ -58,16 +60,16 @@ try {
     const en = (prefijo) => Object.entries(donde).filter(([k]) => k.startsWith(prefijo)).map(([, v]) => v);
     if (nodo.type === 'page') {
       assert.ok([...new Set(Object.values(donde))].every((v) => v === 'plano' || v === 'cabecera'), `${caso}: la página debe seguir en vista plana`);
-      assert.equal(await d.executeScript(`return document.querySelectorAll('#inspector details.nivel').length`), 0, 'page sin acordeones');
+      assert.equal(await d.executeScript(`return document.querySelectorAll('#inspector .nivel, #inspector [data-tab]').length`), 0, 'page sin pestañas');
       comprobaciones += 2;
       continue;
     }
-    for (const v of en('data-c=text')) assert.equal(v, 'fuera', `${caso}: el texto va arriba, fuera de los acordeones`);
-    for (const v of en('data-c=href')) assert.equal(v, 'fuera', `${caso}: el enlace va arriba, fuera de los acordeones`);
+    for (const v of en('data-c=text')) assert.equal(v, 'contenido', `${caso}: el texto va en Contenido`);
+    for (const v of en('data-c=href')) assert.equal(v, 'contenido', `${caso}: el enlace va en Contenido`);
     for (const v of [...en('data-a='), ...en('data-efectos='), ...en('data-v='), ...en('data-vact='), ...en('data-mq')]) assert.equal(v, 'movimiento', `${caso}: movimiento`);
-    for (const v of [...en('data-anchor'), ...en('data-c=menuMovil'), ...en('data-icono='), ...en('data-c=src'), ...en('data-c=alt'), ...en('data-file')]) assert.equal(v, 'contenido', `${caso}: contenido`);
-    for (const v of [...en('data-s=fontSize'), ...en('data-s=color'), ...en('data-s=padding'), ...en('data-s=display'), ...en('data-est='), ...en('data-tam='), ...en('data-fondo-url')]) assert.equal(v, 'estilo', `${caso}: estilo`);
-    for (const v of en('data-s=position')) assert.equal(v, 'movimiento', `${caso}: el pegado es movimiento`);
+    for (const v of [...en('data-anchor'), ...en('data-c=menuMovil'), ...en('data-icono='), ...en('data-c=src'), ...en('data-c=alt'), ...en('data-file'), ...en('data-fondo-url')]) assert.equal(v, 'contenido', `${caso}: contenido`);
+    for (const v of [...en('data-s=fontSize'), ...en('data-s=color'), ...en('data-s=padding'), ...en('data-s=display'), ...en('data-est='), ...en('data-tam=')]) assert.equal(v, 'estilo', `${caso}: estilo`);
+    for (const v of en('data-s=position')) assert.equal(v, nodo.type === 'section' ? 'contenido' : 'movimiento', `${caso}: dónde vive "Fijo al hacer scroll"`);
     comprobaciones++;
   }
   console.log(`  inventario y reparto: ${fx.casos.length} casos, ${comprobaciones} comprobaciones`);
@@ -104,5 +106,5 @@ try {
       comprobaciones++;
     }
   }
-  console.log(`OK inspector por tarea: mismo inventario que antes (0 perdidos, 0 duplicados), cada grupo entero en su acordeón, texto/enlace arriba y ${editados} campos editados escriben en su misma clave (${comprobaciones} comprobaciones)`);
+  console.log(`OK inspector por tarea: mismo inventario que antes (0 perdidos, 0 duplicados), cada grupo entero en su pestaña y ${editados} campos editados escriben en su misma clave (${comprobaciones} comprobaciones)`);
 } finally { await d.quit(); }

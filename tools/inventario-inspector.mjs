@@ -3,7 +3,7 @@
 //   - crearPaginaInventario(): página de prueba con un nodo de cada tipo y variantes que activan los campos condicionales.
 //   - inventariar(d, url): abre el editor (Firefox/Selenium), selecciona cada caso y devuelve { caso: { idControl: cuántos } }.
 //     idControl = atributo data-* que identifica al control (+ su valor); las etiquetas NO cuentan (se pueden renombrar).
-//   - contenedoresDe(d): para un caso, en qué acordeón vive cada control (informativo).
+//   - contenedoresDe(d): para un caso, en qué pestaña vive cada control (informativo).
 // CLI:  node tools/inventario-inspector.mjs [salida.json]   (necesita dist/editor.html: npm run build)
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -15,7 +15,7 @@ import { opcionesFirefox } from './lib-tests.mjs';
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 export const LS = 'editor-landings:pagina';
-const LSN = 'editor-landings:niveles';
+const LSN = 'editor-landings:pestana';
 
 /** Animación "todo encendido" para un tipo: cada grupo con su valor principal = la primera opción real (y un estado). */
 function animacionCompleta(tipo, padreEsEscena) {
@@ -94,13 +94,13 @@ const SCRIPT_LEER = `
 
 export const leerPanel = (d) => d.executeScript(SCRIPT_LEER, ATRIBUTOS);
 
-/** En qué acordeón (data-nivel) vive cada control del panel actual ('plano'/'cabecera' si no está en uno). */
+/** En qué pestaña (data-nivel) vive cada control del panel actual ('plano'/'cabecera' si no está en uno). */
 export const contenedoresDe = (d) => d.executeScript(`
   const attrs = arguments[0], salida = {};
   for (const el of document.querySelectorAll('#inspector *')) {
     if (el.closest('details.json')) continue;
     for (const a of attrs) if (el.hasAttribute(a)) {
-      const det = el.closest('details.nivel');
+      const det = el.closest('.nivel');
       salida[a + '=' + el.getAttribute(a)] = det ? det.dataset.nivel : el.closest('.nivel-plano') ? 'plano' : el.closest('.insp-cab') ? 'cabecera' : 'fuera';
     }
   }

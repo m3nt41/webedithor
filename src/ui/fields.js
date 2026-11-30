@@ -6,9 +6,10 @@
 //     En vista movil, '' pasa a significar "Igual que escritorio" (borra el override) y aparece una opcion
 //     extra con este valor explicito (ej. 'static') para poder volver al valor normal en movil.
 //     vacioTexto: nombre de esa opcion explicita (por defecto, el texto de la primera opcion).
-//   acordeon: 'contenido' | 'estilo' | 'movimiento' = en cuál de los 3 acordeones del inspector vive el GRUPO ENTERO
-//     (un grupo nunca se reparte entre dos acordeones). Si falta, va a 'estilo'. El texto/enlace del elemento no está aquí:
-//     va fijo arriba del panel (inspector.js). Las animaciones (src/animations/) y los estados van siempre en 'movimiento'.
+//   id: nombre corto del grupo (para saltar a él, plegarlo y buscarlo). No se guarda en la página.
+//   acordeon: 'contenido' | 'estilo' | 'movimiento' = en cuál de las 3 pestañas del inspector vive el GRUPO ENTERO
+//     (un grupo nunca se reparte entre dos pestañas; puede ser una función del tipo de nodo). Si falta, va a 'estilo'.
+//     El texto/enlace del elemento no está aquí: lo pone inspector.js en Contenido. Las animaciones (src/animations/) y los estados van siempre en 'movimiento'.
 //   fila: campos seguidos con el mismo `fila` van en una sola fila de columnas (etiqueta arriba); solo para kind 'text' | 'select' | 'color'.
 //   Controles visuales (src/ui/controles.js): kind 'columnas' | 'anchoMax' | 'centrar' | 'proporcion'. Escriben los MISMOS
 //     strings CSS de siempre. El campo de texto del valor queda en "Escribir el valor a mano" del grupo (crudo = su etiqueta ahi).
@@ -37,6 +38,7 @@ export const GRUPOS = [
   {
     // Solo botones, arriba del todo. Esquinas = border-radius; Tamaño del botón = padding + font-size juntos (sus campos de texto crudos
     // van en "Escribir el valor a mano"; por eso el espacio interior y el tamaño de letra no se repiten abajo para botones).
+    id: 'boton',
     titulo: t('tipo.boton'),
     acordeon: 'estilo',
     tipos: ['button'],
@@ -50,6 +52,7 @@ export const GRUPOS = [
     ],
   },
   {
+    id: 'texto',
     titulo: t('tipo.texto'),
     acordeon: 'estilo',
     tipos: [...TEXTO, 'page'],
@@ -66,6 +69,7 @@ export const GRUPOS = [
   {
     // Elemento Icono: la elección del icono va en "Contenido" (cuadrícula). Tamaño = width y height a la vez; Color = color
     // (si no tiene, hereda del padre). En móvil los dos se pueden sobrescribir como cualquier campo.
+    id: 'icono',
     titulo: t('tipo.icono'),
     acordeon: 'estilo',
     tipos: ['icon'],
@@ -75,6 +79,7 @@ export const GRUPOS = [
     ],
   },
   {
+    id: 'fondo',
     titulo: t('campo.grupoFondo'),
     acordeon: 'estilo',
     tipos: [...TEXTO, ...CONTENEDOR, 'page', 'image', 'icon'],
@@ -92,8 +97,9 @@ export const GRUPOS = [
   {
     // Imagen de fondo de secciones/contenedores. Campos propios (no son CSS directo: ver CLAVES_PROPIAS en tree.js);
     // el export los convierte en background-image (+ capa oscura) en CSS puro. "Color de fondo" de arriba queda de color de respaldo.
+    id: 'fondoImagen',
     titulo: t('campo.fondoImagen'),
-    acordeon: 'estilo',
+    acordeon: 'contenido', // es una imagen de la página: se cambia en el mismo sitio que las demás
     tipos: CONTENEDOR,
     campos: [
       { key: 'fondoImagen', label: t('campo.fondoImagen'), kind: 'fondoImagen' },
@@ -103,6 +109,7 @@ export const GRUPOS = [
     ],
   },
   {
+    id: 'medidas',
     titulo: t('campo.grupoMedidas'),
     acordeon: 'estilo',
     tipos: [...TEXTO, ...CONTENEDOR, 'image'],
@@ -118,26 +125,29 @@ export const GRUPOS = [
     ],
   },
   {
+    id: 'pegado',
     titulo: t('campo.grupoPegado'),
-    acordeon: 'movimiento',
+    acordeon: (tipo) => (tipo === 'section' ? 'contenido' : 'movimiento'), // en una sección (navbar) es lo primero que se ve
     tipos: [...TEXTO, ...CONTENEDOR, 'image'],
     campos: [
       // "Se queda fijo" = position:sticky (CSS puro, sin script). Se queda fijo al hacer scroll mientras
       // su contenedor siga a la vista. Escribe una distancia arriba (ej. 0) y/o abajo; vacío = no se pega por ese lado.
-      // Para quitarlo: elige "Normal".
-      { key: 'position', label: t('comun.modo'), kind: 'select', options: [['', t('comun.normal')], ['sticky', t('campo.fijo')]], vacioMovil: 'static' },
+      // Para quitarlo: elige "No".
+      { key: 'position', label: t('campo.quedaFijo'), kind: 'select', options: [['', t('comun.no')], ['sticky', t('campo.siFijo')]], vacioMovil: 'static' },
       { key: 'top', label: t('campo.distArriba'), kind: 'text', placeholder: '0', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
       { key: 'bottom', label: t('campo.distAbajo'), kind: 'text', placeholder: '0', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
       { key: 'zIndex', label: t('campo.zindex'), kind: 'text', placeholder: '50', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
     ],
   },
   {
+    id: 'imagen',
     titulo: t('tipo.imagen'),
     acordeon: 'estilo',
     tipos: ['image'],
     campos: [{ key: 'objectFit', label: t('campo.ajusteFoto'), kind: 'select', options: [['', '—'], ['cover', t('campo.cubrirRecorta')], ['contain', t('campo.entera')]], vacioMovil: 'fill', vacioTexto: t('campo.rellenar') }],
   },
   {
+    id: 'disposicion',
     titulo: t('campo.disposicion'),
     acordeon: 'estilo',
     tipos: [...CONTENEDOR, 'page'],

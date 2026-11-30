@@ -1,6 +1,6 @@
 # Editor visual de landings — contexto del proyecto
 
-Al empezar cualquier sesión lee este archivo, `FEATURES.md` (no se toca) y `PROGRESS.md` (estado actual, próxima etapa, pendientes, decisiones vigentes, tests y lo pendiente de Firefox). **`docs/historial.md` (detalle de las etapas 1 a 7 y de las mini-etapas del 13 y 14 de noviembre) solo se lee si hace falta** saber cómo o por qué se hizo algo. Al cerrar una etapa: mueve su detalle a `docs/historial.md` y deja en `PROGRESS.md` solo el estado al día. Aquí manda este archivo; además se carga `C:\Proyectos\CLAUDE.md`, que trae las reglas comunes de trabajo y el mapa de proyectos (si chocan, gana el de esta carpeta).
+Al empezar cualquier sesión lee este archivo, `FEATURES.md` (no se toca) y `PROGRESS.md` (estado actual, próxima etapa, pendientes, decisiones vigentes, tests y lo pendiente de Firefox). **`docs/historial.md` (detalle de las etapas 1 a 7 y de todas las mini-etapas cerradas) solo se lee si hace falta** saber cómo o por qué se hizo algo. Al cerrar una etapa: mueve su detalle a `docs/historial.md` y deja en `PROGRESS.md` solo el estado al día. Aquí manda este archivo; además se carga `C:\Proyectos\CLAUDE.md`, que trae las reglas comunes de trabajo y el mapa de proyectos (si chocan, gana el de esta carpeta).
 
 **FEATURES.md es la lista oficial de animaciones. Nunca recortes ni cambies esa lista sin preguntarme. Lee FEATURES.md al empezar cada sesión.**
 

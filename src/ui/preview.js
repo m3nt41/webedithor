@@ -143,6 +143,11 @@ export function initPreview(host) {
     desdeLienzo = false;
   });
 
+  // Clic en el margen que rodea la página = deseleccionar (solo si también se pulsó ahí: un arrastre que termina fuera no cuenta)
+  let abajoEnMargen = false;
+  host.addEventListener('pointerdown', (e) => { abajoEnMargen = e.target === host; });
+  host.addEventListener('click', (e) => { if (e.target === host && abajoEnMargen) select(null); });
+
   stage.addEventListener('dblclick', (e) => {
     const el = e.target.closest('[data-id]');
     if (el && TIPOS_TEXTO.includes(el.dataset.type)) {

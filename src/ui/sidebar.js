@@ -218,12 +218,12 @@ export function initSidebar(host) {
   }
 
   /** Distintivos de la fila: [svg, título, grupo del inspector al que lleva]. */
-  function distintivos(nodo, viewMode) {
+  function distintivos(nodo, viewMode, page) {
     const d = [];
     const a = nodo.animation ?? {};
     if (effectiveStyles(nodo, viewMode).position === 'sticky') d.push([SVG_FIJO, tr('capa.fija'), 'pegado']);
     if (a.scene?.steps) d.push([SVG_ESCENA, tr('capa.escena'), 'scene']);
-    if (a.scenestep?.effect) d.push([SVG_ESCENA, tr('capa.paso'), 'scenestep']);
+    if (a.scenestep?.effect && findParent(page, nodo.id)?.animation?.scene?.steps) d.push([SVG_ESCENA, tr('capa.paso'), 'scenestep']);
     const otras = Object.keys(a).filter((k) => k !== 'scene' && k !== 'scenestep');
     if (otras.length || usaMarquesina(nodo)) d.push([SVG_CHISPA, tr('capa.animada'), otras[0] ?? 'marquesina']);
     return d;
@@ -256,7 +256,7 @@ export function initSidebar(host) {
 
     const marcas = document.createElement('em');
     marcas.className = 'marcas';
-    for (const [svg, titulo, grupo] of distintivos(nodo, viewMode)) {
+    for (const [svg, titulo, grupo] of distintivos(nodo, viewMode, getState().page)) {
       const m = document.createElement('button');
       m.type = 'button';
       m.className = 'marca-capa';

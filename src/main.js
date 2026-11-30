@@ -8,18 +8,20 @@ import { initInspector } from './ui/inspector.js';
 import { initToolbar } from './ui/toolbar.js';
 import { SVG_AVISO } from './ui/iconos.js';
 import { accionCopiarEfectos, accionPegarEfectos } from './ui/efectos.js';
-import { getState, subscribe, recargarGuardado, seguirConEsta, removeNode, duplicateNode, moveBy, valoresQuitadosAlCargar, nadaGuardado, guardadoDanado, iniciarCon } from './core/store.js';
+import { getState, subscribe, select, recargarGuardado, seguirConEsta, removeNode, duplicateNode, moveBy, valoresQuitadosAlCargar, nadaGuardado, guardadoDanado, iniciarCon } from './core/store.js';
 import { PAGINA_DEMO } from './core/demo.js';
 import { descargar } from './export/exporter.js';
 import { toast } from './ui/plania.js';
 import { avisoQuitados } from './core/seguridad.js';
 
-// Atajos del elemento seleccionado: Supr borra, Ctrl+D duplica, Alt+↑/↓ mueve, Ctrl+Alt+C/V copia/pega efectos.
+// Atajos del elemento seleccionado: Esc deselecciona, Supr borra, Ctrl+D duplica, Alt+↑/↓ mueve, Ctrl+Alt+C/V copia/pega efectos.
 // No actúan mientras se escribe en un campo o en un texto editable (ahí manda el navegador).
 document.addEventListener('keydown', (e) => {
   const t = e.target;
   if (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return;
   const { selectedId, page } = getState();
+  // Esc = deseleccionar (si nadie lo usó antes: terminar de escribir, cerrar el menú, un diálogo...)
+  if (e.key === 'Escape' && selectedId && !e.defaultPrevented && !t.closest?.('details.menu') && !document.querySelector('dialog[open]')) { select(null); return; }
   if (!selectedId || selectedId === page.id) return;
   // Ctrl+Alt+C / Ctrl+Alt+V: copiar / pegar efectos (e.code porque con Alt/AltGr la tecla puede cambiar de carácter)
   if (e.ctrlKey && e.altKey && !e.shiftKey && !e.metaKey && (e.code === 'KeyC' || e.code === 'KeyV')) {

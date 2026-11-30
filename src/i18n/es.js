@@ -673,4 +673,6 @@ export default {
   "escena.soloEn": "Se ve solo en el",
   "lienzo.vacio": "Tu página está vacía. Elige una sección en «Añadir», a la izquierda.",
   "campo.notaFijo": "En el editor se queda en su sitio. Míralo fijo en la Vista previa.",
+  "activo.quitadoTodo": "Quitado también en escritorio (las animaciones son las mismas). Ctrl+Z para deshacer.",
+  "escena.sinEscena": "Su sección ya no es una escena: aquí no hace nada. Elige «Ninguno» para quitarlo.",
 };

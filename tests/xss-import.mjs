@@ -5,7 +5,7 @@
 //   y que sale el aviso con la cuenta exacta. Además: el iframe de la Vista previa NO es del mismo origen que el editor.
 // Ejecutar: npm run build && node tests/xss-import.mjs   (debe FALLAR sin el arreglo y pasar con él)
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { Builder, By } from 'selenium-webdriver';
@@ -74,8 +74,9 @@ let nNodos = 0; walk(hostil, () => nNodos++);
 mkdirSync(DESCARGAS, { recursive: true });
 const archivoJson = resolve(DESCARGAS, 'xss-import.json');
 writeFileSync(archivoJson, JSON.stringify({ app: 'editor-landings', version: 1, page: hostil }));
-const exportado = resolve(DESCARGAS, 'landing.html');
-if (existsSync(exportado)) rmSync(exportado);
+let exportado = null; // el nombre sale del título de la página: se busca el .html recién bajado
+const htmlBajados = () => readdirSync(DESCARGAS).filter((f) => f.endsWith('.html'));
+htmlBajados().forEach((f) => rmSync(resolve(DESCARGAS, f)));
 
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
 const js = (s, ...a) => d.executeScript(s, ...a);
@@ -121,9 +122,11 @@ try {
 
   // --- Export: se descarga el .html y se abre ---
   await d.findElement(By.css('#btn-exportar')).click();
-  for (let i = 0; i < 40 && !existsSync(exportado); i++) await esperar(150);
+  for (let i = 0; i < 40 && !htmlBajados().length; i++) await esperar(150);
   await esperar(300);
-  v(existsSync(exportado), 'se descargó landing.html');
+  const bajados = htmlBajados();
+  v(bajados.length === 1 && /^[a-z0-9-]+\.html$/.test(bajados[0]), 'se descargó un .html con un nombre limpio: ' + bajados);
+  exportado = resolve(DESCARGAS, bajados[0]);
   const html = readFileSync(exportado, 'utf8');
   v(!/javascript:/i.test(html), 'export: sin "javascript:"');
   v(!html.includes(`<script>${XSS}`) && !html.includes(`</style><script>`) && !/<script[^>]*>[^<]*__xss/i.test(html), 'export: sin <script> con el payload ni cierre de <style>');

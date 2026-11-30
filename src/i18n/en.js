@@ -671,4 +671,6 @@ export default {
   "escena.soloEn": "Shows only in",
   "lienzo.vacio": "Your page is empty. Pick a section in “Add”, on the left.",
   "campo.notaFijo": "In the editor it stays in place. See it fixed in Preview.",
+  "activo.quitadoTodo": "Removed on desktop too (animations are shared). Ctrl+Z to undo.",
+  "escena.sinEscena": "Its section is no longer a scene: this does nothing here. Choose “None” to remove it.",
 };

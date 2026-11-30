@@ -181,3 +181,18 @@ test('dev: si falta el editor compilado, lo explica', () => {
   assert.equal(r.status, 1);
   assert.match(r.stderr, /npm run build/);
 });
+
+test('audit: mide también las imágenes de fondo (sección y versión móvil)', () => {
+  const d = carpeta();
+  try {
+    const f = join(d, 'p.json');
+    const g = 'data:image/png;base64,' + 'A'.repeat(600 * 1024);
+    const pagina = (styles) => JSON.stringify(nodo('page', { content: { title: 'Una página' }, children: [nodo('section', { name: 'Portada', styles, children: [nodo('heading', { name: 'h', content: { text: 'a', level: 1 } })] })] }));
+    const pesadas = () => JSON.parse(run(['audit', f, '--json']).stdout);
+    const cuenta = () => JSON.stringify(pesadas()).split('"image-heavy"').length - 1;
+    writeFileSync(f, pagina({ base: { fondoImagen: g }, mobile: {} })); assert.equal(cuenta(), 1);
+    writeFileSync(f, pagina({ base: {}, mobile: { fondoImagen: g } })); assert.equal(cuenta(), 1);
+    writeFileSync(f, pagina({ base: { fondoImagen: g }, mobile: { fondoImagen: g } })); assert.equal(cuenta(), 1, 'la misma imagen se cuenta una vez');
+    writeFileSync(f, pagina({ base: {}, mobile: {} })); assert.equal(cuenta(), 0);
+  } finally { limpiar(d); }
+});

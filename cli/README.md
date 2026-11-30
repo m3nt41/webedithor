@@ -76,7 +76,7 @@ cd cli
 npm test
 ```
 
-They run the real CLI in temporary folders (10 tests, no dependencies, no browser needed).
+They run the real CLI in temporary folders (11 tests, no dependencies, no browser needed).
 
 ## Releasing (maintainers)
 

@@ -136,13 +136,16 @@ export function checkRecursos(page, html) {
   const add = (level, rule, message) => out.push({ level, area: 'assets', rule, message });
 
   recorrer(page, (n) => {
-    if (n.type !== 'image') return;
-    const src = n.content?.src ?? '';
-    if (src.startsWith('data:')) {
-      const bytes = Buffer.byteLength(src);
-      if (bytes >= LIMITES.imagenErrorBytes) add('error', 'image-heavy', `Embedded image ${nombre(n)} is ${kbTxt(bytes)}: it inflates the HTML and the JSON. Host it and use a URL`);
-      else if (bytes >= LIMITES.imagenAvisoBytes) add('warn', 'image-heavy', `Embedded image ${nombre(n)} is ${kbTxt(bytes)}. Consider compressing it or using a URL`);
-    } else if (/^https?:\/\//i.test(src)) imagenesExternas.push({ url: src, donde: nombre(n) });
+    // imagen del elemento y fondos de sección/contenedor (escritorio y móvil, sin repetir la misma)
+    const fuentes = n.type === 'image' ? [['image', n.content?.src]] : [...new Set([n.styles?.base?.fondoImagen, n.styles?.mobile?.fondoImagen])].map((f) => ['background image', f]);
+    for (const [que, valor] of fuentes) {
+      const src = typeof valor === 'string' ? valor : '';
+      if (src.startsWith('data:')) {
+        const bytes = Buffer.byteLength(src);
+        if (bytes >= LIMITES.imagenErrorBytes) add('error', 'image-heavy', `Embedded ${que} ${nombre(n)} is ${kbTxt(bytes)}: it inflates the HTML and the JSON. Host it and use a URL`);
+        else if (bytes >= LIMITES.imagenAvisoBytes) add('warn', 'image-heavy', `Embedded ${que} ${nombre(n)} is ${kbTxt(bytes)}. Consider compressing it or using a URL`);
+      } else if (/^https?:\/\//i.test(src)) imagenesExternas.push({ url: src, donde: nombre(n) });
+    }
   });
 
   const total = Buffer.byteLength(html);

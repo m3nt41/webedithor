@@ -17,6 +17,9 @@ import { SVG_TIRADORES, SVG_OJO, SVG_DESHACER, SVG_REHACER, SVG_PAGINA, SVG_FLEC
 // Polígono = la silueta; path = el borde claro de la barra de arriba. Tamaño y posición: .rayo-t en app.css.
 const SVG_RAYO_T = '<svg viewBox="0 0 126.4 175.6" aria-hidden="true"><polygon points="16,0 126.4,0 111,28 83.6,28 62.8,71.6 93,71.6 24.6,175.6 44.6,99.2 15.2,99.2 49,28 0,28"/><path d="M0 28 16 0H126.4L111 28"/></svg>';
 
+/** Nombre de archivo a partir del título: "Órbita — estudio" -> orbita-estudio. Sin título: landing. */
+const nombreArchivo = (page) => (page.content.title || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'landing';
+
 export function initToolbar(host) {
   // Izquierda: archivo e historial · centro: qué pantalla se edita · derecha: página, vista previa y exportar.
   // Lo que no es de uso constante (nuevo, abrir, guardar, IA, idioma) vive en el menú Archivo, con su nombre completo.
@@ -87,9 +90,8 @@ export function initToolbar(host) {
 
   $('#btn-guardar').addEventListener('click', () => {
     const { page } = getState();
-    const nombre = (page.content.title || 'landing').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'landing';
     const datos = { app: 'editor-landings', version: 1, page };
-    descargar(`${nombre}.json`, JSON.stringify(datos, null, 2), 'application/json');
+    descargar(`${nombreArchivo(page)}.json`, JSON.stringify(datos, null, 2), 'application/json');
   });
 
   $('#btn-abrir').addEventListener('click', () => $('#archivo-json').click());
@@ -107,7 +109,7 @@ export function initToolbar(host) {
   });
 
   $('#btn-exportar').addEventListener('click', () => {
-    descargar('landing.html', exportHTML(getState().page));
+    descargar(`${nombreArchivo(getState().page)}.html`, exportHTML(getState().page));
   });
 
   // Estado visible del interruptor de tiradores (botón morado = encendido; apagado = botón normal con la rayita)

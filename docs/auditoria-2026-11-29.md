@@ -24,20 +24,20 @@ Hecha por Claude sobre `dist/editor.html` con la interfaz nueva, en Firefox 160 
 **F5. Las listas pierden el foco al primer cambio con teclado.** En Animación, flecha abajo elige y el foco se va a la página (el panel se reconstruye): no se pueden recorrer opciones con flechas. Con ratón no se nota.
 
 ### Leves
-- **F6.** Tras deshacer un borrado el elemento vuelve sin seleccionar.
-- **F7.** Exportar siempre baja `landing.html`; Guardar JSON pierde la tilde inicial ("Órbita" → `rbita-…json`).
-- **F8.** "Menú hamburguesa" solo aparece si la sección se llama "nav…" o ya lo tiene; si se apaga en una llamada "Barra", el control desaparece y no hay forma de volver.
-- **F9.** En móvil, la × de una animación la quita también en escritorio (las animaciones no son por dispositivo) y no se dice.
-- **F10.** Quitar la escena deja a sus hijos con "Paso de escena" sin efecto y sin aviso.
-- **F11.** Si a la página se le quita el color (Ajustes de la página), el lienzo hereda el gris claro del editor y el export sale negro. Igual con la fuente.
-- **F12.** El `audit` de la CLI no mira imágenes de fondo: un fondo de 900 KB no avisa.
+- **F6 (ARREGLADO).** Tras deshacer un borrado el elemento vuelve sin seleccionar.
+- **F7 (ARREGLADO).** Exportar siempre baja `landing.html`; Guardar JSON pierde la tilde inicial ("Órbita" → `rbita-…json`).
+- **F8 (ARREGLADO).** "Menú hamburguesa" solo aparece si la sección se llama "nav…" o ya lo tiene; si se apaga en una llamada "Barra", el control desaparece y no hay forma de volver.
+- **F9 (ARREGLADO).** En móvil, la × de una animación la quita también en escritorio (las animaciones no son por dispositivo) y no se dice.
+- **F10 (ARREGLADO).** Quitar la escena deja a sus hijos con "Paso de escena" sin efecto y sin aviso.
+- **F11 (ARREGLADO).** Si a la página se le quita el color (Ajustes de la página), el lienzo hereda el gris claro del editor y el export sale negro. Igual con la fuente.
+- **F12 (ARREGLADO).** El `audit` de la CLI no mira imágenes de fondo: un fondo de 900 KB no avisa.
 
 ## Molestias (funciona, pero cansa)
 - **M1. El lienzo no enseña un escritorio de verdad:** 852 px con ventana de 1440, 458 px a 1000 y 368 px a 860 (en modo Escritorio). Faltaría un zoom para ver la página a 1280 px reducida.
-- **M2. No hay forma cómoda de deseleccionar:** ni Esc ni clic en el margen del lienzo; cuesta volver a la guía.
+- **M2 (ARREGLADO). No hay forma cómoda de deseleccionar:** ni Esc ni clic en el margen del lienzo; cuesta volver a la guía.
 - **M3.** No se renombra con doble clic en Capas.
 - **M4.** Un título vacío mide 0 px y ya no se puede pulsar en el lienzo.
-- **M5.** Textos cortados: "Contacto (fondo)" en la guía; "Subrayado (sugerido)" en la lista de hover; por debajo de 1240 px "Marquesina" y "Contenedor" rozan el borde en Añadir. En inglés, "Portada (background)".
+- **M5 (ARREGLADO).** Textos cortados: "Contacto (fondo)" en la guía; "Subrayado (sugerido)" en la lista de hover; por debajo de 1240 px "Marquesina" y "Contenedor" rozan el borde en Añadir. En inglés, "Portada (background)".
 - **M6.** Con el guardado lleno sale el aviso rojo, pero cerrar la pestaña no pregunta.
 - **M7.** Cambiar de idioma vacía Deshacer (conocido: recarga).
 - **M8.** El buscador no dice nada si la función no existe ("ocultar") ni si está en otra pestaña de otro elemento.

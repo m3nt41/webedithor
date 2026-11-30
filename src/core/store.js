@@ -51,6 +51,7 @@ const state = {
 
 const pasado = []; // versiones anteriores de la página (undo)
 const futuro = []; // versiones deshechas (redo)
+const selDe = new WeakMap(); // versión del historial -> lo que estaba seleccionado en ella (para volver a seleccionarlo al deshacer un borrado)
 let ultimaClave = null;
 let ultimoCambio = 0;
 
@@ -169,6 +170,7 @@ export function mutate(fn, tipo = 'page', clave = null) {
   const sinTope = typeof clave === 'string' && clave.startsWith('gesto:');
   const agrupar = clave && clave === ultimaClave && (sinTope || ahora - ultimoCambio < VENTANA_AGRUPAR_MS);
   if (!agrupar) {
+    selDe.set(state.page, state.selectedId);
     pasado.push(state.page); // el árbol anterior no se muta nunca, así que no hace falta copiarlo
     if (pasado.length > MAX_HISTORIAL) pasado.shift();
   }
@@ -194,6 +196,7 @@ function irA(pagina) {
   state.page = pagina;
   ultimaClave = null;
   if (state.selectedId && !findNode(pagina, state.selectedId)) state.selectedId = null;
+  if (!state.selectedId && findNode(pagina, selDe.get(pagina))) state.selectedId = selDe.get(pagina); // lo borrado vuelve seleccionado
   programarGuardado();
   emit('page');
   emit('historial'); // aviso extra: el inspector se reconstruye aunque un slider tenga el foco (si no, el slider queda con el valor viejo)

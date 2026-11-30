@@ -5,8 +5,9 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 ## Estado actual
 - **Etapas 1 a 7 hechas.** Siguiente: Etapa 8 (ver abajo).
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.5.0` en npm, verificada bajándola.
-- **Suite:** 51 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno) el 2026-11-29.
+- **Suite:** 52 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno) el 2026-11-29.
 
+- **2026-11-29, arreglos cortos de la auditoría (sin push; la CLI 0.5.0 no los lleva):** deshacer un borrado re-selecciona (`selDe`, `store.js`) · Exportar y Guardar usan el título sin tildes (`orbita-….html`) · hamburguesa en cualquier sección que parezca barra (`pareceBarra`) · aviso al quitar una animación desde móvil y en un "Paso de escena" sin escena · el lienzo no hereda color ni letra del editor · Esc o clic en el margen deselecciona · textos cortados · `audit` de la CLI mira fondos. Test `arreglos-auditoria` (35) y CLI 11 ok.
 - **2026-11-29 (pusheado; la CLI 0.5.0 aún no lo lleva):** lienzo quieto, el scroll ya no salta al editar (las `<img>` cargadas se conservan al redibujar, `preview.js`) y anclas sin repetir. Test `lienzo-quieto` (23 comprobaciones; se pone rojo quitando cada cambio por separado).
 
 **Qué hay hecho además de las etapas** (una línea cada cosa; detalle en `docs/historial.md`)
@@ -29,10 +30,10 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 - `!important` en los estados (variants): aplicar o no la alternativa (a) (estados cargar/entrar como transición con clase en vez de `@keyframes … forwards`; quitaría el `!important` y el "entra de golpe", pero cambia el export). Análisis en `docs/historial.md`, Etapa 6.
 
 **Fallos por arreglar** (auditoría propia del 2026-11-29, medida: `docs/auditoria-2026-11-29.md`; sustituye a la lista de Antigravity, que ya no es referencia). Orden propuesto:
-F1 (salto del lienzo) y F3 (anclas repetidas): HECHOS. F2 (zona muerta en Capas): no se toca, m3nt41 lo ve lógico.
-1. Cortos: **F8** hamburguesa según el nombre · **F7** nombre al exportar · **F6** re-seleccionar al deshacer · **F10** pasos huérfanos al quitar la escena · **F11** color heredado del editor · **F9** × en móvil quita también en escritorio · **F12** audit de fondos · **M2** Esc/clic fuera para deseleccionar · **M5** textos cortados.
-2. Teclado: **F4** Capas · **F5** listas que pierden el foco.
-3. **M1** zoom del lienzo (función nueva, por decidir).
+HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se toca (m3nt41 lo ve lógico). Quedan:
+1. **Teclado:** F4 Capas no se alcanza con Tab · F5 las listas pierden el foco al elegir con flechas.
+2. **M1** zoom del lienzo para ver un escritorio de verdad (función nueva, por decidir).
+3. Menores: M3 renombrar con doble clic en Capas · M4 un título vacío mide 0 px · M6 no pregunta al cerrar si el guardado falló · M7 cambiar de idioma vacía Deshacer · M8 el buscador no orienta si la función no existe.
 
 **Funciones apuntadas**
 - **Escenas:** botones Añadir/Quitar paso, texto que se revela, zoom de imagen, fondo que cambia entre pasos, contador de pasos; que el plan de la IA ajuste duración y transición. Ver cada paso dentro del editor.

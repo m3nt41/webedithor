@@ -231,6 +231,16 @@ function avisoAncla(page, nodo, valor) {
   return `${tr('ancla.enlace')} <code>#${esc(valor)}</code>`;
 }
 
+/** ¿Esta sección parece una barra de navegación? Por el nombre, o por su forma: hijos en fila y ningún título dentro. */
+function pareceBarra(nodo) {
+  if (/nav|men[uú]|cabecera|header|barra|\bbar\b/i.test(nodo.name)) return true;
+  const b = nodo.styles.base;
+  if (b.display !== 'flex' || b.flexDirection === 'column' || nodo.children.length < 2) return false;
+  let titulo = false;
+  walk(nodo, (x) => { if (x.type === 'heading') titulo = true; });
+  return !titulo;
+}
+
 /** Todo lo que está encendido en este elemento: [{ grupo, texto, svg, quitar }] (quitar = false si no tiene un "apagar" simple). */
 function activos(nodo, estilos) {
   const l = [];
@@ -397,8 +407,8 @@ export function initInspector(host) {
       iaPage = grupo('ia', tr('ia.titulo'), `<p class="modo">${tr('ia.ayuda')}</p>
         <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
     }
-    // Menú hamburguesa en móvil: solo en el Navbar (sección con "nav" en el nombre o que ya lo tiene activado)
-    if (nodo.type === 'section' && (c.menuMovil === true || /nav/i.test(nodo.name))) {
+    // Menú hamburguesa en móvil: en cualquier sección que parezca una barra (por su forma o su nombre) o que ya lo tenga
+    if (nodo.type === 'section' && (c.menuMovil === true || pareceBarra(nodo))) {
       contAv += grupo('menu', tr('menu.titulo'), `<div class="campo"><label>${tr('menu.campo')}</label><select data-c="menuMovil" data-bool><option value="no" ${c.menuMovil ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.menuMovil ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
         ${ayuda(tr('menu.nota'))}`);
     }
@@ -513,6 +523,7 @@ export function initInspector(host) {
       const datos = nodo.animation?.[g.id]; // undefined = grupo apagado
       let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta
       if (g.id === 'scene' && datos) h += htmlPasosEscena(nodo);
+      if (g.soloEnEscena && !findParent(page, nodo.id)?.animation?.scene?.steps) h += `<p class="modo">${SVG_AVISO}${tr('escena.sinEscena')}</p>`;
       // Parallax: si un ancestro tiene scroll real (overflow auto/scroll) el efecto nativo no se mueve ahí (solo se avisa)
       if (g.id === 'parallax' && datos?.effect && ancestrosConScroll(page, nodo.id, viewMode).length) {
         h += `<p class="modo aviso-parallax">${SVG_AVISO} ${tr('insp.notaParallax')}</p>`;
@@ -645,7 +656,7 @@ export function initInspector(host) {
     forzar = true;
     if (g === 'pegado') setPosicion(id, viewMode === 'mobile' && nodo.styles.base.position === 'sticky' ? 'static' : '');
     else setAnimation(id, g, GRUPOS_ANIM.find((x) => x.id === g).principal, '');
-    toast(tr('activo.quitado'));
+    toast(tr(viewMode === 'mobile' && g !== 'pegado' ? 'activo.quitadoTodo' : 'activo.quitado'));
   }
 
   // Clave de gesto del slider: la misma de la primera `input` hasta `change`. Empieza por "gesto:" -> sin tope de tiempo y sin reconstruir el panel.

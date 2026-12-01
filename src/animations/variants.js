@@ -20,6 +20,7 @@
 import { t } from '../i18n/index.js';
 import { EASES, camposCurva, sinSpring, DEF_CURVA, curva, duracion, animEntrada } from './base.js';
 import { newId } from '../core/tree.js';
+import { usaCapa } from './capa.js';
 
 export const DISPAROS_VARIANT = [
   ['hover', t('anim.al_pasar_el_mouse')],
@@ -88,6 +89,10 @@ export function declaraciones(p = {}, imp = false) {
   return d.join(';');
 }
 
+// En un nodo con capa (capa.js) el fondo, el borde y la sombra los pinta su ::before: ahí van esos tres.
+const DE_CAPA = ['bg', 'borderColor', 'shadow'];
+const parte = (props, enCapa) => Object.fromEntries(Object.entries(props ?? {}).filter(([k]) => DE_CAPA.includes(k) === enCapa));
+
 /** Estados del nodo que de verdad cambian algo (los vacíos no generan CSS ni scripts). */
 export const estadosActivos = (node) => (node?.animation?.variants ?? []).filter((s) => declaraciones(s.props));
 
@@ -103,7 +108,7 @@ export function crearEstado(lista) {
 }
 
 // Todo lo que un estado puede transicionar (incluye lo que usan hover/press/focus, para no pisarlos)
-const PROPS_TRANS = 'opacity,translate,scale,rotate,filter,color,background-color,border-color,border-radius,box-shadow,transform,outline-color,outline-offset';
+const PROPS_TRANS = 'opacity,translate,scale,rotate,filter,color,background-color,border-color,border-radius,box-shadow,text-shadow,transform,outline-color,outline-offset';
 // Lo que mueve el motor de scroll (parallax, ligado, paso de escena) NO debe suavizarse con la transición del
 // estado: el valor ya cambia con cada cuadro de scroll y la transición lo haría ir "arrastrando" (lag).
 const propsTrans = (node) => {
@@ -139,6 +144,9 @@ export default {
     const { scroll = true, forzar, soloForzar = false } = opts; // soloForzar: el lienzo quieto; solo la foto fija de "Ver este estado"
     const activos = soloForzar ? [] : lista.filter((s) => declaraciones(s.props));
     const out = [];
+    const capa = usaCapa(node);
+    const delNodo = (s) => (capa ? parte(s.props, false) : s.props);
+    const deCapa = (s) => (capa ? parte(s.props, true) : {});
 
     const trTiempo = (s, retraso) =>
       `transition-property:${propsTrans(node)};transition-duration:${duracion(s, DEF_TIEMPO.duration)}s;transition-timing-function:${curva(s)};transition-delay:${retraso}s`;
@@ -149,13 +157,17 @@ export default {
       out.push(`${sel}{${trTiempo(inter[0], 0)}}`); // para SOLTAR: usa el tiempo del primero (sin retraso)
       if (inter.some((s) => s.trigger === 'click')) out.push(`${sel}{cursor:pointer}`);
       // en el orden de la lista: a igual especificidad, el de más abajo gana
-      for (const s of inter) out.push(`${sel}${SEL_ESTADO[s.trigger]}{${declaraciones(s.props, true)};${trTiempo(s, s.delay ?? 0)}}`);
+      for (const s of inter) {
+        const d = declaraciones(delNodo(s), true), dc = declaraciones(deCapa(s), true);
+        out.push(`${sel}${SEL_ESTADO[s.trigger]}{${d ? d + ';' : ''}${trTiempo(s, s.delay ?? 0)}}`);
+        if (dc) out.push(`${sel}${SEL_ESTADO[s.trigger]}::before{${dc}}`);
+      }
     }
 
     // ---- Una vez y se quedan: al cargar / al entrar en pantalla ----
     const una = scroll ? activos.filter((s) => s.trigger === 'load' || s.trigger === 'scroll') : [];
     if (una.length) {
-      const items = [];
+      const items = [], itemsCapa = [];
       // si el elemento también tiene "Al aparecer", su animación va en la misma lista (`animation` es una sola propiedad)
       const ap = node?.animation?.appear;
       if (ap?.effect) items.push(animEntrada(ap.effect, duracion(ap, 0.8), curva(ap), `${ap.delay ?? 0}s`, ap));
@@ -163,11 +175,14 @@ export default {
         const nombre = `v-${seguro(node.id)}-${seguro(s.id)}`;
         // solo el `to`: el `from` es el reposo del elemento. `forwards` lo deja en el estado,
         // y por eso los estados interactivos llevan !important (ver arriba).
-        out.push(`@keyframes ${nombre}{to{${declaraciones(s.props, false)}}}`);
-        items.push(`${nombre} ${duracion(s, DEF_TIEMPO.duration)}s ${curva(s)} ${s.delay ?? 0}s forwards${s.trigger === 'scroll' ? ' paused' : ''}`);
+        const tiempo = `${duracion(s, DEF_TIEMPO.duration)}s ${curva(s)} ${s.delay ?? 0}s forwards${s.trigger === 'scroll' ? ' paused' : ''}`;
+        const d = declaraciones(delNodo(s), false), dc = declaraciones(deCapa(s), false);
+        if (d) { out.push(`@keyframes ${nombre}{to{${d}}}`); items.push(`${nombre} ${tiempo}`); }
+        if (dc) { out.push(`@keyframes ${nombre}-c{to{${dc}}}`); itemsCapa.push(`${nombre}-c ${tiempo}`); }
       }
-      out.push(`${sel}{animation:${items.join(',')}}`);
-      if (una.some((s) => s.trigger === 'scroll')) out.push(`${sel}.in{animation-play-state:running}`);
+      if (items.length) out.push(`${sel}{animation:${items.join(',')}}`);
+      if (itemsCapa.length) out.push(`${sel}::before{animation:${itemsCapa.join(',')}}`);
+      if (una.some((s) => s.trigger === 'scroll')) out.push(`${sel}.in${itemsCapa.length ? `,${sel}.in::before` : ''}{animation-play-state:running}`);
     }
 
     // ---- "Ver este estado" (solo editor): fuerza ese estado en el preview ----

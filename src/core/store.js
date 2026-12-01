@@ -335,6 +335,7 @@ export function setAnimation(id, grupo, key, value) {
       const nuevo = !anim[grupo];
       const g = anim[grupo] ?? (anim[grupo] = { ...DEFAULTS[grupo] });
       if (nuevo && grupo === 'hover' && key === 'effect' && (value === 'fill' || value === 'bgrow')) g.duration = 0.25; // Relleno y Fondo que crece: 0.25 s por defecto
+      if (nuevo && grupo === 'hover' && key === 'effect' && value === 'tint') g.duration = 0.15; // Tinte: rápido y discreto
       if (value === '' || value == null) delete g[key];
       else g[key] = value;
     }

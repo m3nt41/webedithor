@@ -108,7 +108,7 @@ test('scroll-linked: opacidad y zoom ligados al scroll', opts, async () => {
 test('press: mantener el clic aplica el estado', opts, async () => {
   await abrir('estados');
   const b = await el('BTN-PRESS');
-  const tr = () => driver.executeScript('return getComputedStyle(arguments[0]).transform', b);
+  const tr = () => driver.executeScript('return getComputedStyle(arguments[0],"::before").transform', b); // presionar mueve la capa, no el texto
   const antes = await tr();
   // objeto de acciones NUEVO en cada paso: reutilizarlo repite las pulsaciones anteriores
   await driver.actions({ async: true }).move({ origin: b }).press().perform(); await esperar(400);
@@ -117,7 +117,7 @@ test('press: mantener el clic aplica el estado', opts, async () => {
   const despues = await tr();
   console.log(`   transform: ${antes} → ${durante} → ${despues}`);
   assert.equal(antes, 'none');
-  assert.ok(durante.includes('1.08'), durante);
+  assert.ok(durante.includes('1.03'), durante);
   assert.equal(despues, 'none');
 });
 

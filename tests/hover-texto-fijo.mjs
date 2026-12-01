@@ -39,15 +39,29 @@ const EF = { grow: 'scale(1.03)', shrink: 'scale(.97)', tilt: 'rotate(-1deg)' };
 if (!process.env.SOLO_NAV) { // SOLO_NAV=1 salta esta parte (para comprobar que la parte del navegador también falla sin el cambio)
   for (const [ef, tf] of Object.entries(EF)) {
     const css = cssDe(crea([boton('x', { effect: ef, textoFijo: 'si' })]));
-    v(/\.n\d+\{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important\}/.test(css), `${ef}: el nodo queda transparente a la fuerza (!important, el lienzo lleva el fondo inline) y aislado`);
+    v(/\.n\d+\{position:relative\}/.test(css) && /\.n\d+\{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none\}/.test(css) && !/!important\}/.test(css.replace(/@media[^\n]*/g, '')), `${ef}: el nodo queda transparente y aislado, sin !important`);
     v(css.includes(`:hover::before{transform:${tf}}`), `${ef}: en hover solo se mueve el ::before (${tf})`);
     v(/::before\{content:'';position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;transition:transform 0\.2s [^;]*;background:#ff0000;border:2px solid #00aa00;top:-2px;right:-2px;bottom:-2px;left:-2px\}/.test(css), `${ef}: el ::before copia fondo y borde, hereda el border-radius y sale -2px (el ancho del borde)`);
-    v(!/\.n\d+:hover\{[^}]*(transform|scale|rotate)/.test(css) && !/::after/.test(css) && !/will-change|filter:/.test(css), `${ef}: el nodo no lleva transform en hover, ni ::after de zona, ni will-change ni filter`);
+    v(!/\.n\d+:hover\{[^}]*(transform|scale|rotate)/.test(css) && !/::after\{content/.test(css) && !/will-change|filter:/.test(css), `${ef}: el nodo no lleva transform en hover, ni ::after de zona, ni will-change ni filter`);
   }
-  // sin el interruptor, o con 'no': exactamente lo de siempre
+  // Automático (sin dato, '' o el 'no' de fábrica de antes) = fijo en un botón con caja; 'sigue' = escala el botón entero
   const viejo = cssDe(crea([boton('x', { effect: 'grow' })]));
-  v(/\.n\d+:hover\{[^}]*transform:scale\(1\.03\)/.test(viejo) && !/::before/.test(viejo), 'sin el interruptor (páginas guardadas): Agrandar sigue escalando el nodo entero');
-  v(cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'no' })])) === viejo, "con 'no': CSS idéntico al de siempre");
+  v(viejo === cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'si' })])), 'automático en un botón con caja = texto fijo');
+  v(cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'no' })])) === viejo, "el 'no' guardado antes cuenta como automático");
+  const suelto = cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'sigue' })]));
+  v(/\.n\d+:hover\{transform:scale\(1\.03\)\}/.test(suelto) && !/::before\{/.test(suelto), "con 'sigue': escala el botón entero, sin capa");
+  // un contenedor no lleva capa salvo que se pida
+  const tarjeta = (tf) => { const k = n('container', { name: 'k' }); k.styles.base = { ...CAJA }; k.animation = { hover: { effect: 'grow', ...tf } }; return cssDe(crea([k])); };
+  v(!/::before\{/.test(tarjeta({})) && /::before\{/.test(tarjeta({ textoFijo: 'si' })), 'contenedor: capa solo con Sí');
+  // presionar y enfocar también mueven la capa; los "Estados" pintan en ella
+  const pr = cssDe(crea([boton('x', {}, CAJA, { hover: undefined, press: { effect: 'sink' }, focus: { effect: 'grow' } })]));
+  v(/:active::before\{[^}]*transform:scale\(\.985\)/.test(pr) && /:active\{[^}]*transform:translateY\(2px\)/.test(pr) && /:focus-visible::before\{[^}]*transform:scale\(1\.03\)/.test(pr) && !/:(active|focus-visible)\{[^}]*scale/.test(pr), 'presionar y enfocar: se escala la capa, nunca el texto');
+  const est = cssDe(crea([boton('x', { effect: 'grow' }, CAJA, { variants: [{ id: 'a', trigger: 'hover', props: { bg: '#0000ff', color: '#ffffff' } }, { id: 'b', trigger: 'load', props: { bg: '#00ffff' } }] })]));
+  v(/:hover::before\{background-color:#0000ff !important\}/.test(est) && /:hover\{color:#ffffff !important/.test(est) && !/:hover\{[^}]*background-color:#/.test(est), 'Estados: el fondo va a la capa y el color del texto al nodo');
+  v(/@keyframes v-[\w-]+-c\{to\{background-color:#00ffff\}\}/.test(est) && /::before\{animation:v-/.test(est), 'Estado al cargar: el fondo se anima en la capa');
+  // Relleno fundido + Presionar: el relleno también va en la capa
+  const rel = cssDe(crea([boton('x', { effect: 'fill', color: '#0000ff' }, CAJA, { press: { effect: 'shrink' } })]));
+  v(/:hover::before\{[^}]*background-color:#0000ff\}/.test(rel), 'Relleno con capa: rellena la capa');
   for (const raro of ['<script>', 'SI', 1, true, '', null, { a: 1 }]) {
     const css = cssDe(crea([boton('x', { effect: 'grow', textoFijo: raro })]));
     v(css === viejo, `valor raro (${JSON.stringify(raro)}): se ignora y queda lo de siempre`);
@@ -57,18 +71,18 @@ if (!process.env.SOLO_NAV) { // SOLO_NAV=1 salta esta parte (para comprobar que 
   v(lift === cssDe(crea([boton('x', { effect: 'lift' })])), 'Elevar ignora el interruptor (no se tocó)');
   // sin fondo ni borde: no emite nada del efecto
   const libre = cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'si' }, { padding: '16px 32px', margin: '40px', color: '#111' })]));
-  v(!/::before|scale\(1\.03\)|isolation/.test(libre), 'sin fondo ni borde: no emite ni ::before ni scale (el efecto no hace nada, el texto no se toca)');
+  v(!/::before\{|scale\(1\.03\)|isolation/.test(libre), 'sin fondo ni borde: no emite ni ::before ni scale (el efecto no hace nada, el texto no se toca)');
   const sombraSola = cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'si' }, { padding: '16px 32px', boxShadow: '0 4px 8px rgba(0,0,0,.3)' })]));
-  v(!/::before/.test(sombraSola), 'una sombra sola no cuenta como caja (no hay nada que mover)');
+  v(!/::before\{/.test(sombraSola), 'una sombra sola no cuenta como caja (no hay nada que mover)');
   const trans = cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'si' }, { padding: '16px 32px', background: 'transparent', border: '0' })]));
-  v(!/::before/.test(trans), 'fondo transparente y border 0: tampoco cuenta');
+  v(!/::before\{/.test(trans), 'fondo transparente y border 0: tampoco cuenta');
   // solo borde
   const soloBorde = cssDe(crea([boton('x', { effect: 'grow', textoFijo: 'si' }, { padding: '16px 32px', border: '3px solid #111' })]));
   v(/::before\{[^}]*border:3px solid #111;top:-3px/.test(soloBorde) && !/::before\{[^}]*background:/.test(soloBorde), 'solo borde: el ::before lleva el borde (y no inventa fondo)');
   // imagen
   const img = n('image', { name: 'img', content: { src: 'https://example.com/a.png', alt: 'a' } }); img.animation = { hover: { effect: 'grow', textoFijo: 'si' } };
   const cssImg = cssDe(crea([img]));
-  v(!/::before/.test(cssImg) && /transform:scale\(1\.03\)/.test(cssImg), 'imagen: sin ::before; se queda con el Agrandar de siempre');
+  v(!/::before\{/.test(cssImg) && /transform:scale\(1\.03\)/.test(cssImg), 'imagen: sin ::before; se escala ella');
   // móvil
   const m = boton('m', { effect: 'shrink', textoFijo: 'si' }); m.styles.mobile = { background: '#0000ff' };
   const cssM = cssDe(crea([m]));
@@ -103,7 +117,7 @@ const fuera = (d) => d.actions({ async: true }).move({ x: 3, y: 3 }).perform();
 const medida = (d, sel) => d.executeScript(`const e=document.querySelector(arguments[0]);const r=e.getBoundingClientRect();const g=document.createRange();g.selectNodeContents(e);const t=g.getBoundingClientRect();
   const cs=getComputedStyle(e),b=getComputedStyle(e,'::before');
   return {caja:[r.left,r.top,r.width,r.height].map(x=>+x.toFixed(3)),texto:[t.left,t.top,t.width,t.height].map(x=>+x.toFixed(3)),
-    nodoTransform:cs.transform,nodoScale:cs.scale,nodoRotate:cs.rotate,nodoFilter:cs.filter,nodoWill:cs.willChange,sombra:cs.boxShadow,
+    nodoTransform:cs.transform,nodoScale:cs.scale,nodoRotate:cs.rotate,nodoFilter:cs.filter,nodoWill:cs.willChange,sombra:b.boxShadow,
     bTransform:b.transform,bContent:b.content}`, sel);
 const comp = (a, b) => a.every((x, i) => Math.abs(x - b[i]) < 0.01);
 const roj = (p) => p[0] > 200 && p[1] < 80 && p[2] < 80;
@@ -164,12 +178,12 @@ async function probar(d, etiqueta, S) {
   const sel = S.sombra; const el = await d.findElement(By.css(sel));
   await d.executeScript('arguments[0].scrollIntoView({block:"center",behavior:"instant"})', el); await esperar(250); await fuera(d); await esperar(400);
   const s0 = await medida(d, sel); await mover(d, el); await esperar(700); const s1 = await medida(d, sel);
-  v(s0.sombra !== 'none' && s0.sombra === s1.sombra, `${etiqueta}: la sombra del botón se queda igual en hover (${s0.sombra})`);
+  v(s0.sombra !== 'none' && s0.sombra === s1.sombra, `${etiqueta}: la sombra del botón viaja en la capa y no cambia en hover (${s0.sombra})`);
   v(comp(s0.texto, s1.texto) && mat(s1.bTransform) && Math.abs(mat(s1.bTransform)[0] - 1.03) < 0.001, `${etiqueta}: con sombra (y un efecto «Al presionar» configurado) el texto sigue fijo y el fondo crece en hover`);
   await fuera(d); await esperar(500);
 }
 
-const mk = (id, ef, fijo, extra = {}) => boton(id, { effect: ef, ...(fijo ? { textoFijo: 'si' } : {}) }, CAJA, extra);
+const mk = (id, ef, fijo, extra = {}) => boton(id, { effect: ef, textoFijo: fijo ? 'si' : 'sigue' }, CAJA, extra);
 const conSombra = boton('sombra', { effect: 'grow', textoFijo: 'si' }, { ...CAJA, boxShadow: '0 6px 14px rgba(0,0,0,.35)' }, { press: { effect: 'shrink', duration: 0.12, ease: 'suave' } });
 const pagina = crea([mk('grow', 'grow', true), mk('shrink', 'shrink', true), mk('tilt', 'tilt', true), mk('growViejo', 'grow', false), mk('shrinkViejo', 'shrink', false), mk('tiltViejo', 'tilt', false), conSombra]);
 const S = (pref) => ({ grow: `${pref('grow')}`, shrink: `${pref('shrink')}`, tilt: `${pref('tilt')}`, growViejo: pref('growViejo'), shrinkViejo: pref('shrinkViejo'), tiltViejo: pref('tiltViejo'), sombra: pref('sombra') });
@@ -202,7 +216,7 @@ try {
   const notas = () => d.executeScript(`return [...document.querySelectorAll('#inspector p.modo')].map(p=>p.textContent.trim())`);
   await sel(ids.growViejo);
   let c = await campo();
-  v(c && c.etiqueta === 'Texto fijo' && c.valor === 'no' && c.opciones.join('|') === 'No|Sí', `inspector: Agrandar sin el dato guardado muestra "Texto fijo" en No (${JSON.stringify(c)})`);
+  v(c && c.etiqueta === 'Texto fijo' && c.valor === 'sigue' && c.opciones.join('|') === 'Automático|Sí|No, que escale con el botón', `inspector: Agrandar muestra "Texto fijo" con sus 3 opciones (${JSON.stringify(c)})`);
   let ns = await notas();
   v(ns.filter((t) => /Firefox/.test(t)).length === 1 && /Texto fijo/.test(ns.find((t) => /Firefox/.test(t))), 'inspector: con No sigue el aviso de Firefox, ahora sugiriendo «Texto fijo»');
   v(!ns.some((t) => /Necesita fondo o borde/.test(t)), 'inspector: con No no sale "Necesita fondo o borde"');

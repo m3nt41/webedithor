@@ -36,7 +36,7 @@ for (const [mode, effect] of [['chars', 'up'], ['chars', 'down'], ['words', 'up'
   v(/<span class="tw">(<span class="ww">)?<span class="w" /.test(h), `${t}: el texto va dentro de UN <span class="tw">`);
   v((h.match(/class="tw"/g) || []).length === 1, `${t}: un solo contenedor`);
   const tw = reglas(h, '.tw')[0] || ''; const w = reglas(h, '.w')[0] || '';
-  v(new RegExp(`animation:a-${effect === 'up' ? 'subir' : 'bajar'} 0\\.7s [^ ]+ 0\\.2s backwards paused`).test(tw), `${t}: el contenedor anima solo la subida/bajada (con el retardo propio, pausado hasta .in)`);
+  v(new RegExp(`animation:a-${effect === 'up' ? 'subir' : 'bajar'} 0\\.35s [^ ]+ 0\\.2s backwards paused`).test(tw), `${t}: el contenedor anima solo la subida/bajada (con el retardo propio, pausado hasta .in)`);
   v(/animation:a-fade /.test(w) && !/translate|a-up|a-down/.test(w), `${t}: cada pieza solo hace fundido`);
   v(!/will-change/.test(h), `${t}: sin will-change`);
   v(/\.in \.tw,\.n\d+\.in \.w\{animation-play-state:running\}/.test(h), `${t}: .in arranca contenedor y piezas`);
@@ -100,7 +100,7 @@ for (const dpr of ['1', '1.25']) {
         n:h.getAnimations({subtree:true}).length,letras:h.querySelectorAll('.w').length}}return o`);
       v(E.up.tw && E.up.twAnim === 'a-subir' && E.up.twDisplay === 'block' && E.up.twDelay === '0.2s', 'Firefox: el contenedor de Subir es block, anima a-subir con el retardo propio (0,2 s)');
       v(E.up.wAnim === 'a-fade' && E.up.wWill === 'auto' && E.up.n === E.up.letras + 1, `Firefox: las ${E.up.letras} letras solo hacen fundido y sin will-change (${E.up.n} animaciones = letras + contenedor)`);
-      v(!E.zoom.tw && E.zoom.wAnim === 'a-zoom' && E.zoom.wWill === 'scale, opacity' && E.zoom.n === E.zoom.letras, `Firefox: Zoom no lleva contenedor y cada letra declara will-change: ${E.zoom.wWill}`);
+      v(!E.zoom.tw && E.zoom.wAnim === 'a-zoom, a-fade' && E.zoom.wWill === 'scale, opacity' && E.zoom.n === E.zoom.letras * 2, `Firefox: Zoom no lleva contenedor y cada letra declara will-change: ${E.zoom.wWill}`);
       v(!E.fade.tw && E.fade.wWill === 'auto' && E.fade.wAnim === 'a-fade', 'Firefox: Fade sin contenedor ni will-change (como antes)');
     }
   } finally { await d.quit(); }

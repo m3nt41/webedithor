@@ -7,6 +7,7 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.6.0` en npm, verificada bajándola.
 - **Suite:** 52 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno) el 2026-11-29.
 
+- **2026-11-30, animaciones reescritas (commit local, SIN push):** causa del "se ve raro" en Firefox encontrada y medida con GPU (`docs/diagnostico-nitidez-firefox.md`). Hover/presionar/enfocar escalan una capa `::before` (`capa.js`, `estados.js`); Elevar/Hundir siguen con transform (con `top` temblaba); entradas con movimiento corto + fundido. Hover nuevo **Tinte** (sugerido en botones con caja; idea de m3nt41: Material 3). m3nt41 autorizó saltarse reglas previas: **las páginas guardadas cambian de aspecto al animarse** (Texto fijo pasa a Automático; el `no` guardado era el valor de fábrica). La CLI publicada 0.6.0 no lo lleva. Comparador: `docs/comparar-animaciones.html`.
 - **2026-11-29: CLI `webedithor@0.6.0` publicada en npm** (lienzo quieto, arreglos cortos y `audit` de fondos) y verificada bajándola en carpeta limpia: `create`, `audit` (avisa de fondos), `export` idéntico al del repo, `publish` y `dev` con el editor idéntico a `dist/editor.html`; `shasum` igual al del paquete probado.
 - **2026-11-29, arreglos cortos de la auditoría (pusheado):** deshacer un borrado re-selecciona (`selDe`, `store.js`) · Exportar y Guardar usan el título sin tildes (`orbita-….html`) · hamburguesa en cualquier sección que parezca barra (`pareceBarra`) · aviso al quitar una animación desde móvil y en un "Paso de escena" sin escena · el lienzo no hereda color ni letra del editor · Esc o clic en el margen deselecciona · textos cortados · `audit` de la CLI mira fondos. Test `arreglos-auditoria` (35) y CLI 11 ok.
 - **2026-11-29 (pusheado):** lienzo quieto, el scroll ya no salta al editar (las `<img>` cargadas se conservan al redibujar, `preview.js`) y anclas sin repetir. Test `lienzo-quieto` (23 comprobaciones; se pone rojo quitando cada cambio por separado).
@@ -52,6 +53,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
+- **Animaciones nuevas:** `docs/comparar-animaciones.html` en Firefox y Chrome, normal y a cámara lenta.
 - **Interfaz nueva:** usarla un rato: ¿encuentras todo a la primera?, ¿estorba "Activo aquí" con muchos efectos?, zoom 125 %, media pantalla, Chrome.
 - **Escenas en secuencia:** ¿se ve bien el hueco entre pasos con la rueda?
 - **Movimiento:** ritmo de "Por letras" con un párrafo largo; parallax (`docs/demo-parallax.html`); marquesina; hover Relleno (0,25 s), Elevar/Resplandor en enlaces de solo texto, Agrandar a 125 %.

@@ -4,7 +4,7 @@
 // Datos en node.animation.text = { mode, effect, duration, delay, stagger, ease, distance }
 
 import { t as tr } from '../i18n/index.js';
-import { EFECTOS, camposComunes, campoDisparo, animEntrada, cargaInmediata, curva, duracion, DEF_CURVA } from './base.js';
+import { EFECTOS, camposComunes, campoDisparo, animEntrada, cargaInmediata, curva, duracion, duraMovimiento, DEF_CURVA } from './base.js';
 
 /** Cascada total máxima (s) entre la primera y la última pieza de un texto partido. Un título de hasta ~34 letras
  *  (33 saltos x 0,06 s) queda igual que siempre; un párrafo largo ya no tarda decenas de segundos. */
@@ -55,7 +55,7 @@ ${sel} .ln{display:block}` : ''}`;
     if (usaContenedor(t)) {
       // V10: el contenedor .tw sube (solo translate, sin opacidad) y cada pieza solo hace fundido en cascada.
       const sube = efecto === 'down' ? 'a-bajar' : 'a-subir';
-      base = `${sel} .tw{display:block;${vars};animation:${sube} ${d}s ${curva(t)} ${de}s backwards${cargaInmediata(t) ? '' : ' paused'}}
+      base = `${sel} .tw{display:block;${vars};animation:${sube} ${duraMovimiento(d, t)}s ${curva(t)} ${de}s backwards${cargaInmediata(t) ? '' : ' paused'}}
 ${sel} .w{display:inline-block;animation:${animEntrada('fade', d, curva(t), retardo, t)}}
 ${resto}`;
     } else {

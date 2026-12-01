@@ -63,11 +63,11 @@ try {
   const medirEl = async (el) => {
     await d.executeScript('arguments[0].scrollIntoView({block:"center"})', el);
     await d.actions({ async: true }).move({ origin: el }).perform(); await esperar(600);
-    return d.executeScript(`const c=getComputedStyle(arguments[0]);return {ts:c.textShadow,f:c.filter,bs:c.boxShadow,tr:c.transform,tra:c.transform}`, el);
+    return d.executeScript(`const c=getComputedStyle(arguments[0]);return {ts:c.textShadow,f:c.filter,bs:c.boxShadow,tr:c.transform}`, el);
   };
   for (const [txt, modo] of [['Elevar', 'texto'], ['Brillar', 'texto'], ['Caja', 'caja']]) {
     const r = await medirEl(await buscar(txt));
-    if (txt !== 'Brillar') v(r.tr !== 'none', `export ${txt}: se transforma`);
+    if (txt !== 'Brillar') v(/, -4\)$/.test(r.tr), `export ${txt}: sube 4 px`);
     if (modo === 'texto') v(hay(r.ts) && !hay(r.f) && !hay(r.bs), `export ${txt}: text-shadow y NO filter (${r.ts} | ${r.f})`);
     else v(hay(r.bs) && !hay(r.f) && !hay(r.ts), `export ${txt}: box-shadow`);
   }

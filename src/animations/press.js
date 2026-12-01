@@ -2,7 +2,7 @@
 // Datos en node.animation.press = { effect, duration, ease }
 
 import { t } from '../i18n/index.js';
-import { EASES, transicion, camposCurva, sinSpring, DEF_CURVA, filtroConReposo } from './base.js';
+import { EASES, camposCurva, sinSpring, filtroConReposo } from './base.js';
 
 const EFECTOS = [
   ['', t('anim.ninguno')],
@@ -13,13 +13,19 @@ const EFECTOS = [
   ['bright', t('anim.aclarar')],
 ];
 
-const REGLAS = {
-  shrink: 'transform:scale(.94)',
-  sink: 'transform:translateY(3px) scale(.98)',
-  grow: 'transform:scale(1.08)',
-  dim: (n) => filtroConReposo(n, 'brightness(.8)'),
-  bright: (n) => filtroConReposo(n, 'brightness(1.25)'),
-};
+const ESCALA = { shrink: '.98', grow: '1.03', sink: '.985' };
+
+/** Qué cambia al presionar. m.capa: hay capa, y es ella la que se escala.
+ *  Devuelve { nodo, capa } (declaraciones del nodo y de su capa). */
+export function declaraPress(p, node, m) {
+  if (p?.effect === 'dim') return { nodo: filtroConReposo(node, 'brightness(.88)') };
+  if (p?.effect === 'bright') return { nodo: filtroConReposo(node, 'brightness(1.12)') };
+  const esc = ESCALA[p?.effect];
+  if (!esc) return null;
+  const hunde = p.effect === 'sink';
+  if (m.capa) return { nodo: hunde ? 'transform:translateY(2px)' : '', capa: `transform:scale(${esc})` };
+  return { nodo: `transform:${hunde ? 'translateY(2px) ' : ''}scale(${esc})` };
+}
 
 export default {
   id: 'press',
@@ -33,10 +39,5 @@ export default {
     { key: 'ease', label: t('anim.curva'), kind: 'select', options: EASES },
     ...camposCurva,
   ],
-
-  // va después de hover en el registro: si se mantiene el clic con el mouse encima, gana press
-  css(p, sel, node) {
-    const regla = REGLAS[p?.effect];
-    return regla ? `${sel}:active{${transicion(p)};${typeof regla === 'function' ? regla(node) : regla}}` : '';
-  },
+  // el CSS lo arma estados.js (después de hover: si se mantiene el clic con el mouse encima, gana presionar)
 };

@@ -53,7 +53,7 @@
 .sc [data-es] > .n16{--qi:1;--qo:clamp(0,calc((var(--ep,0) * var(--n,3) - 1) * 4),1);opacity:calc(var(--qi) * (1 - var(--qo)))!important;translate:0 calc((1 - var(--qi)) * 40px - var(--qo) * 40px)}
 .sc [data-es] > .n17{--qi:clamp(0,calc((var(--ep,0) * var(--n,3) - 1) * 4 - 1),1);--qo:clamp(0,calc((var(--ep,0) * var(--n,3) - 2) * 4),1);opacity:calc(var(--qi) * (1 - var(--qo)))!important;scale:calc((1 - (1 - var(--qi)) * 0.4) * (1 + var(--qo) * 0.4))}
 .sc [data-es] > .n18{--qi:clamp(0,calc((var(--ep,0) * var(--n,3) - 2) * 4 - 1),1);--qo:0;opacity:calc(var(--qi) * (1 - var(--qo)))!important;scale:calc((1 - (1 - var(--qi)) * 0.4) * (1 + var(--qo) * 0.4))}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>

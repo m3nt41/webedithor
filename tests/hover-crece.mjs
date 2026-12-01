@@ -41,7 +41,7 @@ const crea = (hijos) => { const p = n('page', { name: 'P', content: { title: 'T'
   v(!/\.n\d+:hover\{[^}]*(transform|scale|filter)/.test(sinTexto), 'CSS: el botón y su texto no llevan transform ni filter en hover');
   const p2 = crea([boton('c2', { effect: 'bgrow', textoCambia: 'si', textoColor: '#00aa00' })]);
   const css2 = exportHTML(p2);
-  v(/:hover\{transition:[^}]*color [^}]*;color:#00aa00!important\}/.test(css2), 'CSS: color del texto al pasar (con su transición de color) cuando se pide');
+  v(/\{[^}]*transition:color [^}]*\}/.test(css2) && /:hover\{color:#00aa00!important\}/.test(css2), 'CSS: color del texto al pasar (con su transición de color) cuando se pide');
   const img = n('image', { name: 'img', content: { src: 'https://example.com/a.png', alt: 'a' } }); img.animation = { hover: { effect: 'bgrow', color: COLOR } };
   v(!/::before/.test(exportHTML(crea([img]))), 'CSS: una imagen no admite ::before y se salta');
   const normal = normalizePage(JSON.parse(JSON.stringify(crea([boton('x', { effect: 'bgrow', direccion: 'izq' })]))));
@@ -94,7 +94,7 @@ async function probar(d, etiqueta, selCrece, selGrow, selBase) {
   await fuera(d); await esperar(500);
 }
 
-const pagina = crea([boton('crece', { effect: 'bgrow' }), boton('grow', { effect: 'grow' })]);
+const pagina = crea([boton('crece', { effect: 'bgrow' }), boton('grow', { effect: 'grow', textoFijo: 'sigue' })]);
 const f = resolve('tmp-logs/hover-crece.html'); writeFileSync(f, exportHTML(pagina));
 let d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
 try {
@@ -108,7 +108,7 @@ d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox(
 try {
   await d.manage().window().setRect({ width: 1500, height: 1000 });
   const url = pathToFileURL(resolve('dist/editor.html')).href;
-  const base = crea([boton('crece', { effect: 'bgrow' }), boton('grow', { effect: 'grow' }), (() => { const b = n('button', { name: 'libre', content: { text: 'Libre', href: '#', anchor: 'libre' } }); b.styles.base = { padding: '16px 32px', margin: '40px' }; return b; })()]);
+  const base = crea([boton('crece', { effect: 'bgrow' }), boton('grow', { effect: 'grow', textoFijo: 'sigue' }), (() => { const b = n('button', { name: 'libre', content: { text: 'Libre', href: '#', anchor: 'libre' } }); b.styles.base = { padding: '16px 32px', margin: '40px' }; return b; })()]);
   const ids = {}; walk(base, (x) => { ids[x.name] = x.id; });
   await d.get(url);
   await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(base));
@@ -119,7 +119,7 @@ try {
   const notaGrow = () => d.executeScript(`return [...document.querySelectorAll('#inspector p.modo')].map(p=>p.textContent).filter(t=>/Firefox/.test(t))`);
   await sel(ids.grow);
   const ng = await notaGrow();
-  v(ng.length === 1 && /En Firefox el texto puede verse raro al agrandarse/.test(ng[0]), `inspector: Agrandar muestra el aviso corto ("${ng[0]?.trim()}")`);
+  v(ng.length === 1 && /En Firefox el texto cambia de grosor mientras escala/.test(ng[0]), `inspector: Agrandar muestra el aviso corto ("${ng[0]?.trim()}")`);
   await sel(ids.crece);
   v((await notaGrow()).length === 0, 'inspector: "Fondo que crece" no muestra el aviso de Agrandar');
   v((await opciones()).includes('Fondo que crece'), 'inspector: la opción "Fondo que crece" existe en el hover de un botón con caja');

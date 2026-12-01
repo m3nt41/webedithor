@@ -50,7 +50,7 @@ export async function medir(d, etiqueta = '') {
         palabrasX:wr,fuente:getComputedStyle(el).fontFamily,lineas:new Set([...el.querySelectorAll('.w')].map(w=>w.offsetTop)).size,
         hijosAntes:el.querySelectorAll('*').length,nodosTextoEntrePalabras:JSON.stringify(sp)};`, el, ref);
     // A: todas las animaciones congeladas a 1 ms del final
-    const an0 = await d.executeScript(`const el=arguments[0];el.classList.add('in');const cs=el.getAnimations({subtree:true});cs.forEach(a=>{a.pause();a.currentTime=Math.max(0,a.effect.getComputedTiming().endTime-1)});
+    const an0 = await d.executeScript(`const el=arguments[0];el.classList.add('in');const cs=el.getAnimations({subtree:true});const fin=Math.max(0,...cs.map(a=>a.effect.getComputedTiming().endTime))-1;cs.forEach(a=>{a.pause();a.currentTime=Math.max(0,fin)})/* el último ms REAL del conjunto: todas en la misma línea de tiempo */;
       return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(cs.length))))`, el);
     await esperar(150);
     const geo = async () => d.executeScript(`const el=arguments[0];return {w:[...el.querySelectorAll('.ww')].map(w=>{const r=w.getBoundingClientRect();return [r.left,r.top,r.width,r.height]}),l:[...el.querySelectorAll('.w')].map(w=>{const r=w.getBoundingClientRect();return [r.left,r.top,r.width]}),b:(()=>{const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()}`, el);

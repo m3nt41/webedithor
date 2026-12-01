@@ -84,7 +84,7 @@ try {
   v(E.sube.tw && P.sube.tw && E.sube.twAnim === 'a-subir' && P.sube.twAnim === 'a-subir' && E.sube.twDisplay === P.sube.twDisplay, `Letras Subir: contenedor .tw con a-subir en los dos (${P.sube.twAnim}, ${P.sube.twDisplay})`);
   v(E.sube.wAnim === 'a-fade' && P.sube.wAnim === 'a-fade' && E.sube.wWill === 'auto' && P.sube.wWill === 'auto', 'Letras Subir: cada letra solo hace fundido y sin will-change, en los dos');
   v(JSON.stringify(E.sube.anims) === JSON.stringify(P.sube.anims) && E.sube.anims.length === E.sube.letras + 1, `Letras Subir: mismas ${E.sube.anims.length} animaciones (contenedor + letras) con los mismos nombres, retardos y duraciones`);
-  v(!E.zoom.tw && !P.zoom.tw && E.zoom.wAnim === 'a-zoom' && P.zoom.wAnim === 'a-zoom' && E.zoom.wWill === 'scale, opacity' && P.zoom.wWill === 'scale, opacity', `Palabras Zoom: sin contenedor y con will-change "${P.zoom.wWill}", en los dos`);
+  v(!E.zoom.tw && !P.zoom.tw && E.zoom.wAnim === 'a-zoom, a-fade' && P.zoom.wAnim === 'a-zoom, a-fade' && E.zoom.wWill === 'scale, opacity' && P.zoom.wWill === 'scale, opacity', `Palabras Zoom: sin contenedor y con will-change "${P.zoom.wWill}", en los dos`);
   v(JSON.stringify(E.zoom.anims) === JSON.stringify(P.zoom.anims), 'Palabras Zoom: mismas animaciones');
   v(JSON.stringify(E.crece) === JSON.stringify(P.crece), `Fondo que crece (CSS calculado en reposo): igual en los dos (${JSON.stringify(P.crece)})`);
   v(JSON.stringify(E0) === JSON.stringify(P0) || (E0.op === P0.op && E0.tf === P0.tf && E0.caja[2] === P0.caja[2] && E0.texto[2] === P0.texto[2]), 'Fondo que crece: misma caja, mismo texto y mismo pseudo-elemento en reposo');

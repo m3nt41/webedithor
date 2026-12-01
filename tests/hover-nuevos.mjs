@@ -54,17 +54,17 @@ v(/bottom:-10px;height:4px/.test(c('SubGrueso')), 'subrayado: grosor 4 y separac
 v(/bottom:-2px;height:2px/.test(c('Subrayado')), 'subrayado: grosor 2 y separación 0 por defecto');
 v(c('Subrayado').includes('background:#ff0000') && c('SubrayadoTexto').includes('background:currentColor'), 'subrayado: color elegible o el del texto');
 v(!c('Subrayado').includes('::after'), 'subrayado: no toca el ::after anti-parpadeo');
-v(/color:#00aa00!important/.test(c('Color')) && c('Color').includes(',color 0.2s'), 'color: color destino con transition de color');
+v(/color:#00aa00!important/.test(c('Color')) && /\.x\{transition:color 0\.2s [^;}]*\}/.test(c('Color')), 'color: color destino con transition de color');
 v(/\.x::before\{[^}]*border-radius[^}]*opacity:0/.test(c('Fondo')) && /\.x:hover::before\{opacity:\.2\}/.test(c('Fondo')), 'fondo suave: pastilla con opacity y esquinas redondeadas');
 // Relleno
-v(/\.x:hover\{[^}]*background-color 1\.5s[^}]*;background-color:#ff0000!important;color:#00ff00!important\}/.test(c('RelFundido')) && !c('RelFundido').includes('::before'), 'relleno fundido: background-color con transition y color de texto al pasar, sin pseudo-elemento');
+v(/\.x\{transition:background-color 1\.5s [^;]*,color 1\.5s/.test(c('RelFundido')) && /\.x:hover\{background-color:#ff0000!important;color:#00ff00!important\}/.test(c('RelFundido')) && !c('RelFundido').includes('::before'), 'relleno fundido: background-color con transition y color de texto al pasar, sin pseudo-elemento');
 v(/\.x\{position:relative;isolation:isolate;overflow:clip\}/.test(c('RelIzq')) && /\.x::before\{[^}]*inset:0;background:#ff0000;transform:scaleX\(0\);transform-origin:left;transition:transform 1\.5s[^}]*z-index:-1/.test(c('RelIzq')) && /\.x:hover::before\{transform:scaleX\(1\)\}/.test(c('RelIzq')), 'relleno barrido izq: ::before inset:0 scaleX(0→1), origin left fijo, z-index:-1, isolation:isolate y overflow:clip');
 v(/transform:scaleX\(0\);transform-origin:right/.test(c('RelDer')) && /transform:scaleY\(0\);transform-origin:top/.test(c('RelArriba')) && /transform:scaleY\(0\);transform-origin:bottom/.test(c('RelAbajo')), 'relleno barrido: der = origin right, arriba = scaleY origin top, abajo = scaleY origin bottom');
-v(!/(^|[;{])(transform|filter):/.test(c('RelTexto').split('\n').filter((r) => /^\.x(:hover)?\{/.test(r)).join('')) && !/will-change/.test(c('RelTexto')) && /,color 0\.2s/.test(c('RelTexto')), 'relleno: sin transform, filter ni will-change sobre el texto; color con transition');
+v(!/(^|[;{])(transform|filter):/.test(c('RelTexto').split('\n').filter((r) => /^\.x(:hover)?\{/.test(r)).join('')) && !/will-change/.test(c('RelTexto')) && /transition:color 0\.2s/.test(c('RelTexto')), 'relleno: sin transform, filter ni will-change sobre el texto; color con transition');
 v(!c('RelIzq').includes('::after'), 'relleno: no toca el ::after anti-parpadeo');
 v(!/overflow:clip/.test(cssNodo(rl('RelHid', { modo: 'barrido' }, { overflow: 'hidden' }), '.x', { scroll: false })), 'relleno: si el nodo ya recorta (overflow:hidden) no se le pisa');
 const campoRel = GRUPOS_ANIM.find((g) => g.id === 'hover').campos[0];
-v(campoRel.opcionesNodo(rl('Caja', {}))[1][0] === 'fill' && campoRel.opcionesNodo(nodos.Color)[1][0] === 'underline', 'inspector: "Relleno" sale primero (sugerido) en botones con caja; el subrayado sigue primero sin caja');
+v(campoRel.opcionesNodo(rl('Caja', {}))[1][0] === 'tint' && campoRel.opcionesNodo(rl('Caja', {}))[2][0] === 'fill' && campoRel.opcionesNodo(nodos.Color)[1][0] === 'underline', 'inspector: "Tinte" sale primero (sugerido) y luego Relleno en botones con caja; el subrayado sigue primero sin caja');
 // reglas que caen sobre el elemento (.x y .x:hover, no los pseudo): sin declaraciones filter: / transform: / will-change
 for (const k of Object.keys(nodos)) {
   const sobreTexto = c(k).split('\n').filter((r) => /^\.x(:hover)?\{/.test(r)).join('');
@@ -72,7 +72,7 @@ for (const k of Object.keys(nodos)) {
 }
 // el orden de la lista: nuevos primero en texto sin caja; clásicos primero con caja
 const campo = GRUPOS_ANIM.find((g) => g.id === 'hover').campos[0];
-v(campo.opcionesNodo(nodos.Color)[1][0] === 'underline' && campo.opcionesNodo(mk('Caja', { effect: 'lift' }, { background: '#111' }))[2][0] === 'lift', 'inspector: nuevos primero en texto sin caja; con caja, Relleno y luego los clásicos');
+v(campo.opcionesNodo(nodos.Color)[1][0] === 'underline' && campo.opcionesNodo(mk('Caja', { effect: 'lift' }, { background: '#111' }))[3][0] === 'lift', 'inspector: nuevos primero en texto sin caja; con caja, Tinte, Relleno y luego los clásicos');
 
 mkdirSync('tests/out', { recursive: true });
 writeFileSync('tests/out/hover-nuevos.html', exportHTML(pagina));

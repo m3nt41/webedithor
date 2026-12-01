@@ -15,7 +15,8 @@ import scenestep from './scenestep.js';
 import variants, { estadosEntrada, usaClic, SCRIPT_CLIC } from './variants.js';
 export { motorScroll, SCRIPT_SCROLLMOTOR } from './scrollmotor.js';
 export { SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave } from './scrollsuave.js';
-import { KEYFRAMES, transicion, cargaInmediata, declaracionesSombra } from './base.js';
+import { cssEstados } from './estados.js';
+import { KEYFRAMES, cargaInmediata, declaracionesSombra } from './base.js';
 
 const kebab = (k) => k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
 import { walk } from '../core/tree.js';
@@ -117,17 +118,12 @@ export function paginaUsaEntrada(page) {
   return usa;
 }
 
-/** Transición base para SOLTAR un estado (hover/press/focus): usa la del primero que exista. */
-function transicionBase(anim, sel) {
-  const g = GRUPOS_ANIM.find((x) => x.estado && anim[x.id]?.effect);
-  return g ? `${sel}{${transicion(anim[g.id])}}` : '';
-}
-
 /** CSS de las animaciones de un nodo. */
 export function cssNodo(node, sel, { scroll = true, forzar = null, padre = null, viewMode = null } = {}) {
   if (!node.animation) return '';
-  return [transicionBase(node.animation, sel),
-    ...GRUPOS_ANIM.filter((g) => scroll || g.estado).map((g) => g.css(node.animation[g.id], sel, node, { scroll, forzar, padre, viewMode })),
+  // hover + presionar + enfocar van juntos (estados.js); los demás grupos llevan su propio css()
+  return [cssEstados(node, sel, { viewMode }),
+    ...GRUPOS_ANIM.filter((g) => g.css && (scroll || g.estado)).map((g) => g.css(node.animation[g.id], sel, node, { scroll, forzar, padre, viewMode })),
   ].filter(Boolean).join('\n');
 }
 

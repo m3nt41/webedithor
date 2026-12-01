@@ -168,15 +168,15 @@ try {
   }
   let h = await hover('h-caja', 'bs');
   v(hay(h.reposo) && h.reposo.includes('0.22'), `lift en caja: reposo con su sombra (${h.reposo})`);
-  v(h.sobre.includes('0.28') && !h.sobre.includes('0.22'), `lift en caja: la del efecto REEMPLAZA a la de reposo (${h.sobre})`);
+  v(h.sobre.includes('0.18') && !h.sobre.includes('0.22'), `lift en caja: la del efecto REEMPLAZA a la de reposo (${h.sobre})`);
   v(h.vuelta === h.reposo, 'lift en caja: al salir vuelve a la de reposo');
   v(h.tp.includes('box-shadow'), `transición suave: box-shadow en transition-property en reposo (${h.tp})`);
   h = await hover('h-texto', 'ts');
-  v(h.reposo.includes('0.22') && h.sobre.includes('0.28') && !h.sobre.includes('0.22') && h.vuelta === h.reposo, `lift en texto: text-shadow reemplazada y restaurada (${h.reposo} -> ${h.sobre})`);
+  v(h.reposo.includes('0.22') && h.sobre.includes('0.18') && !h.sobre.includes('0.22') && h.vuelta === h.reposo, `lift en texto: text-shadow reemplazada y restaurada (${h.reposo} -> ${h.sobre})`);
   h = await hover('h-icono', 'f');
-  v(h.reposo.includes('0.22') && h.sobre.includes('0.28') && !h.sobre.includes('0.22') && h.vuelta === h.reposo, `lift en icono: drop-shadow reemplazada y restaurada`);
+  v(h.reposo.includes('0.22') && /0\.2\)/.test(h.sobre) && !h.sobre.includes('0.22') && h.vuelta === h.reposo, `lift en icono: drop-shadow reemplazada y restaurada`);
   h = await hover('h-glow', 'bs');
-  v(h.reposo.includes('0.15') && h.sobre.includes('255, 0, 0') && !h.sobre.includes('0.15') && h.vuelta === h.reposo, `glow en caja: reemplaza y restaura (${h.sobre})`);
+  v(h.reposo.includes('0.15') && /srgb 1 0 0/.test(h.sobre) && !h.sobre.includes('0.15') && h.vuelta === h.reposo, `glow en caja: reemplaza y restaura (${h.sobre})`);
   h = await hover('h-bright', 'f');
   v(/drop-shadow/.test(h.sobre) && /brightness/.test(h.sobre) && h.vuelta === h.reposo, `bright en icono: conserva la sombra y suma el brillo (${h.sobre})`);
 

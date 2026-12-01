@@ -29,9 +29,18 @@ export const DISPAROS = [
 ];
 export const cargaInmediata = (a) => a?.trigger === 'load';
 
-/** Animación de entrada: en "load" corre sola; en "scroll" espera la clase .in (paused). */
-export const animEntrada = (efecto, d, curva, retraso, a) =>
-  `a-${efecto} ${d}s ${curva} ${retraso} backwards${cargaInmediata(a) ? '' : ' paused'}`;
+/** Animación de entrada: en "load" corre sola; en "scroll" espera la clase .in (paused).
+ *  Todo lo que se mueve son DOS animaciones: el movimiento (más corto) y el fundido (toda la duración). En Firefox el texto cambia de
+ *  suavizado cuando deja de moverse: así ese cambio cae bajo el fundido, que termina sin salto (docs/diagnostico-nitidez-firefox.md).
+ *  Con rebote el movimiento usa toda la duración (cortarlo quitaría el rebote). */
+export const PARTE_MOVIMIENTO = 0.5;
+/** Segundos que dura el movimiento de una entrada que dura `d`. */
+export const duraMovimiento = (d, a) => (a?.ease === 'spring' || a?.ease === 'springreal' ? d : Math.round(d * PARTE_MOVIMIENTO * 1000) / 1000);
+export const animEntrada = (efecto, d, curva, retraso, a) => {
+  const fin = `${retraso} backwards${cargaInmediata(a) ? '' : ' paused'}`;
+  if (efecto === 'fade') return `a-fade ${d}s ${curva} ${fin}`;
+  return `a-${efecto} ${duraMovimiento(d, a)}s ${curva} ${fin},a-fade ${d}s linear ${fin}`;
+};
 
 export const EASES = [
   ['suave', tr('anim.suave')],
@@ -119,16 +128,6 @@ export const camposCurva = [
 /** Con spring real la duración sale de la física: el campo "Duración" se oculta. */
 export const sinSpring = (g) => g.ease !== 'springreal';
 
-/** `transition` para los estados hover/press/focus (transform, sombra, filtro y contorno). */
-export const transicion = (g) => {
-  const t = `${duracion(g, 0.2)}s ${curva(g)}`;
-  const fill = g?.effect === 'fill';
-  // color: solo el hover "Color" o el Relleno con texto cambiante (no cambia el CSS de lo ya guardado)
-  const color = g?.effect === 'color' || ((fill || g?.effect === 'bgrow') && g.textoCambia === 'si') ? `,color ${t}` : '';
-  const fondo = fill && g.modo !== 'barrido' ? `,background-color ${t}` : '';
-  return `transition:transform ${t},box-shadow ${t},text-shadow ${t},filter ${t},outline-color ${t},outline-offset ${t}${color}${fondo}`;
-};
-
 // ¿Un valor CSS "no pinta nada"? (vacío, none, transparent, 0, alfa 0)
 export const vacio = (v) => {
   const s = String(v ?? '').trim().toLowerCase();
@@ -164,6 +163,9 @@ export const esTexto = (node) => ['heading', 'text', 'button'].includes(node?.ty
 /** Modo de sombra para hover/focus: 'texto' | 'plano' | false (con caja: box-shadow). */
 export const modoSombra = (node) => (sinCaja(node) ? (esTexto(node) ? 'texto' : 'plano') : false);
 
+/** Un color con opacidad (0-100): sirve con cualquier formato (#hex, rgb(), nombre). */
+export const conAlfa = (c, pct) => `color-mix(in srgb,${c} ${pct}%,transparent)`;
+
 /** Declaraciones CSS de la sombra en reposo de un nodo para unos estilos (base, o base+móvil ya mezclados).
  *  La técnica sale de modoSombra: text-shadow | drop-shadow (filter) | box-shadow. {} si no hay sombra. */
 export const declaracionesSombra = (node, est) => (est && 'sombra' in est ? sombraDeclaraciones(est.sombra, modoSombra(node)) : {});
@@ -176,16 +178,17 @@ export function filtroConReposo(node, filtro) {
   return `filter:${rep ? rep + ' ' : ''}${filtro}`;
 }
 
-/** Todos los @keyframes (una sola vez por página). --ad = distancia en px. */
+/** Todos los @keyframes (una sola vez por página). --ad = distancia en px, --ar = ángulo.
+ *  Cada uno anima SOLO su movimiento: el fundido es a-fade, en la misma lista (ver animEntrada). */
 export const KEYFRAMES = `@keyframes a-fade{from{opacity:0}}
-@keyframes a-up{from{opacity:0;translate:0 var(--ad,40px)}}
-@keyframes a-down{from{opacity:0;translate:0 calc(var(--ad,40px)*-1)}}
-@keyframes a-left{from{opacity:0;translate:calc(var(--ad,40px)*-1) 0}}
-@keyframes a-right{from{opacity:0;translate:var(--ad,40px) 0}}
-@keyframes a-zoom{from{opacity:0;scale:.8}}
-@keyframes a-blur{from{opacity:0;filter:blur(12px)}}
-@keyframes a-flip{from{opacity:0;transform:perspective(600px) rotateX(-70deg)}}
-@keyframes a-rotate{from{opacity:0;rotate:var(--ar,-90deg)}}
+@keyframes a-up{from{translate:0 var(--ad,40px)}}
+@keyframes a-down{from{translate:0 calc(var(--ad,40px)*-1)}}
+@keyframes a-left{from{translate:calc(var(--ad,40px)*-1) 0}}
+@keyframes a-right{from{translate:var(--ad,40px) 0}}
+@keyframes a-zoom{from{scale:.8}}
+@keyframes a-blur{from{filter:blur(12px)}}
+@keyframes a-flip{from{transform:perspective(600px) rotateX(-70deg)}}
+@keyframes a-rotate{from{rotate:var(--ar,-90deg)}}
 @keyframes a-subir{from{translate:0 var(--ad,40px)}}
 @keyframes a-bajar{from{translate:0 calc(var(--ad,40px)*-1)}}`;
 

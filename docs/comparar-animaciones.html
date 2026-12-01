@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Animaciones: antes y ahora</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:#1b1b1f;color:#eee}
+header{position:sticky;top:0;z-index:2;background:#1b1b1f;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 16px}header b{margin-right:auto}
+button,select{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid #555;background:#2a2a30;color:#eee}
+main{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 8px}h2{margin:0;padding:8px;font-size:16px}iframe{border:0;background:#fff;border-radius:6px;width:100%;height:1240px;display:block}
+</style></head><body>
+<header><b>Mismos efectos y valores en los dos lados. Compara fila por fila.</b>
+<label>Velocidad <select id="v"><option value="1">normal</option><option value="4">4 veces más lento</option><option value="10">10 veces más lento</option></select></label><button id="r">Repetir entradas</button></header>
+<main><section><h2>ANTES</h2><iframe title="Antes" srcdoc="<!doctype html>
+<html lang=&quot;es&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<title>x</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, sans-serif}
+.n1{display:flex;flex-direction:column;gap:18px;padding:24px 32px;background:#f7f5f0}
+.n2{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n3{margin:0;font-size:14px;color:#5f5c55}
+.n4{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n5{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n6{margin:0;font-size:14px;color:#5f5c55}
+.n7{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n8{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n9{margin:0;font-size:14px;color:#5f5c55}
+.n10{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n11{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n12{margin:0;font-size:14px;color:#5f5c55}
+.n13{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n14{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n15{margin:0;font-size:14px;color:#5f5c55}
+.n16{padding:24px;background:#ffffff;border:1px solid #d9d6cf;border-radius:14px;max-width:320px}
+.n17{margin:0;font-size:15px;color:#5f5c55}
+.n18{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n19{margin:0;font-size:14px;color:#5f5c55}
+.n20{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n21{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n22{margin:0;font-size:14px;color:#5f5c55}
+.n23{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n24{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n25{margin:0;font-size:14px;color:#5f5c55}
+.n26{margin:0;font-size:28px;color:#111;font-weight:500}
+.n27{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n28{margin:0;font-size:14px;color:#5f5c55}
+.n29{margin:0;font-size:28px;color:#111;font-weight:500}
+.n30{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n31{margin:0;font-size:14px;color:#5f5c55}
+.n32{margin:0;font-size:28px;color:#111;font-weight:500}
+
+@keyframes a-fade{from{opacity:0}}
+@keyframes a-up{from{opacity:0;translate:0 var(--ad,40px)}}
+@keyframes a-down{from{opacity:0;translate:0 calc(var(--ad,40px)*-1)}}
+@keyframes a-left{from{opacity:0;translate:calc(var(--ad,40px)*-1) 0}}
+@keyframes a-right{from{opacity:0;translate:var(--ad,40px) 0}}
+@keyframes a-zoom{from{opacity:0;scale:.8}}
+@keyframes a-blur{from{opacity:0;filter:blur(12px)}}
+@keyframes a-flip{from{opacity:0;transform:perspective(600px) rotateX(-70deg)}}
+@keyframes a-rotate{from{opacity:0;rotate:var(--ar,-90deg)}}
+@keyframes a-subir{from{translate:0 var(--ad,40px)}}
+@keyframes a-bajar{from{translate:0 calc(var(--ad,40px)*-1)}}
+.n4{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1)}
+.n4:hover{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1);transform:scale(1.03)}
+.n7{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1)}
+.n7{position:relative}
+.n7:hover{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1);transform:scale(.97)}
+.n7:hover::after{content:'';position:absolute;top:-2%;right:-2%;bottom:-2%;left:-2%}
+.n10{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1)}
+.n10{position:relative}
+.n10:hover{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1);transform:rotate(-1deg)}
+.n10:hover::after{content:'';position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}
+.n13{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1)}
+.n13{position:relative}
+.n13:hover{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1);transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.n13:hover::after{content:'';position:absolute;top:100%;left:0;right:0;height:4px}
+.n16{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1)}
+.n16{position:relative}
+.n16:hover{transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1),text-shadow 0.2s cubic-bezier(.22,1,.36,1),filter 0.2s cubic-bezier(.22,1,.36,1),outline-color 0.2s cubic-bezier(.22,1,.36,1),outline-offset 0.2s cubic-bezier(.22,1,.36,1);transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.n16:hover::after{content:'';position:absolute;top:100%;left:0;right:0;height:4px}
+.n20{transition:transform 0.12s cubic-bezier(.22,1,.36,1),box-shadow 0.12s cubic-bezier(.22,1,.36,1),text-shadow 0.12s cubic-bezier(.22,1,.36,1),filter 0.12s cubic-bezier(.22,1,.36,1),outline-color 0.12s cubic-bezier(.22,1,.36,1),outline-offset 0.12s cubic-bezier(.22,1,.36,1)}
+.n20:active{transition:transform 0.12s cubic-bezier(.22,1,.36,1),box-shadow 0.12s cubic-bezier(.22,1,.36,1),text-shadow 0.12s cubic-bezier(.22,1,.36,1),filter 0.12s cubic-bezier(.22,1,.36,1),outline-color 0.12s cubic-bezier(.22,1,.36,1),outline-offset 0.12s cubic-bezier(.22,1,.36,1);transform:scale(.94)}
+.n23{transition:transform 0.12s cubic-bezier(.22,1,.36,1),box-shadow 0.12s cubic-bezier(.22,1,.36,1),text-shadow 0.12s cubic-bezier(.22,1,.36,1),filter 0.12s cubic-bezier(.22,1,.36,1),outline-color 0.12s cubic-bezier(.22,1,.36,1),outline-offset 0.12s cubic-bezier(.22,1,.36,1)}
+.n23:active{transition:transform 0.12s cubic-bezier(.22,1,.36,1),box-shadow 0.12s cubic-bezier(.22,1,.36,1),text-shadow 0.12s cubic-bezier(.22,1,.36,1),filter 0.12s cubic-bezier(.22,1,.36,1),outline-color 0.12s cubic-bezier(.22,1,.36,1),outline-offset 0.12s cubic-bezier(.22,1,.36,1);transform:translateY(3px) scale(.98)}
+.n26{--ad:40px;--ar:-90deg;animation:a-up 0.8s cubic-bezier(.22,1,.36,1) 0s backwards}
+.n29{--ad:40px;--ar:-90deg;animation:a-zoom 0.8s cubic-bezier(.22,1,.36,1) 0s backwards}
+.n32{--ad:40px;--ar:-90deg;animation:a-rotate 0.8s cubic-bezier(.22,1,.36,1) 0s backwards}
+@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class=&quot;n0&quot;>
+      <section class=&quot;n1&quot;>
+        <div class=&quot;n2&quot;>
+          <p class=&quot;n3&quot;>1. Agrandar (pasa el mouse)</p>
+          <a class=&quot;n4&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n5&quot;>
+          <p class=&quot;n6&quot;>2. Encoger (pasa el mouse)</p>
+          <a class=&quot;n7&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n8&quot;>
+          <p class=&quot;n9&quot;>3. Inclinar (pasa el mouse)</p>
+          <a class=&quot;n10&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n11&quot;>
+          <p class=&quot;n12&quot;>4. Elevar (pasa el mouse)</p>
+          <a class=&quot;n13&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n14&quot;>
+          <p class=&quot;n15&quot;>5. Tarjeta que se eleva (pasa el mouse)</p>
+          <div class=&quot;n16&quot;>
+            <p class=&quot;n17&quot;>Una tarjeta con varias líneas de texto pequeño dentro.</p>
+          </div>
+        </div>
+        <div class=&quot;n18&quot;>
+          <p class=&quot;n19&quot;>6. Encoger (mantén el clic)</p>
+          <a class=&quot;n20&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n21&quot;>
+          <p class=&quot;n22&quot;>7. Hundir (mantén el clic)</p>
+          <a class=&quot;n23&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n24&quot;>
+          <p class=&quot;n25&quot;>8. Entrada: Subir (botón Repetir)</p>
+          <h2 class=&quot;n26&quot; data-ld>Subir con fundido</h2>
+        </div>
+        <div class=&quot;n27&quot;>
+          <p class=&quot;n28&quot;>9. Entrada: Zoom (botón Repetir)</p>
+          <h2 class=&quot;n29&quot; data-ld>Zoom</h2>
+        </div>
+        <div class=&quot;n30&quot;>
+          <p class=&quot;n31&quot;>10. Entrada: Rotar (botón Repetir)</p>
+          <h2 class=&quot;n32&quot; data-ld>Rotar</h2>
+        </div>
+      </section>
+    </div>
+</body>
+</html>
+"></iframe></section><section><h2>AHORA</h2><iframe title="Ahora" srcdoc="<!doctype html>
+<html lang=&quot;es&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<title>x</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, sans-serif}
+.n1{display:flex;flex-direction:column;gap:18px;padding:24px 32px;background:#f7f5f0}
+.n2{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n3{margin:0;font-size:14px;color:#5f5c55}
+.n4{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n5{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n6{margin:0;font-size:14px;color:#5f5c55}
+.n7{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n8{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n9{margin:0;font-size:14px;color:#5f5c55}
+.n10{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n11{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n12{margin:0;font-size:14px;color:#5f5c55}
+.n13{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n14{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n15{margin:0;font-size:14px;color:#5f5c55}
+.n16{padding:24px;background:#ffffff;border:1px solid #d9d6cf;border-radius:14px;max-width:320px}
+.n17{margin:0;font-size:15px;color:#5f5c55}
+.n18{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n19{margin:0;font-size:14px;color:#5f5c55}
+.n20{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n21{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n22{margin:0;font-size:14px;color:#5f5c55}
+.n23{display:inline-block;padding:16px 32px;font-size:18px;font-weight:500;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111;border-radius:10px}
+.n24{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n25{margin:0;font-size:14px;color:#5f5c55}
+.n26{margin:0;font-size:28px;color:#111;font-weight:500}
+.n27{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n28{margin:0;font-size:14px;color:#5f5c55}
+.n29{margin:0;font-size:28px;color:#111;font-weight:500}
+.n30{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-height:92px}
+.n31{margin:0;font-size:14px;color:#5f5c55}
+.n32{margin:0;font-size:28px;color:#111;font-weight:500}
+
+@keyframes a-fade{from{opacity:0}}
+@keyframes a-up{from{translate:0 var(--ad,40px)}}
+@keyframes a-down{from{translate:0 calc(var(--ad,40px)*-1)}}
+@keyframes a-left{from{translate:calc(var(--ad,40px)*-1) 0}}
+@keyframes a-right{from{translate:var(--ad,40px) 0}}
+@keyframes a-zoom{from{scale:.8}}
+@keyframes a-blur{from{filter:blur(12px)}}
+@keyframes a-flip{from{transform:perspective(600px) rotateX(-70deg)}}
+@keyframes a-rotate{from{rotate:var(--ar,-90deg)}}
+@keyframes a-subir{from{translate:0 var(--ad,40px)}}
+@keyframes a-bajar{from{translate:0 calc(var(--ad,40px)*-1)}}
+.n4{position:relative}
+.n4{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none}
+.n4::before{content:'';position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;transition:transform 0.2s cubic-bezier(.22,1,.36,1);background:#111111;border:1px solid #111111;top:-1px;right:-1px;bottom:-1px;left:-1px}
+.n4:hover::before{transform:scale(1.03)}
+.n7{position:relative}
+.n7{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none}
+.n7::before{content:'';position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;transition:transform 0.2s cubic-bezier(.22,1,.36,1);background:#111111;border:1px solid #111111;top:-1px;right:-1px;bottom:-1px;left:-1px}
+.n7:hover::before{transform:scale(.97)}
+.n10{position:relative}
+.n10{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none}
+.n10::before{content:'';position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;transition:transform 0.2s cubic-bezier(.22,1,.36,1);background:#111111;border:1px solid #111111;top:-1px;right:-1px;bottom:-1px;left:-1px}
+.n10:hover::before{transform:rotate(-1deg)}
+.n13{position:relative;transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1)}
+.n13:hover::after{content:'';position:absolute;top:100%;left:0;right:0;height:4px}
+.n13:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 16px rgba(0,0,0,.1),0 20px 32px -8px rgba(0,0,0,.18)}
+.n16{position:relative;transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1)}
+.n16:hover::after{content:'';position:absolute;top:100%;left:0;right:0;height:4px}
+.n16:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 16px rgba(0,0,0,.1),0 20px 32px -8px rgba(0,0,0,.18)}
+.n20{position:relative}
+.n20{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none}
+.n20::before{content:'';position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;transition:transform 0.12s cubic-bezier(.22,1,.36,1);background:#111111;border:1px solid #111111;top:-1px;right:-1px;bottom:-1px;left:-1px}
+.n20:active::before{transform:scale(.98)}
+.n23{position:relative;transition:transform 0.12s cubic-bezier(.22,1,.36,1)}
+.n23{isolation:isolate;background:transparent;border-color:transparent;box-shadow:none}
+.n23::before{content:'';position:absolute;border-radius:inherit;z-index:-1;pointer-events:none;transition:transform 0.12s cubic-bezier(.22,1,.36,1);background:#111111;border:1px solid #111111;top:-1px;right:-1px;bottom:-1px;left:-1px}
+.n23:active{transform:translateY(2px)}
+.n23:active::before{transform:scale(.985)}
+.n26{--ad:40px;--ar:-90deg;animation:a-up 0.4s cubic-bezier(.22,1,.36,1) 0s backwards,a-fade 0.8s linear 0s backwards}
+.n29{--ad:40px;--ar:-90deg;animation:a-zoom 0.4s cubic-bezier(.22,1,.36,1) 0s backwards,a-fade 0.8s linear 0s backwards}
+.n32{--ad:40px;--ar:-90deg;animation:a-rotate 0.4s cubic-bezier(.22,1,.36,1) 0s backwards,a-fade 0.8s linear 0s backwards}
+@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*,[data-rv]::before,[data-ld]::before{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class=&quot;n0&quot;>
+      <section class=&quot;n1&quot;>
+        <div class=&quot;n2&quot;>
+          <p class=&quot;n3&quot;>1. Agrandar (pasa el mouse)</p>
+          <a class=&quot;n4&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n5&quot;>
+          <p class=&quot;n6&quot;>2. Encoger (pasa el mouse)</p>
+          <a class=&quot;n7&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n8&quot;>
+          <p class=&quot;n9&quot;>3. Inclinar (pasa el mouse)</p>
+          <a class=&quot;n10&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n11&quot;>
+          <p class=&quot;n12&quot;>4. Elevar (pasa el mouse)</p>
+          <a class=&quot;n13&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n14&quot;>
+          <p class=&quot;n15&quot;>5. Tarjeta que se eleva (pasa el mouse)</p>
+          <div class=&quot;n16&quot;>
+            <p class=&quot;n17&quot;>Una tarjeta con varias líneas de texto pequeño dentro.</p>
+          </div>
+        </div>
+        <div class=&quot;n18&quot;>
+          <p class=&quot;n19&quot;>6. Encoger (mantén el clic)</p>
+          <a class=&quot;n20&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n21&quot;>
+          <p class=&quot;n22&quot;>7. Hundir (mantén el clic)</p>
+          <a class=&quot;n23&quot; href=&quot;#&quot;>Empezar ahora</a>
+        </div>
+        <div class=&quot;n24&quot;>
+          <p class=&quot;n25&quot;>8. Entrada: Subir (botón Repetir)</p>
+          <h2 class=&quot;n26&quot; data-ld>Subir con fundido</h2>
+        </div>
+        <div class=&quot;n27&quot;>
+          <p class=&quot;n28&quot;>9. Entrada: Zoom (botón Repetir)</p>
+          <h2 class=&quot;n29&quot; data-ld>Zoom</h2>
+        </div>
+        <div class=&quot;n30&quot;>
+          <p class=&quot;n31&quot;>10. Entrada: Rotar (botón Repetir)</p>
+          <h2 class=&quot;n32&quot; data-ld>Rotar</h2>
+        </div>
+      </section>
+    </div>
+</body>
+</html>
+"></iframe></section></main>
+<script>
+const fr=[...document.querySelectorAll('iframe')],vel=()=>1/Number(document.getElementById('v').value);
+const pon=(d)=>d.getAnimations().forEach((a)=>{if(a.playbackRate!==vel())a.playbackRate=vel()});
+fr.forEach((f)=>{const on=()=>{const d=f.contentDocument;['transitionrun','animationstart'].forEach((e)=>d.addEventListener(e,()=>pon(d),true));d.addEventListener('click',(e)=>e.preventDefault())};f.addEventListener('load',on);if(f.contentDocument&&f.contentDocument.readyState==='complete')on()});
+document.getElementById('r').onclick=()=>fr.forEach((f)=>f.contentDocument.querySelectorAll('h2').forEach((h)=>{h.style.animation='none';h.offsetWidth;h.style.animation='';pon(f.contentDocument)}));
+</script></body></html>

@@ -164,8 +164,8 @@ export function exportHTML(page) {
     usaEscena0 ? CSS_ESCENA : '',
     ...cssAnim,
     // "Reducir movimiento": sin animaciones de entrada y sin transiciones (hover/press/focus/estados cambian de golpe)
-    usaEntrada ? '@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*{animation:none!important}}' : '',
-    cssAnim.length ? '@media (prefers-reduced-motion:reduce){*{transition:none!important}}' : '',
+    usaEntrada ? '@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*,[data-rv]::before,[data-ld]::before{animation:none!important}}' : '',
+    cssAnim.length ? '@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}' : '',
     cssMenuReducido.length ? `@media (prefers-reduced-motion:reduce){${cssMenuReducido.join('')}}` : '',
     ...[...kfMarquesina].sort().map(keyframesMarquesina),
     cssMqReducido.length ? `@media (prefers-reduced-motion:reduce){${cssMqReducido.join('')}}` : '',

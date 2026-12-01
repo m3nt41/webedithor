@@ -56,7 +56,8 @@ export function cssEstados(node, sel, ctx = {}) {
   ].join(';').split(';').filter(Boolean);
   const regla = (s, ...d) => { const c = d.filter(Boolean).join(';'); return c ? `${s}{${c}}` : ''; };
 
-  return [
+  // Hover solo con ratón: en táctil el navegador lo dejaría "pegado" tras tocar
+  const reglas = [
     regla(sel, ...new Set(reposo), trans(propsNodo, t0)),
     ...(m.capa ? cssCapa(node, sel, trans(propsCapa, t0), ctx.viewMode) : []),
     ...partes.flatMap((p) => [
@@ -66,5 +67,9 @@ export function cssEstados(node, sel, ctx = {}) {
       // con Tinte, su ::after acompaña a la capa cuando esta se escala
       m.capa ? regla(`${sel}${SEL[p.id]}::before${tinte && p.d.capa?.includes('transform:') ? `,${sel}${SEL[p.id]}::after` : ''}`, !mismo && trans(propsCapa, p.t), p.d.capa) : '',
     ]),
-  ].filter(Boolean).join('\n');
+  ].filter(Boolean);
+  const deHover = reglas.filter((r) => r.includes(':hover'));
+  return [...reglas.filter((r) => !r.includes(':hover') && !/:(active|focus-visible)/.test(r)),
+    ...(deHover.length ? ['@media (hover:hover){', ...deHover, '}'] : []),
+    ...reglas.filter((r) => /:(active|focus-visible)/.test(r))].join('\n');
 }

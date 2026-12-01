@@ -27,7 +27,7 @@ import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js'
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
-import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos } from './efectos.js';
+import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos, accionRecomendados } from './efectos.js';
 import { ancestrosConScroll } from '../animations/parallax.js';
 import { DISPAROS_VARIANT, CAMPOS_PROPS, CAMPOS_TIEMPO, DEF_TIEMPO } from '../animations/variants.js';
 
@@ -556,7 +556,8 @@ export function initInspector(host) {
     if (nodo.type !== 'page') N.movimiento += grupo('efectos', tr('efectos.titulo'), '<div class="efectos-acciones">'
       + `<button type="button" data-efectos="copiar" title="Ctrl+Alt+C">${tr('efectos.copiar')}</button>`
       + `<button type="button" data-efectos="pegar" title="Ctrl+Alt+V">${tr('efectos.pegar')}</button>`
-      + `<button type="button" data-efectos="hermanos" title="${tr('efectos.hermanosAyuda')}">${tr('efectos.hermanos')}</button></div>`);
+      + `<button type="button" data-efectos="hermanos" title="${tr('efectos.hermanosAyuda')}">${tr('efectos.hermanos')}</button>`
+      + `${nodo.type === 'button' ? `<button type="button" data-efectos="recomendados" title="${tr('efectos.recomendadosAyuda')}">${tr('efectos.recomendados')}</button>` : ''}</div>`);
     if (N.movimiento) N.movimiento = `<div class="previa-aviso"><span>${tr('insp.animQuieta')}</span><button type="button" data-guia="previa">${SVG_OJO}${tr('comun.vistaPrevia')}</button></div>` + N.movimiento;
     if (nodo.type !== 'page') N.contenido += (cima || cont ? `<div class="insp-cima grupo" data-grupo="principal">${cima}${cont}</div>` : '') + gruposCont + contAv + anclaH;
 
@@ -879,6 +880,7 @@ export function initInspector(host) {
     if (!b || !id) return;
     if (b.dataset.efectos === 'copiar') accionCopiarEfectos(id);
     else if (b.dataset.efectos === 'pegar') accionPegarEfectos([id]);
+    else if (b.dataset.efectos === 'recomendados') accionRecomendados(id);
     else accionPegarEnHermanos(id);
   });
 

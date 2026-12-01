@@ -68,7 +68,7 @@ try {
   await d.executeScript(`document.querySelector('#insp-tab-todo').click()`);
   await esperar(200);
   const botones = await d.executeScript(`return [...document.querySelectorAll('#inspector [data-efectos]')].map(b => b.textContent)`);
-  v(botones.length === 3 && /Copiar efectos/.test(botones[0]) && /Pegar efectos/.test(botones[1]), `el inspector tiene "Copiar efectos" y "Pegar efectos" (${botones.join(' | ')})`);
+  v(botones.length === 4 && /Copiar efectos/.test(botones[0]) && /Pegar efectos/.test(botones[1]), `el inspector tiene "Copiar efectos" y "Pegar efectos" (${botones.join(' | ')})`);
 
   // 1) Copiar de b1 con Ctrl+Alt+C
   await atajo('c');

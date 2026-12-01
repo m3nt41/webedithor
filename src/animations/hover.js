@@ -25,7 +25,7 @@ const BARRIDO = {
   arriba: ['top', 'Y', tr('anim.desde_arriba')], abajo: ['bottom', 'Y', tr('anim.desde_abajo')],
 };
 const DIR_BARRIDO = Object.entries(BARRIDO).map(([k, v]) => [k, v[2]]);
-// Tinte: capa del color del texto al 10 % (el "state layer" de Material 3): aclara lo oscuro y oscurece lo claro. Solo opacidad.
+// Tinte: capa del color del texto al 8 % (el "state layer" de Material 3): aclara lo oscuro y oscurece lo claro. Solo opacidad.
 const TINTE = ['tint', tr('anim.tinte')];
 const CLASICOS = [
   ['lift', tr('anim.elevar')],
@@ -155,7 +155,7 @@ export function declaraHover(h, sel, node, m) {
       if (img) return null;
       return { reposo: `${pos}isolation:isolate`, reglas: [
         `${sel}::after{content:'';position:absolute;${sinCaja(node) ? 'top:-.3em;right:-.6em;bottom:-.3em;left:-.6em;border-radius:.5em' : `${insetBorde(node)};border-radius:inherit`};background:currentColor;opacity:0;z-index:-1;pointer-events:none;transition:opacity ${t},transform ${t}}`,
-        `${sel}:hover::after{opacity:.1}`] };
+        `${sel}:hover::after{opacity:.08}`] };
 
     // ---- Subrayado y Fondo suave: un ::before (el texto no se mueve). Las imágenes no admiten pseudo-elementos ----
     case 'underline': {

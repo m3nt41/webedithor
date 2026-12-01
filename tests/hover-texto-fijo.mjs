@@ -88,7 +88,7 @@ if (!process.env.SOLO_NAV) { // SOLO_NAV=1 salta esta parte (para comprobar que 
   const cssM = cssDe(crea([m]));
   v(/@media \(max-width:768px\)\{\.n\d+::before\{display:block;background:#0000ff;/.test(cssM), 'export: si el móvil cambia el fondo, el ::before lo cambia en un @media (768 px)');
   const pm = crea([m]); const idM = pm.children[0].children[0].id;
-  v(/background:#0000ff/.test(cssPagina(pm, { scroll: true, viewMode: 'mobile' })) && !/@media/.test(cssPagina(pm, { scroll: true, viewMode: 'mobile' })), 'CSS para una vista móvil: usa el fondo móvil sin @media');
+  v(/background:#0000ff/.test(cssPagina(pm, { scroll: true, viewMode: 'mobile' })) && !/@media \(max-width/.test(cssPagina(pm, { scroll: true, viewMode: 'mobile' })), 'CSS para una vista móvil: usa el fondo móvil sin @media');
   v(/background:#ff0000/.test(cssPagina(pm, { scroll: true, viewMode: 'desktop' })), 'CSS para una vista de escritorio: usa el fondo de escritorio');
   void idM;
   // imagen de fondo del editor (fondoImagen) y degradado: se copian al ::before

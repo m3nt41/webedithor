@@ -2,7 +2,7 @@
 // La lógica vive en store.js (copiarEfectos, pegarEfectos) y animations/copiar.js.
 
 import { t } from '../i18n/index.js';
-import { copiarEfectos, pegarEfectos, hermanosMismoTipo } from '../core/store.js';
+import { copiarEfectos, pegarEfectos, ponerRecomendados, hermanosMismoTipo } from '../core/store.js';
 import { toast } from './plania.js';
 
 export function accionCopiarEfectos(id) {
@@ -26,4 +26,9 @@ export function accionPegarEnHermanos(id) {
   const ids = hermanosMismoTipo(id);
   if (ids.length < 2) return toast(t('efectos.sinHermanos'), true);
   accionPegarEfectos(ids);
+}
+
+export function accionRecomendados(id) {
+  ponerRecomendados(id);
+  toast(t('efectos.recomendadosOk'));
 }

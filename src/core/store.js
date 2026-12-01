@@ -9,6 +9,7 @@ import { DEFAULTS, PRINCIPAL } from '../animations/index.js';
 import { crearEstado } from '../animations/variants.js';
 import { copiarAnimacion, efectosParaNodo } from '../animations/copiar.js';
 import { normalizarMarquesina } from './marquesina.js';
+import { efectosRecomendados } from '../animations/recomendados.js';
 
 const CLAVE_LS = 'editor-landings:pagina';
 const CLAVE_DANADA = 'editor-landings:pagina-danada'; // copia de un guardado que no se pudo leer
@@ -363,6 +364,15 @@ export function hermanosMismoTipo(id) {
   const n = findNode(state.page, id);
   const padre = n && findParent(state.page, id);
   return padre ? padre.children.filter((h) => h.type === n.type).map((h) => h.id) : [];
+}
+
+/** Pone en un botón los efectos recomendados (hover, presionar y enfocar; un solo paso de Deshacer). */
+export function ponerRecomendados(id) {
+  mutate((page) => {
+    const n = findNode(page, id);
+    if (n?.type === 'button') n.animation = { ...(n.animation ?? {}), ...efectosRecomendados(n) };
+  });
+  emit('efectos');
 }
 
 /** Pega los efectos copiados en los nodos `ids` (se salta el nodo de origen). UN solo mutate = UN paso de undo.

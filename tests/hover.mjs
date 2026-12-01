@@ -91,7 +91,7 @@ t('con "Estados" interactivos, el hover conserva su propia transición (la de lo
 });
 t('Tinte: solo opacidad en un ::after del color del texto; con Presionar, la capa y el tinte encogen juntos', () => {
   const c = css({ background: '#111', border: '2px solid #111' }, { hover: { effect: 'tint' }, press: { effect: 'shrink' } });
-  assert.ok(/::after\{[^}]*top:-2px[^}]*background:currentColor;opacity:0/.test(c) && c.includes(':hover::after{opacity:.1}'), c);
+  assert.ok(/::after\{[^}]*top:-2px[^}]*background:currentColor;opacity:0/.test(c) && c.includes(':hover::after{opacity:.08}'), c);
   assert.ok(/:active::before,\.n1:active::after\{[^}]*transform:scale\(\.98\)/.test(c) && !/\.n1:(hover|active)\{[^}]*transform:/.test(c), c);
   assert.equal(css({}, { hover: { effect: 'tint' } }, {}, 'image'), '');
 });

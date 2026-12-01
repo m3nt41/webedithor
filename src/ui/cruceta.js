@@ -1,4 +1,4 @@
-// CRUCETA de espacio interior (padding) o exterior (margin) del inspector: cuatro brazos (arriba, derecha, abajo, izquierda) y un centro que
+// CRUCETA de espacio interior (padding) del inspector: cuatro brazos (arriba, derecha, abajo, izquierda) y un centro que
 // decide qué lados se mueven juntos (Todos / Opuestos / Cada uno).
 // - Arrastrar un brazo hacia afuera = más espacio (2 px de ratón = 1 px; Ctrl = múltiplos de 8). Todo el arrastre = 1 Deshacer.
 // - Clic en un brazo = +4 px (Shift = +32, Alt = resta).  - En el número: escribir, o flechas arriba/abajo (Shift = 8).
@@ -18,7 +18,7 @@ const ICONO = {
   opuestos: ico('<path d="M2.5 9h13M5 6.5 2.5 9 5 11.5M13 6.5 15.5 9 13 11.5"/>'),
   cada: ico('<rect x="3" y="3" width="4.5" height="4.5" rx="1"/><rect x="10.5" y="3" width="4.5" height="4.5" rx="1"/><rect x="3" y="10.5" width="4.5" height="4.5" rx="1"/><rect x="10.5" y="10.5" width="4.5" height="4.5" rx="1"/>'),
 };
-const FLECHA = ['M5 11 9 7l4 4', 'M7 5l4 4-4 4', 'M5 7l4 4 4-4', 'M11 5 7 9l4 4'].map((d) => ico(`<path d="${d}"/>`));
+export const FLECHA = ['M5 11 9 7l4 4', 'M7 5l4 4-4 4', 'M5 7l4 4 4-4', 'M11 5 7 9l4 4'].map((d) => ico(`<path d="${d}"/>`));
 const CLAVE_LADO = ['comun.arriba', 'comun.derecha', 'comun.abajo', 'comun.izquierda'];
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -28,6 +28,24 @@ let modo = (() => { try { const m = localStorage.getItem(LS_MODO); return MODOS.
 export const clavesCruceta = (prop) => [prop, ...largas(prop)];
 const NOMBRE = { padding: 'campo.padding', margin: 'campo.margen' };
 const propDe = (el) => el.closest('[data-cruceta]').dataset.cruceta;
+
+/** Estado de partida: tokens guardados y px reales medidos en el lienzo (para lados sin valor o en otra unidad). */
+export function partidaEspacio(n, prop) {
+  const el = document.querySelector(`#preview [data-id="${CSS.escape(n.id)}"]`);
+  const cs = el && getComputedStyle(el);
+  const tokens = tokensEfectivos(effectiveStyles(n, getState().viewMode), prop);
+  const px = LADOS.map((l, i) => (/^\d+(\.\d+)?px$/i.test(tokens[i] ?? '') ? parseFloat(tokens[i]) : parseFloat(cs?.[prop + l]) || 0));
+  return { prop, tokens, px };
+}
+/** Qué hay que escribir (y borrar) para dejar los 4 lados así. Normal: el atajo (`padding`). En móvil, si el escritorio tiene
+ *  lados sueltos (paddingTop…), también lados sueltos: si no, los del escritorio pisarían al atajo. */
+export function valoresEspacio(n, prop, tokens) {
+  const movil = getState().viewMode === 'mobile';
+  const sueltos = movil && largas(prop).some((k) => k in n.styles.base);
+  const valores = sueltos ? Object.fromEntries(largas(prop).map((k, i) => [k, tokens[i]])) : { [prop]: componer(tokens) };
+  Object.assign(valores, anchoConMargen(n, effectiveStyles(n, getState().viewMode).width, prop, tokens));
+  return { valores, borrar: clavesCruceta(prop).filter((k) => !(k in valores)) };
+}
 
 export function htmlCruceta(prop, est, heredado) {
   const tk = tokensEfectivos(est, prop);
@@ -52,21 +70,10 @@ export function initCruceta(host, { idActual, forzarDibujo }) {
 
   const nodoActual = () => { const id = idActual(); return id ? findNode(getState().page, id) : null; };
   const estilosDe = (n) => effectiveStyles(n, getState().viewMode);
-  /** Estado de partida: tokens guardados y px reales medidos en el lienzo (para lados sin valor o en otra unidad). */
-  function partida(n, prop) {
-    const el = document.querySelector(`#preview [data-id="${CSS.escape(n.id)}"]`);
-    const cs = el && getComputedStyle(el);
-    const tokens = tokensEfectivos(estilosDe(n), prop);
-    const px = LADOS.map((l, i) => (/^\d+(\.\d+)?px$/i.test(tokens[i] ?? '') ? parseFloat(tokens[i]) : parseFloat(cs?.[prop + l]) || 0));
-    return { prop, tokens, px };
-  }
-  /** Escribe los 4 lados. Normal: el atajo (`padding`). En móvil, si el escritorio tiene lados sueltos (paddingTop…), también
-   *  lados sueltos: si no, los del escritorio pisarían al atajo. */
+  const partida = partidaEspacio;
   function escribir(n, prop, tokens, clave) {
-    const sueltos = getState().viewMode === 'mobile' && largas(prop).some((k) => k in n.styles.base);
-    const valores = sueltos ? Object.fromEntries(largas(prop).map((k, i) => [k, tokens[i]])) : { [prop]: componer(tokens) };
-    Object.assign(valores, anchoConMargen(n, estilosDe(n).width, prop, tokens));
-    setEstilosGesto(n.id, valores, clavesCruceta(prop).filter((k) => !(k in valores)), clave);
+    const { valores, borrar } = valoresEspacio(n, prop, tokens);
+    setEstilosGesto(n.id, valores, borrar, clave);
   }
   const repintar = () => {
     const n = nodoActual();
@@ -106,7 +113,7 @@ export function initCruceta(host, { idActual, forzarDibujo }) {
 
   // ---- Arrastrar (o clic) en un brazo ----
   host.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('.brazo');
+    const b = e.target.closest('[data-cruceta] .brazo');
     const n = b && nodoActual();
     if (!n || e.button !== 0 || e.target.matches('input')) return;
     e.preventDefault(); // que no seleccione texto

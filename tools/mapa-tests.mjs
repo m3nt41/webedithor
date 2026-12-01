@@ -3,7 +3,7 @@
 // persistencia, fondo, sidebar, iconos, tema, plan-ia, plan-ia-ui, menu-movil, menu-scroll, marquesina, marquesina-ui, editor-file, firefox).
 //
 // CÓMO AÑADIR UNA ENTRADA: una línea en MAPA con la ruta (con barras `/`, desde la raíz del proyecto) y la lista de tests.
-//   - 'src/ui/fields.js': ['cruceta', 'tareas-basicas', ...]   -> ese archivo exacto.
+//   - 'src/ui/fields.js': ['mover', 'cruceta', 'tareas-basicas', ...]   -> ese archivo exacto.
 //   - 'src/blocks/': [...]        -> una carpeta entera (la ruta termina en `/`).
 //   - Gana la coincidencia MÁS ESPECÍFICA (archivo > carpeta; carpeta más larga > carpeta más corta).
 //   - TODOS = "esto es compartido, corre la suite completa". NINGUNO = no hace falta correr nada.
@@ -41,7 +41,7 @@ export const MAPA = {
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
   'src/ui/fields.js': ['lienzo-quieto', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado'],
-  'src/ui/inspector.js': ['cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos'],
+  'src/ui/inspector.js': ['mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos'],
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   'src/ui/efectos.js': ['copiar-efectos'],
@@ -50,8 +50,9 @@ export const MAPA = {
   'src/animations/capa.js': ['hover-texto-fijo', 'hover-crece', 'hover', 'xss-import', 'export-igual-vista', 'sombra-reposo'],
   'src/animations/recomendados.js': ['recomendados'],
   'src/animations/estados.js': ['recomendados', 'lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'sombra-reposo', 'export-igual-vista', 'selenium', 'ronda7'],
-  'src/ui/cruceta.js': ['cruceta', 'inspector', 'inspector-niveles', 'tiradores'],
-  'src/ui/espaciado.js': ['tiradores', 'cruceta'],
+  'src/ui/mover.js': ['mover', 'inspector', 'inspector-inventario'],
+  'src/ui/cruceta.js': ['mover', 'cruceta', 'inspector', 'inspector-niveles', 'tiradores'],
+  'src/ui/espaciado.js': ['mover', 'tiradores', 'cruceta'],
   'src/ui/imagen.js': ['fondo', 'imagen-elemento'],
   'src/ui/iconos.js': ['inspector', 'vistaprevia', 'sidebar', 'iconos'],
   'src/ui/toolbar.js': ['arreglos-auditoria', 'tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders'],

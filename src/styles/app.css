@@ -273,6 +273,12 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .cruceta[data-modo=todos]:has(.brazo:is(:hover, :focus-within, .activo)) .brazo,
 #inspector .cruceta[data-modo=opuestos]:has(:is([data-lado="0"], [data-lado="2"]):is(:hover, :focus-within, .activo)) :is([data-lado="0"], [data-lado="2"]),
 #inspector .cruceta[data-modo=opuestos]:has(:is([data-lado="1"], [data-lado="3"]):is(:hover, :focus-within, .activo)) :is([data-lado="1"], [data-lado="3"]) { background: var(--acento-suave); border-color: var(--acento); color: var(--acento-claro); }
+/* Mando Mover (mover.js): la misma cruz, con flechas que son botones */
+#inspector .cruceta.mover { grid-template-rows: repeat(3, 46px); }
+#inspector .cruceta.mover .brazo { padding: 0; font: inherit; cursor: pointer; }
+#inspector .cruceta.mover .brazo svg { width: 20px; height: 20px; }
+#inspector .cruceta.mover .brazo:active { transform: scale(.96); }
+#inspector .cruceta.mover .brazo:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 #inspector .campo-cruceta { position: relative; } /* su "quitar" va en la línea de la etiqueta */
 
 #inspector .campo.ctl { position: relative; }

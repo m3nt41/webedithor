@@ -91,3 +91,21 @@ export function anchoConMargen(n, ancho, prop, tokens) {
   const nuevo = total ? `calc(100% - ${total}px)` : '100%';
   return nuevo === a ? {} : { width: nuevo };
 }
+
+// ---- Mando "Mover" (mover.js): 0 = izquierda, 1 = centro, 2 = derecha, con márgenes `auto` a los lados ----
+const esAuto = (tk) => /^auto$/i.test(tk ?? '');
+/** Dónde está: por sus márgenes `auto`; si no tiene, por lo que se ve (m = { izq, der, alineado } medido, o null). */
+export function posicionDe(tokens, m) {
+  const d = esAuto(tokens[1]), i = esAuto(tokens[3]);
+  if (i && d) return 1;
+  if (i) return 2;
+  if (d || !m) return 0;
+  if (m.izq <= 1 && m.der <= 1) return m.alineado === 'center' ? 1 : /^(right|end)$/.test(m.alineado) ? 2 : 0; // llena el ancho: manda su texto
+  if (Math.abs(m.izq - m.der) <= 2) return 1;
+  return m.der <= 1 ? 2 : 0;
+}
+/** Los 4 márgenes para esa posición (un lado con px propios los conserva si no pasa a auto). */
+export function tokensPosicion(tokens, pos) {
+  const fijo = (tk) => (tk == null || esAuto(tk) ? '0px' : tk);
+  return [tokens[0] ?? '0px', pos === 2 ? fijo(tokens[1]) : 'auto', tokens[2] ?? '0px', pos === 0 ? fijo(tokens[3]) : 'auto'];
+}

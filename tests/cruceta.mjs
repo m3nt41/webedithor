@@ -37,11 +37,12 @@ try {
   const pad = async (nombre, donde = 'base') => (await nodo(nombre)).styles[donde].padding;
   const sel = async (nombre) => { const id = (await nodo(nombre)).id; await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(300); };
   const buscar = async (css) => { const e = await d.findElement(By.css('#inspector ' + css)); await d.executeScript(`arguments[0].scrollIntoView({block:'center',behavior:'instant'})`, e); return e; };
-  const brazo = (i) => buscar(`[data-lado="${i}"] svg`);
+  const brazo = (i) => buscar(`[data-cruceta] [data-lado="${i}"] svg`);
   const num = (i) => buscar(`[data-cruz="${i}"]`);
   const ver = () => d.executeScript(`return [...document.querySelectorAll('#inspector [data-cruz]')].sort((a,b)=>a.dataset.cruz-b.dataset.cruz).map(x=>x.value)`);
   const arrastrar = async (i, x, y) => { const e = await brazo(i); const m = { origin: Origin.POINTER, x: x / 2, y: y / 2 }; await d.actions({ async: true }).move({ origin: e }).press().move(m).move(m).release().perform(); };
   const clic = async (i, tecla) => { const e = await brazo(i); let a = d.actions({ async: false }); if (tecla) a = a.keyDown(tecla); a = a.move({ origin: e }).press().release(); if (tecla) a = a.keyUp(tecla); await a.perform(); };
+  const abrir = async () => { await d.executeScript(`document.querySelector('#inspector [data-cruceta]').closest('details.avanzado').open = true`); await esperar(150); };
   const centro = async () => (await buscar('[data-cruz-centro]')).click();
   const deshacer = async () => { await d.executeScript('document.activeElement.blur()'); await d.actions({ async: true }).keyDown(Key.CONTROL).sendKeys('z').keyUp(Key.CONTROL).perform(); };
 
@@ -74,6 +75,7 @@ try {
 
   await centro(); await centro(); // Todos -> Opuestos -> Cada uno
   await sel('Raro');
+  await abrir();
   igual(await ver(), ['2rem', '10', '5%', '10'], 'un valor raro se muestra tal cual');
   igual(await pad('Raro'), '2rem 10px 5%', 'y abrirlo no lo toca');
   await clic(1); igual(await pad('Raro'), '2rem 14px 5% 10px', 'tocar un lado conserva las unidades de los demás');
@@ -81,6 +83,7 @@ try {
   igual(await pad('Raro'), '2rem 14px 5% 1.5rem', 'el número acepta otra unidad');
 
   await sel('Libre');
+  await abrir();
   igual(await ver(), ['', '', '', ''], 'sin valor: vacío');
   await clic(0); igual(await pad('Libre'), '4px 0px 0px', 'sin valor: parte de lo que mide');
 
@@ -89,15 +92,9 @@ try {
   igual(await ver(), ['12', '24', '12', '24'], 'en botones está dentro de "a mano"');
   await clic(0); igual(await pad('Boton'), '16px 24px 12px', 'y también escribe');
 
-  // Imagen: a la vista el espacio exterior; el interior, en "a mano"
+  // Imagen y texto: la cruceta va en "a mano" (arriba tienen Mover)
   await sel('Foto');
-  igual(await d.executeScript(`return [...document.querySelectorAll('#inspector [data-cruceta]')].map((c) => c.dataset.cruceta + (c.closest('details.avanzado') ? ':a mano' : ''))`), ['margin', 'padding:a mano'], 'imagen: margen a la vista y padding en "a mano"');
-  const est = async () => { const { margin, width, padding } = (await nodo('Foto')).styles.base; return [margin, width, padding]; };
-  await clic(3); igual(await est(), ['0px 0px 0px 4px', 'calc(100% - 4px)', undefined], 'imagen: la cruceta mueve el margen y descuenta el ancho');
-  await arrastrar(3, -72, 0); igual((await est()).slice(0, 2), ['0px 0px 0px 40px', 'calc(100% - 40px)'], 'imagen: arrastrar también');
-  await deshacer(); igual((await est()).slice(0, 2), ['0px 0px 0px 4px', 'calc(100% - 4px)'], 'imagen: un Ctrl+Z deshace margen y ancho juntos');
-  await d.executeScript(`document.querySelector('#inspector [data-cruz-quitar="margin"]').click()`);
-  igual(await est(), [undefined, '100%', undefined], 'imagen: quitar devuelve el ancho');
+  igual(await d.executeScript(`return [...document.querySelectorAll('#inspector [data-cruceta]')].map((c) => c.dataset.cruceta + (c.closest('details.avanzado') ? ':a mano' : ''))`), ['padding:a mano'], 'imagen: la cruceta está en "a mano"');
 
   // Móvil: solo cambia el móvil
   await sel('Sec');

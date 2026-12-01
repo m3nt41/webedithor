@@ -25,6 +25,7 @@ import { abrirVistaPrevia } from './vistaprevia.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
 import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './cruceta.js';
+import { htmlMover, initMover } from './mover.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -478,6 +479,8 @@ export function initInspector(host) {
           const vC = f.kind === 'tamanoBoton' ? { padding: estilos.padding, fontSize: estilos.fontSize } : v;
           h = htmlControl(f, vC, viewMode, ovC, tieneValor);
           conControl.push({ f, v, ov: ovC, personalizado: modeloControl(f, vC, viewMode).personalizado, estilos });
+        } else if (f.kind === 'mover') {
+          h = htmlMover();
         } else if (f.kind === 'cruceta') {
           const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
           const tieneValor = clavesCruceta(f.key).some((k) => k in dest);
@@ -777,6 +780,7 @@ export function initInspector(host) {
     }
   });
 
+  initMover(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
   initCruceta(host, { idActual: () => idDibujado, forzarDibujo: (si = true) => { forzar = si; } });
 
   // Controles visuales (botones de Columnas, Ancho máx., Centrar, Proporción): escriben el mismo string CSS que escribirías a mano.

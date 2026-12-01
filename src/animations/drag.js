@@ -5,6 +5,7 @@
 
 import { t } from '../i18n/index.js';
 import { usaCarrusel } from './carrusel.js';
+import { usaMazo } from './mazo.js';
 
 const EFECTOS = [['', t('anim.ninguno')], ['libre', t('arrastre.libre')], ['iman', t('arrastre.iman')]];
 const REBOTES = [['suave', t('arrastre.suave')], ['medio', t('arrastre.medio')], ['mucho', t('arrastre.mucho')]];
@@ -13,7 +14,7 @@ const RESBALAR = [['nada', t('arrastre.nada')], ['poco', t('arrastre.poco')], ['
 /** ¿Otra animación del mismo nodo mueve ya su `translate`? Entonces no se arrastra (se avisa en el panel). */
 export function chocaArrastre(node) {
   const a = node?.animation ?? {};
-  return Boolean(usaCarrusel(node) || a.parallax?.effect || a.scrolllink?.effect || a.scenestep?.effect
+  return Boolean(usaCarrusel(node) || usaMazo(node) || a.parallax?.effect || a.scrolllink?.effect || a.scenestep?.effect
     || (a.variants ?? []).some((s) => s.props && (s.props.x != null || s.props.y != null)));
 }
 

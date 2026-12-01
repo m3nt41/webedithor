@@ -55,6 +55,7 @@ Motion vs CSS puro: m3nt41 ya decidió la opción (a), CSS puro donde se pueda y
 - [x] Drag con límites ("Arrastrar" Libre: toda su sección o su contenedor; script propio de unos 7 KB, solo si se usa; con el dedo automático, sí o no) (Etapa 8, tanda 1)
 - [x] Rebote (spring al soltar: "Arrastrar" Imán; al chocar con el límite: Libre; Suave / Medio / Mucho) (Etapa 8, tanda 1)
 
+- [x] Mazo de cartas (contenedores): se apilan y se pasan lanzando la de arriba o con botones; Asoman por abajo / por un lado / Abanico (Etapa 8, tanda 3, 2026-12-01)
 - [x] Carrusel (contenedores): se lanza con el ratón o el dedo y se para en cada tarjeta, o libre; flechas y puntos; scroll nativo del navegador (Etapa 8, tanda 2, 2026-12-01)
 
 ## 3D transforms

@@ -68,6 +68,7 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['elementos-sueltos', 'node tests/elementos-sueltos.mjs', 120],
   ['arrastrar', 'node tests/arrastrar.mjs', 180],
   ['lienzo-vw', 'node tests/lienzo-vw.mjs', 120],
+  ['mazo', 'node tests/mazo.mjs', 180],
   ['carrusel', 'node tests/carrusel.mjs', 180],
   ['celda', 'node tests/celda.mjs', 180],
   ['apilar', 'node tests/apilar.mjs', 180],

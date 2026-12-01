@@ -49,7 +49,7 @@ function leerPlegados() { try { const a = JSON.parse(leerLS(LS_GRUPOS, '[]')); r
 // Las animaciones se agrupan por lo que las dispara. 'pegado' es el grupo de fields.js (Fijo al hacer scroll).
 const CATEGORIAS = [
   ['entrada', ['appear', 'text', 'stagger']],
-  ['raton', ['hover', 'press', 'focus', 'drag', 'carrusel']],
+  ['raton', ['hover', 'press', 'focus', 'drag', 'carrusel', 'mazo']],
   ['scroll', ['scenestep', 'scene', 'pegado', 'parallax', 'scrolllink']],
   ['estados', ['variants']],
 ];

@@ -36,7 +36,7 @@ export function arrastre(cfg) {
     el.style.zIndex = Math.max(propio, ++cima);
   };
   piezas.forEach((el) => {
-    if (el.closest('[inert]')) return; // copias de la marquesina
+    if (el.closest('[inert]') || el.parentElement.hasAttribute('data-mz')) return; // copias de la marquesina y cartas de un mazo
     const [modo, rebote, resbala, limite, movil] = el.dataset.dg.split('|');
     let x = 0, y = 0, g = null, cuadro = 0, rapidez = 0, conDedo = true;
     const pinta = () => { el.style.translate = x || y ? x + 'px ' + y + 'px' : ''; };

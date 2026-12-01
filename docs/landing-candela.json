@@ -2,7 +2,7 @@
  "app": "editor-landings",
  "version": 1,
  "page": {
-  "id": "e784e37f3x",
+  "id": "35f0b6da3x",
   "type": "page",
   "name": "Página",
   "styles": {
@@ -21,7 +21,7 @@
   "animation": null,
   "children": [
    {
-    "id": "d165f2c86",
+    "id": "aaec45056",
     "type": "section",
     "name": "Navbar",
     "styles": {
@@ -48,7 +48,7 @@
     "animation": null,
     "children": [
      {
-      "id": "b527dcf60",
+      "id": "265524ca0",
       "type": "text",
       "name": "Logo",
       "styles": {
@@ -68,7 +68,7 @@
       "children": []
      },
      {
-      "id": "3ca9a08f5",
+      "id": "5d01cfe75",
       "type": "container",
       "name": "Enlaces",
       "styles": {
@@ -83,7 +83,7 @@
       "animation": null,
       "children": [
        {
-        "id": "150e46db1",
+        "id": "e3bdb9a31",
         "type": "button",
         "name": "Enlace",
         "styles": {
@@ -120,7 +120,7 @@
         "children": []
        },
        {
-        "id": "c2e5bb1c2",
+        "id": "cc10499c2",
         "type": "button",
         "name": "Enlace",
         "styles": {
@@ -157,7 +157,7 @@
         "children": []
        },
        {
-        "id": "3eab81c03",
+        "id": "29e522193",
         "type": "button",
         "name": "Enlace",
         "styles": {
@@ -194,7 +194,7 @@
         "children": []
        },
        {
-        "id": "b6f1b5254",
+        "id": "8ed26bb54",
         "type": "button",
         "name": "Enlace",
         "styles": {
@@ -235,7 +235,7 @@
     ]
    },
    {
-    "id": "76d0297dg",
+    "id": "b41ee98eg",
     "type": "section",
     "name": "Portada",
     "styles": {
@@ -261,7 +261,7 @@
     "animation": null,
     "children": [
      {
-      "id": "14592dc4c",
+      "id": "3c1ef4b7c",
       "type": "container",
       "name": "Textos",
       "styles": {
@@ -278,7 +278,7 @@
       "animation": null,
       "children": [
        {
-        "id": "f89775067",
+        "id": "105809c07",
         "type": "heading",
         "name": "Título gigante",
         "styles": {
@@ -315,7 +315,7 @@
         "children": []
        },
        {
-        "id": "0c2bf5508",
+        "id": "1a5637558",
         "type": "text",
         "name": "Subtítulo",
         "styles": {
@@ -346,7 +346,7 @@
         "children": []
        },
        {
-        "id": "ae361802b",
+        "id": "000abe02b",
         "type": "container",
         "name": "Botones",
         "styles": {
@@ -370,7 +370,7 @@
         },
         "children": [
          {
-          "id": "bed0c2bf9",
+          "id": "d94fc2f99",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -416,7 +416,7 @@
           "children": []
          },
          {
-          "id": "12e7a7b3a",
+          "id": "b917e488a",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -464,7 +464,7 @@
       ]
      },
      {
-      "id": "a0be77afd",
+      "id": "96e1fd81d",
       "type": "image",
       "name": "Botella (imán)",
       "styles": {
@@ -502,7 +502,7 @@
       "children": []
      },
      {
-      "id": "6f18a2cbe",
+      "id": "576e9500e",
       "type": "image",
       "name": "Chile suelto",
       "styles": {
@@ -544,7 +544,7 @@
       "children": []
      },
      {
-      "id": "8a685b9bf",
+      "id": "93fdeb06f",
       "type": "image",
       "name": "Limón suelto",
       "styles": {
@@ -588,7 +588,7 @@
     ]
    },
    {
-    "id": "914e8221s",
+    "id": "0b47c5cbs",
     "type": "section",
     "name": "Cinta",
     "styles": {
@@ -603,7 +603,7 @@
     "animation": null,
     "children": [
      {
-      "id": "15dad707r",
+      "id": "0795fdd1r",
       "type": "container",
       "name": "Marquesina",
       "styles": {
@@ -625,7 +625,7 @@
       "animation": null,
       "children": [
        {
-        "id": "0ead821eh",
+        "id": "57401cbeh",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -647,7 +647,7 @@
         "children": []
        },
        {
-        "id": "31f87de5i",
+        "id": "6309d3e1i",
         "type": "icon",
         "name": "Llama",
         "styles": {
@@ -665,7 +665,7 @@
         "children": []
        },
        {
-        "id": "1469f1baj",
+        "id": "0df06bf2j",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -687,7 +687,7 @@
         "children": []
        },
        {
-        "id": "8f37f31dk",
+        "id": "a937f17dk",
         "type": "icon",
         "name": "Llama",
         "styles": {
@@ -705,7 +705,7 @@
         "children": []
        },
        {
-        "id": "360cbaffl",
+        "id": "5e7ec9a5l",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -727,7 +727,7 @@
         "children": []
        },
        {
-        "id": "3925d0e9m",
+        "id": "2fc107afm",
         "type": "icon",
         "name": "Llama",
         "styles": {
@@ -745,7 +745,7 @@
         "children": []
        },
        {
-        "id": "2968b568n",
+        "id": "c8de323an",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -767,7 +767,7 @@
         "children": []
        },
        {
-        "id": "f76eba3bo",
+        "id": "db7b2b51o",
         "type": "icon",
         "name": "Llama",
         "styles": {
@@ -785,7 +785,7 @@
         "children": []
        },
        {
-        "id": "bf323cc4p",
+        "id": "19d1bddep",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -807,7 +807,7 @@
         "children": []
        },
        {
-        "id": "33f84591q",
+        "id": "6bf06e20q",
         "type": "icon",
         "name": "Llama",
         "styles": {
@@ -829,7 +829,7 @@
     ]
    },
    {
-    "id": "2474ae441k",
+    "id": "2140078e1k",
     "type": "section",
     "name": "Escena: los tres niveles",
     "styles": {
@@ -855,7 +855,7 @@
     },
     "children": [
      {
-      "id": "ae769a1610",
+      "id": "4424210a10",
       "type": "container",
       "name": "Nivel 1: Mango",
       "styles": {
@@ -887,7 +887,7 @@
       },
       "children": [
        {
-        "id": "e2609138y",
+        "id": "b1003968y",
         "type": "container",
         "name": "Texto del nivel",
         "styles": {
@@ -903,7 +903,7 @@
         "animation": null,
         "children": [
          {
-          "id": "40838978t",
+          "id": "f2c9f7a0t",
           "type": "text",
           "name": "Scoville",
           "styles": {
@@ -926,7 +926,7 @@
           "children": []
          },
          {
-          "id": "cc3e7996u",
+          "id": "1ac1102du",
           "type": "heading",
           "name": "Título",
           "styles": {
@@ -951,7 +951,7 @@
           "children": []
          },
          {
-          "id": "bfb7eef3v",
+          "id": "0e52bfccv",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -973,7 +973,7 @@
           "children": []
          },
          {
-          "id": "e38cad34x",
+          "id": "8fe6ad3dx",
           "type": "container",
           "name": "Llamas",
           "styles": {
@@ -987,7 +987,7 @@
           "animation": null,
           "children": [
            {
-            "id": "e7e30052w",
+            "id": "c66ba122w",
             "type": "icon",
             "name": "Llama",
             "styles": {
@@ -1011,7 +1011,7 @@
         ]
        },
        {
-        "id": "4a3f314az",
+        "id": "1d80eb3bz",
         "type": "image",
         "name": "Botella",
         "styles": {
@@ -1037,7 +1037,7 @@
       ]
      },
      {
-      "id": "8d45289a19",
+      "id": "ca7d518119",
       "type": "container",
       "name": "Nivel 2: Habanero",
       "styles": {
@@ -1069,7 +1069,7 @@
       },
       "children": [
        {
-        "id": "bb09953b17",
+        "id": "50fb20e417",
         "type": "container",
         "name": "Texto del nivel",
         "styles": {
@@ -1085,7 +1085,7 @@
         "animation": null,
         "children": [
          {
-          "id": "d48e186111",
+          "id": "017deb1311",
           "type": "text",
           "name": "Scoville",
           "styles": {
@@ -1108,7 +1108,7 @@
           "children": []
          },
          {
-          "id": "33df163212",
+          "id": "9a5f9a4f12",
           "type": "heading",
           "name": "Título",
           "styles": {
@@ -1133,7 +1133,7 @@
           "children": []
          },
          {
-          "id": "a759eee513",
+          "id": "ba2661cb13",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -1155,7 +1155,7 @@
           "children": []
          },
          {
-          "id": "67d5133716",
+          "id": "572a0d4816",
           "type": "container",
           "name": "Llamas",
           "styles": {
@@ -1169,7 +1169,7 @@
           "animation": null,
           "children": [
            {
-            "id": "22f8304314",
+            "id": "87dc0a0214",
             "type": "icon",
             "name": "Llama",
             "styles": {
@@ -1189,7 +1189,7 @@
             "children": []
            },
            {
-            "id": "8c46fee815",
+            "id": "b36877de15",
             "type": "icon",
             "name": "Llama",
             "styles": {
@@ -1213,7 +1213,7 @@
         ]
        },
        {
-        "id": "468d5db118",
+        "id": "d9e1cffb18",
         "type": "image",
         "name": "Botella",
         "styles": {
@@ -1239,7 +1239,7 @@
       ]
      },
      {
-      "id": "bf7915c41j",
+      "id": "73fcfb9c1j",
       "type": "container",
       "name": "Nivel 3: Brava",
       "styles": {
@@ -1271,7 +1271,7 @@
       },
       "children": [
        {
-        "id": "bbac940b1h",
+        "id": "112485851h",
         "type": "container",
         "name": "Texto del nivel",
         "styles": {
@@ -1287,7 +1287,7 @@
         "animation": null,
         "children": [
          {
-          "id": "c3d8e4591a",
+          "id": "1c54229b1a",
           "type": "text",
           "name": "Scoville",
           "styles": {
@@ -1310,7 +1310,7 @@
           "children": []
          },
          {
-          "id": "03631a821b",
+          "id": "cf48010c1b",
           "type": "heading",
           "name": "Título",
           "styles": {
@@ -1335,7 +1335,7 @@
           "children": []
          },
          {
-          "id": "d3d1f1e91c",
+          "id": "fdda78df1c",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -1357,7 +1357,7 @@
           "children": []
          },
          {
-          "id": "27f3227c1g",
+          "id": "f75c77541g",
           "type": "container",
           "name": "Llamas",
           "styles": {
@@ -1371,7 +1371,7 @@
           "animation": null,
           "children": [
            {
-            "id": "2489d23b1d",
+            "id": "9a4612bb1d",
             "type": "icon",
             "name": "Llama",
             "styles": {
@@ -1391,7 +1391,7 @@
             "children": []
            },
            {
-            "id": "070dffa61e",
+            "id": "d970bd111e",
             "type": "icon",
             "name": "Llama",
             "styles": {
@@ -1411,7 +1411,7 @@
             "children": []
            },
            {
-            "id": "3889b4431f",
+            "id": "b8610bb81f",
             "type": "icon",
             "name": "Llama",
             "styles": {
@@ -1435,7 +1435,7 @@
         ]
        },
        {
-        "id": "40e038ff1i",
+        "id": "340b10861i",
         "type": "image",
         "name": "Botella",
         "styles": {
@@ -1463,7 +1463,7 @@
     ]
    },
    {
-    "id": "34419c2028",
+    "id": "57db292528",
     "type": "section",
     "name": "Las salsas",
     "styles": {
@@ -1486,7 +1486,7 @@
     "animation": null,
     "children": [
      {
-      "id": "71722f931l",
+      "id": "f58a5af41l",
       "type": "heading",
       "name": "Título",
       "styles": {
@@ -1520,7 +1520,7 @@
       "children": []
      },
      {
-      "id": "683df0f927",
+      "id": "6370740227",
       "type": "container",
       "name": "Fichas",
       "styles": {
@@ -1545,7 +1545,7 @@
       },
       "children": [
        {
-        "id": "7f2dbb4f1s",
+        "id": "33e9f9211s",
         "type": "container",
         "name": "Ficha Mango",
         "styles": {
@@ -1571,7 +1571,7 @@
         },
         "children": [
          {
-          "id": "ca4403ca1m",
+          "id": "1f5f27f01m",
           "type": "image",
           "name": "Botella",
           "styles": {
@@ -1592,7 +1592,7 @@
           "children": []
          },
          {
-          "id": "075a85e81p",
+          "id": "97da3be51p",
           "type": "container",
           "name": "Nombre y precio",
           "styles": {
@@ -1608,7 +1608,7 @@
           "animation": null,
           "children": [
            {
-            "id": "7eca6a031n",
+            "id": "f71ac6831n",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -1631,7 +1631,7 @@
             "children": []
            },
            {
-            "id": "577433ce1o",
+            "id": "f0d1de891o",
             "type": "text",
             "name": "Precio",
             "styles": {
@@ -1652,7 +1652,7 @@
           ]
          },
          {
-          "id": "9e0cfd671q",
+          "id": "9d8ca4181q",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -1671,7 +1671,7 @@
           "children": []
          },
          {
-          "id": "8a0eb1ba1r",
+          "id": "939b22461r",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -1721,7 +1721,7 @@
         ]
        },
        {
-        "id": "2c2cad9f1z",
+        "id": "42c0b7f91z",
         "type": "container",
         "name": "Ficha Habanero",
         "styles": {
@@ -1747,7 +1747,7 @@
         },
         "children": [
          {
-          "id": "cd704eca1t",
+          "id": "5fff9eb81t",
           "type": "image",
           "name": "Botella",
           "styles": {
@@ -1768,7 +1768,7 @@
           "children": []
          },
          {
-          "id": "42a8527d1w",
+          "id": "c2df2dbd1w",
           "type": "container",
           "name": "Nombre y precio",
           "styles": {
@@ -1784,7 +1784,7 @@
           "animation": null,
           "children": [
            {
-            "id": "089e95e21u",
+            "id": "9ae1cc7a1u",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -1807,7 +1807,7 @@
             "children": []
            },
            {
-            "id": "f129de7c1v",
+            "id": "d8810dae1v",
             "type": "text",
             "name": "Precio",
             "styles": {
@@ -1828,7 +1828,7 @@
           ]
          },
          {
-          "id": "45f9a72c1x",
+          "id": "07286c621x",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -1847,7 +1847,7 @@
           "children": []
          },
          {
-          "id": "6ac8ac3e1y",
+          "id": "d4184f341y",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -1897,7 +1897,7 @@
         ]
        },
        {
-        "id": "8102400626",
+        "id": "b52e088026",
         "type": "container",
         "name": "Ficha Brava",
         "styles": {
@@ -1923,7 +1923,7 @@
         },
         "children": [
          {
-          "id": "598a141420",
+          "id": "dc610ef120",
           "type": "image",
           "name": "Botella",
           "styles": {
@@ -1944,7 +1944,7 @@
           "children": []
          },
          {
-          "id": "1a8a91c623",
+          "id": "2423e80523",
           "type": "container",
           "name": "Nombre y precio",
           "styles": {
@@ -1960,7 +1960,7 @@
           "animation": null,
           "children": [
            {
-            "id": "111f777c21",
+            "id": "51d28ba621",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -1983,7 +1983,7 @@
             "children": []
            },
            {
-            "id": "2a3e7b9722",
+            "id": "9ca1618f22",
             "type": "text",
             "name": "Precio",
             "styles": {
@@ -2004,7 +2004,7 @@
           ]
          },
          {
-          "id": "9d052bc724",
+          "id": "b6a2a17b24",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -2023,7 +2023,7 @@
           "children": []
          },
          {
-          "id": "4b9733e425",
+          "id": "1cb3229e25",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -2077,7 +2077,7 @@
     ]
    },
    {
-    "id": "6268f45f2l",
+    "id": "a7d6c2c42l",
     "type": "section",
     "name": "Arma tu taco",
     "styles": {
@@ -2102,7 +2102,7 @@
     "animation": null,
     "children": [
      {
-      "id": "1e18435e29",
+      "id": "5936b9a829",
       "type": "heading",
       "name": "Título",
       "styles": {
@@ -2137,7 +2137,7 @@
       "children": []
      },
      {
-      "id": "49e8dd7b2a",
+      "id": "d2298de52a",
       "type": "text",
       "name": "Texto",
       "styles": {
@@ -2169,7 +2169,7 @@
       "children": []
      },
      {
-      "id": "4fe245dc2k",
+      "id": "dc3264692k",
       "type": "container",
       "name": "Mesa",
       "styles": {
@@ -2191,7 +2191,7 @@
       "animation": null,
       "children": [
        {
-        "id": "2edaa72b2b",
+        "id": "59130f422b",
         "type": "image",
         "name": "Tortilla",
         "styles": {
@@ -2220,7 +2220,7 @@
         "children": []
        },
        {
-        "id": "29469f772c",
+        "id": "930f62a12c",
         "type": "image",
         "name": "Aguacate (arrástrame)",
         "styles": {
@@ -2254,7 +2254,7 @@
         "children": []
        },
        {
-        "id": "83875f532d",
+        "id": "05e61bc72d",
         "type": "image",
         "name": "Aro de cebolla (arrástrame)",
         "styles": {
@@ -2288,7 +2288,7 @@
         "children": []
        },
        {
-        "id": "83a69c582e",
+        "id": "aa99a5e02e",
         "type": "image",
         "name": "Chile güero (arrástrame)",
         "styles": {
@@ -2322,7 +2322,7 @@
         "children": []
        },
        {
-        "id": "b9777c9e2f",
+        "id": "e3f2df0e2f",
         "type": "image",
         "name": "Limón (arrástrame)",
         "styles": {
@@ -2356,7 +2356,7 @@
         "children": []
        },
        {
-        "id": "038243572g",
+        "id": "ab71435c2g",
         "type": "image",
         "name": "Tomate (arrástrame)",
         "styles": {
@@ -2390,7 +2390,7 @@
         "children": []
        },
        {
-        "id": "d1c07be32h",
+        "id": "173273062h",
         "type": "image",
         "name": "Aro de piña (arrástrame)",
         "styles": {
@@ -2424,7 +2424,7 @@
         "children": []
        },
        {
-        "id": "843807d02i",
+        "id": "bfc80f642i",
         "type": "image",
         "name": "Chile verde (arrástrame)",
         "styles": {
@@ -2458,7 +2458,7 @@
         "children": []
        },
        {
-        "id": "581d8aa12j",
+        "id": "941859f82j",
         "type": "image",
         "name": "Otro aro de cebolla (arrástrame)",
         "styles": {
@@ -2496,7 +2496,7 @@
     ]
    },
    {
-    "id": "35edd2cf31",
+    "id": "f0f3ac9831",
     "type": "section",
     "name": "De dónde sale",
     "styles": {
@@ -2522,7 +2522,7 @@
     "animation": null,
     "children": [
      {
-      "id": "314c8d2c2n",
+      "id": "654717542n",
       "type": "container",
       "name": "Marco de la ilustración",
       "styles": {
@@ -2547,7 +2547,7 @@
       },
       "children": [
        {
-        "id": "d141ff3a2m",
+        "id": "2cb938842m",
         "type": "image",
         "name": "Ilustración",
         "styles": {
@@ -2575,7 +2575,7 @@
       ]
      },
      {
-      "id": "20ede8d830",
+      "id": "c7eafdac30",
       "type": "container",
       "name": "Historia",
       "styles": {
@@ -2590,7 +2590,7 @@
       "animation": null,
       "children": [
        {
-        "id": "b3c4c3302o",
+        "id": "9dd833eb2o",
         "type": "heading",
         "name": "Título",
         "styles": {
@@ -2624,7 +2624,7 @@
         "children": []
        },
        {
-        "id": "6f622e702p",
+        "id": "abbe110c2p",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -2652,7 +2652,7 @@
         "children": []
        },
        {
-        "id": "b6fa3bbb2z",
+        "id": "52c798d12z",
         "type": "container",
         "name": "Datos",
         "styles": {
@@ -2679,7 +2679,7 @@
         },
         "children": [
          {
-          "id": "3a0331972s",
+          "id": "3f8332522s",
           "type": "container",
           "name": "Dato",
           "styles": {
@@ -2694,7 +2694,7 @@
           "animation": null,
           "children": [
            {
-            "id": "fe3a4d032q",
+            "id": "d77286c82q",
             "type": "heading",
             "name": "Cifra",
             "styles": {
@@ -2720,7 +2720,7 @@
             "children": []
            },
            {
-            "id": "173d2ebb2r",
+            "id": "915106db2r",
             "type": "text",
             "name": "Texto",
             "styles": {
@@ -2740,7 +2740,7 @@
           ]
          },
          {
-          "id": "d70c4ec32v",
+          "id": "e2418b172v",
           "type": "container",
           "name": "Dato",
           "styles": {
@@ -2755,7 +2755,7 @@
           "animation": null,
           "children": [
            {
-            "id": "88d4fa482t",
+            "id": "6db04c192t",
             "type": "heading",
             "name": "Cifra",
             "styles": {
@@ -2781,7 +2781,7 @@
             "children": []
            },
            {
-            "id": "8cf78d6a2u",
+            "id": "bb5757ae2u",
             "type": "text",
             "name": "Texto",
             "styles": {
@@ -2801,7 +2801,7 @@
           ]
          },
          {
-          "id": "592059bb2y",
+          "id": "6e17a6bb2y",
           "type": "container",
           "name": "Dato",
           "styles": {
@@ -2816,7 +2816,7 @@
           "animation": null,
           "children": [
            {
-            "id": "459bc2432w",
+            "id": "af5d2eeb2w",
             "type": "heading",
             "name": "Cifra",
             "styles": {
@@ -2842,7 +2842,7 @@
             "children": []
            },
            {
-            "id": "0bf604022x",
+            "id": "e5fea44f2x",
             "type": "text",
             "name": "Texto",
             "styles": {
@@ -2868,7 +2868,7 @@
     ]
    },
    {
-    "id": "68b5157d37",
+    "id": "9637aaca37",
     "type": "section",
     "name": "Palabras gigantes",
     "styles": {
@@ -2883,7 +2883,7 @@
     "animation": null,
     "children": [
      {
-      "id": "959753b436",
+      "id": "fc894bb036",
       "type": "container",
       "name": "Marquesina contorno",
       "styles": {
@@ -2903,7 +2903,7 @@
       "animation": null,
       "children": [
        {
-        "id": "1b85527f32",
+        "id": "25b3120e32",
         "type": "text",
         "name": "Palabra",
         "styles": {
@@ -2928,7 +2928,7 @@
         "children": []
        },
        {
-        "id": "40e7261b33",
+        "id": "e6e1828e33",
         "type": "text",
         "name": "Palabra",
         "styles": {
@@ -2951,7 +2951,7 @@
         "children": []
        },
        {
-        "id": "727609fe34",
+        "id": "29b347e434",
         "type": "text",
         "name": "Palabra",
         "styles": {
@@ -2976,7 +2976,7 @@
         "children": []
        },
        {
-        "id": "ff03d1e135",
+        "id": "387d5b9b35",
         "type": "text",
         "name": "Palabra",
         "styles": {
@@ -3003,7 +3003,7 @@
     ]
    },
    {
-    "id": "410836193j",
+    "id": "b67f24503j",
     "type": "section",
     "name": "Preguntas",
     "styles": {
@@ -3024,7 +3024,7 @@
     "animation": null,
     "children": [
      {
-      "id": "bdec92bb38",
+      "id": "065ac78238",
       "type": "heading",
       "name": "Título",
       "styles": {
@@ -3058,7 +3058,7 @@
       "children": []
      },
      {
-      "id": "3ad443623i",
+      "id": "67eb07793i",
       "type": "container",
       "name": "Respuestas",
       "styles": {
@@ -3083,7 +3083,7 @@
       },
       "children": [
        {
-        "id": "eaca64133b",
+        "id": "e668a6f23b",
         "type": "container",
         "name": "¿Cuánto dura abierta?",
         "styles": {
@@ -3119,7 +3119,7 @@
         },
         "children": [
          {
-          "id": "cbaebd6239",
+          "id": "ededad7c39",
           "type": "heading",
           "name": "Título",
           "styles": {
@@ -3142,7 +3142,7 @@
           "children": []
          },
          {
-          "id": "8d2cd1e73a",
+          "id": "0dbfa1563a",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -3162,7 +3162,7 @@
         ]
        },
        {
-        "id": "ed718f253e",
+        "id": "fe50c4273e",
         "type": "container",
         "name": "¿Y si pica demasiado?",
         "styles": {
@@ -3198,7 +3198,7 @@
         },
         "children": [
          {
-          "id": "4a5070913c",
+          "id": "2b70e2023c",
           "type": "heading",
           "name": "Título",
           "styles": {
@@ -3221,7 +3221,7 @@
           "children": []
          },
          {
-          "id": "532cc8d53d",
+          "id": "0173c6613d",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -3241,7 +3241,7 @@
         ]
        },
        {
-        "id": "3b95209b3h",
+        "id": "7cf4e26e3h",
         "type": "container",
         "name": "¿Hacen envíos?",
         "styles": {
@@ -3277,7 +3277,7 @@
         },
         "children": [
          {
-          "id": "0d42debe3f",
+          "id": "94cdbbbb3f",
           "type": "heading",
           "name": "Título",
           "styles": {
@@ -3300,7 +3300,7 @@
           "children": []
          },
          {
-          "id": "997b86ee3g",
+          "id": "f928a1573g",
           "type": "text",
           "name": "Texto",
           "styles": {
@@ -3324,7 +3324,7 @@
     ]
    },
    {
-    "id": "3254b0673t",
+    "id": "10548b843t",
     "type": "section",
     "name": "Pedir",
     "styles": {
@@ -3347,7 +3347,7 @@
     "animation": null,
     "children": [
      {
-      "id": "e967d3423k",
+      "id": "f17f1a713k",
       "type": "image",
       "name": "Chile suelto",
       "styles": {
@@ -3376,7 +3376,7 @@
       "children": []
      },
      {
-      "id": "8354b3ee3l",
+      "id": "b8ad83ee3l",
       "type": "image",
       "name": "Chile suelto",
       "styles": {
@@ -3405,7 +3405,7 @@
       "children": []
      },
      {
-      "id": "21667e073m",
+      "id": "8dd19c2b3m",
       "type": "image",
       "name": "Limón suelto",
       "styles": {
@@ -3434,7 +3434,7 @@
       "children": []
      },
      {
-      "id": "bd3390e43s",
+      "id": "e68391c13s",
       "type": "container",
       "name": "Llamado",
       "styles": {
@@ -3453,7 +3453,7 @@
       "animation": null,
       "children": [
        {
-        "id": "18e788023n",
+        "id": "ab4866463n",
         "type": "heading",
         "name": "Título",
         "styles": {
@@ -3487,7 +3487,7 @@
         "children": []
        },
        {
-        "id": "7eaa76df3o",
+        "id": "d2ffcec23o",
         "type": "text",
         "name": "Texto",
         "styles": {
@@ -3518,7 +3518,7 @@
         "children": []
        },
        {
-        "id": "7347960c3r",
+        "id": "f77613a43r",
         "type": "container",
         "name": "Botones",
         "styles": {
@@ -3543,7 +3543,7 @@
         },
         "children": [
          {
-          "id": "a8e9b1f53p",
+          "id": "46b28bda3p",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -3592,7 +3592,7 @@
           "children": []
          },
          {
-          "id": "10b852e03q",
+          "id": "29c08b613q",
           "type": "button",
           "name": "Botón",
           "styles": {
@@ -3642,7 +3642,7 @@
     ]
    },
    {
-    "id": "15a6ff063w",
+    "id": "8beba9223w",
     "type": "section",
     "name": "Pie",
     "styles": {
@@ -3664,7 +3664,7 @@
     "animation": null,
     "children": [
      {
-      "id": "154560b33u",
+      "id": "b175bcb13u",
       "type": "text",
       "name": "Logo",
       "styles": {
@@ -3684,7 +3684,7 @@
       "children": []
      },
      {
-      "id": "609767d13v",
+      "id": "6715df483v",
       "type": "text",
       "name": "Texto",
       "styles": {

@@ -6,6 +6,7 @@ import appear from './appear.js';
 import hover from './hover.js';
 import press from './press.js';
 import focus from './focus.js';
+import mazoGrupo from './mazo.js';
 import carruselGrupo from './carrusel.js';
 import drag, { usaArrastre } from './drag.js';
 import text from './text.js';
@@ -15,6 +16,7 @@ import scrolllink from './scrolllink.js';
 import scene, { CSS_ESCENA, usaEscena, varsEscena } from './scene.js';
 import scenestep from './scenestep.js';
 import variants, { estadosEntrada, usaClic, SCRIPT_CLIC } from './variants.js';
+export { usaMazo, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO } from './mazo.js';
 export { usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL } from './carrusel.js';
 export { SCRIPT_ARRASTRE } from './arrastre.js';
 export { atributoArrastre, usaArrastre, chocaArrastre } from './drag.js';
@@ -39,6 +41,7 @@ export const GRUPOS_ANIM = [
   { ...focus, tipos: ['button'] }, // solo los enlaces/botones reciben foco de teclado
   { ...drag, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'] }, // script propio (arrastre.js), sin CSS
   { ...carruselGrupo, tipos: ['container'] },
+  { ...mazoGrupo, tipos: ['container'] },
   { ...text, tipos: TIPOS_TEXTO },
   { ...stagger, tipos: ['section', 'container'] },
   { ...parallax, tipos: ['section', 'container', 'heading', 'text', 'button', 'image', 'icon'] }, // solo con el motor de scroll (.sc)

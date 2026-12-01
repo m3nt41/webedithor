@@ -53,7 +53,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
-- **Animaciones nuevas:** `docs/comparar-animaciones.html` en Firefox y Chrome, normal y a cámara lenta.
+- **Animaciones nuevas:** las 10 filas de `docs/comparar-animaciones.html` aprobadas por m3nt41 (2026-12-01). Falta: Chrome y el botón "Recomendados" (Tinte) en la Vista previa.
 - **Interfaz nueva:** usarla un rato: ¿encuentras todo a la primera?, ¿estorba "Activo aquí" con muchos efectos?, zoom 125 %, media pantalla, Chrome.
 - **Escenas en secuencia:** ¿se ve bien el hueco entre pasos con la rueda?
 - **Movimiento:** ritmo de "Por letras" con un párrafo largo; parallax (`docs/demo-parallax.html`); marquesina; hover Relleno (0,25 s), Elevar/Resplandor en enlaces de solo texto, Agrandar a 125 %.

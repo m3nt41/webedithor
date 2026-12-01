@@ -76,7 +76,7 @@ export const MAPA = {
   'src/blocks/': ['tema', 'plan-ia', 'plan-ia-ui', 'ronda7'], // cualquier otro bloque (hero, services, gallery, index.js, util.js...)
 
   // ---- Animaciones (CSS exportado, validación y su panel) ----
-  'src/animations/hover.js': ['lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'export-igual-vista', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7'],
+  'src/animations/hover.js': ['recomendados', 'lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'export-igual-vista', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7'],
   'src/animations/focus.js': ['lienzo-quieto', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7'],
   'src/animations/parallax.js': ['parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7'],
   'src/animations/scrollmotor.js': ['parallax-nativo', 'selenium', 'ronda7'],

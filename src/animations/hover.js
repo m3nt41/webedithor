@@ -25,8 +25,34 @@ const BARRIDO = {
   arriba: ['top', 'Y', tr('anim.desde_arriba')], abajo: ['bottom', 'Y', tr('anim.desde_abajo')],
 };
 const DIR_BARRIDO = Object.entries(BARRIDO).map(([k, v]) => [k, v[2]]);
-// Tinte: capa del color del texto al 8 % (el "state layer" de Material 3): aclara lo oscuro y oscurece lo claro. Solo opacidad.
+// Tinte: capa del color del texto (el "state layer" de Material 3): aclara lo oscuro y oscurece lo claro. Solo opacidad.
+// Intensidad: Automática = 8 % con texto oscuro y 16 % con texto claro (sobre un botón negro el 8 % casi no se ve).
 const TINTE = ['tint', tr('anim.tinte')];
+const INTENSIDAD = { suave: 8, media: 16, fuerte: 24 };
+const INTENSIDADES = [['', tr('anim.intensidad_auto')], ['suave', tr('anim.intensidad_suave')], ['media', tr('anim.intensidad_media')], ['fuerte', tr('anim.intensidad_fuerte')]];
+
+/** ¿Color claro? true / false; null si no se sabe leer (variables, nombres raros, degradados…). */
+function esClaro(c) {
+  const s = String(c ?? '').trim().toLowerCase();
+  let rgb = null;
+  if (s === 'white') rgb = [255, 255, 255];
+  else if (s === 'black') rgb = [0, 0, 0];
+  else if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/.test(s)) { const h = s.length === 4 ? [...s.slice(1)].map((x) => x + x).join('') : s.slice(1); rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+  else if (/^rgba?\(\s*\d/.test(s) && !/%/.test(s)) {
+    const n = s.match(/[\d.]+/g).map(Number);
+    if (n.length > 3 && n[3] < 0.5) return null; // casi transparente: no dice nada
+    rgb = n.slice(0, 3);
+  }
+  return rgb?.length === 3 ? rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114 > 140 : null;
+}
+
+/** Cuánto tiñe (en %). Automática mira el color del texto; si no tiene propio, el del fondo; si tampoco se sabe, 8. */
+export function fuerzaTinte(h, node) {
+  if (INTENSIDAD[h?.intensidad]) return INTENSIDAD[h.intensidad];
+  const est = node?.styles?.base ?? {};
+  const texto = esClaro(est.color), fondo = esClaro(est.background ?? est.backgroundColor);
+  return (texto ?? (fondo === null ? false : !fondo)) ? 16 : 8;
+}
 const CLASICOS = [
   ['lift', tr('anim.elevar')],
   ['grow', tr('anim.agrandar')],
@@ -80,9 +106,10 @@ export default {
   estado: true, // se ve siempre en el preview
   titulo: tr('anim.al_pasar_el_mouse'),
   principal: 'effect',
-  defaults: { effect: 'lift', duration: 0.2, ease: 'suave', ...DEF_CURVA, textoFijo: '', color: '#7c5cff', lineaColor: 'texto', direccion: 'izq', grosor: 2, separacion: 0, modo: 'fundido', dirRelleno: 'izq', textoCambia: 'no', textoColor: '#ffffff' },
+  defaults: { effect: 'lift', duration: 0.2, ease: 'suave', ...DEF_CURVA, textoFijo: '', intensidad: '', color: '#7c5cff', lineaColor: 'texto', direccion: 'izq', grosor: 2, separacion: 0, modo: 'fundido', dirRelleno: 'izq', textoCambia: 'no', textoColor: '#ffffff' },
   campos: [
     { key: 'effect', label: tr('anim.efecto'), kind: 'select', options: EFECTOS, opcionesNodo },
+    { key: 'intensidad', label: tr('anim.intensidad'), kind: 'select', options: INTENSIDADES, cuando: (g, efecto, nodo) => efecto === 'tint' && nodo?.type !== 'image' },
     { key: 'direccion', label: tr('anim.direccion'), kind: 'select', options: DIRECCIONES, cuando: (g, efecto) => efecto === 'underline' },
     { key: 'grosor', label: tr('anim.grosor_px'), kind: 'num', step: 1, min: 1, max: 4, cuando: (g, efecto) => efecto === 'underline' },
     { key: 'separacion', label: tr('anim.separacion_del_texto_px'), kind: 'num', step: 1, min: 0, max: 8, cuando: (g, efecto) => efecto === 'underline' },
@@ -155,7 +182,7 @@ export function declaraHover(h, sel, node, m) {
       if (img) return null;
       return { reposo: `${pos}isolation:isolate`, reglas: [
         `${sel}::after{content:'';position:absolute;${sinCaja(node) ? 'top:-.3em;right:-.6em;bottom:-.3em;left:-.6em;border-radius:.5em' : `${insetBorde(node)};border-radius:inherit`};background:currentColor;opacity:0;z-index:-1;pointer-events:none;transition:opacity ${t},transform ${t}}`,
-        `${sel}:hover::after{opacity:.08}`] };
+        `${sel}:hover::after{opacity:${String(fuerzaTinte(h, node) / 100).replace(/^0/, '')}}`] };
 
     // ---- Subrayado y Fondo suave: un ::before (el texto no se mueve). Las imágenes no admiten pseudo-elementos ----
     case 'underline': {

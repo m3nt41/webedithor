@@ -7,7 +7,7 @@
 ## Lo que coinciden en decir las fuentes
 | Tema | Recomendación | Fuente | Aquí |
 |---|---|---|---|
-| Hover | capa del 8 %; color, no tamaño | [tokens M3 en Flutter](https://flutter.googlesource.com/mirrors/flutter/+/c83f80b2367baf0560fd9c73553a10b2fc51df5b/dev/tools/gen_defaults/data/state.json) | Tinte |
+| Hover | capa del 8 %; color, no tamaño | [tokens M3 en Flutter](https://flutter.googlesource.com/mirrors/flutter/+/c83f80b2367baf0560fd9c73553a10b2fc51df5b/dev/tools/gen_defaults/data/state.json) | Tinte (8 %; Automática sube a 16 % en botones oscuros, a ojo de m3nt41) |
 | Presionar | escala 0.95–0.98, 100–160 ms | [Kowalski](https://raw.githubusercontent.com/emilkowalski/skills/main/skills/review-animations/STANDARDS.md) | 0.98, 120 ms |
 | Cada control | hover + presionar + foco visible | [Chrome](https://developer.chrome.com/docs/modern-web-guidance/guides/user-experience/natural-interactions) | botón "Efectos recomendados" |
 | Táctil | hover solo con `hover: hover` | Kowalski | ronda 2 |

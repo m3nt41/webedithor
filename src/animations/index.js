@@ -6,6 +6,7 @@ import appear from './appear.js';
 import hover from './hover.js';
 import press from './press.js';
 import focus from './focus.js';
+import drag, { usaArrastre } from './drag.js';
 import text from './text.js';
 import stagger from './stagger.js';
 import parallax, { parallaxNativo } from './parallax.js';
@@ -13,6 +14,8 @@ import scrolllink from './scrolllink.js';
 import scene, { CSS_ESCENA, usaEscena, varsEscena } from './scene.js';
 import scenestep from './scenestep.js';
 import variants, { estadosEntrada, usaClic, SCRIPT_CLIC } from './variants.js';
+export { SCRIPT_ARRASTRE } from './arrastre.js';
+export { atributoArrastre, usaArrastre, chocaArrastre } from './drag.js';
 export { motorScroll, SCRIPT_SCROLLMOTOR } from './scrollmotor.js';
 export { SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave } from './scrollsuave.js';
 import { cssEstados } from './estados.js';
@@ -32,6 +35,7 @@ export const GRUPOS_ANIM = [
   { ...hover, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'] },
   { ...press, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'] }, // después de hover: gana al presionar
   { ...focus, tipos: ['button'] }, // solo los enlaces/botones reciben foco de teclado
+  { ...drag, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'] }, // script propio (arrastre.js), sin CSS
   { ...text, tipos: TIPOS_TEXTO },
   { ...stagger, tipos: ['section', 'container'] },
   { ...parallax, tipos: ['section', 'container', 'heading', 'text', 'button', 'image', 'icon'] }, // solo con el motor de scroll (.sc)
@@ -69,6 +73,13 @@ export const atributosScroll = (node, padre = null) => {
 export function paginaUsaScrollLink(page) {
   let usa = false;
   walk(page, (n) => { if (usaScrollLink(n) || usaEscena(n)) usa = true; }); // las escenas también usan el motor
+  return usa;
+}
+
+/** ¿Hay algo que se arrastre en la página? (el export lleva el script solo entonces) */
+export function paginaUsaArrastre(page) {
+  let usa = false;
+  walk(page, (n) => { if (usaArrastre(n)) usa = true; });
   return usa;
 }
 

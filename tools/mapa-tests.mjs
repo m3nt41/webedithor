@@ -80,11 +80,13 @@ export const MAPA = {
   'src/animations/focus.js': ['lienzo-quieto', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7'],
   'src/animations/parallax.js': ['parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7'],
   'src/animations/scrollmotor.js': ['parallax-nativo', 'selenium', 'ronda7'],
-  'src/animations/index.js': ['lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos'],
+  'src/animations/index.js': ['arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos'],
   'src/animations/base.js': ['hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia'],
   'src/animations/scene.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia'], // el inspector usa pasosEscena
   'src/animations/scenestep.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial'],
   'src/animations/variants.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia'],
+  'src/animations/arrastre.js': ['arrastrar'],
+  'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos'],
   'src/animations/press.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia'],
   'src/animations/': ['selenium', 'ronda7', 'inspector', 'vistaprevia'],
 

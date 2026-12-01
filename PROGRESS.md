@@ -5,8 +5,9 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 ## Estado actual
 - **Etapas 1 a 7 hechas.** Siguiente: Etapa 8 (ver abajo).
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.6.0` en npm, verificada bajándola.
-- **Suite (2026-12-01):** 56 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno).
+- **Suite (2026-12-01):** 57 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno).
 
+- **2026-12-01, Etapa 8 tanda 1, Arrastrar (commit local, SIN push):** `animations/drag.js` (Libre / Imán, Rebote, Resbala, Hasta dónde, Con el dedo) + motor propio `animations/arrastre.js` (7 KB sin comprimir; Motion pesaba 33 KB comprimido y su rebote atraviesa el borde, así que no se usa). Mueve con `translate` inline; no se exporta en nodos con parallax, ligado, paso de escena o estados con X/Y (aviso en el panel). Solo en export y Vista previa. Demo `docs/demo-arrastrar.html` (`tools/gen-demo-arrastrar.mjs`). Test `arrastrar` (37). m3nt41 aprobó a ojo los 5 de la prueba; siguen: tanda 2 Carrusel, tanda 3 Mazo.
 - **2026-12-01, Intensidad del Tinte (pusheado; 16 % aprobado por m3nt41 por ahora):** Automática (8 % con texto oscuro, 16 % con texto claro) / Suave 8 / Media 16 / Fuerte 24. Los botones oscuros con Tinte ya guardados pasan a 16 %. Comparador `docs/comparar-tinte.html` (`tools/gen-comparar-tinte.mjs`). Tests afectados en verde; suite completa no repetida.
 - **2026-12-01, mando Mover (pusheado):** `src/ui/mover.js`, en Estilo de títulos, textos, botones, imágenes e iconos. En columna: flechas a los lados = izquierda/centro/derecha con márgenes `auto`; arriba/abajo = margin-top (mínimo 0). En fila: a los lados cambia de sitio con el vecino (también en móvil: el orden es del árbol) y arriba/abajo = align-self. Volver = como estaba antes de moverlo en esa sesión. Sin posiciones libres. Test `mover` (74, mide lienzo y export).
 - **2026-12-01, cruceta de espacio interior (pusheado):** `src/ui/cruceta.js` en Estilo › Medidas (secciones y contenedores) y en "a mano" de los botones: arrastrar, clic o teclear cada lado; el centro elige Todos / Opuestos / Cada uno. El texto CSS sigue en "a mano". En imágenes, títulos y textos va en "a mano" (tienen Mover); con ancho 100 % el margen lateral se descuenta solo (`calc(100% - Npx)`, también con los tiradores) para no salirse de la pantalla. Test `cruceta` (33).
@@ -58,6 +59,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
 - **Prueba suelta de arrastrar con Motion** (`docs/prueba-arrastrar.html`, se genera con `tools/gen-prueba-arrastrar.mjs`; no toca el editor): decidir si entra en la Etapa 8. El rebote de Motion atraviesa el borde (unos 200 px con un lanzamiento fuerte), así que el choque con la pared es propio; Motion 14.13 aporta arrastre y resbalón (33 KB).
+- **Arrastrar:** `docs/demo-arrastrar.html`: que se sienta como la prueba aprobada; en un teléfono real (dedo) y en Chrome.
 - **Mando Mover:** que las flechas hagan lo que esperas en columna, fila y móvil, y que los avisos se entiendan.
 - **Cruceta de espacio interior:** que se agarre bien, que el ritmo del arrastre (2 px de ratón = 1 px) sea cómodo y que se entienda el centro.
 - **Animaciones nuevas:** las 10 filas de `docs/comparar-animaciones.html` aprobadas por m3nt41 (2026-12-01). Falta: Chrome y el botón "Recomendados" (Tinte) en la Vista previa.

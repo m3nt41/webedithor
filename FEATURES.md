@@ -37,7 +37,7 @@ Motion vs CSS puro: m3nt41 ya decidió la opción (a), CSS puro donde se pueda y
 ## Transiciones
 - [x] Spring real con rigidez, amortiguación y masa editables (curva calculada en el editor y exportada como `linear()`; la duración sale de la física; no es interrumpible como un spring de Motion) (Etapa 6)
 - [x] Tween con cubic-bezier editable (x1, y1, x2, y2; las y pueden pasarse de 0–1 para rebote) (Etapa 6)
-- [ ] Inercia → Etapa 8 (va con Drag)
+- [x] Inercia (va con Drag: "Resbala" Nada / Poco / Medio / Mucho) (Etapa 8, tanda 1)
 - [x] Delay (Etapa 4)
 - [x] Stagger entre letras/palabras del mismo texto (Etapa 4)
 - [x] Texto por letras o palabras sin redibujado al terminar (mini-etapa 2026-11-16, técnicas V10/V11 del banco de comparación): Subir y Bajar los hace UN contenedor y cada pieza solo se funde en cascada; Izquierda, Derecha, Zoom, Voltear y Rotar declaran `will-change` solo con lo que animan, y pasadas 200 piezas se sustituyen por un fundido simple
@@ -52,8 +52,8 @@ Motion vs CSS puro: m3nt41 ya decidió la opción (a), CSS puro donde se pueda y
 - [ ] Elementos que se mueven suave al cambiar de lugar o tamaño → Etapa 8
 
 ## Drag
-- [ ] Drag con límites → Etapa 8
-- [ ] Rebote (spring al soltar / al chocar con el límite) → Etapa 8
+- [x] Drag con límites ("Arrastrar" Libre: toda su sección o su contenedor; script propio de unos 7 KB, solo si se usa; con el dedo automático, sí o no) (Etapa 8, tanda 1)
+- [x] Rebote (spring al soltar: "Arrastrar" Imán; al chocar con el límite: Libre; Suave / Medio / Mucho) (Etapa 8, tanda 1)
 
 ## 3D transforms
 - [ ] Perspectiva → Etapa 8

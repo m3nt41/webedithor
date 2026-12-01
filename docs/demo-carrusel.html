@@ -192,8 +192,8 @@
 .n51{display:block;min-width:0}
 .n51>.cr-p{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-block:24px;margin-block:-24px}
 .n51>.cr-p>*{flex:none;min-width:0;scroll-snap-align:start}:where(.n51>.cr-p>*){max-width:100%}
-.n51>.cr-p>*{width:calc((100% - 0 * 20px) / 1)}
-@media (max-width:768px){.n51>.cr-p{gap:20px}.n51>.cr-p>*{width:calc((100% - 0 * 20px) / 1)}}
+.n51>.cr-p{padding-inline:max(7%,calc((100% - 520px) / 2))}.n51>.cr-p>*{width:100%;scroll-snap-align:center}
+@media (max-width:768px){.n51>.cr-p{gap:20px}.n51>.cr-p{padding-inline:max(7%,calc((100% - 520px) / 2))}.n51>.cr-p>*{width:100%;scroll-snap-align:center}}
 .n52{position:relative;transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){
 .n52:hover::after{content:'';position:absolute;top:100%;left:0;right:0;height:4px}
@@ -344,7 +344,7 @@
         </div>
       </section>
       <section class="n49">
-        <p class="n50">3 · De una en una, solo puntos</p>
+        <p class="n50">3 · Una en el centro, solo puntos</p>
         <div class="n51" data-cr="tarjeta|no|si">
           <div class="cr-p" tabindex="0" role="region" aria-label="Carrusel">
           <div class="n52">

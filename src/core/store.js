@@ -9,6 +9,7 @@ import { DEFAULTS, PRINCIPAL } from '../animations/index.js';
 import { crearEstado } from '../animations/variants.js';
 import { copiarAnimacion, efectosParaNodo } from '../animations/copiar.js';
 import { normalizarMarquesina } from './marquesina.js';
+import { verInicial } from '../animations/carrusel.js';
 import { efectosRecomendados } from '../animations/recomendados.js';
 
 const CLAVE_LS = 'editor-landings:pagina';
@@ -336,6 +337,7 @@ export function setAnimation(id, grupo, key, value) {
       const nuevo = !anim[grupo];
       const g = anim[grupo] ?? (anim[grupo] = { ...DEFAULTS[grupo] });
       if (nuevo && grupo === 'hover' && key === 'effect' && (value === 'fill' || value === 'bgrow')) g.duration = 0.25; // Relleno y Fondo que crece: 0.25 s por defecto
+      if (nuevo && grupo === 'carrusel') g.ver = verInicial(n.children.length); // que siempre quede algo por pasar
       if (nuevo && grupo === 'hover' && key === 'effect' && value === 'tint') g.duration = 0.15; // Tinte: rápido y discreto
       if (value === '' || value == null) delete g[key];
       else g[key] = value;

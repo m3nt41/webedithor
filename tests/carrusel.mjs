@@ -91,12 +91,24 @@ try {
   await cargar(d, pagina(C({ ver: 'propio' }), { hijos: [1, 2, 3, 4, 5, 6].map((i) => tarjeta(i, { width: `${200 + i * 30}px` })) }));
   igual(await d.executeScript(`return [...document.querySelector('.cr-p').children].map(h=>Math.round(h.getBoundingClientRect().width))`), [230, 260, 290, 320, 350, 380], 'cada una su ancho');
   await cargar(d, pagina(C({ asoma: 'si' }))); v(await d.executeScript(`const p=document.querySelector('.cr-p').getBoundingClientRect(),h=document.querySelector('.cr-p>:nth-child(4)').getBoundingClientRect();return h.left<p.right-20&&h.right>p.right+20`), 'asoma la siguiente');
+  // 1 en el centro: con su tamaño, centrada (también la primera y la última) y con las vecinas a los lados
+  await cargar(d, pagina(C({ ver: 'centro' }), { total: 3 }));
+  const enMedio = () => d.executeScript(`const p=document.querySelector('.cr-p').getBoundingClientRect(),m=p.left+p.width/2;return [...document.querySelector('.cr-p').children].findIndex(h=>{const r=h.getBoundingClientRect();return Math.abs(r.left+r.width/2-m)<2})`);
+  igual([await enMedio(), await d.executeScript(`return Math.round(document.querySelector('.cr-p').children[0].getBoundingClientRect().width)`)], [0, 520], 'centro: la primera en medio y sin estirar');
+  await flecha(1); igual(await enMedio(), 1, 'centro: Siguiente centra la segunda');
+  v(await d.executeScript(`const p=document.querySelector('.cr-p').getBoundingClientRect(),c=document.querySelector('.cr-p').children;return c[0].getBoundingClientRect().right>p.left+40&&c[2].getBoundingClientRect().left<p.right-40`), 'centro: asoman las dos vecinas');
+  await flecha(1); igual([await enMedio(), await apagadas()], [2, [false, true]], 'centro: la última también queda en medio');
+  await lanzar(d, [60, 100, 100], { sel: '.cr-p>:nth-child(3)' }); await asentar(d); v([0, 1].includes(await enMedio()), 'centro: lanzada, para justo en medio de una');
+  // 3 tarjetas, se ven 3 y asoma: sin hueco a la derecha (caso de m3nt41)
+  await cargar(d, pagina(C({ asoma: 'si' }), { total: 3 })); igual(await d.executeScript(`const p=document.querySelector('.cr-p');return Math.round(p.getBoundingClientRect().right-p.lastElementChild.getBoundingClientRect().right)`), 0, 'si caben todas, llenan el ancho aunque asome');
   await cargar(d, pagina(C(), { mas: { maxWidth: '700px' } })); igual(await d.executeScript(`return Math.round(document.querySelector('[data-cr]').getBoundingClientRect().width)`), 700, 'respeta el ancho máximo del contenedor');
 
   // Teléfono (iframe de 390 px)
   const enMovil = async (p, fn) => { writeFileSync(f, exportHTML(p)); await d.get('data:text/html,x'); await d.get(pathToFileURL(f).href); await d.executeScript(`document.body.innerHTML='<iframe style="border:0;width:390px;height:700px"></iframe>';const i=document.body.firstChild;i.src=location.href;return new Promise(r=>i.onload=r)`); await d.switchTo().frame(0); await esperar(300); const r = await d.executeScript(fn); await d.switchTo().defaultContent(); return r; };
   igual(await enMovil(pagina(C()), `const p=document.querySelector('.cr-p');return [Math.round(p.children[0].getBoundingClientRect().width)===p.clientWidth,document.documentElement.scrollWidth<=innerWidth,getComputedStyle(p).scrollSnapType]`), [true, true, 'x mandatory'], 'teléfono: de una en una, sin desbordar y con parada nativa');
   igual(await enMovil(pagina(C({ verMovil: 'propio' }), { hijos: [1, 2, 3].map((i) => tarjeta(i, { width: '250px' })) }), `return [...document.querySelector('.cr-p').children].map(h=>Math.round(h.getBoundingClientRect().width))`), [250, 250, 250], 'teléfono: cada una su ancho aunque en escritorio no');
+  igual(await enMovil(pagina(C({ ver: 'centro', verMovil: '1', asoma: 'no' })), `const p=document.querySelector('.cr-p');return [Math.round(p.children[0].getBoundingClientRect().width)===p.clientWidth,Math.round(p.children[0].getBoundingClientRect().left-p.getBoundingClientRect().left)]`), [true, 0], 'teléfono a todo el ancho aunque en escritorio vaya al centro');
+  igual(await enMovil(pagina(C({ verMovil: 'centro' })), `const p=document.querySelector('.cr-p'),r=p.children[0].getBoundingClientRect(),b=p.getBoundingClientRect();return [Math.abs(r.left+r.width/2-b.left-b.width/2)<2,Math.round(r.width/b.width*100),document.documentElement.scrollWidth<=innerWidth]`), [true, 86, true], 'teléfono: en el centro');
   // Dentro de una tarjeta que se arrastra
   const conDrag = pagina(C()); conDrag.children[0].children[0].children[1].animation = { drag: { effect: 'iman' } };
   await cargar(d, conDrag); await lanzar(d, [-60, -80]); await asentar(d); igual(await pos(d), 0, 'una pieza arrastrable dentro no mueve el carrusel');
@@ -117,9 +129,17 @@ try {
   v((await d.executeScript(`return document.querySelector('#preview [data-id="${ids.C}"]').scrollLeft`)) > 200, 'lienzo: al editar no vuelve al principio');
   igual(await d.executeScript(`return !!document.querySelector('#inspector [data-rejilla]')`), false, 'sus tarjetas no piden celda de cuadrícula');
   await sel('E3');
+  await sel('C'); igual(await d.executeScript(`return document.querySelector('[data-grupo="carrusel"]').innerText.includes('Se ven todas')`), false, 'panel: con 7 tarjetas no avisa');
   await sel('C'); v(await d.executeScript(`return document.querySelector('#inspector').innerText.includes('Carrusel: Se para en cada tarjeta')`), 'sale en "Activo aquí"');
   { let r; walk(JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)), (x) => { if (x.name === 'C') r = x; }); igual([r.animation.carrusel.ver, r.styles.base.display], ['2', 'grid'], 'se guarda sin tocar su disposición'); }
   await poner('effect', ''); igual((await lienzo())[0], 'grid', 'al quitarlo vuelve su cuadrícula');
+  // con 3 tarjetas: nace viendo 2 (algo que pasar); si se ponen 3, avisa
+  const pg3 = pagina(C(), { total: 3 }); pg3.children[0].children[0].animation = null; walk(pg3, (x) => { ids[x.name] = x.id; });
+  await d.executeScript(`localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(pg3)); await d.get(url); await esperar(900);
+  await sel('C'); await poner('effect', 'tarjeta');
+  const aviso = () => d.executeScript(`return document.querySelector('[data-grupo="carrusel"]').innerText.includes('Se ven todas')`);
+  igual([await d.executeScript(`return document.querySelector('[data-a="carrusel.ver"]').value`), (await lienzo())[2], await aviso()], ['2', true, false], 'con 3 tarjetas nace viendo 2');
+  await poner('ver', '3'); igual([await aviso(), (await lienzo())[2]], [true, false], 'si se ven todas, el panel avisa y no queda hueco');
 } finally { await d.quit(); }
 
 // Sin JS y con reducir movimiento

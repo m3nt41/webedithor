@@ -18,7 +18,7 @@ const p = n('page', { name: 'P', content: { title: 'Carrusel' }, styles: { fontF
 p.children.push(
   zona('1 · Se para en cada tarjeta, 3 a la vez y asoma la siguiente', { effect: 'tarjeta', ver: '3', asoma: 'si', verMovil: '1', flechas: 'si', puntos: 'si' }, siete()),
   zona('2 · Libre: se queda donde lo sueltas', { effect: 'libre', ver: '4', asoma: 'si', verMovil: '2', flechas: 'si', puntos: 'no' }, siete(), '#f1f5f9'),
-  zona('3 · De una en una, solo puntos', { effect: 'tarjeta', ver: '1', asoma: 'no', verMovil: '1', flechas: 'no', puntos: 'si' }, siete(), '#111827', '#ffffff'),
+  zona('3 · Una en el centro, solo puntos', { effect: 'tarjeta', ver: 'centro', asoma: 'no', verMovil: 'centro', flechas: 'no', puntos: 'si' }, siete(), '#111827', '#ffffff'),
   zona('4 · Cada una su ancho, sin nada', { effect: 'tarjeta', ver: 'propio', asoma: 'no', verMovil: 'propio', flechas: 'no', puntos: 'no' }, [220, 380, 260, 460, 240, 340, 300].map((w, i) => tarjeta(i, { width: `${w}px` }))),
 );
 writeFileSync('docs/demo-carrusel.html', exportHTML(p));

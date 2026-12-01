@@ -72,7 +72,7 @@ export function renderNode(node, viewMode = 'desktop') {
     const h = renderNode(hijo, viewMode);
     if (carr) {
       Object.assign(h.style, { flex: 'none', minWidth: '0' });
-      const w = anchoHijo(node.animation.carrusel, est, viewMode === 'mobile');
+      const w = anchoHijo(node.animation.carrusel, est, viewMode === 'mobile', node.children.length);
       if (w) h.style.width = w;
     }
     if (apilado) {

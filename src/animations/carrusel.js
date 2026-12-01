@@ -9,7 +9,7 @@
 import { t } from '../i18n/index.js';
 import { usaMarquesina } from '../core/marquesina.js';
 
-const VER = [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['propio', t('carrusel.propio')]];
+const VER = [['centro', t('carrusel.centro')], ['1', t('carrusel.una')], ['2', '2'], ['3', '3'], ['4', '4'], ['propio', t('carrusel.propio')]];
 const SINO = [['si', t('anim.si')], ['no', t('comun.no')]];
 const de = (v, lista, def) => (lista.some(([k]) => k === v) ? v : def);
 
@@ -17,16 +17,21 @@ const de = (v, lista, def) => (lista.some(([k]) => k === v) ? v : def);
 export const usaCarrusel = (node) => node?.type === 'container' && Boolean(node.animation?.carrusel?.effect) && !usaMarquesina(node);
 
 const gapDe = (est) => { const g = String(est?.gap ?? '').trim(); return /^\d+(\.\d+)?(px|rem|em)$/.test(g) ? g : '16px'; };
-/** Ancho de cada hijo para que se vean `n` a la vez (y, si asoma, un trozo del siguiente). null = cada uno el suyo. */
-export function anchoHijo(c, est, movil = false) {
+/** Ancho de cada hijo para que se vean `n` a la vez (y, si asoma, un trozo del siguiente). null = cada uno el suyo.
+ *  total = cuántos hay: si caben todos no asoma nada (reservarle sitio a uno que no existe dejaba un hueco). */
+export function anchoHijo(c, est, movil = false, total = Infinity) {
   const ver = movil ? de(c?.verMovil, VER, '1') : de(c?.ver, VER, '3');
   if (ver === 'propio') return null;
+  if (ver === 'centro') return 'min(86%, 520px)';
   const n = +ver, g = gapDe(est);
-  return c?.asoma === 'no' ? `calc((100% - ${n - 1} * ${g}) / ${n})` : `calc((100% - ${n} * ${g}) / ${n + 0.15})`;
+  return c?.asoma === 'no' || total <= n ? `calc((100% - ${n - 1} * ${g}) / ${n})` : `calc((100% - ${n} * ${g}) / ${n + 0.15})`;
 }
 
 /** Cómo se ve el contenedor en el lienzo. */
 export const estilosCarruselLienzo = (est) => ({ display: 'flex', flexDirection: 'row', flexWrap: 'nowrap', gap: gapDe(est), overflowX: 'auto', alignItems: 'stretch', justifyContent: 'flex-start', minWidth: '0', maxWidth: '100%' });
+
+/** Cuántas se ven al encenderlo: 3, o menos si hay pocas, para que siempre quede alguna por pasar. */
+export const verInicial = (total) => (total <= 2 ? 'centro' : String(Math.min(3, total - 1)));
 
 export const paginaUsaCarrusel = (page) => { let u = false; (function rec(n) { if (usaCarrusel(n)) u = true; n.children.forEach(rec); })(page); return u; };
 
@@ -64,9 +69,11 @@ export default {
   campos: [
     { key: 'effect', label: t('anim.efecto'), kind: 'select', options: [['', t('anim.ninguno')], ['tarjeta', t('carrusel.tarjeta')], ['libre', t('carrusel.libre')]] },
     { kind: 'nota', cuando: (g, e, nodo) => !!usaMarquesina(nodo), texto: t('carrusel.choca') },
+    // caben todas: no hay nada que pasar
+    { kind: 'nota', cuando: (g, e, nodo) => usaCarrusel(nodo) && +g.ver >= nodo.children.length, texto: t('carrusel.caben') },
     { key: 'ver', label: t('carrusel.ver'), kind: 'select', options: VER },
     { key: 'verMovil', label: t('carrusel.verMovil'), kind: 'select', options: VER },
-    { key: 'asoma', label: t('carrusel.asoma'), kind: 'select', options: SINO, cuando: (g) => g?.ver !== 'propio' || g?.verMovil !== 'propio' },
+    { key: 'asoma', label: t('carrusel.asoma'), kind: 'select', options: SINO, cuando: (g) => [g?.ver, g?.verMovil].some((x) => x !== 'propio' && x !== 'centro') },
     { key: 'flechas', label: t('carrusel.flechas'), kind: 'select', options: SINO },
     { key: 'puntos', label: t('carrusel.puntos'), kind: 'select', options: SINO },
   ],
@@ -75,15 +82,18 @@ export default {
     if (!usaCarrusel(node)) return '';
     const p = `${sel}>.cr-p`, est = node.styles.base, movil = { ...est, ...node.styles.mobile };
     const snap = c.effect === 'libre' ? 'none' : 'x mandatory';
-    const ancho = (w) => (w ? `${p}>*{width:${w}}` : '');
-    const a = anchoHijo(c, est), b = anchoHijo(c, movil, true);
+    // centro: el relleno de los lados deja a cada tarjeta en medio (y a la primera y la última también); las vecinas asoman
+    const CENTRO = `${p}{padding-inline:max(7%,calc((100% - 520px) / 2))}${p}>*{width:100%;scroll-snap-align:center}`;
+    const centro = c.ver === 'centro', centroMovil = c.verMovil === 'centro';
+    const ancho = (w, cen, reset) => (cen ? CENTRO : (reset ? `${p}{padding-inline:0}${p}>*{scroll-snap-align:start}` : '') + (w ? `${p}>*{width:${w}}` : ''));
+    const a = anchoHijo(c, est, false, node.children.length), b = anchoHijo(c, movil, true, node.children.length);
     return [
       `${sel}{display:block;min-width:0}`,
       // el relleno vertical (compensado con margen) deja sitio a sombras y a Elevar, que overflow recortaría
       `${p}{display:flex;gap:${gapDe(est)};overflow-x:auto;scroll-snap-type:${snap};overscroll-behavior-x:contain;padding-block:24px;margin-block:-24px}`,
       `${p}>*{flex:none;min-width:0;scroll-snap-align:start}:where(${p}>*){max-width:100%}`,
-      a && !b ? `@media (min-width:769px){${ancho(a)}}` : ancho(a), // en el teléfono cada una el suyo
-      `@media (max-width:768px){${p}{gap:${gapDe(movil)}}${ancho(b)}}`,
+      a && !b ? `@media (min-width:769px){${ancho(a, centro)}}` : ancho(a, centro), // en el teléfono cada una el suyo
+      `@media (max-width:768px){${p}{gap:${gapDe(movil)}}${ancho(b, centroMovil, centro && !!b)}}`,
     ].filter(Boolean).join('\n');
   },
 };

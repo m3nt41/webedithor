@@ -114,8 +114,10 @@ export const GRUPOS = [
     acordeon: 'estilo',
     tipos: [...TEXTO, ...CONTENEDOR, 'image'],
     campos: [
-      // Cruceta (cruceta.js): un brazo por lado. Su texto crudo va en "a mano".
-      { key: 'padding', label: t('campo.padding'), crudo: t('campo.paddingCss'), kind: 'cruceta', placeholder: '24px 32px', tipos: ['heading', 'text', ...CONTENEDOR, 'image'] },
+      // Cruceta (cruceta.js): un brazo por lado. Su texto crudo va en "a mano". En imágenes, a la vista va la de espacio exterior
+      // y la interior (que encoge la foto dentro de su caja) queda en "a mano". La exterior no repite texto crudo: ya lo pone Centrar.
+      { key: 'margin', label: t('campo.margen'), kind: 'cruceta', crudos: [], tipos: ['image'] },
+      { key: 'padding', label: t('campo.padding'), crudo: t('campo.paddingCss'), kind: 'cruceta', aMano: ['image'], placeholder: '24px 32px', tipos: ['heading', 'text', ...CONTENEDOR, 'image'] },
       { key: 'width', label: t('campo.ancho'), kind: 'text', placeholder: '100%', fila: 'dim' },
       { key: 'height', label: t('campo.alto'), kind: 'text', placeholder: 'auto', fila: 'dim' },
       { key: 'maxWidth', label: t('campo.anchoMax'), kind: 'anchoMax', placeholder: '600px' },

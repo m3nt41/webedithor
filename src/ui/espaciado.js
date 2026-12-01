@@ -72,10 +72,22 @@ export const ladosDeModo = (lado, m) => ladosAfectados(lado, { alt: m === 'todos
 /** Lo que se ve en el número de un lado: "24px" -> "24"; otra unidad, tal cual; sin valor, vacío. */
 export const verToken = (tk) => (tk == null ? '' : /^-?\d+(\.\d+)?px$/i.test(tk) ? String(parseFloat(tk)) : /^0+$/.test(tk) ? '0' : tk);
 /** Lo tecleado -> token CSS de un lado ("24" -> "24px", "2rem" igual) o null si no sirve todavía. */
-export function leerTecleado(txt) {
+export function leerTecleado(txt, prop = 'padding') {
   const s = String(txt ?? '').trim();
   if (/^\d+(\.\d+)?$/.test(s)) return `${parseFloat(s)}px`;
   if (!s || /[;{}]/.test(s) || partes(s).length !== 1) return null;
   // junto a otro lado a propósito: así se rechazan inherit, unset… que no valen dentro del atajo
-  return typeof CSS !== 'undefined' && CSS.supports('padding', `${s} 1px`) ? s : null;
+  return typeof CSS !== 'undefined' && CSS.supports(prop, `${s} 1px`) ? s : null;
+}
+
+const RE_DESCUENTO = /^calc\(100% - \d+(\.\d+)?px\)$/;
+/** Imagen a todo el ancho + margen a los lados = se saldría de la pantalla (100% + margen). Devuelve el ancho que lo
+ *  descuenta ({ width: 'calc(100% - 40px)' }, o '100%' si ya no hay margen). Con otro ancho u otro elemento: {} (no toca nada). */
+export function anchoConMargen(n, ancho, prop, tokens) {
+  const a = String(ancho ?? '').trim();
+  if (n.type !== 'image' || prop !== 'margin' || !(a === '100%' || RE_DESCUENTO.test(a))) return {};
+  const px = (tk) => (/^\d+(\.\d+)?px$/i.test(tk ?? '') ? parseFloat(tk) : 0);
+  const total = px(tokens[1]) + px(tokens[3]);
+  const nuevo = total ? `calc(100% - ${total}px)` : '100%';
+  return nuevo === a ? {} : { width: nuevo };
 }

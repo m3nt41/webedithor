@@ -15,7 +15,7 @@ import { getState, subscribe, setEstilosGesto } from '../core/store.js';
 import { effectiveStyles } from '../render/renderer.js';
 import { findNode } from '../core/tree.js';
 import { tiradoresEncendidos, alCambiarTiradores } from './tiradores-pref.js';
-import { LADOS, tokensEfectivos, componer, largas, ladosAfectados, ajustarValor, aplicarValor, nombreLado } from './espaciado.js';
+import { LADOS, tokensEfectivos, componer, largas, ladosAfectados, ajustarValor, aplicarValor, nombreLado, anchoConMargen } from './espaciado.js';
 
 const CONTENEDORES = ['section', 'container'];
 const MIN_W = 90, MIN_H = 36; // por debajo de esto el elemento es "chico"
@@ -204,7 +204,9 @@ export function initTiradores(host, stage) {
     if (!a.escrito && afectados.every((i) => valor === Math.round(a.inicioPx[i]))) return;
     a.escrito = true;
     const nuevos = aplicarValor(a.tokens, a.inicioPx, afectados, valor);
-    setEstilosGesto(a.id, { [a.prop]: componer(nuevos) }, largas(a.prop), a.clave);
+    const n = nodoActual();
+    const ancho = n?.id === a.id ? anchoConMargen(n, effectiveStyles(n, getState().viewMode).width, a.prop, nuevos) : {};
+    setEstilosGesto(a.id, { [a.prop]: componer(nuevos), ...ancho }, largas(a.prop), a.clave);
   }
   const alTecla = (e) => {
     const abajo = e.type === 'keydown';

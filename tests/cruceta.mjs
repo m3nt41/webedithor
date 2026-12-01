@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { Builder, By, Key, Origin } from 'selenium-webdriver';
 import { createNode as n, walk } from '../src/core/tree.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
-import { ladosDeModo, verToken, leerTecleado } from '../src/ui/espaciado.js';
+import { ladosDeModo, verToken, leerTecleado, anchoConMargen } from '../src/ui/espaciado.js';
 let ok = 0; const igual = (a, b, m) => { assert.deepEqual(a, b, m); ok++; console.log('OK   ' + m); };
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const LS = 'editor-landings:pagina';
@@ -15,10 +15,15 @@ igual([ladosDeModo(3, 'todos'), ladosDeModo(3, 'opuestos'), ladosDeModo(3, 'cada
 igual(['24px', '2rem', '0', null, '5%'].map(verToken), ['24', '2rem', '0', '', '5%'], 'los px se ven sin unidad; lo demás tal cual');
 igual(['24', '-3', '', '4px 5px'].map(leerTecleado), ['24px', null, null, null], 'lo tecleado: número = px; negativos, vacío y varios valores no');
 
+const im = { type: 'image' };
+igual(['100%', 'calc(100% - 8px)', '400px'].map((w) => anchoConMargen(im, w, 'margin', ['0px', '10px', '0px', '30px']).width), ['calc(100% - 40px)', 'calc(100% - 40px)', undefined], 'imagen a todo el ancho: el margen se descuenta; un ancho propio no se toca');
+igual([anchoConMargen(im, 'calc(100% - 8px)', 'margin', ['0px', '0px', '0px', '0px']).width, anchoConMargen({ type: 'text' }, '100%', 'margin', ['0px', '9px', '0px', '9px']).width, anchoConMargen(im, '100%', 'margin', ['0', 'auto', '0', 'auto']).width], ['100%', undefined, undefined], 'sin margen vuelve al 100 %; otros elementos y auto no cambian');
+
 const pagina = n('page', { name: 'Página', content: { title: 'T' } });
 pagina.children.push(n('section', { name: 'Sec', styles: { padding: '60px 40px' }, children: [
   n('text', { name: 'Raro', content: { text: 'hola' }, styles: { padding: '2rem 10px 5%' } }),
   n('text', { name: 'Libre', content: { text: 'hola' } }),
+  n('image', { name: 'Foto', content: { src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"/>', alt: '' }, styles: { width: '100%', maxWidth: '700px' } }),
   n('button', { name: 'Boton', content: { text: 'Ver', href: '#' }, styles: { padding: '12px 24px', fontSize: '16px' } }),
 ] }));
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
@@ -83,6 +88,16 @@ try {
   await d.executeScript(`document.querySelector('#inspector [data-cruceta]').closest('details.avanzado').open = true`); await esperar(150);
   igual(await ver(), ['12', '24', '12', '24'], 'en botones está dentro de "a mano"');
   await clic(0); igual(await pad('Boton'), '16px 24px 12px', 'y también escribe');
+
+  // Imagen: a la vista el espacio exterior; el interior, en "a mano"
+  await sel('Foto');
+  igual(await d.executeScript(`return [...document.querySelectorAll('#inspector [data-cruceta]')].map((c) => c.dataset.cruceta + (c.closest('details.avanzado') ? ':a mano' : ''))`), ['margin', 'padding:a mano'], 'imagen: margen a la vista y padding en "a mano"');
+  const est = async () => { const { margin, width, padding } = (await nodo('Foto')).styles.base; return [margin, width, padding]; };
+  await clic(3); igual(await est(), ['0px 0px 0px 4px', 'calc(100% - 4px)', undefined], 'imagen: la cruceta mueve el margen y descuenta el ancho');
+  await arrastrar(3, -72, 0); igual((await est()).slice(0, 2), ['0px 0px 0px 40px', 'calc(100% - 40px)'], 'imagen: arrastrar también');
+  await deshacer(); igual((await est()).slice(0, 2), ['0px 0px 0px 4px', 'calc(100% - 4px)'], 'imagen: un Ctrl+Z deshace margen y ancho juntos');
+  await d.executeScript(`document.querySelector('#inspector [data-cruz-quitar="margin"]').click()`);
+  igual(await est(), [undefined, '100%', undefined], 'imagen: quitar devuelve el ancho');
 
   // Móvil: solo cambia el móvil
   await sel('Sec');

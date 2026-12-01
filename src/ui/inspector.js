@@ -27,6 +27,8 @@ import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js'
 import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './cruceta.js';
 import { htmlMover, htmlPuntos, initMover } from './mover.js';
 import { apila, admiteApilar } from '../core/apilar.js';
+import { htmlCelda, initCelda } from './celda.js';
+import { leerBordes, valoresBordes, LADOS_BORDE } from '../core/celda.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -429,7 +431,9 @@ export function initInspector(host) {
     // Superponer: para decidir qué campos se ven cuenta como una disposición más ('apilar'); flex y columnas quedan guardados sin usarse
     const estilosCuando = apila(nodo, estilos) ? { ...estilos, display: 'apilar' } : estilos;
     const padreNodo = findParent(page, nodo.id);
-    const enApilado = padreNodo && apila(padreNodo, effectiveStyles(padreNodo, viewMode));
+    const estPadre = padreNodo && effectiveStyles(padreNodo, viewMode);
+    const enApilado = padreNodo && apila(padreNodo, estPadre);
+    const enRejilla = padreNodo && !enApilado && estPadre.display === 'grid' && !usaMarquesina(padreNodo) && !padreNodo.animation?.scene?.steps;
     for (const g of GRUPOS) {
       if (!g.tipos.includes(nodo.type)) continue;
       const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
@@ -485,7 +489,14 @@ export function initInspector(host) {
           h = htmlControl(f, vC, viewMode, ovC, tieneValor);
           conControl.push({ f, v, ov: ovC, personalizado: modeloControl(f, vC, viewMode).personalizado, estilos });
         } else if (f.kind === 'mover') {
-          h = enApilado ? htmlPuntos(estilos) : nodo.type === 'container' ? '' : htmlMover();
+          h = enApilado ? htmlPuntos(estilos) : enRejilla ? htmlPuntos(estilos, true) + htmlCelda(nodo, estilos, padreNodo, viewMode === 'mobile') : nodo.type === 'container' ? '' : htmlMover();
+        } else if (f.kind === 'bordes') {
+          const { valor, lados } = leerBordes(estilos);
+          const ovB = viewMode === 'mobile' && ['border', ...LADOS_BORDE].some((k) => k in nodo.styles.mobile);
+          const nombres = ['comun.arriba', 'comun.derecha', 'comun.abajo', 'comun.izquierda'];
+          h = htmlTexto(f.key, valor, f.placeholder, f.label, ovB)
+            + `<div class="campo campo-lados"><label>${tr('campo.bordeLados')}</label><div class="botones" data-bordes="${lados.map(Number).join('')}">`
+            + lados.map((on, i) => `<button type="button" data-borde-lado="${i}" class="lado l${i}${on ? ' on' : ''}" aria-pressed="${on}" title="${tr(nombres[i])}" aria-label="${tr('campo.borde')}: ${tr(nombres[i])}"><i></i></button>`).join('') + '</div></div>';
         } else if (f.kind === 'cruceta') {
           const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
           const tieneValor = clavesCruceta(f.key).some((k) => k in dest);
@@ -783,6 +794,11 @@ export function initInspector(host) {
         const nodo = findNode(getState().page, id), movil = getState().viewMode === 'mobile';
         if (t.value === 'apilar') setStyles(id, { apilar: 'si' });
         else setStyles(id, { display: t.value, apilar: movil && t.value && nodo?.styles.base.apilar === 'si' ? 'no' : '' });
+      } else if (t.dataset.s === 'border' && host.querySelector('[data-bordes]')) { // conserva en qué lados está
+        const lados = [...host.querySelector('[data-bordes]').dataset.bordes].map((x) => x === '1');
+        const vals = valoresBordes(t.value, lados.some(Boolean) ? lados : [true, true, true, true], getState().viewMode === 'mobile');
+        const poner = Object.entries(vals).filter(([, x]) => x !== '');
+        setEstilosGesto(id, Object.fromEntries(poner), Object.keys(vals).filter((k) => vals[k] === ''), `borde:${id}:${getState().viewMode}`);
       } else setStyle(id, t.dataset.s, t.value.trim());
       // Aviso en rojo si el navegador no entiende el valor (se guarda igual)
       const av = t.closest('.campo')?.nextElementSibling;
@@ -796,6 +812,7 @@ export function initInspector(host) {
   });
 
   initMover(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
+  initCelda(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
   initCruceta(host, { idActual: () => idDibujado, forzarDibujo: (si = true) => { forzar = si; } });
 
   // Controles visuales (botones de Columnas, Ancho máx., Centrar, Proporción): escriben el mismo string CSS que escribirías a mano.
@@ -812,6 +829,16 @@ export function initInspector(host) {
       const ed = host.querySelector('[data-sombra-ed] [data-sh="x"]');
       if (ed) { ed.focus(); return; }
       forzar = true; setStyle(idDibujado, 'sombra', SOMBRA_PERSONALIZADA); return;
+    }
+    const lb = e.target.closest('[data-borde-lado]'); // Borde: encender o apagar un lado (un paso de Undo)
+    if (lb && idDibujado) {
+      const nodo = findNode(getState().page, idDibujado), movil = getState().viewMode === 'mobile';
+      const { valor, lados } = leerBordes(effectiveStyles(nodo, getState().viewMode));
+      lados[+lb.dataset.bordeLado] = !lados[+lb.dataset.bordeLado];
+      const v = /^(0|none)\b/.test(valor.trim()) ? '' : valor.trim();
+      forzar = true;
+      setStyles(idDibujado, valoresBordes(v || '1px solid currentColor', lados, movil));
+      return;
     }
     const mqb = e.target.closest('[data-mq]'); // Marquesina: botones visuales
     if (mqb && idDibujado) {

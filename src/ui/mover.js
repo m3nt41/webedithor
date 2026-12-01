@@ -19,6 +19,7 @@ import { toast } from './plania.js';
 const DIRS = ['arriba', 'derecha', 'abajo', 'izquierda']; // mismo orden que los lados
 const CLAVES = [...clavesCruceta('margin'), 'alignSelf'];
 const VOLVER = ico('<path d="M4 7.5A5.5 5.5 0 1 1 3.6 10.5M4 3.5v4h4"/>');
+const ESTIRAR = ico('<path d="M3 7V3h4M15 11v4h-4M11 3h4v4M7 15H3v-4"/>');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export function htmlMover() {
@@ -29,16 +30,19 @@ export function htmlMover() {
 const FILAS = ['arriba', 'medio', 'abajo'], COLS = ['izquierda', 'centro', 'derecha'];
 const punto = (v) => { const i = PUNTOS.indexOf(String(v ?? '').replace('flex-', '')); return i < 0 ? 0 : i; };
 
-/** Los 9 puntos (+ capas) de un elemento dentro de un contenedor que superpone. */
-export function htmlPuntos(est) {
-  const f = punto(est.alignSelf), c = punto(est.justifySelf);
+/** Los 9 puntos de un elemento: en un contenedor que superpone (con sus botones de capa) o dentro de su celda de una cuadrícula
+ *  (rejilla = true: con Estirar, que es lo de fábrica). */
+export function htmlPuntos(est, rejilla = false) {
+  const libre = rejilla && !est.alignSelf && !est.justifySelf || (rejilla && /^(auto|stretch)$/.test(est.alignSelf) && /^(auto|stretch)$/.test(est.justifySelf));
+  const f = libre ? -1 : punto(est.alignSelf), c = libre ? -1 : punto(est.justifySelf);
   const b = [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => {
     const txt = esc(`${tr(`apilar.${FILAS[i]}`)}, ${tr(`apilar.${COLS[j]}`)}`);
     return `<button type="button" data-punto="${i},${j}" class="${i === f && j === c ? 'on' : ''}" aria-pressed="${i === f && j === c}" title="${txt}" aria-label="${txt}"><i></i></button>`;
   })).join('');
   return `<div class="puntos-caja"><div class="puntos" data-puntos role="group" aria-label="${esc(tr('apilar.donde'))}">${b}</div>` +
+    (rejilla ? `<div class="capas"><button type="button" data-estirar class="${libre ? 'on' : ''}" title="${esc(tr('celda.estirarAyuda'))}">${ESTIRAR}<span>${tr('celda.estirar')}</span></button></div></div>` :
     `<div class="capas"><button type="button" data-capa-z="1" title="${esc(tr('apilar.frenteAyuda'))}">${FLECHA[0]}<span>${tr('apilar.frente')}</span></button>` +
-    `<button type="button" data-capa-z="-1" title="${esc(tr('apilar.fondoAyuda'))}">${FLECHA[2]}<span>${tr('apilar.fondo')}</span></button></div></div>`;
+    `<button type="button" data-capa-z="-1" title="${esc(tr('apilar.fondoAyuda'))}">${FLECHA[2]}<span>${tr('apilar.fondo')}</span></button></div></div>`);
 }
 
 export function initMover(host, { idActual, forzarDibujo }) {
@@ -129,6 +133,16 @@ export function initMover(host, { idActual, forzarDibujo }) {
     forzarDibujo();
     setEstilosGesto(n.id, final, borrar);
   }
+
+  // ---- Estirar (en una cuadrícula): vuelve a llenar su celda ----
+  host.addEventListener('click', (e) => {
+    const id = e.target.closest('[data-estirar]') && idActual();
+    const n = id && findNode(getState().page, id);
+    if (!n) return;
+    const movil = getState().viewMode === 'mobile';
+    forzarDibujo();
+    setStyles(id, Object.fromEntries(['alignSelf', 'justifySelf'].map((k) => [k, movil && n.styles.base[k] ? 'stretch' : ''])));
+  });
 
   // ---- 9 puntos y capas ----
   host.addEventListener('click', (e) => {

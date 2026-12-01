@@ -71,7 +71,7 @@ const portada = n('section', 'Portada', {
   apilar: 'si', minHeight: 'calc(100svh - 64px)', padding: '40px 4vw', overflow: 'hidden', color: C.guindo,
   background: `repeating-conic-gradient(from 0deg at 76% 56%, ${C.rosa} 0deg 9deg, ${C.rosa2} 9deg 18deg)`,
 }, {
-  content: { anchor: 'inicio' }, mobile: { padding: '36px 20px 24px', minHeight: '0' },
+  content: { anchor: 'inicio' }, mobile: { padding: '36px 20px 24px', minHeight: '0', apilar: 'no', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' },
   hijos: [
     caja('Textos', { alignSelf: 'center', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'min(26px, 2.6svh)' }, [
       cartel('Pica\nbonito', 'min(21vw, 30svh)', { color: C.rojo, lineHeight: '0.88' }, {
@@ -86,14 +86,14 @@ const portada = n('section', 'Portada', {
     ]),
     // se solapan en la misma celda del grid: la botella delante del título, sin posiciones absolutas (Disposición: Superpuestos)
     imagen(botella(C.rojo, C.brasa, 'BRAVA', 9), 'Botella de salsa Candela Brava', { alignSelf: 'center', justifySelf: 'end', width: 'min(27vw, 38svh)', margin: '0 6vw 0 0' }, {
-      name: 'Botella (imán)', mobile: { gridArea: '2 / 1', width: '48vw', margin: '28px 8vw 0 0' },
+      name: 'Botella (imán)', mobile: { gridColumn: '1', gridRow: '2', width: '48vw', margin: '28px 8vw 0 0' },
       anim: { appear: { effect: 'zoom', trigger: 'load', duration: 1.1, delay: 0.35, ease: 'suave' }, drag: { effect: 'iman', rebote: 'mucho', movil: 'si' } },
     }),
     imagen(chile(C.rojo, '#ff8a7a', -20), 'Chile rojo', { justifySelf: 'end', alignSelf: 'start', width: 'min(18vw, 240px)', margin: '0' }, {
-      name: 'Chile suelto', mobile: { gridArea: '2 / 1', width: '27vw', justifySelf: 'start', margin: '10px 0 0 0' }, anim: { appear: cargar('down', 0.8, 120), drag: suelta('mucho') },
+      name: 'Chile suelto', mobile: { gridColumn: '1', gridRow: '2', width: '27vw', justifySelf: 'start', margin: '10px 0 0 0' }, anim: { appear: cargar('down', 0.8, 120), drag: suelta('mucho') },
     }),
     imagen(limon, 'Rodaja de limón', { justifySelf: 'end', alignSelf: 'end', width: 'min(10vw, 130px)', margin: '0 31vw 2vh 0' }, {
-      name: 'Limón suelto', mobile: { gridArea: '2 / 1', width: '20vw', justifySelf: 'start', margin: '0 0 20px 14vw' }, anim: { appear: cargar('up', 0.95, 120), drag: suelta('mucho') },
+      name: 'Limón suelto', mobile: { gridColumn: '1', gridRow: '2', width: '20vw', justifySelf: 'start', margin: '0 0 20px 14vw' }, anim: { appear: cargar('up', 0.95, 120), drag: suelta('mucho') },
     }),
   ],
 });

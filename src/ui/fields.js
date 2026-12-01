@@ -70,6 +70,7 @@ export const GRUPOS = [
       { key: 'fontFamily', label: t('campo.fuente'), kind: 'select', options: FUENTES, vacioMovil: 'inherit' },
       { key: 'fontWeight', label: t('campo.grosor'), kind: 'select', options: [['', '—'], ['400', t('comun.normal')], ['600', t('campo.seminegrita')], ['800', t('campo.negrita')], ['900', t('campo.extra')]], fila: 'peso-alin' },
       { key: 'textAlign', label: t('campo.alinearTexto'), kind: 'select', options: [['', '—'], ['left', t('comun.izquierda')], ['center', t('comun.centro')], ['right', t('comun.derecha')]], fila: 'peso-alin' },
+      { key: 'textTransform', label: t('campo.mayusculas'), kind: 'select', options: [['', t('campo.comoEsta')], ['uppercase', t('campo.todoMayusculas')], ['capitalize', t('campo.cadaPalabra')]], vacioMovil: 'none', tipos: ['heading', 'text', 'button'] },
       { key: 'lineHeight', label: t('campo.interlineado'), kind: 'text', placeholder: '1.2', fila: 'inter' },
       { key: 'letterSpacing', label: t('campo.interletra'), kind: 'text', placeholder: '0.02em', fila: 'inter' },
     ],
@@ -93,9 +94,13 @@ export const GRUPOS = [
     tipos: [...TEXTO, ...CONTENEDOR, 'page', 'image', 'icon'],
     campos: [
       { key: 'background', label: t('campo.colorFondo'), kind: 'color' },
+      // Color de la letra de todo lo de dentro (los textos que no tengan el suyo lo heredan)
+      { key: 'color', label: t('campo.colorDentro'), kind: 'color', tipos: CONTENEDOR },
       // Esquinas (Recto/Suave/Redondo/Pastilla) para todo salvo botones (que las tienen arriba, en "Botón"). Su texto crudo (Redondeo) va en "a mano".
       { key: 'borderRadius', label: t('campo.esquinas'), crudo: t('campo.redondeo'), kind: 'forma', placeholder: '12px', tipos: [...CONTENEDOR, 'page', 'image', 'heading', 'text', 'icon'] },
-      { key: 'border', label: t('campo.borde'), kind: 'text', placeholder: '1px solid #ccc' },
+      // Borde + en qué lados (los 4 = `border`; si no, borderTop…). Los botones lo llevan solo como texto: su Aspecto usa `border`.
+      { key: 'border', label: t('campo.borde'), kind: 'bordes', placeholder: '1px solid #ccc', tipos: ['heading', 'text', ...CONTENEDOR, 'page', 'image', 'icon'] },
+      { key: 'border', label: t('campo.borde'), kind: 'text', placeholder: '1px solid #ccc', tipos: ['button'] },
       { key: 'opacity', label: t('comun.opacidad'), kind: 'text', placeholder: '1' },
       // Sombra en reposo (clave propia `sombra`, ver core/sombra.js). La técnica CSS (box-shadow / text-shadow / drop-shadow) la elige
       // el editor según el elemento. Sin valor "a mano": los presets y los números ya lo cubren. No va en la página.
@@ -130,8 +135,8 @@ export const GRUPOS = [
       { key: 'maxWidth', label: t('campo.anchoMax'), kind: 'anchoMax', placeholder: '600px' },
       { key: 'margin', label: t('campo.centrar'), crudo: t('campo.margen'), kind: 'centrar', placeholder: '0 auto' },
       { key: 'minHeight', label: t('campo.altoMin'), kind: 'text', placeholder: '60vh' },
-      // Proporción = aspect-ratio (ej. 4 / 3, 1 / 1). Solo imágenes. En móvil, escribe "auto" para volver a la proporción natural.
-      { key: 'aspectRatio', label: t('campo.proporcion'), kind: 'proporcion', placeholder: '4 / 3', tipos: ['image'] },
+      // Proporción = aspect-ratio (ej. 4 / 3, 1 / 1). Imágenes y contenedores (un marco). En móvil, escribe "auto" para volver a la proporción natural.
+      { key: 'aspectRatio', label: t('campo.proporcion'), kind: 'proporcion', placeholder: '4 / 3', tipos: ['image', 'container'] },
     ],
   },
   {

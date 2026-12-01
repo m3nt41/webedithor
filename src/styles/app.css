@@ -279,6 +279,22 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .cruceta.mover .brazo svg { width: 20px; height: 20px; }
 #inspector .cruceta.mover .brazo:active { transform: scale(.96); }
 #inspector .cruceta.mover .brazo:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+/* Celda de la cuadrícula: clic o arrastrar para ocupar varias */
+#inspector .campo-celda { margin-top: 12px; }
+#inspector .rejilla { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: 3px; padding: 6px; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; touch-action: none; }
+#inspector .rejilla button { height: 24px; padding: 0; background: var(--boton); border: 1px solid var(--borde); border-radius: 5px; cursor: pointer; }
+#inspector .rejilla button.nueva { border-style: dashed; background: none; }
+#inspector .rejilla button:hover { border-color: var(--acento); }
+#inspector .rejilla button.on { background: var(--acento); border-color: var(--acento); }
+#inspector .rejilla button:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+#inspector .capas button.on { background: var(--acento-medio); border-color: var(--acento); color: var(--acento-claro); }
+/* En qué lados va el borde: cada botón dibuja su lado */
+#inspector .botones button.lado { width: 34px; height: 28px; padding: 0; display: grid; place-items: center; }
+#inspector .botones button.lado i { width: 14px; height: 14px; border: 1px dotted #6b6b76; }
+#inspector .botones button.l0 i { border-top: 3px solid currentColor; }
+#inspector .botones button.l1 i { border-right: 3px solid currentColor; }
+#inspector .botones button.l2 i { border-bottom: 3px solid currentColor; }
+#inspector .botones button.l3 i { border-left: 3px solid currentColor; }
 /* 9 puntos (elemento dentro de un contenedor que superpone) y sus capas */
 #inspector .puntos-caja { display: flex; gap: 12px; align-items: stretch; }
 #inspector .puntos { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 34px); gap: 2px; padding: 8px; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; }

@@ -65,3 +65,17 @@ export function ajustarValor(px, { ctrl = false } = {}) {
 export function aplicarValor(tokens, inicioPx, afectados, valor) {
   return tokens.map((tk, i) => (afectados.includes(i) ? `${valor}px` : tk ?? `${Math.round(inicioPx[i])}px`));
 }
+
+// ---- Cruceta del inspector (cruceta.js) ----
+/** Lados que cambian al tocar `lado` con el modo del centro. */
+export const ladosDeModo = (lado, m) => ladosAfectados(lado, { alt: m === 'todos', shift: m === 'opuestos' }).sort();
+/** Lo que se ve en el número de un lado: "24px" -> "24"; otra unidad, tal cual; sin valor, vacío. */
+export const verToken = (tk) => (tk == null ? '' : /^-?\d+(\.\d+)?px$/i.test(tk) ? String(parseFloat(tk)) : /^0+$/.test(tk) ? '0' : tk);
+/** Lo tecleado -> token CSS de un lado ("24" -> "24px", "2rem" igual) o null si no sirve todavía. */
+export function leerTecleado(txt) {
+  const s = String(txt ?? '').trim();
+  if (/^\d+(\.\d+)?$/.test(s)) return `${parseFloat(s)}px`;
+  if (!s || /[;{}]/.test(s) || partes(s).length !== 1) return null;
+  // junto a otro lado a propósito: así se rechazan inherit, unset… que no valen dentro del atajo
+  return typeof CSS !== 'undefined' && CSS.supports('padding', `${s} 1px`) ? s : null;
+}

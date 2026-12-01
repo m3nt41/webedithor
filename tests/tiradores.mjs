@@ -112,6 +112,7 @@ try {
   const campo = await d.executeScript(`return document.querySelector('#inspector [data-s="padding"]')?.value`);
   igual(campo, (await nodo('Sec')).styles.base.padding, 'el inspector muestra el padding escrito por el arrastre');
   const yAntes = await (await manija('arriba')).getRect();
+  await d.executeScript(`document.querySelector('#inspector [data-s="padding"]').closest('details.avanzado').open = true`); // el texto CSS vive en "a mano" (arriba está la cruceta)
   const inp = await d.findElement(By.css('#inspector [data-s="padding"]'));
   await inp.click(); await inp.sendKeys(Key.chord(Key.CONTROL, 'a'), Key.BACK_SPACE); await inp.sendKeys('60px 10px 90px 10px');
   await esperar(500);

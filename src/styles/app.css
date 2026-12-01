@@ -252,6 +252,29 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .botones button:hover { background: var(--acento-suave); }
 #inspector .botones button.on { background: var(--acento-medio); border-color: var(--acento); color: var(--acento-claro); }
 #inspector .botones.heredado button.on { background: var(--acento-heredado); border: 1px dashed var(--acento); } /* en móvil: valor heredado de escritorio, sin override */
+/* Cruceta de espacio interior (cruceta.js): un brazo por lado y el centro dice cuáles van juntos. Los brazos que se
+   moverían se iluminan solo con CSS (:has). */
+#inspector .cruceta { display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(3, 54px); gap: 4px; justify-content: center; padding: 10px 0; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; }
+#inspector .cruceta .brazo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; background: var(--boton); border: 1px solid var(--borde); border-radius: 8px; color: #a5a5b0; touch-action: none; user-select: none; cursor: ns-resize; transition: background-color .12s, border-color .12s, color .12s; }
+#inspector .cruceta .brazo:is([data-lado="1"], [data-lado="3"]) { cursor: ew-resize; }
+#inspector .cruceta .brazo[data-lado="0"] { grid-area: 1 / 2; }
+#inspector .cruceta .brazo[data-lado="1"] { grid-area: 2 / 3; }
+#inspector .cruceta .brazo[data-lado="2"] { grid-area: 3 / 2; flex-direction: column-reverse; }
+#inspector .cruceta .brazo[data-lado="3"] { grid-area: 2 / 1; }
+#inspector .cruceta .brazo svg { width: 16px; height: 16px; flex: none; pointer-events: none; }
+#inspector .cruceta .brazo[data-lado] input { width: 56px; height: 24px; padding: 0 2px; text-align: center; font-size: 13px; color: #e8e8ee; background: transparent; border-color: transparent; border-radius: 5px; cursor: text; }
+#inspector .cruceta .brazo[data-lado] input:hover { border-color: var(--borde-2); }
+#inspector .cruceta .brazo[data-lado] input:focus { border-color: var(--acento); }
+#inspector .cruceta.heredado .brazo { border-style: dashed; } /* en móvil: valor heredado de escritorio */
+#inspector .cruceta .centro { grid-area: 2 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; color: var(--acento-claro); background: var(--acento-medio); border: 1px solid var(--acento); border-radius: 8px; font: inherit; font-size: 11px; cursor: pointer; }
+#inspector .cruceta .centro:hover { background: var(--acento-medio-2); }
+#inspector .cruceta .centro:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+#inspector .cruceta .brazo:is(:hover, :focus-within, .activo),
+#inspector .cruceta[data-modo=todos]:has(.brazo:is(:hover, :focus-within, .activo)) .brazo,
+#inspector .cruceta[data-modo=opuestos]:has(:is([data-lado="0"], [data-lado="2"]):is(:hover, :focus-within, .activo)) :is([data-lado="0"], [data-lado="2"]),
+#inspector .cruceta[data-modo=opuestos]:has(:is([data-lado="1"], [data-lado="3"]):is(:hover, :focus-within, .activo)) :is([data-lado="1"], [data-lado="3"]) { background: var(--acento-suave); border-color: var(--acento); color: var(--acento-claro); }
+#inspector .campo-cruceta { position: relative; } /* su "quitar" va en la línea de la etiqueta */
+
 #inspector .campo.ctl { position: relative; }
 #inspector .campo.ctl > label:empty { display: none; }
 #inspector .botones button.quitar { position: absolute; top: -4px; right: 0; padding: 3px 4px; background: none; border-color: transparent; color: #9a9aa8; text-decoration: underline; text-underline-offset: 3px; } /* en la línea de la etiqueta */

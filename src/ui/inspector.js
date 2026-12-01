@@ -24,6 +24,7 @@ import { copiarGuia, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
+import { htmlCruceta, pintarCruceta, initCruceta, CLAVES_CRUCETA } from './cruceta.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -477,6 +478,13 @@ export function initInspector(host) {
           const vC = f.kind === 'tamanoBoton' ? { padding: estilos.padding, fontSize: estilos.fontSize } : v;
           h = htmlControl(f, vC, viewMode, ovC, tieneValor);
           conControl.push({ f, v, ov: ovC, personalizado: modeloControl(f, vC, viewMode).personalizado, estilos });
+        } else if (f.kind === 'cruceta') {
+          const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
+          const tieneValor = CLAVES_CRUCETA.some((k) => k in dest);
+          const ovC = viewMode === 'mobile' && tieneValor;
+          const quitar = tieneValor ? `<div class="botones"><button type="button" class="quitar" data-cruz-quitar>${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button></div>` : '';
+          h = `<div class="campo v campo-cruceta">${etiqueta(f.label, ovC)}${htmlCruceta(estilos, viewMode === 'mobile' && !ovC)}${quitar}</div>`;
+          conControl.push({ f, v, ov: ovC, personalizado: false, estilos });
         } else if (f.kind === 'nota') {
           h = `<p class="modo">${f.texto}</p>`;
         } else if (f.kind === 'select') {
@@ -505,7 +513,8 @@ export function initInspector(host) {
           .map((r) => ({ ...r, v: c.estilos[r.key] ?? '', ov: viewMode === 'mobile' && r.key in nodo.styles.mobile }));
         const abrir = abiertos.has(g.titulo) || conControl.some((c) => c.personalizado || crudosDe(c).some((r) => avisoCss(r.key, r.v)));
         G += `<details class="avanzado" data-g="${esc(g.titulo)}"${abrir ? ' open' : ''}><summary>${tr('insp.aMano')}</summary>` +
-          conControl.map((c) => crudosDe(c).map((r) => htmlTexto(r.key, r.v, r.placeholder, r.label, r.ov)).join('')).join('') + '</details>';
+          // botones: la cruceta vive aquí (arriba ya tienen Chico / Mediano / Grande)
+          conControl.map((c) => (c.f.kind === 'tamanoBoton' ? `<div class="campo v campo-cruceta">${etiqueta(tr('campo.padding'), c.ov)}${htmlCruceta(c.estilos, viewMode === 'mobile' && !c.ov)}</div>` : '') + crudosDe(c).map((r) => htmlTexto(r.key, r.v, r.placeholder, r.label, r.ov)).join('')).join('') + '</details>';
       }
       if (!G) continue;
       if (planoPage) planoEstilos += grupo(g.id, g.titulo, G); // vista plana: todos los grupos seguidos
@@ -766,6 +775,8 @@ export function initInspector(host) {
     }
   });
 
+  initCruceta(host, { idActual: () => idDibujado, forzarDibujo: (si = true) => { forzar = si; } });
+
   // Controles visuales (botones de Columnas, Ancho máx., Centrar, Proporción): escriben el mismo string CSS que escribirías a mano.
   host.addEventListener('click', (e) => {
     const otro = e.target.closest('[data-ctl-otro]');
@@ -957,6 +968,8 @@ export function initInspector(host) {
     if (cambio === 'text') return; // se escribe en el preview: no tocar el panel
     if (cambio === 'historial') { // Undo/Redo: el árbol cambió "por fuera"; si un slider tiene el foco, el panel no se habría reconstruido y mostraría el valor viejo
       const r = document.activeElement;
+      const nodo = idDibujado && findNode(state.page, idDibujado);
+      if (nodo) pintarCruceta(host, effectiveStyles(nodo, state.viewMode), true);
       const marca = r?.type === 'range' && host.contains(r) ? (r.dataset.sh !== undefined ? `[data-sh="${r.dataset.sh}"]` : r.dataset.capa !== undefined ? '[data-capa]' : null) : null;
       if (!marca) return; // sin slider enfocado, el 'page' anterior ya reconstruyó (o no hacía falta)
       const top = host.querySelector('.insp-cuerpo')?.scrollTop ?? 0;
@@ -972,6 +985,7 @@ export function initInspector(host) {
       huboGesto = true;
       const nodo = findNode(state.page, idDibujado);
       const estilos = nodo && effectiveStyles(nodo, state.viewMode);
+      if (estilos) pintarCruceta(host, estilos);
       if (estilos) host.querySelectorAll('input[data-s]').forEach((inp) => {
         const nuevo = estilos[inp.dataset.s] ?? '';
         if (inp !== document.activeElement && inp.value !== String(nuevo)) inp.value = nuevo;

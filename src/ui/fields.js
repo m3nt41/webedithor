@@ -13,7 +13,7 @@
 //   fila: campos seguidos con el mismo `fila` van en una sola fila de columnas (etiqueta arriba); solo para kind 'text' | 'select' | 'color'.
 //   Controles visuales (src/ui/controles.js): kind 'columnas' | 'anchoMax' | 'centrar' | 'proporcion'. Escriben los MISMOS
 //     strings CSS de siempre. El campo de texto del valor queda en "Escribir el valor a mano" del grupo (crudo = su etiqueta ahi).
-//     'forma' (borderRadius) y 'tamanoBoton' (padding + fontSize en una sola accion; crudos: [{key,label,placeholder}] = sus campos de texto en "a mano").
+//     'cruceta' (padding: un brazo por lado, ver cruceta.js), 'forma' (borderRadius) y 'tamanoBoton' (padding + fontSize en una sola accion; crudos: [{key,label,placeholder}] = sus campos de texto en "a mano").
 //     'estiloBoton' (Relleno/Contorno/Suave: background + color + border en una sola accion; sin "a mano" propio).
 //     autoVacio (solo proporcion): "Auto" = quitar la proporcion en vez de escribir 'auto' (para "Proporcion de las fotos").
 // NOMBRES: las etiquetas evitan jerga CSS y no se repiten con otro significado ("Tamaño de letra / del botón / del icono",
@@ -48,7 +48,7 @@ export const GRUPOS = [
       { key: 'background', label: t('campo.aspecto'), kind: 'estiloBoton' },
       { key: 'borderRadius', label: t('campo.esquinas'), crudo: t('campo.redondeo'), kind: 'forma', placeholder: '12px' },
       { key: 'padding', label: t('campo.tamBoton'), kind: 'tamanoBoton',
-        crudos: [{ key: 'padding', label: t('campo.padding'), placeholder: '12px 24px' }, { key: 'fontSize', label: t('campo.tamLetra'), placeholder: '16px' }] },
+        crudos: [{ key: 'padding', label: t('campo.paddingCss'), placeholder: '12px 24px' }, { key: 'fontSize', label: t('campo.tamLetra'), placeholder: '16px' }] },
     ],
   },
   {
@@ -114,7 +114,8 @@ export const GRUPOS = [
     acordeon: 'estilo',
     tipos: [...TEXTO, ...CONTENEDOR, 'image'],
     campos: [
-      { key: 'padding', label: t('campo.padding'), kind: 'text', placeholder: '24px 32px', tipos: ['heading', 'text', ...CONTENEDOR, 'image'] },
+      // Cruceta (cruceta.js): un brazo por lado. Su texto crudo va en "a mano".
+      { key: 'padding', label: t('campo.padding'), crudo: t('campo.paddingCss'), kind: 'cruceta', placeholder: '24px 32px', tipos: ['heading', 'text', ...CONTENEDOR, 'image'] },
       { key: 'width', label: t('campo.ancho'), kind: 'text', placeholder: '100%', fila: 'dim' },
       { key: 'height', label: t('campo.alto'), kind: 'text', placeholder: 'auto', fila: 'dim' },
       { key: 'maxWidth', label: t('campo.anchoMax'), kind: 'anchoMax', placeholder: '600px' },

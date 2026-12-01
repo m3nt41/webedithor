@@ -65,6 +65,8 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['undo-sliders', 'node tests/undo-sliders.mjs', 240],
   ['copiar-efectos', 'node tests/copiar-efectos.mjs', 180],
   ['recomendados', 'node tests/recomendados.mjs', 120],
+  ['elementos-sueltos', 'node tests/elementos-sueltos.mjs', 120],
+  ['cruceta', 'node tests/cruceta.mjs', 180],
   ['xss-import', 'node tests/xss-import.mjs', 240],
   ['seo-pagina', 'node tests/seo-pagina.mjs', 180],
   ['demo-inicial', 'node tests/demo-inicial.mjs', 240],

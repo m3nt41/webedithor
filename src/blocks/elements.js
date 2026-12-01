@@ -20,8 +20,10 @@ export const ELEMENTS = [
     }) },
   { id: 'heading', label: t('bloque.titulo'), type: 'heading', crear: () => tit(2, 'Nuevo título', { fontSize: '32px' }, { fontSize: '26px' }) },
   { id: 'text', label: t('bloque.texto'), type: 'text', crear: () => texto('Escribe aquí tu texto.', { ...CUERPO.d, color: C.gris }) },
-  { id: 'button', label: t('bloque.boton'), type: 'button', crear: () => boton('Botón', '#') },
-  { id: 'image', label: t('bloque.imagen'), type: 'image', crear: () => imagen(placeholder(800, 500, colorPh(0)), 'Imagen') },
+  // fit-content: en una sección (flex en columna) un botón sin ancho se estira de lado a lado
+  { id: 'button', label: t('bloque.boton'), type: 'button', crear: () => boton('Botón', '#', { width: 'fit-content' }) },
+  // tope de ancho: en una sección entera salía gigante (se quita en Estilo › Ancho máximo › Completo)
+  { id: 'image', label: t('bloque.imagen'), type: 'image', crear: () => imagen(placeholder(800, 500, colorPh(0)), 'Imagen', { maxWidth: '700px' }) },
   { id: 'icon', label: t('bloque.icono'), type: 'icon', crear: () => icono('star') },
   { id: 'marquesina', label: t('bloque.marquesina'), type: 'container', crear: () => cintaTira(MODOS.claro) },
 ];

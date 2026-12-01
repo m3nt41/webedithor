@@ -70,6 +70,7 @@ try {
   // 4. Editar un campo de cada tipo sigue escribiendo (y leer no escribe: Undo sigue apagado al abrir)
   await seleccionar('Sec');
   assert.equal(await d.executeScript(`return document.querySelector('#btn-undo').disabled`), true, 'abrir un nodo escribió algo');
+  await d.executeScript(`document.querySelector('#inspector [data-s="padding"]').closest('details.avanzado').open = true`); // el texto CSS vive en "a mano" (arriba está la cruceta)
   await teclear('#inspector [data-s="padding"]', '33px');
   assert.equal((await nodo('Sec')).styles.base.padding, '33px', 'section padding');
   await seleccionar('Cont'); await teclear('#inspector [data-s="background"]', '#112233');

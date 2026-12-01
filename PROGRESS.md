@@ -57,6 +57,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
+- **Prueba suelta de arrastrar con Motion** (`docs/prueba-arrastrar.html`, se genera con `tools/gen-prueba-arrastrar.mjs`; no toca el editor): decidir si entra en la Etapa 8. El rebote de Motion atraviesa el borde (unos 200 px con un lanzamiento fuerte), así que el choque con la pared es propio; Motion 14.13 aporta arrastre y resbalón (33 KB).
 - **Mando Mover:** que las flechas hagan lo que esperas en columna, fila y móvil, y que los avisos se entiendan.
 - **Cruceta de espacio interior:** que se agarre bien, que el ritmo del arrastre (2 px de ratón = 1 px) sea cómodo y que se entienda el centro.
 - **Animaciones nuevas:** las 10 filas de `docs/comparar-animaciones.html` aprobadas por m3nt41 (2026-12-01). Falta: Chrome y el botón "Recomendados" (Tinte) en la Vista previa.

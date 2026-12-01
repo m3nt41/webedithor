@@ -1,6 +1,6 @@
 // Cascada de la animación de texto con TOPE: la cascada TOTAL (retardo de la última pieza) no pasa de 2 s,
 // sin importar cuántas letras tenga el texto; los textos cortos quedan igual que antes (retardo = i x cascada).
-// Se mide en Firefox real con la API de animaciones (getComputedTiming): retardo y final de cada animación.
+// Se mide en Firefox real con los estilos calculados: retardo y final de cada animación (no depende de cuándo se lea).
 // Ejecutar: node tests/cascada-tope.mjs
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -43,8 +43,9 @@ try {
   await d.get(pathToFileURL('tmp-logs/cascada-tope.html').href);
   await new Promise((r) => setTimeout(r, 600));
   const R = await d.executeScript(`const o={};document.querySelectorAll('h2[id]').forEach(h=>{
-    const L=[...h.querySelectorAll('.w')].filter(w=>!w.classList.contains('ln')||true);
-    const an=h.getAnimations({subtree:true}).filter(a=>!a.effect.target.classList.contains('tw')).map(a=>a.effect.getComputedTiming()); // (el contenedor .tw de Subir/Bajar no es una pieza de la cascada)
+    // De los estilos, no de getAnimations(): esa solo da las que siguen en marcha, y con el PC cargado las primeras letras ya habían acabado
+    const seg=(v)=>v.split(',').map(x=>parseFloat(x)*(/ms\s*$/.test(x)?1:1000));
+    const an=[...h.querySelectorAll('.w')].flatMap(w=>{const c=getComputedStyle(w),du=seg(c.animationDuration);if(c.animationName==='none')return [];const de=seg(c.animationDelay);return [{delay:Math.max(...de),endTime:Math.max(...de.map((x,i)=>x+du[i%du.length]))}]}); // una por pieza (letra, palabra o línea)
     const dl=an.map(t=>t.delay);o[h.id]={n:an.length,ultimoRetardo:Math.max(...dl),primero:Math.min(...dl),fin:Math.max(...an.map(t=>t.endTime))};});return o;`);
   console.log(JSON.stringify(R));
   for (const [id, , modo, st, de, topado] of casos) {

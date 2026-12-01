@@ -63,6 +63,8 @@ try {
   await boton(d, 0); igual([await arriba(d), await cuenta()], ['5', '5 / 5'], 'Anterior desde la primera va a la última');
   await boton(d, 1); igual(await arriba(d), '1', 'y Siguiente da la vuelta');
   await d.executeScript(`const b=document.querySelectorAll('.mz-n button')[1];b.click();b.click()`); await esperar(1000); igual(await arriba(d), '2', 'dos clics a la vez no rompen el orden');
+  await cargar(d, pagina(M())); igual(await d.executeScript(`document.querySelectorAll('.mz-n button')[1].click();return document.querySelector('.mz-n span').textContent`), '2 / 5', 'el número cambia al instante con Siguiente');
+  await esperar(900); igual(await d.executeScript(`document.querySelectorAll('.mz-n button')[0].click();return document.querySelector('.mz-n span').textContent`), '1 / 5', 'y con Anterior'); await esperar(900);
   // Lanzar
   await cargar(d, pagina(M())); await lanzar(d, [[120, 0], [120, 10]]); await esperar(900); igual(await arriba(d), '2', 'lanzada a la derecha pasa la siguiente');
   await lanzar(d, [[-120, 0], [-120, -10]]); await esperar(900); igual(await arriba(d), '3', 'y a la izquierda también');

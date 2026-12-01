@@ -98,6 +98,11 @@ export function mazo(txt) {
       el.mzT = setTimeout(() => { el.style.transition = ''; }, (ms || 0) + 60);
     };
     const cuenta = document.createElement('span');
+    const numera = (el) => {
+      const n = inicial.indexOf(el) + 1;
+      cuenta.textContent = n + ' / ' + total;
+      cuenta.setAttribute('aria-label', txt[2] + ' ' + n + ' ' + txt[3] + ' ' + total);
+    };
     function coloca(ms, curva) {
       orden.forEach((el, i) => {
         el.style.zIndex = total - i;
@@ -105,9 +110,7 @@ export function mazo(txt) {
         suave(el, ms, curva);
         pon(el, pose(i), i < 4 ? 1 : 0);
       });
-      const n = inicial.indexOf(orden[0]) + 1;
-      cuenta.textContent = n + ' / ' + total;
-      cuenta.setAttribute('aria-label', txt[2] + ' ' + n + ' ' + txt[3] + ' ' + total);
+      numera(orden[0]);
     }
     const lejos = () => Math.max(caja.clientWidth, 400) * 0.9;
     /** La de arriba sale por un lado y pasa al fondo. */
@@ -116,6 +119,7 @@ export function mazo(txt) {
       const el = orden[0], ms = quieto.matches ? 0 : 280;
       el.mzLado = lado; // para volver por donde se fue
       volando = true;
+      numera(orden[1]); // el número cambia ya, sin esperar a que la carta acabe de salir
       suave(el, ms, 'ease-out');
       pon(el, [lado * lejos() + 'px 0px', lado * 16 + 'deg', 1], 0);
       setTimeout(() => {

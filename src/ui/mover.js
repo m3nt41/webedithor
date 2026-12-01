@@ -10,6 +10,7 @@ import { t as tr } from '../i18n/index.js';
 import { getState, setEstilosGesto, setStyles, moveBy } from '../core/store.js';
 import { findNode, findParent } from '../core/tree.js';
 import { effectiveStyles } from '../render/renderer.js';
+import { usaCarrusel } from '../animations/carrusel.js';
 import { PUNTOS } from '../core/apilar.js';
 import { tokensEfectivos, aplicarValor, anchoConMargen, posicionDe, tokensPosicion } from './espaciado.js';
 import { clavesCruceta, valoresEspacio, partidaEspacio, FLECHA } from './cruceta.js';
@@ -53,6 +54,7 @@ export function initMover(host, { idActual, forzarDibujo }) {
 
   /** Cómo está colocado dentro de su padre: 'fila' | 'filaReves' | 'columna'. */
   function disposicion(padre) {
+    if (usaCarrusel(padre)) return 'fila';
     const s = effectiveStyles(padre, getState().viewMode);
     if (!/flex/.test(s.display ?? '')) return 'columna';
     const d = s.flexDirection || 'row';

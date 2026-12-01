@@ -10,8 +10,8 @@ import { usaMarquesina } from './marquesina.js';
 export const APILAR = ['si', 'no'];
 export const PUNTOS = ['start', 'center', 'end'];
 
-/** ¿Este nodo puede apilar? Una marquesina, una escena y una barra con menú móvil ya colocan ellas a sus hijos. */
-export const admiteApilar = (node) => (node?.type === 'section' || node?.type === 'container') && !usaMarquesina(node) && !node.animation?.scene?.steps && node.content?.menuMovil !== true;
+/** ¿Este nodo puede apilar? Una marquesina, un carrusel, una escena y una barra con menú móvil ya colocan ellas a sus hijos. */
+export const admiteApilar = (node) => (node?.type === 'section' || node?.type === 'container') && !usaMarquesina(node) && !node.animation?.scene?.steps && !node.animation?.carrusel?.effect && node.content?.menuMovil !== true;
 
 /** ¿Apila con estos estilos EFECTIVOS (base, o base + móvil)? */
 export const apila = (node, est) => admiteApilar(node) && est?.apilar === 'si';

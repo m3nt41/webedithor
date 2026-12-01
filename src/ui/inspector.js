@@ -27,6 +27,7 @@ import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js'
 import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './cruceta.js';
 import { htmlMover, htmlPuntos, initMover } from './mover.js';
 import { apila, admiteApilar } from '../core/apilar.js';
+import { usaCarrusel } from '../animations/carrusel.js';
 import { htmlCelda, initCelda } from './celda.js';
 import { leerBordes, valoresBordes, LADOS_BORDE } from '../core/celda.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
@@ -48,7 +49,7 @@ function leerPlegados() { try { const a = JSON.parse(leerLS(LS_GRUPOS, '[]')); r
 // Las animaciones se agrupan por lo que las dispara. 'pegado' es el grupo de fields.js (Fijo al hacer scroll).
 const CATEGORIAS = [
   ['entrada', ['appear', 'text', 'stagger']],
-  ['raton', ['hover', 'press', 'focus', 'drag']],
+  ['raton', ['hover', 'press', 'focus', 'drag', 'carrusel']],
   ['scroll', ['scenestep', 'scene', 'pegado', 'parallax', 'scrolllink']],
   ['estados', ['variants']],
 ];
@@ -433,7 +434,7 @@ export function initInspector(host) {
     const padreNodo = findParent(page, nodo.id);
     const estPadre = padreNodo && effectiveStyles(padreNodo, viewMode);
     const enApilado = padreNodo && apila(padreNodo, estPadre);
-    const enRejilla = padreNodo && !enApilado && estPadre.display === 'grid' && !usaMarquesina(padreNodo) && !padreNodo.animation?.scene?.steps;
+    const enRejilla = padreNodo && !enApilado && estPadre.display === 'grid' && !usaCarrusel(padreNodo) && !usaMarquesina(padreNodo) && !padreNodo.animation?.scene?.steps;
     for (const g of GRUPOS) {
       if (!g.tipos.includes(nodo.type)) continue;
       const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));

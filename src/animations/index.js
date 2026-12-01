@@ -6,6 +6,7 @@ import appear from './appear.js';
 import hover from './hover.js';
 import press from './press.js';
 import focus from './focus.js';
+import carruselGrupo from './carrusel.js';
 import drag, { usaArrastre } from './drag.js';
 import text from './text.js';
 import stagger from './stagger.js';
@@ -14,6 +15,7 @@ import scrolllink from './scrolllink.js';
 import scene, { CSS_ESCENA, usaEscena, varsEscena } from './scene.js';
 import scenestep from './scenestep.js';
 import variants, { estadosEntrada, usaClic, SCRIPT_CLIC } from './variants.js';
+export { usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL } from './carrusel.js';
 export { SCRIPT_ARRASTRE } from './arrastre.js';
 export { atributoArrastre, usaArrastre, chocaArrastre } from './drag.js';
 export { motorScroll, SCRIPT_SCROLLMOTOR } from './scrollmotor.js';
@@ -36,6 +38,7 @@ export const GRUPOS_ANIM = [
   { ...press, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'] }, // después de hover: gana al presionar
   { ...focus, tipos: ['button'] }, // solo los enlaces/botones reciben foco de teclado
   { ...drag, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'] }, // script propio (arrastre.js), sin CSS
+  { ...carruselGrupo, tipos: ['container'] },
   { ...text, tipos: TIPOS_TEXTO },
   { ...stagger, tipos: ['section', 'container'] },
   { ...parallax, tipos: ['section', 'container', 'heading', 'text', 'button', 'image', 'icon'] }, // solo con el motor de scroll (.sc)

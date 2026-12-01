@@ -15,7 +15,7 @@ import { cssApilar } from '../core/apilar.js';
 import { langDePagina, metaSeoHtml } from '../core/seo.js';
 import { declaracionesSombra } from '../animations/base.js';
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
-import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre } from '../animations/index.js';
+import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL } from '../animations/index.js';
 
 export const BREAKPOINT_MOVIL = 768;
 
@@ -72,7 +72,7 @@ export function exportHTML(page) {
     }
     // "Proporción de los hijos" (contenedor grid): CSS puro para las imágenes hijas directas. :where() deja la
     // especificidad en 0, así que la foto que tenga su propia proporción o ajuste (clase .nN) siempre gana.
-    const asp = (st) => (node.type !== 'image' && aspectoValido(st.hijosAspectRatio) ? `:where(.${clase}>img){aspect-ratio:${st.hijosAspectRatio.trim()};object-fit:cover}` : '');
+    const asp = (st) => (node.type !== 'image' && aspectoValido(st.hijosAspectRatio) ? `:where(.${clase}>${usaCarrusel(node) ? '.cr-p>' : ''}img){aspect-ratio:${st.hijosAspectRatio.trim()};object-fit:cover}` : '');
     if (asp(node.styles.base) && node.styles.base.display === 'grid') css.push(asp(node.styles.base));
     if (asp(node.styles.mobile) && { ...node.styles.base, ...node.styles.mobile }.display === 'grid') cssMovil.push(asp(node.styles.mobile));
 
@@ -81,7 +81,7 @@ export function exportHTML(page) {
     // data-rv: el script de scroll le pone .in · data-ld: corre sola al cargar (solo para reduced-motion)
     const idAttr = anchorValido(node.content?.anchor) ? ` id="${node.content.anchor}"` : '';
     const esc = usaEscena(node);
-    const rv = (esc ? ' data-es' : '') + (usaEscena0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node);
+    const rv = (esc ? ' data-es' : '') + (usaEscena0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node) + atributoCarrusel(node);
 
     const tag = tagFor(node);
     const sangria = '  '.repeat(nivel);
@@ -131,7 +131,8 @@ export function exportHTML(page) {
       cssMqReducido.push(...m.reducido);
       if (mq.mov) kfMarquesina.add(mq.copias);
     }
-    const hijos = mq ? htmlMarquesina(partes, nivel, mq) : partes.join('\n');
+    const cr = usaCarrusel(node); // Carrusel: pista GENERADA (no es un nodo); ver animations/carrusel.js
+    const hijos = mq ? htmlMarquesina(partes, nivel, mq) : cr ? htmlCarrusel(partes, nivel, page.content.lang) : partes.join('\n');
     const html = `${sangria}${abre}\n${hijos}\n${sangria}</${tag}>`;
     if (!esc) return html;
     // escena: contenedor alto (da el recorrido de scroll) + la sección como capa pegada
@@ -166,6 +167,7 @@ export function exportHTML(page) {
   const animaciones = [
     usaEntrada ? KEYFRAMES : '',
     usaEscena0 ? CSS_ESCENA : '',
+    paginaUsaCarrusel(page) ? CSS_CARRUSEL : '',
     ...cssAnim,
     // "Reducir movimiento": sin animaciones de entrada y sin transiciones (hover/press/focus/estados cambian de golpe)
     usaEntrada ? '@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*,[data-rv]::before,[data-ld]::before{animation:none!important}}' : '',
@@ -177,7 +179,7 @@ export function exportHTML(page) {
   const noscript = usaRv ? '<noscript><style>[data-rv],[data-rv] .w,[data-rv] .tw,[data-rv]>*{animation:none!important}</style></noscript>\n' : '';
   // El script de medición solo viaja si algún texto usa "Por línea (medida)"
   // (y el de clic solo si algún estado "al hacer clic" lo necesita)
-  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : ''].filter(Boolean).join('\n');
+  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : ''].filter(Boolean).join('\n');
   const script = scripts ? `<script>\n${scripts}\n</script>\n` : '';
 
   // Último filtro del CSS: un "<" jamás puede estar en el CSS de la página (no hay ninguno legítimo fuera de comillas; urlCss ya lo

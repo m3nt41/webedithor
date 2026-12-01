@@ -3,6 +3,7 @@
 // Los estilos van inline (más simple de editar en vivo). El exportador
 // (src/export/exporter.js) los convierte a CSS con clases.
 
+import { usaCarrusel, anchoHijo, estilosCarruselLienzo } from '../animations/carrusel.js';
 import { apila, ESTILOS_APILAR } from '../core/apilar.js';
 import { anchorValido, aspectoValido, CLAVES_PROPIAS, fondoDeclaraciones } from '../core/tree.js';
 import { iconoSvg, estilosIcono } from '../core/icono.js';
@@ -51,6 +52,8 @@ export function renderNode(node, viewMode = 'desktop') {
   if (est.position === 'sticky') Object.assign(el.style, { position: 'relative', top: 'auto', bottom: 'auto' });
   const apilado = apila(node, est); // superponer: todos los hijos en la misma celda (core/apilar.js)
   if (apilado) Object.assign(el.style, ESTILOS_APILAR);
+  const carr = usaCarrusel(node); // en el lienzo: una fila que se desplaza, quieta
+  if (carr) Object.assign(el.style, estilosCarruselLienzo(est));
   Object.assign(el.style, fondoDeclaraciones(est)); // imagen de fondo (después del color: la imagen va encima)
 
   if (TIPOS_TEXTO.includes(node.type)) {
@@ -67,6 +70,11 @@ export function renderNode(node, viewMode = 'desktop') {
   const hijosAspecto = node.type !== 'image' && est.display === 'grid' && aspectoValido(est.hijosAspectRatio) ? est.hijosAspectRatio.trim() : null;
   node.children.forEach((hijo) => {
     const h = renderNode(hijo, viewMode);
+    if (carr) {
+      Object.assign(h.style, { flex: 'none', minWidth: '0' });
+      const w = anchoHijo(node.animation.carrusel, est, viewMode === 'mobile');
+      if (w) h.style.width = w;
+    }
     if (apilado) {
       const own = effectiveStyles(hijo, viewMode);
       if (!own.gridArea && !own.gridRow && !own.gridColumn) h.style.gridArea = '1 / 1';

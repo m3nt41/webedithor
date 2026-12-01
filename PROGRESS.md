@@ -5,8 +5,9 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 ## Estado actual
 - **Etapas 1 a 7 hechas.** Siguiente: Etapa 8 (ver abajo).
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.6.0` en npm, verificada bajándola.
-- **Suite (2026-12-01):** 60 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno).
+- **Suite (2026-12-01):** 60 ok, 1 fallido, 1 omitido (firefox/Playwright, entorno). El fallido (`tareas-basicas`) era real: el lienzo leía el desplazamiento del carrusel con las fotos ya fuera y el scroll saltaba; corregido y en verde.
 
+- **2026-12-01, Etapa 8 tanda 2, Carrusel (commit local, SIN push):** `animations/carrusel.js`, en contenedores: scroll nativo con paradas (dedo, trackpad y teclado los lleva el navegador; funciona sin JS) + script propio de 7 KB sin comprimir para lanzarlo con el ratón, flechas y puntos. Se para en cada tarjeta / Libre, cuántas a la vez, en el teléfono, asoma, flechas, puntos. En el lienzo, fila que se desplaza y conserva su sitio. Demo `docs/demo-carrusel.html`. Test `carrusel` (43). Ojo: la cascada de hijos en un carrusel anima la pista entera.
 - **2026-12-01, Celda de la cuadrícula y pequeños (commit local, SIN push):** `core/celda.js` + `ui/celda.js`: los hijos de una cuadrícula eligen celda en un cuadrito (clic o arrastrar) y los 9 puntos dentro de ella (Estirar = lo normal). Borde por lado (los 4 = `border`), Mayúsculas, Color de la letra en secciones y contenedores, Proporción en contenedores. Candela ya no lleva `gridArea` a mano. Test `celda` (29). Sin panel todavía: filas de la cuadrícula (gridTemplateRows), flexGrow, letras huecas sueltas (salen del bloque Marquesina).
 - **2026-12-01, Superponer (commit local, SIN push):** Disposición › Superpuestos en secciones y contenedores (clave propia `apilar` si/no, `core/apilar.js`: grid de una celda, sin absolutas). En los hijos, Mover pasa a 9 puntos (alignSelf/justifySelf) + Al frente / Al fondo (orden del árbol). Móvil aparte. No en marquesina, escena ni barra con menú móvil. Candela ya lo usa. Test `apilar` (34). Siguen: Carrusel y Mazo.
 - **2026-12-01, landing Candela y vw en el lienzo (commit local, SIN push):** docs/landing-candela.json (se abre en el editor) y .html, generadas con tools/gen-landing-candela.mjs: portada por capas en una celda de grid, escena a pantalla completa, taco arrastrable, marquesinas, estados. Al hacerla salió que en el lienzo vw medía la ventana entera: ahora se mide sobre el lienzo (vwDeLienzo en renderer.js, --lw en preview.js; lo guardado y el export no cambian). Test lienzo-vw (11).
@@ -62,6 +63,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
 - **Prueba suelta de arrastrar con Motion** (`docs/prueba-arrastrar.html`, se genera con `tools/gen-prueba-arrastrar.mjs`; no toca el editor): decidir si entra en la Etapa 8. El rebote de Motion atraviesa el borde (unos 200 px con un lanzamiento fuerte), así que el choque con la pared es propio; Motion 14.13 aporta arrastre y resbalón (33 KB).
+- **Carrusel:** `docs/demo-carrusel.html`: que lanzarlo con el ratón se sienta bien; teléfono real y Chrome.
 - **Superponer:** que los 9 puntos y las capas se entiendan a la primera.
 - **Arrastrar:** `docs/demo-arrastrar.html`: que se sienta como la prueba aprobada; en un teléfono real (dedo) y en Chrome.
 - **Mando Mover:** que las flechas hagan lo que esperas en columna, fila y móvil, y que los avisos se entiendan.

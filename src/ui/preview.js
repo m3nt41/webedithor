@@ -31,6 +31,8 @@ export function initPreview(host) {
   ajustarAlto();
 
   function dibujar() {
+    // un carrusel desplazado sigue donde estaba al redibujar. Se lee ANTES de tocar nada: leerlo con las fotos ya fuera encogía la página y el scroll saltaba
+    const desplazados = [...stage.querySelectorAll('[data-type=container]')].filter((e) => e.scrollLeft).map((e) => [e.dataset.id, e.scrollLeft]);
     const { page, viewMode } = getState();
     stage.classList.toggle('movil', viewMode === 'mobile'); // ancho 390px en vista móvil
     estilo.textContent = cssPagina(page, { forzar: getState().verEstado, viewMode }) + '\n' + CSS_MENU_EDITOR;
@@ -38,6 +40,7 @@ export function initPreview(host) {
     const nuevo = renderNode(page, viewMode);
     conservarImagenes(nuevo);
     stage.replaceChildren(estilo, nuevo);
+    desplazados.forEach(([id, x]) => { const e = stage.querySelector(`[data-id="${CSS.escape(id)}"]`); if (e) e.scrollLeft = x; });
     marcarSeleccion();
     medirLineas(stage);
   }

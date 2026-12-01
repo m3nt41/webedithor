@@ -51,7 +51,7 @@ try {
   const ini = await PX(d, 0);
   await arrastrar(d, 0, [[60, 40], [40, 60]], { ms: 200, pausa: 250 }); await esperar(400);
   { const p = await PX(d, 0); igual([p.l - ini.l, p.t - ini.t], [100, 100], 'libre: soltado quieto se queda donde lo dejas'); }
-  igual(await d.executeScript(`const s=document.querySelector('[data-dg]').style;return [s.translate,s.willChange,s.zIndex,s.transition]`), ['100px 100px', '', '', ''], 'en reposo: píxeles enteros y sin restos (letras nítidas)');
+  igual(await d.executeScript(`const s=document.querySelector('[data-dg]').style;return [s.translate,s.willChange,s.zIndex,s.transition]`), ['100px 100px', '', '2', ''], 'en reposo: píxeles enteros y sin restos (letras nítidas), encima de lo demás');
   await d.executeScript(TRAZA);
   await arrastrar(d, 0, [[60, 0], [90, 0], [120, 0]]); await esperar(2600);
   const tr = await d.executeScript('window.go=0;return tr');
@@ -61,7 +61,7 @@ try {
   await arrastrar(d, 0, [[-100, 0]], { ms: 150, pausa: 200 }); await esperar(1500);
   igual((await PX(d, 0)).l, 0, 'libre: soltado fuera vuelve al borde');
   await d.manage().window().setRect({ width: 1000, height: 900 }); await esperar(300);
-  igual(await est(d, 0), '', 'al cambiar el ancho vuelve a su sitio');
+  igual(await d.executeScript(`const s=document.querySelector('[data-dg]').style;return [s.translate,s.zIndex]`), ['', ''], 'al cambiar el ancho vuelve a su sitio y a su capa');
   await d.manage().window().setRect({ width: 1200, height: 900 });
 
   // Rebote: más rebote = vuelve más lejos
@@ -97,6 +97,22 @@ try {
   v(!(await d.getCurrentUrl()).includes('#dentro') && (await est(d, 0)) !== '', 'tarjeta: se puede coger desde su enlace y no lo abre');
   await (await d.findElement(By.css('[data-dg] a'))).click(); await esperar(200);
   v((await d.getCurrentUrl()).includes('#dentro'), 'tarjeta: un clic en su enlace sí lo abre');
+
+  // Caer detrás de un texto que va después en la página (el título de Candela): se tiene que poder volver a coger
+  const capa = { gridArea: '1 / 1', justifySelf: 'start', alignSelf: 'start' };
+  const monton = n('container', { name: 'M', styles: { display: 'grid', height: '400px' }, children: [caja('container', 'a', libre({ resbala: 'nada' }), capa), caja('container', 'b', libre({ resbala: 'nada' }), { ...capa, background: '#c00', alignSelf: 'end' }),
+    n('heading', { content: { text: 'TEXTO ENCIMA', level: 2 }, styles: { gridArea: '1 / 1', margin: '0 0 0 250px', fontSize: '120px' } })] });
+  await cargar(d, pagina(monton));
+  const arriba = (i) => d.executeScript(`const e=document.querySelectorAll('[data-dg]')[${i}],r=e.getBoundingClientRect();return document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)===e`);
+  await arrastrar(d, 0, [[400, 30]], { ms: 150, pausa: 150 });
+  v(await arriba(0), 'soltado sobre un texto queda encima de él');
+  await arrastrar(d, 0, [[-60, 10]], { ms: 150, pausa: 150 }); igual(await est(d, 0), '340px 40px', 'y se puede volver a coger');
+  const donde0 = await PX(d, 0), donde1 = await PX(d, 1);
+  await arrastrar(d, 1, [[donde0.l - donde1.l, donde0.t - donde1.t]], { ms: 200, pausa: 150 });
+  v((await arriba(1)) && !(await arriba(0)), 'de dos piezas, gana la última que se cogió');
+  for (let k = 0; k < 45; k++) await d.executeScript(`const e=document.querySelectorAll('[data-dg]')[${k % 2}],r=e.getBoundingClientRect(),c=e.setPointerCapture;e.setPointerCapture=()=>{};const ev=(t,q)=>e.dispatchEvent(new PointerEvent(t,{bubbles:true,isPrimary:true,pointerId:1,pointerType:'mouse',clientX:r.left+20+q,clientY:r.top+20}));ev('pointerdown',0);ev('pointermove',9);ev('pointerup',9);e.setPointerCapture=c`);
+  const zs = await d.executeScript(`return [...document.querySelectorAll('[data-dg]')].map(e=>+e.style.zIndex)`);
+  v(zs.every((z) => z >= 1 && z <= 40) && zs[0] > zs[1], `tras cogerlas muchas veces siguen por debajo de una barra fija (${zs.join(', ')})`);
 
   // Anidados, hover y cogerlo en el aire
   const fuera = caja('container', 'a', libre(), { width: '400px', height: '250px' }); fuera.children.push(caja('container', 'b', libre(), { background: '#c00' }));

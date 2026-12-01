@@ -24,6 +24,8 @@ export function initPreview(host) {
 
   // Alto de pantalla del preview: las escenas miden "100svh"; aquí 100svh sería el de la ventana del navegador,
   // así que se fija el alto real del panel (menos el padding de arriba, donde se pega el sticky) para verse igual que el export.
+  // 1 % del ancho del lienzo, para que los estilos con `vw` se vean como en el export (renderer.js, vwDeLienzo)
+  new ResizeObserver(() => stage.style.setProperty('--lw', `${stage.clientWidth / 100}px`)).observe(stage);
   const ajustarAlto = () => stage.style.setProperty('--alto-v', Math.max(200, host.clientHeight - 20) + 'px');
   new ResizeObserver(ajustarAlto).observe(host);
   ajustarAlto();

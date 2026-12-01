@@ -118,12 +118,20 @@
     for (let i = 0; i < 12; i++) { if (u > b) u = b - (u - b) * e; else if (u < a) u = a + (a - u) * e; else break; }
     return acotar(u, a, b);
   };
-  document.querySelectorAll('[data-dg]').forEach((el) => {
+  // Lo último que se coge queda ENCIMA (si no, al caer detrás de un texto ya no se podría volver a coger). Como mucho 40, para no
+  // tapar una barra fija (50); al llegar, todas bajan a 1 y se vuelve a contar.
+  const piezas = document.querySelectorAll('[data-dg]');
+  let cima = 1;
+  const sube = (el, propio) => {
+    if (cima >= 40) { cima = 1; piezas.forEach((p) => { if (p.style.zIndex) p.style.zIndex = 1; }); }
+    el.style.zIndex = Math.max(propio, ++cima);
+  };
+  piezas.forEach((el) => {
     if (el.closest('[inert]')) return; // copias de la marquesina
     const [modo, rebote, resbala, limite, movil] = el.dataset.dg.split('|');
     let x = 0, y = 0, g = null, cuadro = 0, rapidez = 0, conDedo = true;
     const pinta = () => { el.style.translate = x || y ? x + 'px ' + y + 'px' : ''; };
-    const reposo = () => { x = Math.round(x); y = Math.round(y); pinta(); el.style.willChange = el.style.transition = ''; };
+    const reposo = () => { x = Math.round(x); y = Math.round(y); pinta(); el.style.willChange = el.style.transition = ''; if (!x && !y && !g) el.style.zIndex = ''; }; // en su sitio: su capa de siempre
     const frena = () => { cancelAnimationFrame(cuadro); cuadro = 0; };
     const dedo = () => { // ¿se puede arrastrar con el dedo? Si no, el dedo sigue bajando la página
       const r = el.getBoundingClientRect();
@@ -132,6 +140,7 @@
     };
     el.style.userSelect = el.style.webkitUserSelect = 'none';
     el.style.cursor = 'grab';
+    const propio = parseInt(getComputedStyle(el).zIndex) || 0; // el z-index que le puso la página
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
     dedo();
@@ -204,8 +213,7 @@
       el.style.transition = 'none';
       el.style.willChange = 'translate';
       el.style.cursor = 'grabbing';
-      g.z = el.style.zIndex;
-      el.style.zIndex = 60;
+      sube(el, propio);
     }
     addEventListener('pointermove', (e) => {
       if (!g || e.pointerId !== g.id) return;
@@ -222,7 +230,6 @@
       const f = g; g = null;
       if (!f.mueve) return; // era un clic: que siga su curso
       el.style.cursor = 'grab';
-      el.style.zIndex = f.z;
       if (e.type === 'pointerup') { // el clic que llega al soltar no abre el enlace
         const no = (c) => { c.preventDefault(); c.stopPropagation(); };
         addEventListener('click', no, { capture: true, once: true });

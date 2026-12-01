@@ -28,6 +28,11 @@ export function effectiveStyles(node, viewMode) {
 /** Menús hamburguesa abiertos en el editor (ids de navbar). Solo en memoria: no se guarda en el JSON. */
 export const estadoMenu = { abiertos: new Set() };
 
+/** En el lienzo, `vw` mediría la ventana entera (paneles incluidos) y todo lo hecho con vw saldría gigante: se cambia por el ancho
+ *  del lienzo (--lw = 1 % de él, lo pone preview.js). Solo al dibujar: lo guardado y lo exportado no cambian. */
+export const vwDeLienzo = (v) => (typeof v === 'string' && /vw\b/.test(v) && !/url\(|["']/.test(v)
+  ? v.replace(/(?<![\w.#-])([-+]?(?:\d+\.?\d*|\.\d+))[sdl]?vw\b/g, 'calc($1 * var(--lw, 1vw))') : v);
+
 /** Construye el DOM de un nodo y sus hijos (modo edición: todo quieto, sin animaciones, sticky ni texto partido; eso se ve en la Vista previa). */
 export function renderNode(node, viewMode = 'desktop') {
   const el = document.createElement(tagFor(node));
@@ -40,7 +45,7 @@ export function renderNode(node, viewMode = 'desktop') {
     Object.assign(el.style, estilosIcono({}));
     el.innerHTML = iconoSvg(node.content.name);
   }
-  Object.assign(el.style, Object.fromEntries(Object.entries(est).filter(([k]) => !CLAVES_PROPIAS.includes(k))));
+  Object.assign(el.style, Object.fromEntries(Object.entries(est).filter(([k]) => !CLAVES_PROPIAS.includes(k)).map(([k, v]) => [k, vwDeLienzo(v)])));
   // "Fijo al hacer scroll" no se pega en el editor (la página está quieta): ocupa su sitio normal. relative conserva su capa y lo que cuelga de él.
   if (est.position === 'sticky') Object.assign(el.style, { position: 'relative', top: 'auto', bottom: 'auto' });
   Object.assign(el.style, fondoDeclaraciones(est)); // imagen de fondo (después del color: la imagen va encima)

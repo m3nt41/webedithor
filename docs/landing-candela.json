@@ -1,0 +1,3711 @@
+{
+ "app": "editor-landings",
+ "version": 1,
+ "page": {
+  "id": "8b19f31f3x",
+  "type": "page",
+  "name": "Página",
+  "styles": {
+   "base": {
+    "fontFamily": "\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+    "color": "#111",
+    "background": "#3b0a12"
+   },
+   "mobile": {}
+  },
+  "content": {
+   "title": "Candela · Salsas que pican bonito",
+   "lang": "es",
+   "description": "Tres salsas picantes hechas con fruta, chile y fuego lento. Landing de muestra hecha con WebEdiThor."
+  },
+  "animation": null,
+  "children": [
+   {
+    "id": "df9844d56",
+    "type": "section",
+    "name": "Navbar",
+    "styles": {
+     "base": {
+      "display": "flex",
+      "alignItems": "center",
+      "justifyContent": "space-between",
+      "gap": "16px",
+      "padding": "14px 40px",
+      "background": "#ffc21a",
+      "color": "#3b0a12",
+      "borderBottom": "4px solid #3b0a12",
+      "position": "sticky",
+      "top": "0",
+      "zIndex": "50"
+     },
+     "mobile": {
+      "padding": "10px 20px"
+     }
+    },
+    "content": {
+     "menuMovil": true
+    },
+    "animation": null,
+    "children": [
+     {
+      "id": "7cd9ec390",
+      "type": "text",
+      "name": "Logo",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+        "fontSize": "30px",
+        "lineHeight": "1",
+        "letterSpacing": "0.02em"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "text": "CANDELA"
+      },
+      "animation": null,
+      "children": []
+     },
+     {
+      "id": "ea3887325",
+      "type": "container",
+      "name": "Enlaces",
+      "styles": {
+       "base": {
+        "display": "flex",
+        "alignItems": "center",
+        "gap": "32px"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": null,
+      "children": [
+       {
+        "id": "4b27a55b1",
+        "type": "button",
+        "name": "Enlace",
+        "styles": {
+         "base": {
+          "display": "inline-block",
+          "color": "inherit",
+          "textDecoration": "none",
+          "fontSize": "16px",
+          "fontWeight": "700"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Las salsas",
+         "href": "#salsas"
+        },
+        "animation": {
+         "hover": {
+          "effect": "underline",
+          "direccion": "izq",
+          "grosor": 3,
+          "separacion": 2,
+          "lineaColor": "texto",
+          "duration": 0.2,
+          "ease": "suave"
+         },
+         "focus": {
+          "effect": "ring",
+          "duration": 0.2,
+          "ease": "suave",
+          "color": "#3b0a12"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "447b15a62",
+        "type": "button",
+        "name": "Enlace",
+        "styles": {
+         "base": {
+          "display": "inline-block",
+          "color": "inherit",
+          "textDecoration": "none",
+          "fontSize": "16px",
+          "fontWeight": "700"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Arma tu taco",
+         "href": "#taco"
+        },
+        "animation": {
+         "hover": {
+          "effect": "underline",
+          "direccion": "izq",
+          "grosor": 3,
+          "separacion": 2,
+          "lineaColor": "texto",
+          "duration": 0.2,
+          "ease": "suave"
+         },
+         "focus": {
+          "effect": "ring",
+          "duration": 0.2,
+          "ease": "suave",
+          "color": "#3b0a12"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "42d068fd3",
+        "type": "button",
+        "name": "Enlace",
+        "styles": {
+         "base": {
+          "display": "inline-block",
+          "color": "inherit",
+          "textDecoration": "none",
+          "fontSize": "16px",
+          "fontWeight": "700"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "De dónde sale",
+         "href": "#origen"
+        },
+        "animation": {
+         "hover": {
+          "effect": "underline",
+          "direccion": "izq",
+          "grosor": 3,
+          "separacion": 2,
+          "lineaColor": "texto",
+          "duration": 0.2,
+          "ease": "suave"
+         },
+         "focus": {
+          "effect": "ring",
+          "duration": 0.2,
+          "ease": "suave",
+          "color": "#3b0a12"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "a687aedf4",
+        "type": "button",
+        "name": "Enlace",
+        "styles": {
+         "base": {
+          "display": "inline-block",
+          "color": "inherit",
+          "textDecoration": "none",
+          "fontSize": "16px",
+          "fontWeight": "700"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Pedir",
+         "href": "#pedir"
+        },
+        "animation": {
+         "hover": {
+          "effect": "underline",
+          "direccion": "izq",
+          "grosor": 3,
+          "separacion": 2,
+          "lineaColor": "texto",
+          "duration": 0.2,
+          "ease": "suave"
+         },
+         "focus": {
+          "effect": "ring",
+          "duration": 0.2,
+          "ease": "suave",
+          "color": "#3b0a12"
+         }
+        },
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "eeccfc7cg",
+    "type": "section",
+    "name": "Portada",
+    "styles": {
+     "base": {
+      "display": "grid",
+      "gridTemplateColumns": "minmax(0, 1fr)",
+      "alignItems": "center",
+      "minHeight": "calc(100svh - 64px)",
+      "padding": "40px 4vw",
+      "overflow": "hidden",
+      "color": "#3b0a12",
+      "background": "repeating-conic-gradient(from 0deg at 76% 56%, #ff9eb8 0deg 9deg, #ff8fae 9deg 18deg)"
+     },
+     "mobile": {
+      "padding": "36px 20px 24px",
+      "minHeight": "0"
+     }
+    },
+    "content": {
+     "anchor": "inicio"
+    },
+    "animation": null,
+    "children": [
+     {
+      "id": "b7b67233c",
+      "type": "container",
+      "name": "Textos",
+      "styles": {
+       "base": {
+        "gridArea": "1 / 1",
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "flex-start",
+        "gap": "min(26px, 2.6svh)"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": null,
+      "children": [
+       {
+        "id": "3ddcb27a7",
+        "type": "heading",
+        "name": "Título gigante",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontWeight": "400",
+          "fontSize": "min(21vw, 30svh)",
+          "lineHeight": "0.88",
+          "letterSpacing": "0.005em",
+          "textTransform": "uppercase",
+          "color": "#e0201b"
+         },
+         "mobile": {
+          "fontSize": "30vw"
+         }
+        },
+        "content": {
+         "text": "Pica\nbonito",
+         "level": 1
+        },
+        "animation": {
+         "text": {
+          "mode": "chars",
+          "effect": "up",
+          "trigger": "load",
+          "stagger": 0.05,
+          "duration": 0.8,
+          "delay": 0.1,
+          "ease": "suave",
+          "distance": 90
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "977815838",
+        "type": "text",
+        "name": "Subtítulo",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontSize": "22px",
+          "lineHeight": "1.4",
+          "maxWidth": "38ch",
+          "fontWeight": "700"
+         },
+         "mobile": {
+          "fontSize": "18px"
+         }
+        },
+        "content": {
+         "text": "Tres salsas hechas con fruta, chile y fuego lento. La primera te abraza, la segunda te avisa y la tercera no pregunta."
+        },
+        "animation": {
+         "appear": {
+          "effect": "up",
+          "trigger": "load",
+          "duration": 0.9,
+          "delay": 0.6,
+          "ease": "suave",
+          "distance": 40
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "98c4d047b",
+        "type": "container",
+        "name": "Botones",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexWrap": "wrap",
+          "gap": "14px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "appear": {
+          "effect": "up",
+          "trigger": "load",
+          "duration": 0.9,
+          "delay": 0.75,
+          "ease": "suave",
+          "distance": 40
+         }
+        },
+        "children": [
+         {
+          "id": "ab1cc03d9",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "18px 32px",
+            "fontSize": "18px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "#3b0a12",
+            "color": "#fff3dc",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Elegir mi salsa",
+           "href": "#salsas"
+          },
+          "animation": {
+           "hover": {
+            "effect": "fill",
+            "modo": "barrido",
+            "dirRelleno": "izq",
+            "duration": 0.25,
+            "ease": "suave",
+            "color": "#e0201b"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#e0201b"
+           }
+          },
+          "children": []
+         },
+         {
+          "id": "b176aba2a",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "18px 32px",
+            "fontSize": "18px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "transparent",
+            "color": "#3b0a12",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Jugar con la comida",
+           "href": "#taco"
+          },
+          "animation": {
+           "hover": {
+            "effect": "tint",
+            "intensidad": "",
+            "duration": 0.15,
+            "ease": "suave"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#e0201b"
+           }
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "e34962ffd",
+      "type": "image",
+      "name": "Botella (imán)",
+      "styles": {
+       "base": {
+        "width": "min(27vw, 38svh)",
+        "gridArea": "1 / 1",
+        "justifySelf": "end",
+        "margin": "0 6vw 0 0"
+       },
+       "mobile": {
+        "gridArea": "2 / 1",
+        "width": "48vw",
+        "margin": "28px 8vw 0 0"
+       }
+      },
+      "content": {
+       "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(9%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23a80f1d%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23e0201b%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EBRAVA%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+       "alt": "Botella de salsa Candela Brava"
+      },
+      "animation": {
+       "appear": {
+        "effect": "zoom",
+        "trigger": "load",
+        "duration": 1.1,
+        "delay": 0.35,
+        "ease": "suave"
+       },
+       "drag": {
+        "effect": "iman",
+        "rebote": "mucho",
+        "movil": "si"
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "4bf5981de",
+      "type": "image",
+      "name": "Chile suelto",
+      "styles": {
+       "base": {
+        "width": "min(18vw, 240px)",
+        "gridArea": "1 / 1",
+        "justifySelf": "end",
+        "alignSelf": "start",
+        "margin": "0"
+       },
+       "mobile": {
+        "gridArea": "2 / 1",
+        "width": "27vw",
+        "justifySelf": "start",
+        "margin": "10px 0 0 0"
+       }
+      },
+      "content": {
+       "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20440%22%20width%3D%22440%22%20height%3D%22440%22%3E%3Cg%20transform%3D%22translate(50%2050)%20rotate(-20%20170%20170)%22%3E%3Cpath%20d%3D%22M262%2078C300%20120%20286%20196%20222%20234C160%20270%2084%20268%2034%20244C98%20236%20142%20206%20168%20160C188%20122%20222%2066%20262%2078Z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M246%20112c10%2034-6%2070-40%2094%22%20fill%3D%22none%22%20stroke%3D%22%23ff8a7a%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M214%2092c10-26%2044-34%2068-10c14%2014%2012%2034%200%2042c-14-18-40-30-68-32Z%22%20fill%3D%22%234f9a3a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%234f9a3a%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+       "alt": "Chile rojo"
+      },
+      "animation": {
+       "appear": {
+        "effect": "down",
+        "trigger": "load",
+        "duration": 0.9,
+        "delay": 0.8,
+        "ease": "suave",
+        "distance": 120
+       },
+       "drag": {
+        "effect": "libre",
+        "rebote": "mucho",
+        "resbala": "medio",
+        "limite": "seccion",
+        "movil": "si"
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "0ed403c2f",
+      "type": "image",
+      "name": "Limón suelto",
+      "styles": {
+       "base": {
+        "width": "min(10vw, 130px)",
+        "gridArea": "1 / 1",
+        "justifySelf": "end",
+        "alignSelf": "end",
+        "margin": "0 31vw 2vh 0"
+       },
+       "mobile": {
+        "gridArea": "2 / 1",
+        "width": "20vw",
+        "justifySelf": "start",
+        "margin": "0 0 20px 14vw"
+       }
+      },
+      "content": {
+       "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22104%22%20fill%3D%22%235fae3b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2286%22%20fill%3D%22%23f4f7c9%22%2F%3E%3Cpath%20transform%3D%22rotate(0%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(45%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(90%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(135%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(180%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(225%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(270%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(315%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%227%22%20fill%3D%22%23f4f7c9%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Rodaja de limón"
+      },
+      "animation": {
+       "appear": {
+        "effect": "up",
+        "trigger": "load",
+        "duration": 0.9,
+        "delay": 0.95,
+        "ease": "suave",
+        "distance": 120
+       },
+       "drag": {
+        "effect": "libre",
+        "rebote": "mucho",
+        "resbala": "medio",
+        "limite": "seccion",
+        "movil": "si"
+       }
+      },
+      "children": []
+     }
+    ]
+   },
+   {
+    "id": "83f31c9cs",
+    "type": "section",
+    "name": "Cinta",
+    "styles": {
+     "base": {
+      "padding": "0",
+      "background": "#3b0a12",
+      "color": "#ffc21a"
+     },
+     "mobile": {}
+    },
+    "content": {},
+    "animation": null,
+    "children": [
+     {
+      "id": "61f0aebbr",
+      "type": "container",
+      "name": "Marquesina",
+      "styles": {
+       "base": {
+        "padding": "18px 0"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "marquesina": {
+        "mov": true,
+        "vel": 26,
+        "dir": "izq",
+        "pausa": true,
+        "gap": 40,
+        "copias": 4
+       }
+      },
+      "animation": null,
+      "children": [
+       {
+        "id": "0c8796f3h",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "1.2",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "letterSpacing": "0.03em"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Mango maduro"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "261e9da5i",
+        "type": "icon",
+        "name": "Llama",
+        "styles": {
+         "base": {
+          "width": "26px",
+          "height": "26px",
+          "color": "#e0201b"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "name": "flame"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "545ac8d2j",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "1.2",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "letterSpacing": "0.03em"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Habanero tatemado"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "0a34379dk",
+        "type": "icon",
+        "name": "Llama",
+        "styles": {
+         "base": {
+          "width": "26px",
+          "height": "26px",
+          "color": "#e0201b"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "name": "flame"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "6731d638l",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "1.2",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "letterSpacing": "0.03em"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Chile de árbol"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "3f8d4c50m",
+        "type": "icon",
+        "name": "Llama",
+        "styles": {
+         "base": {
+          "width": "26px",
+          "height": "26px",
+          "color": "#e0201b"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "name": "flame"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "a92cf2een",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "1.2",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "letterSpacing": "0.03em"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Sal de mar"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "af7ec3eeo",
+        "type": "icon",
+        "name": "Llama",
+        "styles": {
+         "base": {
+          "width": "26px",
+          "height": "26px",
+          "color": "#e0201b"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "name": "flame"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "3363fbd1p",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "1.2",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "letterSpacing": "0.03em"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Fuego lento"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "c7f272caq",
+        "type": "icon",
+        "name": "Llama",
+        "styles": {
+         "base": {
+          "width": "26px",
+          "height": "26px",
+          "color": "#e0201b"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "name": "flame"
+        },
+        "animation": null,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "04b9cbcf1k",
+    "type": "section",
+    "name": "Escena: los tres niveles",
+    "styles": {
+     "base": {
+      "display": "flex",
+      "flexDirection": "column",
+      "alignItems": "stretch",
+      "justifyContent": "stretch",
+      "padding": "0",
+      "background": "#3b0a12"
+     },
+     "mobile": {}
+    },
+    "content": {
+     "anchor": "niveles"
+    },
+    "animation": {
+     "scene": {
+      "steps": "3",
+      "length": 4.5,
+      "transition": 35
+     }
+    },
+    "children": [
+     {
+      "id": "76730f9410",
+      "type": "container",
+      "name": "Nivel 1: Mango",
+      "styles": {
+       "base": {
+        "width": "100%",
+        "height": "100%",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0, 1.15fr) minmax(0, 0.85fr)",
+        "alignItems": "center",
+        "gap": "24px",
+        "padding": "24px 6vw",
+        "overflow": "hidden",
+        "color": "#3b0a12",
+        "background": "repeating-conic-gradient(from 0deg at 78% 50%, #b9d532 0deg 9deg, #adca22 9deg 18deg)"
+       },
+       "mobile": {
+        "gridTemplateColumns": "minmax(0, 1fr)",
+        "gridTemplateRows": "auto minmax(0, 1fr)",
+        "padding": "28px 20px 16px",
+        "gap": "12px"
+       }
+      },
+      "content": {},
+      "animation": {
+       "scenestep": {
+        "effect": "out",
+        "step": 2
+       }
+      },
+      "children": [
+       {
+        "id": "ff5e2b44y",
+        "type": "container",
+        "name": "Texto del nivel",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "alignItems": "flex-start",
+          "gap": "18px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+         {
+          "id": "94666492t",
+          "type": "text",
+          "name": "Scoville",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55",
+            "fontWeight": "700",
+            "padding": "8px 18px",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px",
+            "width": "fit-content"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "1 500 unidades Scoville"
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "90e89865u",
+          "type": "heading",
+          "name": "Título",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+            "fontWeight": "400",
+            "fontSize": "min(18vw, 32svh)",
+            "lineHeight": "0.9",
+            "letterSpacing": "0.005em",
+            "textTransform": "uppercase"
+           },
+           "mobile": {
+            "fontSize": "24vw"
+           }
+          },
+          "content": {
+           "text": "Mango",
+           "level": 2
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "b5f9b3ffv",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "24px",
+            "lineHeight": "1.35",
+            "maxWidth": "34ch",
+            "fontWeight": "700"
+           },
+           "mobile": {
+            "fontSize": "18px"
+           }
+          },
+          "content": {
+           "text": "Dulce, redonda y buena gente. La pruebas en el desayuno y ya no la guardas."
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "3d731ecdx",
+          "type": "container",
+          "name": "Llamas",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "gap": "8px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "ef91a720w",
+            "type": "icon",
+            "name": "Llama",
+            "styles": {
+             "base": {
+              "width": "56px",
+              "height": "56px"
+             },
+             "mobile": {
+              "width": "34px",
+              "height": "34px"
+             }
+            },
+            "content": {
+             "name": "flame"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "302bb271z",
+        "type": "image",
+        "name": "Botella",
+        "styles": {
+         "base": {
+          "width": "auto",
+          "height": "min(80svh, 760px)",
+          "maxWidth": "100%",
+          "objectFit": "contain",
+          "justifySelf": "center"
+         },
+         "mobile": {
+          "height": "100%",
+          "width": "100%"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(0%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23ffc21a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23e09a00%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23ffc21a%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EMANGO%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Botella de Mango"
+        },
+        "animation": null,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "c4c971ec19",
+      "type": "container",
+      "name": "Nivel 2: Habanero",
+      "styles": {
+       "base": {
+        "width": "100%",
+        "height": "100%",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0, 1.15fr) minmax(0, 0.85fr)",
+        "alignItems": "center",
+        "gap": "24px",
+        "padding": "24px 6vw",
+        "overflow": "hidden",
+        "color": "#3b0a12",
+        "background": "repeating-conic-gradient(from 0deg at 78% 50%, #ffc21a 0deg 9deg, #ffb700 9deg 18deg)"
+       },
+       "mobile": {
+        "gridTemplateColumns": "minmax(0, 1fr)",
+        "gridTemplateRows": "auto minmax(0, 1fr)",
+        "padding": "28px 20px 16px",
+        "gap": "12px"
+       }
+      },
+      "content": {},
+      "animation": {
+       "scenestep": {
+        "effect": "inout",
+        "step": 2
+       }
+      },
+      "children": [
+       {
+        "id": "177e338a17",
+        "type": "container",
+        "name": "Texto del nivel",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "alignItems": "flex-start",
+          "gap": "18px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+         {
+          "id": "167c60bd11",
+          "type": "text",
+          "name": "Scoville",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55",
+            "fontWeight": "700",
+            "padding": "8px 18px",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px",
+            "width": "fit-content"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "45 000 unidades Scoville"
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "692e8d6712",
+          "type": "heading",
+          "name": "Título",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+            "fontWeight": "400",
+            "fontSize": "min(12.4vw, 32svh)",
+            "lineHeight": "0.9",
+            "letterSpacing": "0.005em",
+            "textTransform": "uppercase"
+           },
+           "mobile": {
+            "fontSize": "20vw"
+           }
+          },
+          "content": {
+           "text": "Habanero",
+           "level": 2
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "52fb423613",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "24px",
+            "lineHeight": "1.35",
+            "maxWidth": "34ch",
+            "fontWeight": "700"
+           },
+           "mobile": {
+            "fontSize": "18px"
+           }
+          },
+          "content": {
+           "text": "Primero la fruta, después el golpe. Tienes unos cuatro segundos de ventaja."
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "8f5a8b9516",
+          "type": "container",
+          "name": "Llamas",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "gap": "8px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "287de18d14",
+            "type": "icon",
+            "name": "Llama",
+            "styles": {
+             "base": {
+              "width": "56px",
+              "height": "56px"
+             },
+             "mobile": {
+              "width": "34px",
+              "height": "34px"
+             }
+            },
+            "content": {
+             "name": "flame"
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "29dd681615",
+            "type": "icon",
+            "name": "Llama",
+            "styles": {
+             "base": {
+              "width": "56px",
+              "height": "56px"
+             },
+             "mobile": {
+              "width": "34px",
+              "height": "34px"
+             }
+            },
+            "content": {
+             "name": "flame"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "add6534a18",
+        "type": "image",
+        "name": "Botella",
+        "styles": {
+         "base": {
+          "width": "auto",
+          "height": "min(80svh, 760px)",
+          "maxWidth": "100%",
+          "objectFit": "contain",
+          "justifySelf": "center"
+         },
+         "mobile": {
+          "height": "100%",
+          "width": "100%"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(0%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23ff7a1a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23d45500%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EHABANERO%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Botella de Habanero"
+        },
+        "animation": null,
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "eee34d501j",
+      "type": "container",
+      "name": "Nivel 3: Brava",
+      "styles": {
+       "base": {
+        "width": "100%",
+        "height": "100%",
+        "display": "grid",
+        "gridTemplateColumns": "minmax(0, 1.15fr) minmax(0, 0.85fr)",
+        "alignItems": "center",
+        "gap": "24px",
+        "padding": "24px 6vw",
+        "overflow": "hidden",
+        "color": "#ff9eb8",
+        "background": "repeating-conic-gradient(from 0deg at 78% 50%, #74101f 0deg 9deg, #841628 9deg 18deg)"
+       },
+       "mobile": {
+        "gridTemplateColumns": "minmax(0, 1fr)",
+        "gridTemplateRows": "auto minmax(0, 1fr)",
+        "padding": "28px 20px 16px",
+        "gap": "12px"
+       }
+      },
+      "content": {},
+      "animation": {
+       "scenestep": {
+        "effect": "in",
+        "step": 3
+       }
+      },
+      "children": [
+       {
+        "id": "33a7056e1h",
+        "type": "container",
+        "name": "Texto del nivel",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "alignItems": "flex-start",
+          "gap": "18px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+         {
+          "id": "38f3b7811a",
+          "type": "text",
+          "name": "Scoville",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55",
+            "fontWeight": "700",
+            "padding": "8px 18px",
+            "border": "3px solid #ff9eb8",
+            "borderRadius": "999px",
+            "width": "fit-content"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "180 000 unidades Scoville"
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "c656c09a1b",
+          "type": "heading",
+          "name": "Título",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+            "fontWeight": "400",
+            "fontSize": "min(18vw, 32svh)",
+            "lineHeight": "0.9",
+            "letterSpacing": "0.005em",
+            "textTransform": "uppercase"
+           },
+           "mobile": {
+            "fontSize": "24vw"
+           }
+          },
+          "content": {
+           "text": "Brava",
+           "level": 2
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "b008d89a1c",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "24px",
+            "lineHeight": "1.35",
+            "maxWidth": "34ch",
+            "fontWeight": "700"
+           },
+           "mobile": {
+            "fontSize": "18px"
+           }
+          },
+          "content": {
+           "text": "Ahumada, roja y sin modales. Ten leche cerca y no te toques los ojos."
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "8f3e59b51g",
+          "type": "container",
+          "name": "Llamas",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "gap": "8px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "b8ee07b81d",
+            "type": "icon",
+            "name": "Llama",
+            "styles": {
+             "base": {
+              "width": "56px",
+              "height": "56px"
+             },
+             "mobile": {
+              "width": "34px",
+              "height": "34px"
+             }
+            },
+            "content": {
+             "name": "flame"
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "fac50b5a1e",
+            "type": "icon",
+            "name": "Llama",
+            "styles": {
+             "base": {
+              "width": "56px",
+              "height": "56px"
+             },
+             "mobile": {
+              "width": "34px",
+              "height": "34px"
+             }
+            },
+            "content": {
+             "name": "flame"
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "438e64c01f",
+            "type": "icon",
+            "name": "Llama",
+            "styles": {
+             "base": {
+              "width": "56px",
+              "height": "56px"
+             },
+             "mobile": {
+              "width": "34px",
+              "height": "34px"
+             }
+            },
+            "content": {
+             "name": "flame"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "id": "0d9ea2521i",
+        "type": "image",
+        "name": "Botella",
+        "styles": {
+         "base": {
+          "width": "auto",
+          "height": "min(80svh, 760px)",
+          "maxWidth": "100%",
+          "objectFit": "contain",
+          "justifySelf": "center"
+         },
+         "mobile": {
+          "height": "100%",
+          "width": "100%"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(0%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23a80f1d%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23e0201b%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EBRAVA%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Botella de Brava"
+        },
+        "animation": null,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "df7f372728",
+    "type": "section",
+    "name": "Las salsas",
+    "styles": {
+     "base": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "56px",
+      "padding": "96px max(32px, calc((100% - 1240px) / 2)) 120px",
+      "background": "#fff3dc",
+      "color": "#3b0a12"
+     },
+     "mobile": {
+      "padding": "72px 20px",
+      "gap": "36px"
+     }
+    },
+    "content": {
+     "anchor": "salsas"
+    },
+    "animation": null,
+    "children": [
+     {
+      "id": "c235807e1l",
+      "type": "heading",
+      "name": "Título",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+        "fontWeight": "400",
+        "fontSize": "clamp(56px, 9vw, 132px)",
+        "lineHeight": "0.95",
+        "letterSpacing": "0.005em",
+        "textTransform": "uppercase"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "text": "Una para\ncada valiente",
+       "level": 2
+      },
+      "animation": {
+       "text": {
+        "mode": "lines",
+        "effect": "up",
+        "trigger": "scroll",
+        "stagger": 0.14,
+        "duration": 0.8,
+        "delay": 0,
+        "ease": "suave",
+        "distance": 60
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "95cda5f127",
+      "type": "container",
+      "name": "Fichas",
+      "styles": {
+       "base": {
+        "display": "grid",
+        "gridTemplateColumns": "repeat(auto-fit, minmax(280px, 1fr))",
+        "gap": "24px"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": {
+       "stagger": {
+        "effect": "up",
+        "trigger": "scroll",
+        "step": 0.12,
+        "duration": 0.8,
+        "delay": 0,
+        "ease": "suave",
+        "distance": 70
+       }
+      },
+      "children": [
+       {
+        "id": "7ec9512c1s",
+        "type": "container",
+        "name": "Ficha Mango",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "18px",
+          "padding": "28px",
+          "background": "#b9d532",
+          "color": "#3b0a12",
+          "border": "4px solid #3b0a12",
+          "borderRadius": "28px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "hover": {
+          "effect": "lift",
+          "duration": 0.25,
+          "ease": "suave"
+         }
+        },
+        "children": [
+         {
+          "id": "504f3f3b1m",
+          "type": "image",
+          "name": "Botella",
+          "styles": {
+           "base": {
+            "width": "auto",
+            "height": "300px",
+            "objectFit": "contain"
+           },
+           "mobile": {
+            "height": "240px"
+           }
+          },
+          "content": {
+           "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(0%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23ffc21a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23e09a00%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23ffc21a%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EMANGO%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+           "alt": "Salsa Mango"
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "6541c3411p",
+          "type": "container",
+          "name": "Nombre y precio",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "justifyContent": "space-between",
+            "alignItems": "flex-end",
+            "gap": "12px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "25e96b181n",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontWeight": "400",
+              "fontSize": "52px",
+              "lineHeight": "0.95",
+              "letterSpacing": "0.005em",
+              "textTransform": "uppercase"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "Mango",
+             "level": 3
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "c9fa322f1o",
+            "type": "text",
+            "name": "Precio",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontSize": "34px",
+              "lineHeight": "1"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "$7"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "1a2280271q",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55",
+            "flexGrow": "1"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Mango ataulfo, jengibre y un toque de chile manzano. Para huevos, pescado y fruta con sal."
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "bde571d31r",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "18px 32px",
+            "fontSize": "18px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "#3b0a12",
+            "color": "#fff3dc",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Pedir esta",
+           "href": "#pedir"
+          },
+          "animation": {
+           "hover": {
+            "effect": "fill",
+            "modo": "barrido",
+            "dirRelleno": "abajo",
+            "textoCambia": "si",
+            "textoColor": "#3b0a12",
+            "duration": 0.25,
+            "ease": "suave",
+            "color": "#ffc21a"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#3b0a12"
+           }
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "a2fbfa041z",
+        "type": "container",
+        "name": "Ficha Habanero",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "18px",
+          "padding": "28px",
+          "background": "#ffc21a",
+          "color": "#3b0a12",
+          "border": "4px solid #3b0a12",
+          "borderRadius": "28px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "hover": {
+          "effect": "lift",
+          "duration": 0.25,
+          "ease": "suave"
+         }
+        },
+        "children": [
+         {
+          "id": "b669575f1t",
+          "type": "image",
+          "name": "Botella",
+          "styles": {
+           "base": {
+            "width": "auto",
+            "height": "300px",
+            "objectFit": "contain"
+           },
+           "mobile": {
+            "height": "240px"
+           }
+          },
+          "content": {
+           "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(0%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23ff7a1a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23d45500%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EHABANERO%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+           "alt": "Salsa Habanero"
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "0338b1571w",
+          "type": "container",
+          "name": "Nombre y precio",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "justifyContent": "space-between",
+            "alignItems": "flex-end",
+            "gap": "12px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "73d559f41u",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontWeight": "400",
+              "fontSize": "52px",
+              "lineHeight": "0.95",
+              "letterSpacing": "0.005em",
+              "textTransform": "uppercase"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "Habanero",
+             "level": 3
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "4b40ffd61v",
+            "type": "text",
+            "name": "Precio",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontSize": "34px",
+              "lineHeight": "1"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "$8"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "21c1cc7f1x",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55",
+            "flexGrow": "1"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Habanero tatemado con zanahoria y naranja agria. Para tacos, pizza y sopas tristes."
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "89e9fe381y",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "18px 32px",
+            "fontSize": "18px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "#3b0a12",
+            "color": "#fff3dc",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Pedir esta",
+           "href": "#pedir"
+          },
+          "animation": {
+           "hover": {
+            "effect": "fill",
+            "modo": "barrido",
+            "dirRelleno": "abajo",
+            "textoCambia": "si",
+            "textoColor": "#3b0a12",
+            "duration": 0.25,
+            "ease": "suave",
+            "color": "#ff7a1a"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#3b0a12"
+           }
+          },
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "9a31877e26",
+        "type": "container",
+        "name": "Ficha Brava",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "18px",
+          "padding": "28px",
+          "background": "#ff9eb8",
+          "color": "#3b0a12",
+          "border": "4px solid #3b0a12",
+          "borderRadius": "28px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "hover": {
+          "effect": "lift",
+          "duration": 0.25,
+          "ease": "suave"
+         }
+        },
+        "children": [
+         {
+          "id": "a6a112f020",
+          "type": "image",
+          "name": "Botella",
+          "styles": {
+           "base": {
+            "width": "auto",
+            "height": "300px",
+            "objectFit": "contain"
+           },
+           "mobile": {
+            "height": "240px"
+           }
+          },
+          "content": {
+           "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20700%22%20width%3D%22320%22%20height%3D%22700%22%3E%3Cg%20transform%3D%22rotate(0%20160%20350)%22%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M206%20250c22%2024%2032%2044%2032%2080v300a38%2038%200%200%201-38%2038h-22c18-10%2026-30%2026-60V330c0-34-6-56-20-82z%22%20fill%3D%22%23a80f1d%22%2F%3E%0A%3Cpath%20d%3D%22M104%20340v130%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.75%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M128%20108h64v92c0%2034%2050%2062%2050%20128v302a42%2042%200%200%201-42%2042h-80a42%2042%200%200%201-42-42V328c0-66%2050-94%2050-128z%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Crect%20x%3D%22118%22%20y%3D%2232%22%20width%3D%2284%22%20height%3D%2284%22%20rx%3D%2214%22%20fill%3D%22%233b0a12%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M140%2052v44M160%2052v44M180%2052v44%22%20stroke%3D%22%23fff3dc%22%20stroke-opacity%3D%22.35%22%20stroke-width%3D%225%22%2F%3E%0A%3Crect%20x%3D%2278%22%20y%3D%22410%22%20width%3D%22164%22%20height%3D%22190%22%20fill%3D%22%23fff3dc%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ctext%20x%3D%22160%22%20y%3D%22466%22%20text-anchor%3D%22middle%22%20font-family%3D%22Impact%2C%20Haettenschweiler%2C%20sans-serif%22%20font-size%3D%2242%22%20fill%3D%22%233b0a12%22%20textLength%3D%22136%22%20lengthAdjust%3D%22spacingAndGlyphs%22%3ECANDELA%3C%2Ftext%3E%0A%3Cpath%20transform%3D%22translate(160%20524)%20scale(0.72)%22%20d%3D%22M0%20-60C8%20-30%2040%20-14%2040%2024A40%2040%200%200%201%20-40%2024C-40%204%20-28%20-8%20-22%20-24C-14%20-14%20-10%20-8%20-6%20-2C-10%20-24%20-8%20-44%200%20-60Z%22%20fill%3D%22%23e0201b%22%2F%3E%3Crect%20x%3D%2290%22%20y%3D%22566%22%20width%3D%22140%22%20height%3D%2226%22%20fill%3D%22%233b0a12%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22586%22%20text-anchor%3D%22middle%22%20font-family%3D%22Trebuchet%20MS%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2218%22%20fill%3D%22%23fff3dc%22%20letter-spacing%3D%222%22%3EBRAVA%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+           "alt": "Salsa Brava"
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "798a4fa323",
+          "type": "container",
+          "name": "Nombre y precio",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "justifyContent": "space-between",
+            "alignItems": "flex-end",
+            "gap": "12px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "33e84a9221",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontWeight": "400",
+              "fontSize": "52px",
+              "lineHeight": "0.95",
+              "letterSpacing": "0.005em",
+              "textTransform": "uppercase"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "Brava",
+             "level": 3
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "9cfbc24022",
+            "type": "text",
+            "name": "Precio",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontSize": "34px",
+              "lineHeight": "1"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "$9"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "8ec78d4324",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55",
+            "flexGrow": "1"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Chile de árbol, morita y piloncillo. Para carne al carbón y para apostar con amigos."
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "7c5f212d25",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "18px 32px",
+            "fontSize": "18px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "#3b0a12",
+            "color": "#fff3dc",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Pedir esta",
+           "href": "#pedir"
+          },
+          "animation": {
+           "hover": {
+            "effect": "fill",
+            "modo": "barrido",
+            "dirRelleno": "abajo",
+            "textoCambia": "si",
+            "textoColor": "#fff3dc",
+            "duration": 0.25,
+            "ease": "suave",
+            "color": "#e0201b"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#3b0a12"
+           }
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ab62ca9e2l",
+    "type": "section",
+    "name": "Arma tu taco",
+    "styles": {
+     "base": {
+      "display": "flex",
+      "flexDirection": "column",
+      "alignItems": "center",
+      "gap": "28px",
+      "padding": "110px 32px",
+      "background": "#e0201b",
+      "color": "#fff3dc",
+      "overflow": "hidden"
+     },
+     "mobile": {
+      "padding": "64px 16px",
+      "gap": "20px"
+     }
+    },
+    "content": {
+     "anchor": "taco"
+    },
+    "animation": null,
+    "children": [
+     {
+      "id": "649a6bbe29",
+      "type": "heading",
+      "name": "Título",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+        "fontWeight": "400",
+        "fontSize": "clamp(60px, 11vw, 168px)",
+        "lineHeight": "0.95",
+        "letterSpacing": "0.005em",
+        "textTransform": "uppercase",
+        "textAlign": "center"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "text": "Arma tu taco",
+       "level": 2
+      },
+      "animation": {
+       "text": {
+        "mode": "words",
+        "effect": "up",
+        "trigger": "scroll",
+        "stagger": 0.1,
+        "duration": 0.8,
+        "delay": 0,
+        "ease": "suave",
+        "distance": 70
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "719c8a282a",
+      "type": "text",
+      "name": "Texto",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontSize": "22px",
+        "lineHeight": "1.55",
+        "textAlign": "center",
+        "maxWidth": "42ch",
+        "fontWeight": "700"
+       },
+       "mobile": {
+        "fontSize": "18px"
+       }
+      },
+      "content": {
+       "text": "Agarra los ingredientes y échalos a la tortilla. También puedes lanzarlos, nadie te está viendo."
+      },
+      "animation": {
+       "appear": {
+        "effect": "up",
+        "trigger": "scroll",
+        "duration": 0.8,
+        "delay": 0.15,
+        "ease": "suave",
+        "distance": 40
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "d2090dc02k",
+      "type": "container",
+      "name": "Mesa",
+      "styles": {
+       "base": {
+        "display": "grid",
+        "width": "100%",
+        "maxWidth": "1240px",
+        "gridTemplateColumns": "minmax(0, 1fr) minmax(0, 1fr) minmax(0, 44%) minmax(0, 1fr) minmax(0, 1fr)",
+        "gridTemplateRows": "repeat(3, minmax(0, 190px))",
+        "gap": "8px",
+        "alignItems": "center"
+       },
+       "mobile": {
+        "gridTemplateColumns": "repeat(4, minmax(0, 1fr))",
+        "gridTemplateRows": "auto"
+       }
+      },
+      "content": {},
+      "animation": null,
+      "children": [
+       {
+        "id": "a270a86e2b",
+        "type": "image",
+        "name": "Tortilla",
+        "styles": {
+         "base": {
+          "width": "100%",
+          "gridColumn": "3",
+          "gridRow": "1 / 4"
+         },
+         "mobile": {
+          "gridColumn": "1 / -1",
+          "gridRow": "auto"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%20width%3D%22640%22%20height%3D%22640%22%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22304%22%20fill%3D%22%23fff%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22272%22%20fill%3D%22none%22%20stroke%3D%22%23e0201b%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2226%2020%22%20transform%3D%22rotate(4%20320%20320)%22%20opacity%3D%22.9%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22236%22%20fill%3D%22%23f6cf7d%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%22230%22%20cy%3D%22220%22%20rx%3D%2234%22%20ry%3D%2222%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.45%22%2F%3E%3Cellipse%20cx%3D%22400%22%20cy%3D%22250%22%20rx%3D%2226%22%20ry%3D%2236%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.5700000000000001%22%2F%3E%3Cellipse%20cx%3D%22280%22%20cy%3D%22400%22%20rx%3D%2240%22%20ry%3D%2226%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.69%22%2F%3E%3Cellipse%20cx%3D%22420%22%20cy%3D%22420%22%20rx%3D%2230%22%20ry%3D%2222%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.45%22%2F%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%22330%22%20rx%3D%2220%22%20ry%3D%2228%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.5700000000000001%22%2F%3E%3Cellipse%20cx%3D%22350%22%20cy%3D%22160%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.69%22%2F%3E%3Cellipse%20cx%3D%22330%22%20cy%3D%22310%22%20rx%3D%2222%22%20ry%3D%2216%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.45%22%2F%3E%3Cellipse%20cx%3D%22470%22%20cy%3D%22330%22%20rx%3D%2216%22%20ry%3D%2224%22%20fill%3D%22%23c98a3a%22%20opacity%3D%220.5700000000000001%22%2F%3E%3C%2Fsvg%3E",
+         "alt": "Tortilla en un plato"
+        },
+        "animation": {
+         "scrolllink": {
+          "effect": "rotate",
+          "amount": -60,
+          "start": 0,
+          "end": 60
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "a97490232c",
+        "type": "image",
+        "name": "Aguacate (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "150px",
+          "gridColumn": "1",
+          "gridRow": "1",
+          "justifySelf": "start",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20300%22%20width%3D%22240%22%20height%3D%22300%22%3E%3Cpath%20d%3D%22M120%2018C160%2018%20170%2086%20196%20140C228%20206%20190%20284%20120%20284C50%20284%2012%20206%2044%20140C70%2086%2080%2018%20120%2018Z%22%20fill%3D%22%233f7a35%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M120%2040C148%2040%20152%2098%20174%20148C200%20204%20172%20264%20120%20264C68%20264%2040%20204%2066%20148C88%2098%2092%2040%20120%2040Z%22%20fill%3D%22%23d9e27a%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22196%22%20r%3D%2244%22%20fill%3D%22%238a4a24%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M100%20178q8-12%2022-12%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.6%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+         "alt": "Aguacate"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "deb9761c2d",
+        "type": "image",
+        "name": "Aro de cebolla (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "146px",
+          "gridColumn": "2",
+          "gridRow": "2",
+          "justifySelf": "center",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22102%22%20fill%3D%22%23fbe3f0%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23b0407f%22%20stroke-width%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2264%22%20fill%3D%22none%22%20stroke%3D%22%23b0407f%22%20stroke-width%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2242%22%20fill%3D%22none%22%20stroke%3D%22%23b0407f%22%20stroke-width%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2220%22%20fill%3D%22%23b0407f%22%2F%3E%3C%2Fsvg%3E",
+         "alt": "Aro de cebolla"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "1a1875222e",
+        "type": "image",
+        "name": "Chile güero (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "270px",
+          "gridColumn": "1",
+          "gridRow": "3",
+          "justifySelf": "start",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20440%22%20width%3D%22440%22%20height%3D%22440%22%3E%3Cg%20transform%3D%22translate(50%2050)%20rotate(10%20170%20170)%22%3E%3Cpath%20d%3D%22M262%2078C300%20120%20286%20196%20222%20234C160%20270%2084%20268%2034%20244C98%20236%20142%20206%20168%20160C188%20122%20222%2066%20262%2078Z%22%20fill%3D%22%23ffc21a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M246%20112c10%2034-6%2070-40%2094%22%20fill%3D%22none%22%20stroke%3D%22%23ffe9a8%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M214%2092c10-26%2044-34%2068-10c14%2014%2012%2034%200%2042c-14-18-40-30-68-32Z%22%20fill%3D%22%234f9a3a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%234f9a3a%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Chile güero"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "df8195ca2f",
+        "type": "image",
+        "name": "Limón (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "158px",
+          "gridColumn": "5",
+          "gridRow": "1",
+          "justifySelf": "end",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22104%22%20fill%3D%22%235fae3b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2286%22%20fill%3D%22%23f4f7c9%22%2F%3E%3Cpath%20transform%3D%22rotate(0%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(45%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(90%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(135%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(180%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(225%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(270%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(315%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%227%22%20fill%3D%22%23f4f7c9%22%2F%3E%3C%2Fsvg%3E",
+         "alt": "Limón"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "c660c7542g",
+        "type": "image",
+        "name": "Tomate (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "158px",
+          "gridColumn": "4",
+          "gridRow": "2",
+          "justifySelf": "center",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22104%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2284%22%20fill%3D%22%23ff6a4d%22%2F%3E%3Cg%20transform%3D%22rotate(0%20120%20120)%22%3E%3Cpath%20d%3D%22M120%20100C98%2092%2090%2060%20120%2050C150%2060%20142%2092%20120%20100Z%22%20fill%3D%22%23c4161a%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(72%20120%20120)%22%3E%3Cpath%20d%3D%22M120%20100C98%2092%2090%2060%20120%2050C150%2060%20142%2092%20120%20100Z%22%20fill%3D%22%23c4161a%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(144%20120%20120)%22%3E%3Cpath%20d%3D%22M120%20100C98%2092%2090%2060%20120%2050C150%2060%20142%2092%20120%20100Z%22%20fill%3D%22%23c4161a%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(216%20120%20120)%22%3E%3Cpath%20d%3D%22M120%20100C98%2092%2090%2060%20120%2050C150%2060%20142%2092%20120%20100Z%22%20fill%3D%22%23c4161a%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22rotate(288%20120%20120)%22%3E%3Cpath%20d%3D%22M120%20100C98%2092%2090%2060%20120%2050C150%2060%20142%2092%20120%20100Z%22%20fill%3D%22%23c4161a%22%2F%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%2274%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2286%22%20r%3D%225%22%20fill%3D%22%23ffd9a0%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Tomate"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "898bde452h",
+        "type": "image",
+        "name": "Aro de piña (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "168px",
+          "gridColumn": "5",
+          "gridRow": "3",
+          "justifySelf": "end",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%20260%22%20width%3D%22260%22%20height%3D%22260%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M130%2018A112%20112%200%201%201%20129.9%2018ZM130%2092A38%2038%200%201%200%20130.1%2092Z%22%20fill%3D%22%23ffc21a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(0%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(25.714285714285715%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(51.42857142857143%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(77.14285714285714%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(102.85714285714286%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(128.57142857142858%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(154.28571428571428%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(180%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(205.71428571428572%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(231.42857142857142%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(257.14285714285717%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(282.85714285714283%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(308.57142857142856%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20transform%3D%22rotate(334.2857142857143%20130%20130)%22%20d%3D%22M130%2034V76%22%20stroke%3D%22%23e09a00%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+         "alt": "Aro de piña"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "35db2e3a2i",
+        "type": "image",
+        "name": "Chile verde (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "250px",
+          "gridColumn": "2",
+          "gridRow": "3",
+          "justifySelf": "center",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "78%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20440%22%20width%3D%22440%22%20height%3D%22440%22%3E%3Cg%20transform%3D%22translate(50%2050)%20rotate(60%20170%20170)%22%3E%3Cpath%20d%3D%22M262%2078C300%20120%20286%20196%20222%20234C160%20270%2084%20268%2034%20244C98%20236%20142%20206%20168%20160C188%20122%20222%2066%20262%2078Z%22%20fill%3D%22%23b9d532%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M246%20112c10%2034-6%2070-40%2094%22%20fill%3D%22none%22%20stroke%3D%22%23e6f59a%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M214%2092c10-26%2044-34%2068-10c14%2014%2012%2034%200%2042c-14-18-40-30-68-32Z%22%20fill%3D%22%234f9a3a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%234f9a3a%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Chile verde"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "95e23e6a2j",
+        "type": "image",
+        "name": "Otro aro de cebolla (arrástrame)",
+        "styles": {
+         "base": {
+          "width": "84px",
+          "gridColumn": "4",
+          "gridRow": "1",
+          "justifySelf": "start",
+          "alignSelf": "center"
+         },
+         "mobile": {
+          "gridColumn": "auto",
+          "gridRow": "auto",
+          "width": "60%",
+          "justifySelf": "center"
+         }
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22102%22%20fill%3D%22%23fbe3f0%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23b0407f%22%20stroke-width%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2264%22%20fill%3D%22none%22%20stroke%3D%22%23b0407f%22%20stroke-width%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2242%22%20fill%3D%22none%22%20stroke%3D%22%23b0407f%22%20stroke-width%3D%229%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2220%22%20fill%3D%22%23b0407f%22%2F%3E%3C%2Fsvg%3E",
+         "alt": "Otro aro de cebolla"
+        },
+        "animation": {
+         "drag": {
+          "effect": "libre",
+          "rebote": "medio",
+          "resbala": "poco",
+          "limite": "seccion",
+          "movil": "si"
+         }
+        },
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "d439f14231",
+    "type": "section",
+    "name": "De dónde sale",
+    "styles": {
+     "base": {
+      "display": "grid",
+      "gridTemplateColumns": "minmax(0, 0.9fr) minmax(0, 1.1fr)",
+      "alignItems": "center",
+      "gap": "72px",
+      "padding": "130px max(32px, calc((100% - 1240px) / 2))",
+      "background": "#ff9eb8",
+      "color": "#3b0a12",
+      "overflow": "hidden"
+     },
+     "mobile": {
+      "gridTemplateColumns": "minmax(0, 1fr)",
+      "padding": "72px 20px",
+      "gap": "40px"
+     }
+    },
+    "content": {
+     "anchor": "origen"
+    },
+    "animation": null,
+    "children": [
+     {
+      "id": "6b57b36b2n",
+      "type": "container",
+      "name": "Marco de la ilustración",
+      "styles": {
+       "base": {
+        "overflow": "hidden",
+        "borderRadius": "36px",
+        "border": "5px solid #3b0a12",
+        "aspectRatio": "4 / 5"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": {
+       "appear": {
+        "effect": "left",
+        "trigger": "scroll",
+        "duration": 0.9,
+        "delay": 0,
+        "ease": "suave",
+        "distance": 60
+       }
+      },
+      "children": [
+       {
+        "id": "65fc85632m",
+        "type": "image",
+        "name": "Ilustración",
+        "styles": {
+         "base": {
+          "width": "100%",
+          "height": "100%",
+          "objectFit": "cover"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%201100%22%20width%3D%22900%22%20height%3D%221100%22%3E%3Crect%20width%3D%22900%22%20height%3D%221100%22%20fill%3D%22%23ffc21a%22%2F%3E%3Cpath%20transform%3D%22rotate(0%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(20%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(40%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(60%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(80%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(100%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(120%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(140%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(160%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(180%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(200%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(220%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(240%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(260%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(280%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(300%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(320%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Cpath%20transform%3D%22rotate(340%20450%20400)%22%20d%3D%22M450%20400L392%20-420L508%20-420Z%22%20fill%3D%22%23ff7a1a%22%2F%3E%3Ccircle%20cx%3D%22450%22%20cy%3D%22400%22%20r%3D%22190%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-20%20640C160%20540%20330%20600%20470%20560C640%20510%20760%20560%20920%20520V1120H-20Z%22%20fill%3D%22%235fae3b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-20%20790C200%20690%20420%20780%20600%20720C740%20676%20840%20700%20920%20690V1120H-20Z%22%20fill%3D%22%233f7a35%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20transform%3D%22translate(150%20840)%20scale(1.55)%22%3E%3Cpath%20d%3D%22M0%20150V0M0%2070C-40%2060%20-60%2034%20-64%208C-30%208%20-6%2030%200%2070ZM0%2096C40%2086%2062%2060%2066%2034C32%2034%208%2056%200%2096Z%22%20fill%3D%22%237cc24f%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-8%208c-30%2020-34%2056-24%2084c24-18%2034-50%2024-84ZM14%204c30%2016%2038%2050%2030%2080c-26-14-38-46-30-80Z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(450%20900)%20scale(1.55)%22%3E%3Cpath%20d%3D%22M0%20150V0M0%2070C-40%2060%20-60%2034%20-64%208C-30%208%20-6%2030%200%2070ZM0%2096C40%2086%2062%2060%2066%2034C32%2034%208%2056%200%2096Z%22%20fill%3D%22%237cc24f%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-8%208c-30%2020-34%2056-24%2084c24-18%2034-50%2024-84ZM14%204c30%2016%2038%2050%2030%2080c-26-14-38-46-30-80Z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(750%20840)%20scale(1.55)%22%3E%3Cpath%20d%3D%22M0%20150V0M0%2070C-40%2060%20-60%2034%20-64%208C-30%208%20-6%2030%200%2070ZM0%2096C40%2086%2062%2060%2066%2034C32%2034%208%2056%200%2096Z%22%20fill%3D%22%237cc24f%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M-8%208c-30%2020-34%2056-24%2084c24-18%2034-50%2024-84ZM14%204c30%2016%2038%2050%2030%2080c-26-14-38-46-30-80Z%22%20fill%3D%22%23e0201b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+         "alt": "Campo de chiles bajo un sol enorme"
+        },
+        "animation": {
+         "scrolllink": {
+          "effect": "zoom-in",
+          "amount": 25,
+          "start": 0,
+          "end": 40
+         }
+        },
+        "children": []
+       }
+      ]
+     },
+     {
+      "id": "2a61b80530",
+      "type": "container",
+      "name": "Historia",
+      "styles": {
+       "base": {
+        "display": "flex",
+        "flexDirection": "column",
+        "gap": "28px"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": null,
+      "children": [
+       {
+        "id": "6e3ed4202o",
+        "type": "heading",
+        "name": "Título",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontWeight": "400",
+          "fontSize": "clamp(52px, 6.4vw, 96px)",
+          "lineHeight": "0.95",
+          "letterSpacing": "0.005em",
+          "textTransform": "uppercase"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Tres chiles,\ndos ollas,\nuna terca",
+         "level": 2
+        },
+        "animation": {
+         "text": {
+          "mode": "lines",
+          "effect": "up",
+          "trigger": "scroll",
+          "stagger": 0.14,
+          "duration": 0.8,
+          "delay": 0.1,
+          "ease": "suave",
+          "distance": 50
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "baa15e532p",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontSize": "20px",
+          "lineHeight": "1.55",
+          "maxWidth": "52ch"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "Candela empezó en una cocina de barrio porque la salsa del súper no picaba y la que picaba no sabía a nada. Tatemamos el chile sobre carbón, cocinamos la fruta sin prisa y embotellamos el mismo día."
+        },
+        "animation": {
+         "appear": {
+          "effect": "up",
+          "trigger": "scroll",
+          "duration": 0.8,
+          "delay": 0.1,
+          "ease": "suave",
+          "distance": 40
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "e839b3d52z",
+        "type": "container",
+        "name": "Datos",
+        "styles": {
+         "base": {
+          "display": "grid",
+          "gridTemplateColumns": "repeat(3, minmax(0, 1fr))",
+          "gap": "24px"
+         },
+         "mobile": {
+          "gap": "14px"
+         }
+        },
+        "content": {},
+        "animation": {
+         "stagger": {
+          "effect": "up",
+          "trigger": "scroll",
+          "step": 0.1,
+          "duration": 0.7,
+          "delay": 0.1,
+          "ease": "suave",
+          "distance": 40
+         }
+        },
+        "children": [
+         {
+          "id": "817a67ea2s",
+          "type": "container",
+          "name": "Dato",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "6px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "9a7c79612q",
+            "type": "heading",
+            "name": "Cifra",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontWeight": "400",
+              "fontSize": "72px",
+              "lineHeight": "0.95",
+              "letterSpacing": "0.005em",
+              "textTransform": "uppercase",
+              "color": "#e0201b"
+             },
+             "mobile": {
+              "fontSize": "54px"
+             }
+            },
+            "content": {
+             "text": "6 h",
+             "level": 3
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "9e8d2eb92r",
+            "type": "text",
+            "name": "Texto",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontSize": "17px",
+              "lineHeight": "1.55"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "a fuego lento"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "43a83aa72v",
+          "type": "container",
+          "name": "Dato",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "6px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "fe4e823d2t",
+            "type": "heading",
+            "name": "Cifra",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontWeight": "400",
+              "fontSize": "72px",
+              "lineHeight": "0.95",
+              "letterSpacing": "0.005em",
+              "textTransform": "uppercase",
+              "color": "#e0201b"
+             },
+             "mobile": {
+              "fontSize": "54px"
+             }
+            },
+            "content": {
+             "text": "0",
+             "level": 3
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "b341356e2u",
+            "type": "text",
+            "name": "Texto",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontSize": "17px",
+              "lineHeight": "1.55"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "conservadores"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         },
+         {
+          "id": "a60dffc12y",
+          "type": "container",
+          "name": "Dato",
+          "styles": {
+           "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "6px"
+           },
+           "mobile": {}
+          },
+          "content": {},
+          "animation": null,
+          "children": [
+           {
+            "id": "a4b7b5bc2w",
+            "type": "heading",
+            "name": "Cifra",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+              "fontWeight": "400",
+              "fontSize": "72px",
+              "lineHeight": "0.95",
+              "letterSpacing": "0.005em",
+              "textTransform": "uppercase",
+              "color": "#e0201b"
+             },
+             "mobile": {
+              "fontSize": "54px"
+             }
+            },
+            "content": {
+             "text": "150",
+             "level": 3
+            },
+            "animation": null,
+            "children": []
+           },
+           {
+            "id": "6c5ca5062x",
+            "type": "text",
+            "name": "Texto",
+            "styles": {
+             "base": {
+              "margin": "0",
+              "fontSize": "17px",
+              "lineHeight": "1.55"
+             },
+             "mobile": {}
+            },
+            "content": {
+             "text": "botellas por tanda"
+            },
+            "animation": null,
+            "children": []
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "9f597d3237",
+    "type": "section",
+    "name": "Palabras gigantes",
+    "styles": {
+     "base": {
+      "padding": "40px 0",
+      "background": "#3b0a12",
+      "color": "#ff9eb8"
+     },
+     "mobile": {}
+    },
+    "content": {},
+    "animation": null,
+    "children": [
+     {
+      "id": "30dd40b136",
+      "type": "container",
+      "name": "Marquesina contorno",
+      "styles": {
+       "base": {},
+       "mobile": {}
+      },
+      "content": {
+       "marquesina": {
+        "mov": true,
+        "vel": 34,
+        "dir": "der",
+        "pausa": false,
+        "gap": 56,
+        "copias": 4
+       }
+      },
+      "animation": null,
+      "children": [
+       {
+        "id": "bed183f732",
+        "type": "text",
+        "name": "Palabra",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "150px",
+          "lineHeight": "1.15",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "WebkitTextFillColor": "transparent",
+          "WebkitTextStroke": "2px #ff9eb8"
+         },
+         "mobile": {
+          "fontSize": "84px"
+         }
+        },
+        "content": {
+         "text": "No llores"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "1a50033c33",
+        "type": "text",
+        "name": "Palabra",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "150px",
+          "lineHeight": "1.15",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap"
+         },
+         "mobile": {
+          "fontSize": "84px"
+         }
+        },
+        "content": {
+         "text": "Échale más"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "8066747334",
+        "type": "text",
+        "name": "Palabra",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "150px",
+          "lineHeight": "1.15",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap",
+          "WebkitTextFillColor": "transparent",
+          "WebkitTextStroke": "2px #ff9eb8"
+         },
+         "mobile": {
+          "fontSize": "84px"
+         }
+        },
+        "content": {
+         "text": "Toma leche"
+        },
+        "animation": null,
+        "children": []
+       },
+       {
+        "id": "4ae3380035",
+        "type": "text",
+        "name": "Palabra",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontSize": "150px",
+          "lineHeight": "1.15",
+          "textTransform": "uppercase",
+          "whiteSpace": "nowrap"
+         },
+         "mobile": {
+          "fontSize": "84px"
+         }
+        },
+        "content": {
+         "text": "Otra ronda"
+        },
+        "animation": null,
+        "children": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "233b48e83j",
+    "type": "section",
+    "name": "Preguntas",
+    "styles": {
+     "base": {
+      "display": "flex",
+      "flexDirection": "column",
+      "gap": "48px",
+      "padding": "120px max(32px, calc((100% - 1240px) / 2))",
+      "background": "#ffc21a",
+      "color": "#3b0a12"
+     },
+     "mobile": {
+      "padding": "72px 20px",
+      "gap": "32px"
+     }
+    },
+    "content": {},
+    "animation": null,
+    "children": [
+     {
+      "id": "71df01d938",
+      "type": "heading",
+      "name": "Título",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+        "fontWeight": "400",
+        "fontSize": "clamp(56px, 9vw, 132px)",
+        "lineHeight": "0.95",
+        "letterSpacing": "0.005em",
+        "textTransform": "uppercase"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "text": "Antes de sudar",
+       "level": 2
+      },
+      "animation": {
+       "text": {
+        "mode": "chars",
+        "effect": "up",
+        "trigger": "scroll",
+        "stagger": 0.03,
+        "duration": 0.7,
+        "delay": 0,
+        "ease": "suave",
+        "distance": 60
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "1c966e2b3i",
+      "type": "container",
+      "name": "Respuestas",
+      "styles": {
+       "base": {
+        "display": "grid",
+        "gridTemplateColumns": "repeat(auto-fit, minmax(270px, 1fr))",
+        "gap": "24px"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": {
+       "stagger": {
+        "effect": "up",
+        "trigger": "scroll",
+        "step": 0.1,
+        "duration": 0.7,
+        "delay": 0,
+        "ease": "suave",
+        "distance": 50
+       }
+      },
+      "children": [
+       {
+        "id": "78e5f6103b",
+        "type": "container",
+        "name": "¿Cuánto dura abierta?",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "14px",
+          "padding": "32px",
+          "background": "#fff3dc",
+          "color": "#3b0a12",
+          "border": "4px solid #3b0a12",
+          "borderRadius": "24px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "variants": [
+          {
+           "id": "encima",
+           "name": "Encima",
+           "trigger": "hover",
+           "duration": 0.35,
+           "delay": 0,
+           "ease": "suave",
+           "props": {
+            "rotate": -2,
+            "bg": "#ff9eb8",
+            "radius": 44
+           }
+          }
+         ]
+        },
+        "children": [
+         {
+          "id": "18dbbea839",
+          "type": "heading",
+          "name": "Título",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+            "fontWeight": "400",
+            "fontSize": "36px",
+            "lineHeight": "1.05",
+            "letterSpacing": "0.005em",
+            "textTransform": "uppercase"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "¿Cuánto dura abierta?",
+           "level": 3
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "dce9a4fb3a",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Tres meses en el refrigerador. Nadie ha llegado a los tres meses."
+          },
+          "animation": null,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "4a23af363e",
+        "type": "container",
+        "name": "¿Y si pica demasiado?",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "14px",
+          "padding": "32px",
+          "background": "#fff3dc",
+          "color": "#3b0a12",
+          "border": "4px solid #3b0a12",
+          "borderRadius": "24px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "variants": [
+          {
+           "id": "encima",
+           "name": "Encima",
+           "trigger": "hover",
+           "duration": 0.35,
+           "delay": 0,
+           "ease": "suave",
+           "props": {
+            "rotate": 1.5,
+            "bg": "#b9d532",
+            "radius": 44
+           }
+          }
+         ]
+        },
+        "children": [
+         {
+          "id": "301bc71f3c",
+          "type": "heading",
+          "name": "Título",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+            "fontWeight": "400",
+            "fontSize": "36px",
+            "lineHeight": "1.05",
+            "letterSpacing": "0.005em",
+            "textTransform": "uppercase"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "¿Y si pica demasiado?",
+           "level": 3
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "030cb30a3d",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Leche, pan o plátano. El agua solo reparte el problema."
+          },
+          "animation": null,
+          "children": []
+         }
+        ]
+       },
+       {
+        "id": "447e02373h",
+        "type": "container",
+        "name": "¿Hacen envíos?",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexDirection": "column",
+          "gap": "14px",
+          "padding": "32px",
+          "background": "#fff3dc",
+          "color": "#3b0a12",
+          "border": "4px solid #3b0a12",
+          "borderRadius": "24px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "variants": [
+          {
+           "id": "encima",
+           "name": "Encima",
+           "trigger": "hover",
+           "duration": 0.35,
+           "delay": 0,
+           "ease": "suave",
+           "props": {
+            "rotate": -1.5,
+            "bg": "#ff7a1a",
+            "radius": 44
+           }
+          }
+         ]
+        },
+        "children": [
+         {
+          "id": "44d1c23a3f",
+          "type": "heading",
+          "name": "Título",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+            "fontWeight": "400",
+            "fontSize": "36px",
+            "lineHeight": "1.05",
+            "letterSpacing": "0.005em",
+            "textTransform": "uppercase"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "¿Hacen envíos?",
+           "level": 3
+          },
+          "animation": null,
+          "children": []
+         },
+         {
+          "id": "6e1dade53g",
+          "type": "text",
+          "name": "Texto",
+          "styles": {
+           "base": {
+            "margin": "0",
+            "fontSize": "17px",
+            "lineHeight": "1.55"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "A todo el país en tres días. Las botellas viajan acolchadas y de pie."
+          },
+          "animation": null,
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "803f3ffc3t",
+    "type": "section",
+    "name": "Pedir",
+    "styles": {
+     "base": {
+      "display": "grid",
+      "gridTemplateColumns": "minmax(0, 1fr)",
+      "justifyItems": "center",
+      "alignItems": "center",
+      "minHeight": "92svh",
+      "padding": "80px 32px",
+      "overflow": "hidden",
+      "color": "#fff3dc",
+      "background": "repeating-conic-gradient(from 0deg at 50% 50%, #a80f1d 0deg 9deg, #9b0b19 9deg 18deg)"
+     },
+     "mobile": {
+      "padding": "64px 20px",
+      "minHeight": "80svh"
+     }
+    },
+    "content": {
+     "anchor": "pedir"
+    },
+    "animation": null,
+    "children": [
+     {
+      "id": "d58a12ee3k",
+      "type": "image",
+      "name": "Chile suelto",
+      "styles": {
+       "base": {
+        "width": "min(20vw, 230px)",
+        "gridArea": "1 / 1",
+        "justifySelf": "start",
+        "alignSelf": "start"
+       },
+       "mobile": {
+        "width": "30vw"
+       }
+      },
+      "content": {
+       "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20440%22%20width%3D%22440%22%20height%3D%22440%22%3E%3Cg%20transform%3D%22translate(50%2050)%20rotate(-30%20170%20170)%22%3E%3Cpath%20d%3D%22M262%2078C300%20120%20286%20196%20222%20234C160%20270%2084%20268%2034%20244C98%20236%20142%20206%20168%20160C188%20122%20222%2066%20262%2078Z%22%20fill%3D%22%23ffc21a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M246%20112c10%2034-6%2070-40%2094%22%20fill%3D%22none%22%20stroke%3D%22%23ffe08a%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M214%2092c10-26%2044-34%2068-10c14%2014%2012%2034%200%2042c-14-18-40-30-68-32Z%22%20fill%3D%22%234f9a3a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%234f9a3a%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+       "alt": "Chile amarillo"
+      },
+      "animation": {
+       "drag": {
+        "effect": "libre",
+        "rebote": "mucho",
+        "resbala": "mucho",
+        "limite": "seccion",
+        "movil": "si"
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "39eec48b3l",
+      "type": "image",
+      "name": "Chile suelto",
+      "styles": {
+       "base": {
+        "width": "min(22vw, 260px)",
+        "gridArea": "1 / 1",
+        "justifySelf": "end",
+        "alignSelf": "end"
+       },
+       "mobile": {
+        "width": "30vw"
+       }
+      },
+      "content": {
+       "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20440%20440%22%20width%3D%22440%22%20height%3D%22440%22%3E%3Cg%20transform%3D%22translate(50%2050)%20rotate(150%20170%20170)%22%3E%3Cpath%20d%3D%22M262%2078C300%20120%20286%20196%20222%20234C160%20270%2084%20268%2034%20244C98%20236%20142%20206%20168%20160C188%20122%20222%2066%20262%2078Z%22%20fill%3D%22%23b9d532%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M246%20112c10%2034-6%2070-40%2094%22%20fill%3D%22none%22%20stroke%3D%22%23e6f59a%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M214%2092c10-26%2044-34%2068-10c14%2014%2012%2034%200%2042c-14-18-40-30-68-32Z%22%20fill%3D%22%234f9a3a%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%2221%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M258%2076c2-24%2016-40%2038-44%22%20fill%3D%22none%22%20stroke%3D%22%234f9a3a%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+       "alt": "Chile verde"
+      },
+      "animation": {
+       "drag": {
+        "effect": "libre",
+        "rebote": "mucho",
+        "resbala": "mucho",
+        "limite": "seccion",
+        "movil": "si"
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "6433827f3m",
+      "type": "image",
+      "name": "Limón suelto",
+      "styles": {
+       "base": {
+        "width": "min(12vw, 140px)",
+        "gridArea": "1 / 1",
+        "justifySelf": "end",
+        "alignSelf": "start"
+       },
+       "mobile": {
+        "width": "20vw"
+       }
+      },
+      "content": {
+       "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%20width%3D%22240%22%20height%3D%22240%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%22104%22%20fill%3D%22%235fae3b%22%20stroke%3D%22%233b0a12%22%20stroke-width%3D%227%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%2286%22%20fill%3D%22%23f4f7c9%22%2F%3E%3Cpath%20transform%3D%22rotate(0%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(45%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(90%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(135%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(180%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(225%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(270%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Cpath%20transform%3D%22rotate(315%20120%20120)%22%20d%3D%22M120%20110L98%2052Q120%2036%20142%2052Z%22%20fill%3D%22%23b9d532%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22120%22%20r%3D%227%22%20fill%3D%22%23f4f7c9%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Limón"
+      },
+      "animation": {
+       "drag": {
+        "effect": "libre",
+        "rebote": "mucho",
+        "resbala": "mucho",
+        "limite": "seccion",
+        "movil": "si"
+       }
+      },
+      "children": []
+     },
+     {
+      "id": "26a595493s",
+      "type": "container",
+      "name": "Llamado",
+      "styles": {
+       "base": {
+        "gridArea": "1 / 1",
+        "display": "flex",
+        "flexDirection": "column",
+        "alignItems": "center",
+        "gap": "30px",
+        "textAlign": "center"
+       },
+       "mobile": {}
+      },
+      "content": {},
+      "animation": null,
+      "children": [
+       {
+        "id": "5841d9a43n",
+        "type": "heading",
+        "name": "Título",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+          "fontWeight": "400",
+          "fontSize": "clamp(72px, 15vw, 230px)",
+          "lineHeight": "0.95",
+          "letterSpacing": "0.005em",
+          "textTransform": "uppercase",
+          "color": "#ffc21a"
+         },
+         "mobile": {}
+        },
+        "content": {
+         "text": "¿Te animas?",
+         "level": 2
+        },
+        "animation": {
+         "text": {
+          "mode": "chars",
+          "effect": "zoom",
+          "trigger": "scroll",
+          "stagger": 0.04,
+          "duration": 0.6,
+          "delay": 0,
+          "ease": "suave"
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "3d23edad3o",
+        "type": "text",
+        "name": "Texto",
+        "styles": {
+         "base": {
+          "margin": "0",
+          "fontSize": "24px",
+          "lineHeight": "1.55",
+          "maxWidth": "30ch",
+          "fontWeight": "700"
+         },
+         "mobile": {
+          "fontSize": "19px"
+         }
+        },
+        "content": {
+         "text": "Caja de tres botellas por $22. Escríbenos y sale mañana temprano."
+        },
+        "animation": {
+         "appear": {
+          "effect": "up",
+          "trigger": "scroll",
+          "duration": 0.8,
+          "delay": 0.2,
+          "ease": "suave",
+          "distance": 40
+         }
+        },
+        "children": []
+       },
+       {
+        "id": "67031c543r",
+        "type": "container",
+        "name": "Botones",
+        "styles": {
+         "base": {
+          "display": "flex",
+          "flexWrap": "wrap",
+          "justifyContent": "center",
+          "gap": "16px"
+         },
+         "mobile": {}
+        },
+        "content": {},
+        "animation": {
+         "appear": {
+          "effect": "up",
+          "trigger": "scroll",
+          "duration": 0.8,
+          "delay": 0.3,
+          "ease": "suave",
+          "distance": 40
+         }
+        },
+        "children": [
+         {
+          "id": "e111f7203p",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "22px 44px",
+            "fontSize": "22px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "#ffc21a",
+            "color": "#3b0a12",
+            "border": "3px solid #3b0a12",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Pedir la caja",
+           "href": "mailto:hola@candela.example"
+          },
+          "animation": {
+           "hover": {
+            "effect": "bgrow",
+            "duration": 0.25,
+            "ease": "suave",
+            "color": "#b9d532"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#fff3dc"
+           },
+           "drag": {
+            "effect": "iman",
+            "rebote": "mucho",
+            "movil": "no"
+           }
+          },
+          "children": []
+         },
+         {
+          "id": "51872e513q",
+          "type": "button",
+          "name": "Botón",
+          "styles": {
+           "base": {
+            "display": "inline-block",
+            "width": "fit-content",
+            "padding": "22px 36px",
+            "fontSize": "20px",
+            "fontWeight": "700",
+            "textDecoration": "none",
+            "background": "transparent",
+            "color": "#fff3dc",
+            "border": "3px solid #fff3dc",
+            "borderRadius": "999px"
+           },
+           "mobile": {}
+          },
+          "content": {
+           "text": "Volver arriba",
+           "href": "#inicio"
+          },
+          "animation": {
+           "hover": {
+            "effect": "tint",
+            "intensidad": "fuerte",
+            "duration": 0.15,
+            "ease": "suave"
+           },
+           "press": {
+            "effect": "shrink",
+            "duration": 0.12,
+            "ease": "suave"
+           },
+           "focus": {
+            "effect": "ring",
+            "duration": 0.2,
+            "ease": "suave",
+            "color": "#ffc21a"
+           }
+          },
+          "children": []
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "4f578f7b3w",
+    "type": "section",
+    "name": "Pie",
+    "styles": {
+     "base": {
+      "display": "flex",
+      "flexWrap": "wrap",
+      "justifyContent": "space-between",
+      "alignItems": "center",
+      "gap": "16px",
+      "padding": "32px 40px",
+      "background": "#3b0a12",
+      "color": "#fff3dc"
+     },
+     "mobile": {
+      "padding": "28px 20px"
+     }
+    },
+    "content": {},
+    "animation": null,
+    "children": [
+     {
+      "id": "c6e6979e3u",
+      "type": "text",
+      "name": "Logo",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontFamily": "Impact, Haettenschweiler, \"Franklin Gothic Bold\", \"sans-serif-condensed\", \"Arial Narrow\", sans-serif",
+        "fontSize": "34px",
+        "lineHeight": "1",
+        "color": "#ffc21a"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "text": "CANDELA"
+      },
+      "animation": null,
+      "children": []
+     },
+     {
+      "id": "1aad2ac43v",
+      "type": "text",
+      "name": "Texto",
+      "styles": {
+       "base": {
+        "margin": "0",
+        "fontSize": "15px",
+        "lineHeight": "1.55"
+       },
+       "mobile": {}
+      },
+      "content": {
+       "text": "Marca ficticia de muestra, hecha con WebEdiThor. Por favor no la comas."
+      },
+      "animation": null,
+      "children": []
+     }
+    ]
+   }
+  ]
+ }
+}

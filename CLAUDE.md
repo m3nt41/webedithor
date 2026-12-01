@@ -32,12 +32,12 @@ src/
   main.js              arranque
   styles/app.css       estilos del editor
   core/                tree.js (nodos, canContain, normalizePage), store.js (estado, mutate, undo/redo, autoguardado, acciones),
-                       icono.js, marquesina.js, menumovil.js (generadores compartidos), plan.js + guiaia.js + guiaia-ejemplos.js (IA camino 1)
+                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js + guiaia.js + guiaia-ejemplos.js (IA camino 1)
   blocks/              un archivo por bloque + index.js (registro), tema.js (estilo único), util.js (atajos), elements.js (elementos sueltos), iconos-data.js
   i18n/                traducción de la interfaz: index.js (t(), idioma) + es.js (base y respaldo) + en.js
   render/renderer.js   árbol -> DOM del preview
-  ui/                  sidebar (Añadir y Capas), preview, inspector (pestañas Contenido/Estilo/Animación), fields, controles (lógica pura de los controles visuales), toolbar, vistaprevia, plania, imagen, iconos
-  animations/          un módulo por animación (appear, hover, press, focus, text, stagger, variants, parallax, scrolllink, scene, scenestep),
+  ui/                  sidebar (Añadir y Capas), preview, inspector (pestañas Contenido/Estilo/Animación), fields, controles (lógica pura de los controles visuales), espaciado (lógica de lados), cruceta, mover (flechas y 9 puntos), celda, toolbar, vistaprevia, plania, imagen, iconos
+  animations/          un módulo por animación (appear, hover, press, focus, text, stagger, variants, parallax, scrolllink, scene, scenestep, drag + arrastre (motor), carrusel, mazo),
                        base (efectos/curvas), index (registro GRUPOS_ANIM), normalizar (valida node.animation), scrollmotor, scrollsuave (+ lenis-min.js GENERADO)
   export/exporter.js   árbol -> .html (una clase por nodo, @media para móvil)
 cli/                   CLI de WebEdiThor (paquete propio, sin dependencias; importa el exportador del editor). Pruebas: `cd cli && npm test`
@@ -53,6 +53,7 @@ dist/editor.html       editor compilado en un solo archivo (doble clic)
 - **Textos de la interfaz:** siempre con `t('clave')`, y la clave en `src/i18n/es.js` Y `en.js` (lo vigila `tests/i18n.mjs`).
 - **Inspector: leer nunca escribe.** Abrir un nodo con un valor raro lo marca "Otro" y no lo toca; solo se escribe cuando m3nt41 pulsa o teclea algo.
 - **Guía de IA**: se genera sola del código. Al cambiar bloques o variantes, correr `npm run gen:guia-ia` (regenera `docs/guia-ia.md` y `docs/plan-ejemplo.json`). La guía tiene tope de longitud (≤17 900 caracteres, lo vigila `tests/plan-ia.mjs`). Un bloque con `excluidoIA: true` (hoy la marquesina) no entra en la guía y el plan lo rechaza.
+- **Al tocar un motor de animación** (arrastre, carrusel, mazo…): `node tools/gen-landing-candela.mjs` (el test `lienzo-vw` vigila que `docs/landing-candela.html` sea el export de su .json).
 - **Después de los cambios, `npm run build`** para que `dist/editor.html` (el de doble clic) quede al día.
 - Probar en local con `npm run dev` antes de cualquier deploy; avisa si hace falta tenerlo corriendo.
 - **Pruebas en navegador: Selenium en Firefox** (es el navegador de m3nt41) es lo normal; Chrome (extensión Claude in Chrome, /chrome) es opcional, solo si ayuda y está conectado. Una pasada por bloque o etapa, no por cada cambio pequeño. Lo que no se pueda ver sin ojos (aspecto, animación) se anota en `PROGRESS.md`, "Pendiente de probar a ojo en Firefox".
@@ -65,7 +66,7 @@ Cada función de `FEATURES.md` tiene una etapa asignada (se indica allí con `�
 **Hechas:** 1 estructura, árbol y preview · 2 inspector, edición de texto y export · 3 secciones, móvil, JSON y undo/redo · 4 animaciones base · 5 elementos y bloques · 6 transiciones y estados · 7 scroll (parallax, ligado, sticky, escenas, scroll suave). También hechas como mini-etapas (ver `PROGRESS.md`): marquesina, menú móvil, IA camino 1, tema visual.
 
 **Pendientes**
-8. **Movimiento avanzado.** Layout animations, drag con límites y rebote, inercia, 3D transforms (perspectiva, rotación X/Y).
+8. **Movimiento avanzado.** Hecho: Arrastrar (límites, rebote, inercia), Carrusel y Mazo. Falta: layout animations y 3D transforms (perspectiva, rotación X/Y).
 9. **Extras.** Cursor personalizado, page transitions (el marquee ya está hecho).
 
 ## Tests

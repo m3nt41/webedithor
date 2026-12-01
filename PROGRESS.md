@@ -35,7 +35,7 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 - **localStorage es por dirección**: el editor por `file://` y el de `http://localhost:5173` no comparten páginas. Para pasar de uno a otro: Archivo › Guardar JSON y Abrir JSON.
 
 ## Próxima etapa
-**Etapa 8 — Movimiento avanzado**: layout animations, drag con límites y rebote, inercia, 3D transforms. Después, **Etapa 9 — Extras**: cursor personalizado y page transitions. Una etapa a la vez; al terminar: revisar bugs, actualizar este archivo, commit y detenerse.
+**Etapa 8, lo que falta** (hechas las tandas 1 Arrastrar, 2 Carrusel y 3 Mazo): **cosas que viajan suave al cambiar de sitio** (layout; filtrar una galería; aquí puede hacer falta Motion, `animateLayout` ≈ 35 KB comprimido) y **3D** (perspectiva, rotación X/Y). Después, **Etapa 9 — Extras**: cursor personalizado y page transitions. Antes de seguir, m3nt41 quiere mirar lo nuevo en un teléfono real y en Chrome (todo se probó en Firefox, con el dedo simulado). Una etapa a la vez.
 
 ## Pendientes
 **Decisión abierta**
@@ -58,12 +58,19 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 - **CLI:** guardar desde el editor directo en la carpeta; plantillas con contenido real; el detalle de un `page.json` inválido sale en español.
 - **Docs:** regenerar el GIF del README cuando m3nt41 apruebe a ojo las escenas en secuencia; capturas del README en inglés; idea sin decidir: issue para más idiomas.
 
+**Hablado el 2026-12-01, para después (nada empezado)**
+- **Landings con cualquier IA, sin API** (después de la Etapa 8): guía nueva que enseñe arrastrar, escenas, superponer, carrusel…, formato corto (Candela son 97 000 caracteres; 51 000 sin dibujos), pedir por secciones, 2 o 3 ejemplos buenos (Candela) y una lista de errores para copiarle a la IA, más avisos al pegar ("se sale en móvil"). Hoy el plan solo elige bloques y textos.
+- **Video y película con el scroll:** elemento de video; secuencia de fotos con el scroll (no video: Firefox va a tirones); video de la landing para redes con Remotion como fábrica aparte (gratis hasta 3 personas). Pide exportar una carpeta en vez de un solo archivo: decisión abierta. Remotion y React no entran en las páginas ni en el editor; "Exportar a React" sería un formato de salida.
+- **Para rehacer Candela sin código faltan 4 botones:** altura de las filas de una cuadrícula, que un texto empuje al fondo (flexGrow), no partir líneas (whiteSpace) y letras huecas sueltas.
+- **Animaciones por decidir a ojo:** `docs/practicas-animacion.md` (zoom .92, Rotar −8°, cascada 80 ms, conservar el fundido con "reducir movimiento", botones que nazcan con Recomendados). Mazo en Abanico: las cartas de atrás cambian de inclinación al pasar; m3nt41 ve "algo raro" con las flechas y lo pensará (no tocar sin que lo diga).
+- **Tiradores en botones:** hoy mueven el margen; se propuso que de entrada muevan el padding (sin respuesta, no volver a preguntar).
+- **CLI:** publicar versión nueva en npm (la 0.6.0 no trae nada de esto).
+
 **Baja prioridad**
 - Marquesina: las letras tiemblan un poco en el Firefox de m3nt41 a 125 % (también la clásica en CSS puro). Scroll suave se siente raro (también la demo oficial de Lenis); apagado por defecto.
 
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
-- **Prueba suelta de arrastrar con Motion** (`docs/prueba-arrastrar.html`, se genera con `tools/gen-prueba-arrastrar.mjs`; no toca el editor): decidir si entra en la Etapa 8. El rebote de Motion atraviesa el borde (unos 200 px con un lanzamiento fuerte), así que el choque con la pared es propio; Motion 14.13 aporta arrastre y resbalón (33 KB).
 - **Mazo:** `docs/demo-mazo.html`: lanzar, volver y los tres rebotes; teléfono real y Chrome.
 - **Carrusel:** m3nt41 lo vio bien (2026-12-01). Falta: teléfono real y Chrome.
 - **Superponer:** que los 9 puntos y las capas se entiendan a la primera.

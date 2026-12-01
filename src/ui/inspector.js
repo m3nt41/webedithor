@@ -25,7 +25,8 @@ import { abrirVistaPrevia } from './vistaprevia.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
 import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './cruceta.js';
-import { htmlMover, initMover } from './mover.js';
+import { htmlMover, htmlPuntos, initMover } from './mover.js';
+import { apila, admiteApilar } from '../core/apilar.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -425,9 +426,13 @@ export function initInspector(host) {
     // ---- Estilos: cada grupo va ENTERO a la pestaña que dice su `acordeon` en fields.js ----
     const tarjetas = {}; // Animación: id de grupo -> HTML de su tarjeta (se montan por categorías)
     let gruposCont = ''; // grupos de fields.js que viven en Contenido
+    // Superponer: para decidir qué campos se ven cuenta como una disposición más ('apilar'); flex y columnas quedan guardados sin usarse
+    const estilosCuando = apila(nodo, estilos) ? { ...estilos, display: 'apilar' } : estilos;
+    const padreNodo = findParent(page, nodo.id);
+    const enApilado = padreNodo && apila(padreNodo, effectiveStyles(padreNodo, viewMode));
     for (const g of GRUPOS) {
       if (!g.tipos.includes(nodo.type)) continue;
-      const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilos)));
+      const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
       const acordeon = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo'; // el grupo entero vive en UNA pestaña
       let G = ''; // HTML de este grupo
       let filaAbierta = null; // fila de columnas pendiente: { id, items }
@@ -480,7 +485,7 @@ export function initInspector(host) {
           h = htmlControl(f, vC, viewMode, ovC, tieneValor);
           conControl.push({ f, v, ov: ovC, personalizado: modeloControl(f, vC, viewMode).personalizado, estilos });
         } else if (f.kind === 'mover') {
-          h = htmlMover();
+          h = enApilado ? htmlPuntos(estilos) : nodo.type === 'container' ? '' : htmlMover();
         } else if (f.kind === 'cruceta') {
           const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
           const tieneValor = clavesCruceta(f.key).some((k) => k in dest);
@@ -499,6 +504,12 @@ export function initInspector(host) {
           if (viewMode === 'mobile' && f.vacioMovil) {
             opciones = [['', tr('insp.igualDeskOpcion')], [f.vacioMovil, f.vacioTexto ?? f.options[0][1]], ...f.options.slice(1)];
             vSel = nodo.styles.mobile[f.key] ?? '';
+          }
+          if (f.key === 'display' && admiteApilar(nodo)) { // "Superpuestos" no es un display: es la clave propia `apilar`
+            opciones = [...opciones, ['apilar', tr('apilar.opcion')]];
+            const a = viewMode === 'mobile' ? nodo.styles.mobile.apilar : estilos.apilar;
+            if (a === 'si') vSel = 'apilar';
+            else if (viewMode === 'mobile' && a === 'no' && !vSel) vSel = f.vacioMovil;
           }
           const opts = opciones.map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
           h = `<div class="campo${f.fila ? ' v' : ''}">${etiqueta(f.label, ov)}<select data-s="${f.key}">${opts}</select></div>`;
@@ -768,7 +779,11 @@ export function initInspector(host) {
       const pick = t.previousElementSibling;
       if (pick?.dataset.pick && aHex(t.value)) pick.value = aHex(t.value);
       if (t.dataset.s === 'position') setPosicion(id, t.value); // escribe también top/zIndex en un solo mutate
-      else setStyle(id, t.dataset.s, t.value.trim());
+      else if (t.dataset.s === 'display') { // Disposición: escribe también `apilar` en un solo paso
+        const nodo = findNode(getState().page, id), movil = getState().viewMode === 'mobile';
+        if (t.value === 'apilar') setStyles(id, { apilar: 'si' });
+        else setStyles(id, { display: t.value, apilar: movil && t.value && nodo?.styles.base.apilar === 'si' ? 'no' : '' });
+      } else setStyle(id, t.dataset.s, t.value.trim());
       // Aviso en rojo si el navegador no entiende el valor (se guarda igual)
       const av = t.closest('.campo')?.nextElementSibling;
       if (t.tagName === 'INPUT' && av?.matches('[data-aviso-css]')) {

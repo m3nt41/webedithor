@@ -68,12 +68,12 @@ const navbar = n('section', 'Navbar', { display: 'flex', alignItems: 'center', j
 
 // ==================== 2. PORTADA ====================
 const portada = n('section', 'Portada', {
-  display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', alignItems: 'center', minHeight: 'calc(100svh - 64px)', padding: '40px 4vw', overflow: 'hidden', color: C.guindo,
+  apilar: 'si', minHeight: 'calc(100svh - 64px)', padding: '40px 4vw', overflow: 'hidden', color: C.guindo,
   background: `repeating-conic-gradient(from 0deg at 76% 56%, ${C.rosa} 0deg 9deg, ${C.rosa2} 9deg 18deg)`,
 }, {
   content: { anchor: 'inicio' }, mobile: { padding: '36px 20px 24px', minHeight: '0' },
   hijos: [
-    caja('Textos', { gridArea: '1 / 1', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'min(26px, 2.6svh)' }, [
+    caja('Textos', { alignSelf: 'center', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'min(26px, 2.6svh)' }, [
       cartel('Pica\nbonito', 'min(21vw, 30svh)', { color: C.rojo, lineHeight: '0.88' }, {
         level: 1, name: 'Título gigante', mobile: { fontSize: '30vw' },
         anim: { text: { mode: 'chars', effect: 'up', trigger: 'load', duration: 0.8, delay: 0.1, stagger: 0.05, ease: 'suave', distance: 90 } },
@@ -84,15 +84,15 @@ const portada = n('section', 'Portada', {
         boton('Jugar con la comida', '#taco', 'transparent', C.guindo, { hover: { effect: 'tint', duration: 0.15, ease: 'suave', intensidad: '' }, press: PRESIONA, focus: foco(C.rojo) }),
       ], { anim: { appear: cargar('up', 0.75) } }),
     ]),
-    // se solapan en la misma celda del grid: la botella delante del título, sin posiciones absolutas
-    imagen(botella(C.rojo, C.brasa, 'BRAVA', 9), 'Botella de salsa Candela Brava', { gridArea: '1 / 1', justifySelf: 'end', width: 'min(27vw, 38svh)', margin: '0 6vw 0 0' }, {
+    // se solapan en la misma celda del grid: la botella delante del título, sin posiciones absolutas (Disposición: Superpuestos)
+    imagen(botella(C.rojo, C.brasa, 'BRAVA', 9), 'Botella de salsa Candela Brava', { alignSelf: 'center', justifySelf: 'end', width: 'min(27vw, 38svh)', margin: '0 6vw 0 0' }, {
       name: 'Botella (imán)', mobile: { gridArea: '2 / 1', width: '48vw', margin: '28px 8vw 0 0' },
       anim: { appear: { effect: 'zoom', trigger: 'load', duration: 1.1, delay: 0.35, ease: 'suave' }, drag: { effect: 'iman', rebote: 'mucho', movil: 'si' } },
     }),
-    imagen(chile(C.rojo, '#ff8a7a', -20), 'Chile rojo', { gridArea: '1 / 1', justifySelf: 'end', alignSelf: 'start', width: 'min(18vw, 240px)', margin: '0' }, {
+    imagen(chile(C.rojo, '#ff8a7a', -20), 'Chile rojo', { justifySelf: 'end', alignSelf: 'start', width: 'min(18vw, 240px)', margin: '0' }, {
       name: 'Chile suelto', mobile: { gridArea: '2 / 1', width: '27vw', justifySelf: 'start', margin: '10px 0 0 0' }, anim: { appear: cargar('down', 0.8, 120), drag: suelta('mucho') },
     }),
-    imagen(limon, 'Rodaja de limón', { gridArea: '1 / 1', justifySelf: 'end', alignSelf: 'end', width: 'min(10vw, 130px)', margin: '0 31vw 2vh 0' }, {
+    imagen(limon, 'Rodaja de limón', { justifySelf: 'end', alignSelf: 'end', width: 'min(10vw, 130px)', margin: '0 31vw 2vh 0' }, {
       name: 'Limón suelto', mobile: { gridArea: '2 / 1', width: '20vw', justifySelf: 'start', margin: '0 0 20px 14vw' }, anim: { appear: cargar('up', 0.95, 120), drag: suelta('mucho') },
     }),
   ],
@@ -233,13 +233,13 @@ const preguntas = n('section', 'Preguntas', { display: 'flex', flexDirection: 'c
 });
 
 // ==================== 10. PEDIR ====================
-const pedir = n('section', 'Pedir', { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', justifyItems: 'center', alignItems: 'center', minHeight: '92svh', padding: '80px 32px', overflow: 'hidden', color: C.hueso, background: `repeating-conic-gradient(from 0deg at 50% 50%, ${C.brasa} 0deg 9deg, #9b0b19 9deg 18deg)` }, {
+const pedir = n('section', 'Pedir', { apilar: 'si', minHeight: '92svh', padding: '80px 32px', overflow: 'hidden', color: C.hueso, background: `repeating-conic-gradient(from 0deg at 50% 50%, ${C.brasa} 0deg 9deg, #9b0b19 9deg 18deg)` }, {
   content: { anchor: 'pedir' }, mobile: { padding: '64px 20px', minHeight: '80svh' },
   hijos: [
-    imagen(chile(C.mostaza, '#ffe08a', -30), 'Chile amarillo', { gridArea: '1 / 1', justifySelf: 'start', alignSelf: 'start', width: 'min(20vw, 230px)' }, { name: 'Chile suelto', mobile: { width: '30vw' }, anim: { drag: suelta('mucho', 'mucho') } }),
-    imagen(chile(C.lima, '#e6f59a', 150), 'Chile verde', { gridArea: '1 / 1', justifySelf: 'end', alignSelf: 'end', width: 'min(22vw, 260px)' }, { name: 'Chile suelto', mobile: { width: '30vw' }, anim: { drag: suelta('mucho', 'mucho') } }),
-    imagen(limon, 'Limón', { gridArea: '1 / 1', justifySelf: 'end', alignSelf: 'start', width: 'min(12vw, 140px)' }, { name: 'Limón suelto', mobile: { width: '20vw' }, anim: { drag: suelta('mucho', 'mucho') } }),
-    caja('Llamado', { gridArea: '1 / 1', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '30px', textAlign: 'center' }, [
+    imagen(chile(C.mostaza, '#ffe08a', -30), 'Chile amarillo', { justifySelf: 'start', alignSelf: 'start', width: 'min(20vw, 230px)' }, { name: 'Chile suelto', mobile: { width: '30vw' }, anim: { drag: suelta('mucho', 'mucho') } }),
+    imagen(chile(C.lima, '#e6f59a', 150), 'Chile verde', { justifySelf: 'end', alignSelf: 'end', width: 'min(22vw, 260px)' }, { name: 'Chile suelto', mobile: { width: '30vw' }, anim: { drag: suelta('mucho', 'mucho') } }),
+    imagen(limon, 'Limón', { justifySelf: 'end', alignSelf: 'start', width: 'min(12vw, 140px)' }, { name: 'Limón suelto', mobile: { width: '20vw' }, anim: { drag: suelta('mucho', 'mucho') } }),
+    caja('Llamado', { alignSelf: 'center', justifySelf: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '30px', textAlign: 'center' }, [
       cartel('¿Te animas?', 'clamp(72px, 15vw, 230px)', { color: C.mostaza }, { anim: { text: { mode: 'chars', effect: 'zoom', trigger: 'scroll', duration: 0.6, delay: 0, stagger: 0.04, ease: 'suave' } } }),
       parrafo('Caja de tres botellas por $22. Escríbenos y sale mañana temprano.', { fontSize: '24px', maxWidth: '30ch', fontWeight: '700' }, { mobile: { fontSize: '19px' }, anim: { appear: sube(0.2) } }),
       caja('Botones', { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '16px' }, [

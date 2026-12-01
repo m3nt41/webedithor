@@ -14,6 +14,7 @@
 import { t } from '../i18n/index.js';
 import { normalizarAnimacion } from '../animations/normalizar.js';
 import { normalizarMarquesina } from './marquesina.js';
+import { APILAR } from './apilar.js';
 import { sanearEstilos, urlPermitida, idSeguro, nivelValido, quitar, leerQuitados } from './seguridad.js';
 import { langValido, limpiarDescripcion, ogImagenValida } from './seo.js';
 
@@ -107,7 +108,7 @@ export function cloneWithNewIds(node) {
 export const aspectoValido = (v) => typeof v === 'string' && /^(auto|(auto\s+)?\d{1,3}(\.\d{1,3})?(\s*\/\s*\d{1,3}(\.\d{1,3})?)?)$/.test(v.trim());
 
 /** Claves de estilo que NO son CSS directo del elemento (el exportador las convierte en una regla para los hijos). */
-export const CLAVES_PROPIAS = ['hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra'];
+export const CLAVES_PROPIAS = ['apilar', 'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra'];
 
 // ---- Imagen de fondo (secciones y contenedores) ----
 export const FONDO_AJUSTES = ['cover', 'contain'];
@@ -153,6 +154,7 @@ export const tocaFondo = (st) => Object.keys(st).some((k) => esFondoKey(k) || k 
 function limpiarProporciones(st) {
   const r = { ...st };
   for (const k of ['aspectRatio', 'hijosAspectRatio']) if (k in r && !aspectoValido(r[k])) delete r[k];
+  if ('apilar' in r && !APILAR.includes(r.apilar)) delete r.apilar; // superponer: core/apilar.js
   if ('fondoImagen' in r && (typeof r.fondoImagen !== 'string' || !r.fondoImagen.trim())) delete r.fondoImagen;
   if ('fondoAjuste' in r && !FONDO_AJUSTES.includes(r.fondoAjuste)) delete r.fondoAjuste;
   if ('fondoPosicion' in r && !FONDO_POSICIONES.includes(r.fondoPosicion)) delete r.fondoPosicion;

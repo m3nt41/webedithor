@@ -3,6 +3,7 @@
 // Los estilos van inline (más simple de editar en vivo). El exportador
 // (src/export/exporter.js) los convierte a CSS con clases.
 
+import { apila, ESTILOS_APILAR } from '../core/apilar.js';
 import { anchorValido, aspectoValido, CLAVES_PROPIAS, fondoDeclaraciones } from '../core/tree.js';
 import { iconoSvg, estilosIcono } from '../core/icono.js';
 import { usaMenuMovil, varsMenu, necesitaAncla } from '../core/menumovil.js';
@@ -48,6 +49,8 @@ export function renderNode(node, viewMode = 'desktop') {
   Object.assign(el.style, Object.fromEntries(Object.entries(est).filter(([k]) => !CLAVES_PROPIAS.includes(k)).map(([k, v]) => [k, vwDeLienzo(v)])));
   // "Fijo al hacer scroll" no se pega en el editor (la página está quieta): ocupa su sitio normal. relative conserva su capa y lo que cuelga de él.
   if (est.position === 'sticky') Object.assign(el.style, { position: 'relative', top: 'auto', bottom: 'auto' });
+  const apilado = apila(node, est); // superponer: todos los hijos en la misma celda (core/apilar.js)
+  if (apilado) Object.assign(el.style, ESTILOS_APILAR);
   Object.assign(el.style, fondoDeclaraciones(est)); // imagen de fondo (después del color: la imagen va encima)
 
   if (TIPOS_TEXTO.includes(node.type)) {
@@ -64,6 +67,11 @@ export function renderNode(node, viewMode = 'desktop') {
   const hijosAspecto = node.type !== 'image' && est.display === 'grid' && aspectoValido(est.hijosAspectRatio) ? est.hijosAspectRatio.trim() : null;
   node.children.forEach((hijo) => {
     const h = renderNode(hijo, viewMode);
+    if (apilado) {
+      const own = effectiveStyles(hijo, viewMode);
+      if (!own.gridArea && !own.gridRow && !own.gridColumn) h.style.gridArea = '1 / 1';
+      if (!own.minWidth) h.style.minWidth = '0';
+    }
     if (hijosAspecto && hijo.type === 'image') {
       const own = effectiveStyles(hijo, viewMode);
       if (!own.aspectRatio) h.style.aspectRatio = hijosAspecto;

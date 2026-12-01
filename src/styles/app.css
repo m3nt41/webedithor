@@ -279,6 +279,19 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .cruceta.mover .brazo svg { width: 20px; height: 20px; }
 #inspector .cruceta.mover .brazo:active { transform: scale(.96); }
 #inspector .cruceta.mover .brazo:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+/* 9 puntos (elemento dentro de un contenedor que superpone) y sus capas */
+#inspector .puntos-caja { display: flex; gap: 12px; align-items: stretch; }
+#inspector .puntos { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 34px); gap: 2px; padding: 8px; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; }
+#inspector .puntos button { display: grid; place-items: center; padding: 0; background: none; border: 1px solid transparent; border-radius: 7px; cursor: pointer; }
+#inspector .puntos button i { width: 7px; height: 7px; border-radius: 50%; background: #6b6b76; }
+#inspector .puntos button:hover { background: var(--acento-suave); }
+#inspector .puntos button.on { background: var(--acento-medio); border-color: var(--acento); }
+#inspector .puntos button.on i { width: 13px; height: 13px; border-radius: 3px; background: var(--acento); }
+#inspector .capas { display: flex; flex-direction: column; gap: 6px; width: 104px; }
+#inspector .capas button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px; font: inherit; font-size: 12px; color: inherit; background: var(--boton); border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; }
+#inspector .capas button svg { width: 18px; height: 18px; }
+#inspector .capas button:hover { background: var(--acento-suave); border-color: var(--acento); }
+#inspector :is(.puntos, .capas) button:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
 #inspector .campo-cruceta { position: relative; } /* su "quitar" va en la línea de la etiqueta */
 
 #inspector .campo.ctl { position: relative; }

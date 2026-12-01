@@ -11,6 +11,7 @@ import { iconoSvg, estilosIcono } from '../core/icono.js';
 import { propiedadPermitida, valorCss, valorSombraOk, hrefSeguro, srcSeguro } from '../core/seguridad.js';
 import { usaMenuMovil, paginaUsaMenuMovil, cssMenuMovil, varsMenu, necesitaAncla, scriptMenu, textosMenu } from '../core/menumovil.js';
 import { usaMarquesina, cssMarquesina, htmlMarquesina, keyframesMarquesina } from '../core/marquesina.js';
+import { cssApilar } from '../core/apilar.js';
 import { langDePagina, metaSeoHtml } from '../core/seo.js';
 import { declaracionesSombra } from '../animations/base.js';
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
@@ -58,6 +59,9 @@ export function exportHTML(page) {
     const dMovil = unir(declaraciones(node.styles.mobile), tocaFondo(node.styles.mobile) ? fondo(fondoDeclaraciones({ ...node.styles.base, ...node.styles.mobile })) : '', 'sombra' in node.styles.mobile ? fondo(declaracionesSombra(node, node.styles.mobile)) : '');
     if (dBase) css.push(`.${clase}{${dBase}}`);
     if (dMovil) cssMovil.push(`.${clase}{${dMovil}}`);
+    const ap = cssApilar(`.${clase}`, node); // superponer
+    css.push(...ap.base);
+    cssMovil.push(...ap.movil);
     // Parallax nativo dentro: un ancestro con overflow:hidden es un scroller y view() deja de moverse. Con overflow:clip recorta
     // igual (sin ser scroller). hidden queda como respaldo: la regla clip solo existe si el navegador la soporta.
     // (overflow-clip-margin no hace falta: su valor por defecto ya recorta en el borde del padding, como hidden.)

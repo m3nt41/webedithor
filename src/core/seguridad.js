@@ -40,7 +40,7 @@ export const PROPIEDADES_CSS = new Set([
   'border', 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'borderColor', 'borderWidth', 'borderStyle',
   'boxShadow', 'opacity',
   // claves propias del editor (no son CSS directo; las valida tree.js y el exportador las convierte en reglas)
-  'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra',
+  'apilar', 'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra',
 ]);
 export const propiedadPermitida = (k) => typeof k === 'string' && PROPIEDADES_CSS.has(k);
 

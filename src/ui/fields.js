@@ -56,7 +56,7 @@ export const GRUPOS = [
     id: 'mover',
     titulo: t('mover.titulo'),
     acordeon: 'estilo',
-    tipos: [...TEXTO, 'image', 'icon'],
+    tipos: [...TEXTO, 'image', 'icon', 'container'], // un contenedor solo lo muestra si su padre superpone (los 9 puntos)
     campos: [{ key: 'mover', label: t('mover.titulo'), kind: 'mover' }],
   },
   {
@@ -164,6 +164,7 @@ export const GRUPOS = [
     tipos: [...CONTENEDOR, 'page'],
     campos: [
       { key: 'display', label: t('campo.disposicion'), kind: 'select', options: [['', t('campo.apilados')], ['flex', t('campo.filaColumna')], ['grid', t('campo.cuadricula')]], vacioMovil: 'block' },
+      { kind: 'nota', tipos: CONTENEDOR, cuando: (s) => s.display === 'apilar', texto: t('apilar.nota') },
       { key: 'flexDirection', label: t('comun.direccion'), kind: 'select', options: [['', '—'], ['row', t('campo.fila')], ['column', t('campo.columna')]], cuando: (s) => s.display === 'flex' },
       { key: 'flexWrap', label: t('campo.saltar'), kind: 'select', options: [['', '—'], ['wrap', t('comun.si')], ['nowrap', t('comun.no')]], cuando: (s) => s.display === 'flex' },
       { key: 'justifyContent', label: t('campo.repartir'), kind: 'select', options: [['', '—'], ['flex-start', t('campo.inicio')], ['center', t('comun.centro')], ['flex-end', t('campo.final')], ['space-between', t('campo.espaciado')]], cuando: (s) => s.display === 'flex' },

@@ -5,8 +5,9 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 ## Estado actual
 - **Etapas 1 a 7 hechas.** Siguiente: Etapa 8 (ver abajo).
 - **Publicado (2026-11-29):** `main` en GitHub (`m3nt41/webedithor`, público, MIT), demo web en webedithor.m3nt41.com (Vercel despliega desde `main` con `npm run build:demo`) y CLI `webedithor@0.6.0` en npm, verificada bajándola.
-- **Suite (2026-12-01):** 58 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno).
+- **Suite (2026-12-01):** 59 ok, 0 fallidos, 1 omitido (firefox/Playwright, entorno).
 
+- **2026-12-01, Superponer (commit local, SIN push):** Disposición › Superpuestos en secciones y contenedores (clave propia `apilar` si/no, `core/apilar.js`: grid de una celda, sin absolutas). En los hijos, Mover pasa a 9 puntos (alignSelf/justifySelf) + Al frente / Al fondo (orden del árbol). Móvil aparte. No en marquesina, escena ni barra con menú móvil. Candela ya lo usa. Test `apilar` (34). Siguen: celda de rejilla; mayúsculas, borde por lado, color de letra de sección y proporción del marco; luego Carrusel y Mazo.
 - **2026-12-01, landing Candela y vw en el lienzo (commit local, SIN push):** docs/landing-candela.json (se abre en el editor) y .html, generadas con tools/gen-landing-candela.mjs: portada por capas en una celda de grid, escena a pantalla completa, taco arrastrable, marquesinas, estados. Al hacerla salió que en el lienzo vw medía la ventana entera: ahora se mide sobre el lienzo (vwDeLienzo en renderer.js, --lw en preview.js; lo guardado y el export no cambian). Test lienzo-vw (11).
 - **2026-12-01, Etapa 8 tanda 1, Arrastrar (commit local, SIN push):** `animations/drag.js` (Libre / Imán, Rebote, Resbala, Hasta dónde, Con el dedo) + motor propio `animations/arrastre.js` (7 KB sin comprimir; Motion pesaba 33 KB comprimido y su rebote atraviesa el borde, así que no se usa). Mueve con `translate` inline; no se exporta en nodos con parallax, ligado, paso de escena o estados con X/Y (aviso en el panel). Solo en export y Vista previa. Demo `docs/demo-arrastrar.html` (`tools/gen-demo-arrastrar.mjs`). Lo soltado queda encima (z-index 2 a 40) para poder volver a cogerlo. Test `arrastrar` (41). m3nt41 aprobó a ojo los 5 de la prueba; siguen: tanda 2 Carrusel, tanda 3 Mazo.
 - **2026-12-01, Intensidad del Tinte (pusheado; 16 % aprobado por m3nt41 por ahora):** Automática (8 % con texto oscuro, 16 % con texto claro) / Suave 8 / Media 16 / Fuerte 24. Los botones oscuros con Tinte ya guardados pasan a 16 %. Comparador `docs/comparar-tinte.html` (`tools/gen-comparar-tinte.mjs`). Tests afectados en verde; suite completa no repetida.
@@ -60,6 +61,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 ## Pendiente de probar a ojo (m3nt41)
 Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o tu equipo:
 - **Prueba suelta de arrastrar con Motion** (`docs/prueba-arrastrar.html`, se genera con `tools/gen-prueba-arrastrar.mjs`; no toca el editor): decidir si entra en la Etapa 8. El rebote de Motion atraviesa el borde (unos 200 px con un lanzamiento fuerte), así que el choque con la pared es propio; Motion 14.13 aporta arrastre y resbalón (33 KB).
+- **Superponer:** que los 9 puntos y las capas se entiendan a la primera.
 - **Arrastrar:** `docs/demo-arrastrar.html`: que se sienta como la prueba aprobada; en un teléfono real (dedo) y en Chrome.
 - **Mando Mover:** que las flechas hagan lo que esperas en columna, fila y móvil, y que los avisos se entiendan.
 - **Cruceta de espacio interior:** que se agarre bien, que el ritmo del arrastre (2 px de ratón = 1 px) sea cómodo y que se entienda el centro.

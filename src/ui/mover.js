@@ -4,11 +4,13 @@
 //     ← →  izquierda / centro / derecha, con márgenes `auto` (valen en cualquier pantalla).
 //     ↑ ↓  quita o pone aire encima (margin-top): 8 px por clic, 32 con Shift; nunca menos de 0.
 // - Dentro de una fila: ← → lo cambia de sitio con su vecino; ↑ ↓ lo pone arriba / al centro / abajo de la fila (align-self).
+// - Dentro de un contenedor que superpone (core/apilar.js): 9 puntos para decir dónde va y dos botones de capa.
 // - Centro: lo deja como estaba antes de moverlo (o, si ya no se sabe, sin margen).
 import { t as tr } from '../i18n/index.js';
-import { getState, setEstilosGesto, moveBy } from '../core/store.js';
+import { getState, setEstilosGesto, setStyles, moveBy } from '../core/store.js';
 import { findNode, findParent } from '../core/tree.js';
 import { effectiveStyles } from '../render/renderer.js';
+import { PUNTOS } from '../core/apilar.js';
 import { tokensEfectivos, aplicarValor, anchoConMargen, posicionDe, tokensPosicion } from './espaciado.js';
 import { clavesCruceta, valoresEspacio, partidaEspacio, FLECHA } from './cruceta.js';
 import { ico } from './iconos.js';
@@ -22,6 +24,21 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;'
 export function htmlMover() {
   const b = (i) => `<button type="button" class="brazo" data-lado="${i}" data-mover="${i}" title="${esc(tr(`mover.${DIRS[i]}`))}" aria-label="${esc(tr(`mover.${DIRS[i]}`))}">${FLECHA[i]}</button>`;
   return `<div class="cruceta mover" data-mando>${b(0)}${b(3)}<button type="button" class="centro" data-mover="volver" title="${esc(tr('mover.volverAyuda'))}">${VOLVER}<span>${tr('mover.volver')}</span></button>${b(1)}${b(2)}</div>`;
+}
+
+const FILAS = ['arriba', 'medio', 'abajo'], COLS = ['izquierda', 'centro', 'derecha'];
+const punto = (v) => { const i = PUNTOS.indexOf(String(v ?? '').replace('flex-', '')); return i < 0 ? 0 : i; };
+
+/** Los 9 puntos (+ capas) de un elemento dentro de un contenedor que superpone. */
+export function htmlPuntos(est) {
+  const f = punto(est.alignSelf), c = punto(est.justifySelf);
+  const b = [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => {
+    const txt = esc(`${tr(`apilar.${FILAS[i]}`)}, ${tr(`apilar.${COLS[j]}`)}`);
+    return `<button type="button" data-punto="${i},${j}" class="${i === f && j === c ? 'on' : ''}" aria-pressed="${i === f && j === c}" title="${txt}" aria-label="${txt}"><i></i></button>`;
+  })).join('');
+  return `<div class="puntos-caja"><div class="puntos" data-puntos role="group" aria-label="${esc(tr('apilar.donde'))}">${b}</div>` +
+    `<div class="capas"><button type="button" data-capa-z="1" title="${esc(tr('apilar.frenteAyuda'))}">${FLECHA[0]}<span>${tr('apilar.frente')}</span></button>` +
+    `<button type="button" data-capa-z="-1" title="${esc(tr('apilar.fondoAyuda'))}">${FLECHA[2]}<span>${tr('apilar.fondo')}</span></button></div></div>`;
 }
 
 export function initMover(host, { idActual, forzarDibujo }) {
@@ -112,6 +129,35 @@ export function initMover(host, { idActual, forzarDibujo }) {
     forzarDibujo();
     setEstilosGesto(n.id, final, borrar);
   }
+
+  // ---- 9 puntos y capas ----
+  host.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-punto]'), z = e.target.closest('[data-capa-z]');
+    const id = (p || z) && idActual();
+    const { page, viewMode } = getState();
+    const n = id && findNode(page, id), padre = n && findParent(page, id);
+    if (!padre) return;
+    if (z) {
+      const paso = +z.dataset.capaZ, k = padre.children.findIndex((x) => x.id === id) + paso;
+      if (k < 0 || k >= padre.children.length) { toast(tr(paso > 0 ? 'apilar.yaFrente' : 'apilar.yaFondo')); return; }
+      forzarDibujo();
+      moveBy(id, paso); // el último de la lista se ve encima
+      if (viewMode === 'mobile') toast(tr('mover.ordenMovil'));
+    } else {
+      const [i, j] = p.dataset.punto.split(',').map(Number);
+      const est = effectiveStyles(n, viewMode), valores = { alignSelf: PUNTOS[i], justifySelf: PUNTOS[j] };
+      // un margen `auto` (Mover, Centrar) mandaría más que el punto: se quita
+      const m = tokensEfectivos(est, 'margin');
+      if (m.includes('auto')) {
+        const { valores: v2, borrar } = valoresEspacio(n, 'margin', m.map((t) => (t === 'auto' || t == null ? '0px' : t)));
+        Object.assign(valores, v2, Object.fromEntries(borrar.filter((k) => k in destino(n)).map((k) => [k, ''])));
+      }
+      if (est.alignSelf === valores.alignSelf && est.justifySelf === valores.justifySelf && Object.keys(valores).length === 2) return;
+      forzarDibujo();
+      setStyles(id, valores);
+    }
+    if (e.detail === 0) host.querySelector(p ? `[data-punto="${p.dataset.punto}"]` : `[data-capa-z="${z.dataset.capaZ}"]`)?.focus({ preventScroll: true });
+  });
 
   host.addEventListener('click', (e) => {
     const b = e.target.closest('[data-mover]');

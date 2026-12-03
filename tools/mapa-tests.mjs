@@ -89,6 +89,8 @@ export const MAPA = {
   'src/animations/scenestep.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial'],
   'src/animations/variants.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia'],
   'src/animations/mazo.js': ['mazo', 'inspector-inventario'],
+  'src/animations/filtro.js': ['filtro', 'inspector-inventario'],
+  'src/animations/viaje.js': ['filtro'],
   'src/animations/carrusel.js': ['mazo', 'carrusel', 'inspector-inventario', 'export-igual-vista'],
   'src/animations/arrastre.js': ['mazo', 'arrastrar'],
   'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos'],

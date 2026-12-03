@@ -28,6 +28,7 @@ import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './crucet
 import { htmlMover, htmlPuntos, initMover } from './mover.js';
 import { apila, admiteApilar } from '../core/apilar.js';
 import { usaCarrusel } from '../animations/carrusel.js';
+import { usaFiltro, categorias } from '../animations/filtro.js';
 import { htmlCelda, initCelda } from './celda.js';
 import { leerBordes, valoresBordes, LADOS_BORDE } from '../core/celda.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
@@ -49,7 +50,7 @@ function leerPlegados() { try { const a = JSON.parse(leerLS(LS_GRUPOS, '[]')); r
 // Las animaciones se agrupan por lo que las dispara. 'pegado' es el grupo de fields.js (Fijo al hacer scroll).
 const CATEGORIAS = [
   ['entrada', ['appear', 'text', 'stagger']],
-  ['raton', ['hover', 'press', 'focus', 'drag', 'carrusel', 'mazo']],
+  ['raton', ['hover', 'press', 'focus', 'drag', 'carrusel', 'mazo', 'filtro', 'filtroitem']],
   ['scroll', ['scenestep', 'scene', 'pegado', 'parallax', 'scrolllink']],
   ['estados', ['variants']],
 ];
@@ -556,11 +557,18 @@ export function initInspector(host) {
       if (!g.tipos.includes(nodo.type)) continue;
       // "Paso de escena" solo se ofrece a hijos directos de una escena (o si ya lo tienen puesto)
       if (g.soloEnEscena && !nodo.animation?.[g.id] && !findParent(page, nodo.id)?.animation?.scene?.steps) continue;
+      // "Categoría del filtro" solo dentro de una galería con filtro (o si ya la tiene puesta)
+      if (g.soloEnFiltro && !nodo.animation?.[g.id] && !usaFiltro(findParent(page, nodo.id))) continue;
       if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
       const datos = nodo.animation?.[g.id]; // undefined = grupo apagado
       let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta
       if (g.id === 'scene' && datos) h += htmlPasosEscena(nodo);
       if (g.soloEnEscena && !findParent(page, nodo.id)?.animation?.scene?.steps) h += `<p class="modo">${SVG_AVISO}${tr('escena.sinEscena')}</p>`;
+      if (g.soloEnFiltro) { // qué categorías hay ya en la galería, para no escribir "Logo" en una y "Logos" en otra
+        const padreF = findParent(page, nodo.id);
+        if (!usaFiltro(padreF)) h += `<p class="modo">${SVG_AVISO}${tr('filtroitem.sinFiltro')}</p>`;
+        else h += `<p class="modo">${categorias(padreF).length ? tr('filtroitem.hay') + ' ' + esc(categorias(padreF).map((c) => c.texto).join(', ')) : tr('filtroitem.ninguna')}</p>`;
+      }
       // Parallax: si un ancestro tiene scroll real (overflow auto/scroll) el efecto nativo no se mueve ahí (solo se avisa)
       if (g.id === 'parallax' && datos?.effect && ancestrosConScroll(page, nodo.id, viewMode).length) {
         h += `<p class="modo aviso-parallax">${SVG_AVISO} ${tr('insp.notaParallax')}</p>`;
@@ -578,6 +586,8 @@ export function initInspector(host) {
           else h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
         } else if (f.kind === 'color') {
           h += `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
+        } else if (f.kind === 'text') { // texto libre (p. ej. las categorías de la galería con filtro)
+          h += `<div class="campo"><label>${f.label}</label><input type="text" ${a} value="${esc(v)}" placeholder="${esc(f.placeholder ?? '')}"></div>`;
         } else {
           h += `<div class="campo"><label>${f.label}</label><input type="number" ${a} data-num step="${f.step ?? 1}" min="${f.min ?? 0}"${f.max != null ? ` max="${f.max}"` : ''} value="${v}"></div>`;
           if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); h += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }

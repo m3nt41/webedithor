@@ -4,6 +4,7 @@
 // Al pegar se clona (structuredClone) y se filtra según el nodo destino, para no dejar nunca un estado roto:
 //   - grupos que no existen para ese tipo de nodo (p. ej. "Foco" fuera de un botón)  -> se omiten
 //   - "Paso de escena" si el padre del destino no es una escena                       -> se omite
+//   - "Categoría del filtro" si el padre del destino no es una galería con filtro     -> se omite
 //   - Hover Subrayado / Fondo suave / Relleno en una imagen (no admite ::before)       -> se omite el hover
 //   - Hover Relleno en texto o botón sin caja (no hay fondo que rellenar)              -> se omite el hover
 //   - estados (variants) con disparo "foco" en algo que no es botón                    -> se omite ese estado
@@ -12,6 +13,7 @@ import { t } from '../i18n/index.js';
 import { GRUPOS_ANIM } from './index.js';
 import { normalizarAnimacion } from './normalizar.js';
 import { sinCaja, esTexto } from './base.js';
+import { usaFiltro } from './filtro.js';
 
 const EFECTOS_CON_PSEUDO = ['underline', 'soft', 'fill', 'bgrow', 'tint'];
 
@@ -49,7 +51,8 @@ export function efectosParaNodo(copiada, nodo, padre) {
     const datos = entrada[g.id];
     const tipoOk = g.tipos.includes(nodo.type);
     const escenaOk = !g.soloEnEscena || Boolean(padre?.animation?.scene?.steps);
-    if (!tipoOk || !escenaOk) { omitidos.push(etiqueta(g, datos)); delete entrada[g.id]; continue; }
+    const filtroOk = !g.soloEnFiltro || usaFiltro(padre);
+    if (!tipoOk || !escenaOk || !filtroOk) { omitidos.push(etiqueta(g, datos)); delete entrada[g.id]; continue; }
     if (g.id === 'hover') {
       const motivo = motivoHover(datos, nodo);
       if (motivo) { omitidos.push(`${etiqueta(g, datos)}: ${motivo}`); delete entrada.hover; }

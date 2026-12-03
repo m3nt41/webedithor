@@ -10,6 +10,7 @@ import { getState, subscribe, select, setContent, refresh } from '../core/store.
 import { renderNode, TIPOS_TEXTO, estadoMenu } from '../render/renderer.js';
 import { cssPagina, medirLineas } from '../animations/index.js';
 import { CSS_MENU_EDITOR } from '../core/menumovil.js';
+import { CSS_FILTRO } from '../animations/filtro.js';
 import { initTiradores } from './tiradores.js';
 
 export function initPreview(host) {
@@ -35,7 +36,7 @@ export function initPreview(host) {
     const desplazados = [...stage.querySelectorAll('[data-type=container]')].filter((e) => e.scrollLeft).map((e) => [e.dataset.id, e.scrollLeft]);
     const { page, viewMode } = getState();
     stage.classList.toggle('movil', viewMode === 'mobile'); // ancho 390px en vista móvil
-    estilo.textContent = cssPagina(page, { forzar: getState().verEstado, viewMode }) + '\n' + CSS_MENU_EDITOR;
+    estilo.textContent = cssPagina(page, { forzar: getState().verEstado, viewMode }) + '\n' + CSS_MENU_EDITOR + '\n' + CSS_FILTRO; // CSS_FILTRO: la barra de la galería con filtro
     if (viewMode !== 'mobile') estadoMenu.abiertos.clear(); // al volver a escritorio el menú se cierra
     const nuevo = renderNode(page, viewMode);
     conservarImagenes(nuevo);

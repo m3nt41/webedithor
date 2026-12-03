@@ -59,8 +59,8 @@ Motion vs CSS puro: m3nt41 ya decidió la opción (a), CSS puro donde se pueda y
 - [x] Carrusel (contenedores): se lanza con el ratón o el dedo y se para en cada tarjeta, o libre; flechas y puntos; scroll nativo del navegador (Etapa 8, tanda 2, 2026-12-01)
 
 ## 3D transforms
-- [ ] Perspectiva → Etapa 8
-- [ ] Rotación X / Y (estática y animada) → Etapa 8
+- [x] Perspectiva (la lleva la caja que contiene al elemento, sola: no hay nada que configurar) (Etapa 8, 2026-12-03)
+- [x] Rotación X / Y (estática y animada): grupo "3D" con Inclinada fija, Se inclina hacia el ratón, Se endereza con el scroll y Entra girando, con intensidad. Fotos e iconos: los cuatro; tarjetas con texto: solo "con el ratón" (girar texto lo deja blando; decisión de m3nt41 tras `docs/prueba-3d.html`) (Etapa 8, 2026-12-03)
 
 ## Extras
 - [x] Marquee / ticker (elemento "+ Marquesina" y bloque de 6 variantes; CSS puro con bucle exacto, pausa al pasar el mouse, respeta "reducir movimiento"; la pista se ve quieta en el editor y se anima en 👁 Vista previa y en el export) (Etapa 9)

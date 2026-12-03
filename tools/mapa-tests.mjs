@@ -93,6 +93,7 @@ export const MAPA = {
   'src/animations/viaje.js': ['filtro'],
   'src/animations/acordeon.js': ['acordeon', 'inspector-inventario'],
   'src/animations/pestanas.js': ['pestanas', 'inspector-inventario'],
+  'src/animations/tresd.js': ['tresd', 'inspector-inventario'],
   'src/animations/carrusel.js': ['mazo', 'carrusel', 'inspector-inventario', 'export-igual-vista'],
   'src/animations/arrastre.js': ['mazo', 'arrastrar'],
   'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos'],

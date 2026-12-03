@@ -6,6 +6,7 @@
 import { usaCarrusel, anchoHijo, estilosCarruselLienzo } from '../animations/carrusel.js';
 import { usaFiltro, barraFiltro } from '../animations/filtro.js';
 import { usaPestanas, barraPestanas } from '../animations/pestanas.js';
+import { estilo3dLienzo, usaFija3d } from '../animations/tresd.js';
 import { apila, ESTILOS_APILAR } from '../core/apilar.js';
 import { anchorValido, aspectoValido, CLAVES_PROPIAS, fondoDeclaraciones } from '../core/tree.js';
 import { iconoSvg, estilosIcono } from '../core/icono.js';
@@ -57,6 +58,9 @@ export function renderNode(node, viewMode = 'desktop') {
   const carr = usaCarrusel(node); // en el lienzo: una fila que se desplaza, quieta
   if (carr) Object.assign(el.style, estilosCarruselLienzo(est));
   Object.assign(el.style, fondoDeclaraciones(est)); // imagen de fondo (después del color: la imagen va encima)
+  // 3D "Inclinada fija" es un estilo (no un movimiento): también se ve en el lienzo. Las demás, solo en la Vista previa.
+  const giro3d = estilo3dLienzo(node);
+  if (giro3d) Object.assign(el.style, giro3d, { transformOrigin: '60% 50%' });
 
   if (TIPOS_TEXTO.includes(node.type)) {
     el.textContent = node.content.text ?? '';
@@ -87,6 +91,7 @@ export function renderNode(node, viewMode = 'desktop') {
       if (!own.aspectRatio) h.style.aspectRatio = hijosAspecto;
       if (!own.objectFit) h.style.objectFit = 'cover';
     }
+    if (usaFija3d(hijo)) el.style.perspective = '1200px'; // la perspectiva la lleva la caja que lo contiene (como en el export)
     el.appendChild(h);
   });
 

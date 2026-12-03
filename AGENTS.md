@@ -24,7 +24,7 @@ node cli/bin/webedithor.js export pagina.json -o pagina.html
 node cli/bin/webedithor.js audit pagina.json
 ```
 
-(With the published package: `npx webedithor check …`. The `check` command is newer than npm 0.6.0, so prefer the repo copy.)
+(With the published package: `npx webedithor check …`, from version 0.7.0 on. With an older install, prefer the repo copy.)
 
 **The editor never fails on a bad JSON: it silently drops what is not valid.** That is why step 2 matters: `check` is the only way to know what would be lost. Do not hand over a page until `check` prints no errors and no warnings.
 

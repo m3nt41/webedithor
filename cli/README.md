@@ -2,7 +2,7 @@
 
 A small companion for the [WebEdiThor](../README.md) visual editor. It **complements** the editor, it does not replace it: you design in the editor and use the CLI to check, export and prepare the result.
 
-> **Status: early (v0.6.0), published on npm as [`webedithor`](https://www.npmjs.com/package/webedithor).** Expect rough edges; see [Pending](#pending).
+> **Status: early (v0.7.0), published on npm as [`webedithor`](https://www.npmjs.com/package/webedithor).** Expect rough edges; see [Pending](#pending).
 
 No runtime dependencies: just Node.js 20.19+. The package bundles the editor's own exporter, validator and blocks (and the compiled editor, in English and Spanish, for `dev`), so what the CLI exports is identical to the editor's **Export HTML** button.
 
@@ -32,7 +32,7 @@ node cli/bin/webedithor.js create my-site --template landing
 
 | Command | What it does |
 |---|---|
-| `create <folder> [--template minimal\|landing]` | Creates a project folder with a `page.json` built from the editor's own blocks, a short README and a `.gitignore`. Refuses to touch a folder that already has files. `--list` shows the templates. |
+| `create <folder> [--template minimal\|landing\|local] [--style editorial\|calido]` | Creates a project folder with a `page.json` built from the editor's own blocks, a short README and a `.gitignore`. Refuses to touch a folder that already has files. `--list` shows the templates. |
 | `dev [--port 5180] [--open]` | Serves the compiled editor (bundled in the package) at `http://127.0.0.1:<port>`. Serves that one file and nothing else. |
 | `check <page.json> [--json] [--strict]` | Validates a page JSON written by hand or by an AI: says what the editor would silently drop, where (`page.children[1].animation.tresd.effect`) and what is valid instead. Uses the editor's own validator. Exit code 1 on errors (or warnings with `--strict`). Messages are in Spanish, like the AI guide. Format reference: [`docs/referencia-json.md`](../docs/referencia-json.md). |
 | `audit <page.json> [--json] [--strict] [--check-external]` | Accessibility, links, heavy assets and basic SEO. Exit code 1 on errors (or on warnings with `--strict`), so it works in CI. |
@@ -65,7 +65,7 @@ Making `dev` save straight into the folder needs a design decision (a tiny local
 
 ## Templates
 
-`minimal` and `landing` are combinations of the editor's blocks with the editor's example text. Links in the navbar or footer that point to sections a template doesn't include are left as `#`, and `audit` flags them as pending. Templates with real content (SaaS, portfolio...) are planned, not done.
+`minimal`, `landing` and `local` are combinations of the editor's blocks with the editor's example text. `local` is a local business (notice bar, photo hero with a quick WhatsApp booking bar, menu, product, rating, locations, closing band) and starts in the Warm style (`calido`: cream, terracotta, rounded, Instrument Serif embedded in the export); `--style editorial|calido` picks the style for any template. Links in the navbar or footer that point to sections a template doesn't include are left as `#`, and `audit` flags them as pending. Templates with real content (SaaS, portfolio...) are planned, not done.
 
 ## Adding a publish target
 
@@ -78,7 +78,7 @@ cd cli
 npm test
 ```
 
-They run the real CLI in temporary folders (11 tests, no dependencies, no browser needed).
+They run the real CLI in temporary folders (13 tests, no dependencies, no browser needed).
 
 ## Releasing (maintainers)
 

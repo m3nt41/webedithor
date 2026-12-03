@@ -63,6 +63,30 @@ test('create: crea el proyecto, el JSON es una página válida y no pisa carpeta
   } finally { limpiar(d); }
 });
 
+test('create --template local y --style: estilo en la página, reserva en el export, check y audit limpios', () => {
+  const d = carpeta();
+  try {
+    assert.equal(run(['create', join(d, 'cafe'), '--template', 'local']).status, 0);
+    const p = join(d, 'cafe', 'page.json');
+    const datos = JSON.parse(readFileSync(p, 'utf8'));
+    assert.equal(datos.page.content.estilo, 'calido', 'la plantilla local nace en Cálido');
+    assert.equal(datos.page.children.length, 10);
+    assert.equal(run(['check', p, '--strict']).status, 0, 'check sin errores ni avisos');
+    const a = run(['audit', p, '--json']);
+    const hallazgos = JSON.parse(a.stdout).findings ?? JSON.parse(a.stdout);
+    assert.ok(!JSON.stringify(hallazgos).includes('"Botón" has a placeholder link'), 'el botón de la reserva no cuenta como enlace');
+    const out = join(d, 'cafe', 'index.html');
+    assert.equal(run(['export', p, '-o', out]).status, 0);
+    const html = readFileSync(out, 'utf8');
+    assert.match(html, /<form [^>]*data-rsv="50600000000"/);
+    assert.ok(html.includes('@font-face'), 'Cálido mete su letra');
+    // --style cambia el de la plantilla; uno raro = mal uso
+    assert.equal(run(['create', join(d, 'ed'), '--template', 'local', '--style', 'editorial']).status, 0);
+    assert.equal(JSON.parse(readFileSync(join(d, 'ed', 'page.json'), 'utf8')).page.content.estilo, 'editorial');
+    assert.equal(run(['create', join(d, 'x'), '--style', 'neon']).status, 2);
+  } finally { limpiar(d); }
+});
+
 test('export: produce un HTML completo igual al del exportador del editor', async () => {
   const d = carpeta();
   try {

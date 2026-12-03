@@ -7,4 +7,5 @@
 export { exportHTML } from '../../../src/export/exporter.js';
 export { normalizePage, createPage } from '../../../src/core/tree.js';
 export { createBlock } from '../../../src/blocks/index.js';
+export { NOMBRES_ESTILO } from '../../../src/blocks/tema.js';
 export { validarPagina } from '../../../src/core/validar.js';

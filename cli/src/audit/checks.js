@@ -2,6 +2,7 @@
 // y sobre el HTML exportado para lo que solo existe ahí (título, tamaño total).
 // Cada comprobación devuelve hallazgos { level: 'error'|'warn'|'info', area, rule, message }.
 import { Buffer } from 'node:buffer';
+import { rolesReserva } from '../../../src/core/reserva.js';
 
 const KB = 1024;
 export const LIMITES = {
@@ -116,9 +117,11 @@ export function checkEnlaces(page) {
   });
   for (const [a, veces] of anclas) if (veces > 1) add('error', 'anchor-duplicate', `Anchor "#${a}" is used by ${veces} elements`);
 
+  // el botón de una reserva rápida no es un enlace: en el export es el <button> que envía el formulario (core/reserva.js)
+  const roles = rolesReserva(page);
   recorrer(page, (n) => {
     const href = n.content?.href;
-    if (typeof href !== 'string') return;
+    if (typeof href !== 'string' || roles.get(n.id)?.rol === 'enviar') return;
     const h = href.trim();
     if (h === '' || h === '#') add('warn', 'link-placeholder', `${nombre(n)} has a placeholder link ("${h}")`);
     else if (h.startsWith('#')) { if (!anclas.has(h.slice(1))) add('error', 'anchor-broken', `${nombre(n)} links to ${h}, but no element has that anchor`); }

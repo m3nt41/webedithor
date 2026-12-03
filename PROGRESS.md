@@ -79,7 +79,7 @@ HECHOS (2026-11-29): F1, F3, F6, F7, F8, F9, F10, F11, F12, M2 y M5. F2 no se to
 - **Para rehacer Candela sin código faltan 4 botones:** altura de las filas de una cuadrícula, que un texto empuje al fondo (flexGrow), no partir líneas (whiteSpace) y letras huecas sueltas.
 - **Animaciones por decidir a ojo:** `docs/practicas-animacion.md` (zoom .92, Rotar −8°, cascada 80 ms, conservar el fundido con "reducir movimiento", botones que nazcan con Recomendados). Mazo en Abanico: las cartas de atrás cambian de inclinación al pasar; m3nt41 ve "algo raro" con las flechas y lo pensará (no tocar sin que lo diga).
 - **Tiradores en botones:** hoy mueven el margen; se propuso que de entrada muevan el padding (sin respuesta, no volver a preguntar).
-- **CLI:** publicar versión nueva en npm (la 0.6.0 no trae nada de esto).
+- **CLI 0.7.0 lista para publicar (2026-12-03):** trae `check`, estilos (`create --style`), la plantilla `local` (composición de webs reales en Cálido) y el audit que no cuenta el botón de la reserva como enlace. 13 tests. Falta `npm publish` (lo hace m3nt41: pide su sesión y 2FA) y probarla bajándola.
 
 **Baja prioridad**
 - Marquesina: las letras tiemblan un poco en el Firefox de m3nt41 a 125 % (también la clásica en CSS puro). Scroll suave se siente raro (también la demo oficial de Lenis); apagado por defecto.

@@ -10,6 +10,7 @@ import mazoGrupo from './mazo.js';
 import carruselGrupo from './carrusel.js';
 import filtroGrupo, { filtroItem } from './filtro.js';
 import acordeonGrupo from './acordeon.js';
+import pestanasGrupo from './pestanas.js';
 import drag, { usaArrastre } from './drag.js';
 import text from './text.js';
 import stagger from './stagger.js';
@@ -19,6 +20,7 @@ import scene, { CSS_ESCENA, usaEscena, varsEscena } from './scene.js';
 import scenestep from './scenestep.js';
 import variants, { estadosEntrada, usaClic, SCRIPT_CLIC } from './variants.js';
 export { usaMazo, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO } from './mazo.js';
+export { usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT } from './pestanas.js';
 export { usaAcordeon, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON } from './acordeon.js';
 export { usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, categorias, SCRIPT_FILTRO, CSS_FILTRO } from './filtro.js';
 export { usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL } from './carrusel.js';
@@ -48,6 +50,7 @@ export const GRUPOS_ANIM = [
   { ...mazoGrupo, tipos: ['container'] },
   { ...filtroGrupo, tipos: ['container'] },
   { ...acordeonGrupo, tipos: ['container'] },
+  { ...pestanasGrupo, tipos: ['container'] },
   // solo se muestra en el inspector si el padre es una galería con filtro (ver `soloEnFiltro`)
   { ...filtroItem, tipos: ['container', 'heading', 'text', 'button', 'image', 'icon'], soloEnFiltro: true },
   { ...text, tipos: TIPOS_TEXTO },

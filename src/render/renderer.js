@@ -5,6 +5,7 @@
 
 import { usaCarrusel, anchoHijo, estilosCarruselLienzo } from '../animations/carrusel.js';
 import { usaFiltro, barraFiltro } from '../animations/filtro.js';
+import { usaPestanas, barraPestanas } from '../animations/pestanas.js';
 import { apila, ESTILOS_APILAR } from '../core/apilar.js';
 import { anchorValido, aspectoValido, CLAVES_PROPIAS, fondoDeclaraciones } from '../core/tree.js';
 import { iconoSvg, estilosIcono } from '../core/icono.js';
@@ -92,6 +93,8 @@ export function renderNode(node, viewMode = 'desktop') {
   // Galería con filtro: la barra de botones, quieta y sin data-id (un clic en ella selecciona la galería). Todo lo de dentro se ve.
   // Su CSS (CSS_FILTRO) lo pone preview.js. El mismo generador que el export (animations/filtro.js).
   if (usaFiltro(node)) el.insertAdjacentHTML('afterbegin', barraFiltro(node, { lienzo: true }));
+  // Pestañas: igual, la barra quieta encima y todas las pestañas a la vista, una debajo de otra, para editarlas
+  if (usaPestanas(node)) el.insertAdjacentHTML('afterbegin', barraPestanas(node, { lienzo: true }));
 
   // Marquesina: en el editor se ve QUIETA y con wrap (todos los items visibles y editables); la animación va en 👁 y en el export
   if (usaMarquesina(node)) Object.assign(el.style, estilosMarquesinaEditor(usaMarquesina(node)));

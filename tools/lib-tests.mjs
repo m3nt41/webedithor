@@ -71,6 +71,7 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['mazo', 'node tests/mazo.mjs', 180],
   ['filtro', 'node tests/filtro.mjs', 180],
   ['acordeon', 'node tests/acordeon.mjs', 180],
+  ['pestanas', 'node tests/pestanas.mjs', 180],
   ['carrusel', 'node tests/carrusel.mjs', 180],
   ['celda', 'node tests/celda.mjs', 180],
   ['apilar', 'node tests/apilar.mjs', 180],

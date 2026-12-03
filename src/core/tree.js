@@ -18,6 +18,9 @@ import { APILAR } from './apilar.js';
 import { sanearEstilos, urlPermitida, idSeguro, nivelValido, quitar, leerQuitados } from './seguridad.js';
 import { langValido, limpiarDescripcion, ogImagenValida } from './seo.js';
 import { ESTILOS } from '../blocks/tema.js';
+import { limpiarWaFlotante } from './waflotante.js';
+import { svgCurvo, limpiarCurvo } from './curva.js';
+import { normalizarReserva } from './reserva.js';
 
 let contador = 0;
 
@@ -109,7 +112,7 @@ export function cloneWithNewIds(node) {
 export const aspectoValido = (v) => typeof v === 'string' && /^(auto|(auto\s+)?\d{1,3}(\.\d{1,3})?(\s*\/\s*\d{1,3}(\.\d{1,3})?)?)$/.test(v.trim());
 
 /** Claves de estilo que NO son CSS directo del elemento (el exportador las convierte en una regla para los hijos). */
-export const CLAVES_PROPIAS = ['apilar', 'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra'];
+export const CLAVES_PROPIAS = ['apilar', 'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra', 'textoCurvo'];
 
 // ---- Imagen de fondo (secciones y contenedores) ----
 export const FONDO_AJUSTES = ['cover', 'contain'];
@@ -132,6 +135,17 @@ export function urlCss(src) {
 /** Declaraciones CSS de la imagen de fondo para estilos EFECTIVOS (base + móvil ya mezclados).
  *  Devuelve {} si no hay imagen. Es la única fuente de verdad: la usan el editor y el export. */
 export function fondoDeclaraciones(est) {
+  // Texto en círculo (core/curva.js): una capa SVG más, ENCIMA de todo; con o sin imagen de fondo debajo
+  const curva = typeof est.textoCurvo === 'string' ? svgCurvo(est.textoCurvo, est.color) : '';
+  const base = fondoImagenDeclaraciones(est);
+  if (!curva) return base;
+  const c = urlCss(curva);
+  if (!base.backgroundImage) return { backgroundImage: c, backgroundSize: '100% 100%', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' };
+  return { ...base, backgroundImage: `${c},${base.backgroundImage}`, backgroundSize: `100% 100%,${base.backgroundSize}`, backgroundPosition: `center,${base.backgroundPosition}` };
+}
+
+/** Solo la imagen de fondo (+ capa oscura). */
+function fondoImagenDeclaraciones(est) {
   const src = typeof est.fondoImagen === 'string' ? est.fondoImagen.trim() : '';
   if (!src || !urlPermitida(src, { imagen: true })) return {}; // defensa en la salida: nunca url(javascript:…)
   const capa = capaValida(est.fondoCapa) ?? 0;
@@ -149,7 +163,7 @@ export function fondoDeclaraciones(est) {
 
 /** ¿Este objeto de estilos toca algo del fondo? (en móvil decide si hay que re-emitir el fondo, porque un
  *  `background` propio del override lo pisaría) */
-export const tocaFondo = (st) => Object.keys(st).some((k) => esFondoKey(k) || k === 'background' || k === 'backgroundImage');
+export const tocaFondo = (st) => Object.keys(st).some((k) => esFondoKey(k) || k === 'textoCurvo' || k === 'background' || k === 'backgroundImage');
 
 /** Quita de un objeto de estilos lo inválido: proporciones y campos de fondo. */
 function limpiarProporciones(st) {
@@ -157,6 +171,7 @@ function limpiarProporciones(st) {
   for (const k of ['aspectRatio', 'hijosAspectRatio']) if (k in r && !aspectoValido(r[k])) delete r[k];
   if ('apilar' in r && !APILAR.includes(r.apilar)) delete r.apilar; // superponer: core/apilar.js
   if ('fondoImagen' in r && (typeof r.fondoImagen !== 'string' || !r.fondoImagen.trim())) delete r.fondoImagen;
+  if ('textoCurvo' in r) { const t = limpiarCurvo(r.textoCurvo); if (t) r.textoCurvo = t; else delete r.textoCurvo; } // texto en círculo: core/curva.js
   if ('fondoAjuste' in r && !FONDO_AJUSTES.includes(r.fondoAjuste)) delete r.fondoAjuste;
   if ('fondoPosicion' in r && !FONDO_POSICIONES.includes(r.fondoPosicion)) delete r.fondoPosicion;
   if ('fondoCapa' in r) { const c = capaValida(r.fondoCapa); if (c == null) delete r.fondoCapa; else r.fondoCapa = c; }
@@ -173,7 +188,12 @@ function limpiarContenido(n) {
   // estilo de los bloques (Editorial, Cálido… ver blocks/tema.js): solo en la página y solo uno que exista
   if ('estilo' in c && (n.type !== 'page' || !Object.hasOwn(ESTILOS, c.estilo))) delete c.estilo;
   if (n.type === 'page') limpiarSeoPagina(c); // idioma, meta description e imagen para compartir (core/seo.js)
+  if (n.type === 'page') limpiarWaFlotante(c); else { delete c.waFlotante; delete c.waFlotanteDonde; } // botón flotante de WhatsApp (core/waflotante.js)
   if (c.menuMovil !== true || n.type !== 'section') delete c.menuMovil; // menú hamburguesa del Navbar: solo vale exactamente true y en secciones
+  if ('reserva' in c) { // reserva rápida por WhatsApp: solo en contenedores (ver core/reserva.js)
+    const r = n.type === 'container' ? normalizarReserva(c.reserva) : undefined;
+    if (r) c.reserva = r; else delete c.reserva;
+  }
   if ('marquesina' in c) { // marquesina: solo en contenedores y con sus campos validados (ver core/marquesina.js)
     const m = n.type === 'container' ? normalizarMarquesina(c.marquesina) : undefined;
     if (m) c.marquesina = m; else delete c.marquesina;

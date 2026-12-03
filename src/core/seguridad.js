@@ -40,7 +40,7 @@ export const PROPIEDADES_CSS = new Set([
   'border', 'borderTop', 'borderRight', 'borderBottom', 'borderLeft', 'borderRadius', 'borderColor', 'borderWidth', 'borderStyle',
   'boxShadow', 'opacity',
   // claves propias del editor (no son CSS directo; las valida tree.js y el exportador las convierte en reglas)
-  'apilar', 'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra',
+  'apilar', 'hijosAspectRatio', 'fondoImagen', 'fondoAjuste', 'fondoPosicion', 'fondoCapa', 'sombra', 'textoCurvo',
 ]);
 export const propiedadPermitida = (k) => typeof k === 'string' && PROPIEDADES_CSS.has(k);
 
@@ -108,6 +108,7 @@ export function sanearEstilos(st) {
   for (const [k, v] of Object.entries(st)) {
     if (!propiedadPermitida(k)) { quitar(); continue; }
     if (k === 'fondoImagen') { if (urlPermitida(v, { imagen: true }) && typeof v === 'string') out[k] = v; else quitar(); continue; }
+    if (k === 'textoCurvo') { if (typeof v === 'string') out[k] = v; else quitar(); continue; } // es texto, no CSS: lo limpia core/curva.js y va dentro de un data: URI
     const s = valorCss(v);
     if (s === null || !valorSombraOk(k, v)) { quitar(); continue; }
     out[k] = v;

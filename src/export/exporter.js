@@ -14,6 +14,8 @@ import { usaMarquesina, cssMarquesina, htmlMarquesina, keyframesMarquesina } fro
 import { cssApilar } from '../core/apilar.js';
 import { langDePagina, metaSeoHtml } from '../core/seo.js';
 import { cssFuentes } from '../fuentes/index.js';
+import { htmlWaFlotante, cssWaFlotante } from '../core/waflotante.js';
+import { rolesReserva, opcionesDe, CSS_RESERVA, SCRIPT_RESERVA } from '../core/reserva.js';
 import { declaracionesSombra } from '../animations/base.js';
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
 import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON, usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT, paginaUsa3d, atributo3d, SCRIPT_3D, CSS_3D } from '../animations/index.js';
@@ -50,6 +52,9 @@ export function exportHTML(page) {
   let contador = 0;
   const menu = textosMenu(page.content.lang);
 
+  // Reserva rápida (core/reserva.js): qué nodo hace de formulario, campo, etiqueta, desplegable o botón de enviar
+  const rsv = rolesReserva(page);
+
   function nodoAHtml(node, nivel, padre = null) {
     const clase = `n${contador++}`;
     // Imagen de fondo: va al final de la regla (gana a un `background` de color, que queda de respaldo debajo).
@@ -84,9 +89,15 @@ export function exportHTML(page) {
     const esc = usaEscena(node);
     const rv = (esc ? ' data-es' : '') + (usaEscena0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node) + atributoCarrusel(node) + atributoMazo(node) + atributoFiltro(node) + atributoCategoria(node, padre) + atributoAcordeon(node) + atributoItemAcordeon(node, padre) + atributoPestanas(node) + atributoPanel(node, padre) + atributo3d(node);
 
-    const tag = tagFor(node);
+    const rol = rsv.get(node.id)?.rol;
+    const tag = { form: 'form', campo: 'label', etiqueta: 'span' }[rol] ?? tagFor(node);
     const sangria = '  '.repeat(nivel);
     const c = node.content;
+    if (rol === 'opciones') { // el texto "Hoy, Mañana…" se vuelve un desplegable (su clase conserva la letra del texto)
+      const opts = opcionesDe(c.text).map((o) => `<option>${escHtml(o)}</option>`).join('');
+      return `${sangria}<select class="${clase}"${idAttr} name="${escAttr(rsv.get(node.id).nombre ?? '')}">${opts}</select>`;
+    }
+    if (rol === 'enviar') return `${sangria}<button type="submit" class="${clase}"${idAttr}${rv}>${escHtml(c.text)}</button>`;
 
     if (node.type === 'image') {
       return `${sangria}<img class="${clase}"${idAttr}${rv} src="${escAttr(srcSeguro(c.src))}" alt="${escAttr(c.alt)}">`;
@@ -94,7 +105,9 @@ export function exportHTML(page) {
     if (node.type === 'icon') { // mismo SVG inline que el editor (iconoSvg), sin JS
       return `${sangria}<span class="${clase}"${idAttr}${rv}>${iconoSvg(c.name)}</span>`;
     }
-    const attrs = (node.type === 'button' ? ` href="${escAttr(hrefSeguro(c.href ?? '#'))}"` : '') + idAttr + rv;
+    const r = rol === 'form' ? rsv.get(node.id).reserva : null;
+    const attrs = (node.type === 'button' ? ` href="${escAttr(hrefSeguro(c.href ?? '#'))}"` : '')
+      + (r ? ` action="https://wa.me/${r.numero}" method="get" target="_blank" data-rsv="${r.numero}" data-msg="${escAttr(r.mensaje)}"` : '') + idAttr + rv;
     const abre = `<${tag} class="${clase}"${attrs}>`;
     if (TIPOS_TEXTO.includes(node.type)) {
       const modo = node.animation?.text?.mode;
@@ -189,7 +202,7 @@ export function exportHTML(page) {
   const noscript = usaRv ? '<noscript><style>[data-rv],[data-rv] .w,[data-rv] .tw,[data-rv]>*{animation:none!important}</style></noscript>\n' : '';
   // El script de medición solo viaja si algún texto usa "Por línea (medida)"
   // (y el de clic solo si algún estado "al hacer clic" lo necesita)
-  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaFiltro(page) ? SCRIPT_FILTRO : '', paginaUsaAcordeon(page) ? SCRIPT_ACORDEON : '', paginaUsaPestanas(page) ? SCRIPT_PESTANAS : '', paginaUsa3d(page) ? SCRIPT_3D : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : '', paginaUsaMazo(page) ? scriptMazo(page.content.lang) : ''].filter(Boolean).join('\n');
+  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaFiltro(page) ? SCRIPT_FILTRO : '', paginaUsaAcordeon(page) ? SCRIPT_ACORDEON : '', paginaUsaPestanas(page) ? SCRIPT_PESTANAS : '', paginaUsa3d(page) ? SCRIPT_3D : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : '', paginaUsaMazo(page) ? scriptMazo(page.content.lang) : '', rsv.size ? SCRIPT_RESERVA : ''].filter(Boolean).join('\n');
   const script = scripts ? `<script>\n${scripts}\n</script>\n` : '';
 
   // Último filtro del CSS: un "<" jamás puede estar en el CSS de la página (no hay ninguno legítimo fuera de comillas; urlCss ya lo
@@ -208,12 +221,13 @@ ${fuentes ? `${fuentes}
 ` : ''}${aCss(`${reset}
 ${margenEscr}${css.join('\n')}
 ${media}
-${animaciones}`)}
+${animaciones}${rsv.size ? `\n${CSS_RESERVA}` : ''}`)}${cssWaFlotante(page) ? `
+${cssWaFlotante(page)}` : ''}
 </style>
 ${noscript}</head>
 <body>
 ${cuerpo}
-${script}</body>
+${htmlWaFlotante(page)}${script}</body>
 </html>
 `;
 }

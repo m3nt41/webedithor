@@ -26,11 +26,10 @@ const cafeteria = () => ({
 
 const masajes = () => ({
   plan: 2, titulo: 'Estudio Magnolia', secciones: [
-    sec('navbar', 'boton', ['Estudio Magnolia', [b('Inicio', '#inicio'), b('Tarifas', '#precios')], b('Agendar cita', '#contacto')]),
-    sec('hero', 'dividido', ['Bienestar sin prisa', 'Masajes y terapias en un espacio tranquilo, a tu ritmo.', b('Agendar cita', '#contacto'), null], { aparecer: 'palabras' }),
-    sec('tabs', 'linea', ['Terapias', [['Relajante', 'Para soltar la semana', 'Presión suave, aceites tibios y música tranquila.'], ['Descontracturante', 'Para la espalda cargada', 'Trabajo profundo en cuello, hombros y espalda.']]]),
-    sec('pricing', 'dos', ['Sesiones y bonos', [['Sesión', '₡25.000', ['60 minutos', 'Aromaterapia incluida'], b('Reservar', '#contacto')], ['Bono de 5', '₡110.000', ['5 sesiones', 'Válido 3 meses'], b('Reservar bono', '#contacto')]]], { aparecer: 'cascada' }),
-    sec('contact', 'oscuro', ['Agenda tu masaje', 'Escríbenos y te guardamos el mejor horario.', b('Escríbenos por WhatsApp', 'https://wa.me/50600000000')]),
+    sec('navbar', 'boton', ['Estudio Magnolia', [b('Inicio', '#inicio')], b('Agendar cita', '#contacto')]),
+    sec('hero', 'dividido', ['Masajes terapéuticos en Escazú', 'Sesiones de 60 y 90 minutos, de lunes a sábado.', b('Agendar cita', '#contacto'), null], { aparecer: 'palabras' }),
+    sec('tabs', 'linea', ['Terapias', [['Relajante', '60 minutos', 'Presión suave con aceites.'], ['Descontracturante', '90 minutos', 'Cuello, hombros y espalda.']]]),
+    sec('contact', 'oscuro', ['Agenda tu cita', 'Dinos el día y la hora que prefieres.', b('Escríbenos por WhatsApp', 'https://wa.me/50600000000')]),
   ],
 });
 

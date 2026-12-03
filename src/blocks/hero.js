@@ -5,7 +5,7 @@
 
 import { t } from '../i18n/index.js';
 import { n, boton, imagen, placeholder, columna, seccion, tit, lead, etiqueta, texto, fondoModo } from './util.js';
-import { C, MODOS, FUENTE, TITULAR, PEQUENO, botonTema, colorPh, AIRE, lado, ANCHO } from './tema.js';
+import { C, MODOS, FUENTE, TITULAR, PEQUENO, ETIQUETA, RADIO, botonTema, colorPh, AIRE, lado, ANCHO } from './tema.js';
 
 const CENTRADO = { alignItems: 'center', justifyContent: 'center', gap: '28px', minHeight: '80vh', textAlign: 'center' };
 const MOVIL = { padding: `${AIRE.m} 20px`, minHeight: '70vh' };
@@ -94,6 +94,45 @@ export default {
             boton('Reservar mesa', '#contacto', botonTema(m, 'm'), 'Botón'),
             boton('Ver la carta', '#carta', botonTema(m, 'm', 'secundario'), 'Botón secundario'),
           ] }),
+        ] }),
+      ], { padding: '96px 20px 40px', minHeight: '82vh' });
+    } },
+
+    // La misma portada a sangre, con la RESERVA RÁPIDA en vez de los botones (como la barra de Ace Hotel): día, hora y
+    // personas → abre WhatsApp con el mensaje escrito. Los campos son nodos normales: core/reserva.js.
+    reserva: { label: t('bloque.conReserva'), crear: () => {
+      const m = MODOS.oscuro, b = MODOS.claro;
+      const campo = (etq, opciones) => n('container', {
+        name: 'Campo',
+        styles: { display: 'flex', flexDirection: 'column', gap: '2px', padding: '6px 18px', borderRight: `1px solid ${b.linea}` },
+        mobile: { flex: '1 1 30%', borderRight: 'none', padding: '6px 10px' },
+        children: [
+          texto(etq, { ...ETIQUETA.d, fontSize: '11px', color: b.sec }, {}, 'Etiqueta'),
+          texto(opciones, { fontWeight: '600', fontSize: '15px', color: b.fg }, {}, 'Opciones'),
+        ],
+      });
+      return seccion('Hero', {
+        justifyContent: 'flex-end', alignItems: 'stretch', gap: '0', minHeight: '80vh',
+        padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
+        fondoImagen: placeholder(1600, 1000, C.oscuro2, 'Tu foto a toda pantalla'), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
+      }, [
+        texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
+        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),
+        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(50px, 8.2vw, 124px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '46px' }, 'Segunda línea'),
+        n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
+          lead('Tostamos en el barrio cada semana. Ven por un espresso o quédate a desayunar.', m, { maxWidth: '26em', color: C.textoClaro }),
+          n('container', {
+            name: 'Reserva', content: { reserva: { numero: '50600000000', mensaje: 'Hola, quiero reservar mesa:' } },
+            styles: { display: 'flex', alignItems: 'stretch', gap: '2px', padding: '6px', borderRadius: RADIO.boton, background: b.tarjeta, color: b.fg },
+            mobile: { flexWrap: 'wrap', borderRadius: RADIO.tarjeta, width: '100%' },
+            children: [
+              campo('Día', 'Hoy, Mañana, Sábado, Domingo'),
+              campo('Hora', '8:00, 9:30, 11:00, 13:00, 16:00'),
+              campo('Personas', '2, 1, 3, 4, 5 o más'),
+              // en el teléfono, a todo el ancho debajo de los campos
+              n('button', { name: 'Botón', content: { text: 'Reservar por WhatsApp', href: '#' }, styles: { ...botonTema(b, 'm'), border: 'none' }, mobile: { width: '100%', textAlign: 'center' } }),
+            ],
+          }),
         ] }),
       ], { padding: '96px 20px 40px', minHeight: '82vh' });
     } },

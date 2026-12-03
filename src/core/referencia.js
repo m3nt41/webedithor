@@ -56,9 +56,9 @@ export const EJEMPLO = {
 };
 
 const TIPOS = {
-  page: 'la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques)',
+  page: 'la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques), waFlotante (número de WhatsApp, solo dígitos: botón flotante) y waFlotanteDonde (siempre; sin él, solo en el teléfono)',
   section: 'una franja de la página. Hijos: cualquier cosa menos secciones. content: anchor (para enlaces #ancla), menuMovil (true en la barra de navegación = menú hamburguesa en el móvil)',
-  container: 'una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor)',
+  container: 'una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor); reserva { numero, mensaje } = reserva rápida por WhatsApp: sus hijos "Campo" (texto etiqueta + texto con las opciones separadas por comas) se exportan como desplegables y su botón abre WhatsApp con lo elegido (ver hero "reserva")',
   heading: 'un título. content: text, level (1 a 6; un solo 1 por página), anchor',
   text: 'un párrafo (los saltos de línea con \\n se respetan). content: text, anchor',
   button: 'un botón o enlace. content: text, href (#ancla, /ruta, https://…, mailto:, tel:)',
@@ -109,7 +109,8 @@ export function referenciaMarkdown() {
   L.push('- `apilar`: `"si"` = los hijos se superponen en una sola celda (para poner texto sobre una foto). `"no"` lo quita en móvil.');
   L.push('- `hijosAspectRatio`: proporción de las imágenes hijas en una cuadrícula (`"4 / 3"`).');
   L.push(`- \`fondoImagen\` (https://…), \`fondoAjuste\` (${FONDO_AJUSTES.join(' / ')}), \`fondoPosicion\` (${FONDO_POSICIONES.join(' / ')}), \`fondoCapa\` (0 a ${FONDO_CAPA_MAX}: capa oscura encima, en %).`);
-  L.push('- `sombra`: sombra en reposo con formato de box-shadow (también en imágenes e iconos sin caja).', '');
+  L.push('- `sombra`: sombra en reposo con formato de box-shadow (también en imágenes e iconos sin caja).');
+  L.push('- `textoCurvo`: frase corta (≤40) en arco por la parte de arriba de una caja redonda (`borderRadius: "50%"`), del `color` de la caja. Es un fondo SVG: sin JS y quieto.', '');
   L.push('### Estilos, colores y letras del tema (para que todo combine)', '');
   L.push(`- La página elige un estilo en \`content.estilo\`: ${NOMBRES_ESTILO.map((k) => `\`${k}\``).join(' o ')} (sin él, \`editorial\`). Viste las secciones que se crean desde entonces; las que ya están no cambian.`);
   L.push('- Desde un script de Node: `createBlock(id, variante, estilo)` y `conEstilo(estilo, fn)` (`src/blocks/tema.js`); dentro de `conEstilo` los nombres de abajo (`MODOS`, `FUENTE`, `H1`…) son los de ese estilo. Cada estilo está entero en `ESTILOS[estilo]`.');

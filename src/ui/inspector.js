@@ -23,6 +23,7 @@ import { SVG_AVISO, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_E
 import { copiarGuia, copiarInstruccion, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { NOMBRES_ESTILO, estiloDe } from '../blocks/tema.js';
+import { usaReserva } from '../core/reserva.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
 import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './cruceta.js';
@@ -385,13 +386,21 @@ export function initInspector(host) {
       contAv += grupo('pagina', tr('tipo.pagina'), `<div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
         <p class="modo">${tr('pagina.notaScroll')}</p>
         <div class="campo"><label>${tr('pagina.estilo')}</label><select data-c="estilo">${NOMBRES_ESTILO.map((k) => `<option value="${k}" ${estiloDe(nodo) === k ? 'selected' : ''}>${tr(`estilo.${k}`)}</option>`).join('')}</select></div>
-        <p class="modo">${tr('pagina.notaEstilo')}</p>`) + grupo('seo', tr('pagina.seo'), `<div class="campo v"><label>${tr('pagina.descripcion')}</label><textarea data-c="description" rows="3" maxlength="500" placeholder="${tr('pagina.descripcionEj')}">${esc(c.description)}</textarea></div>
+        <p class="modo">${tr('pagina.notaEstilo')}</p>
+        <div class="campo"><label>${tr('pagina.waFlotante')}</label><input data-c="waFlotante" inputmode="tel" maxlength="22" value="${esc(c.waFlotante ?? '')}" placeholder="50600000000"></div>
+        <div class="campo"><label>${tr('pagina.waDonde')}</label><select data-c="waFlotanteDonde">${['movil', 'siempre'].map((k) => `<option value="${k}" ${(c.waFlotanteDonde ?? 'movil') === k ? 'selected' : ''}>${tr(`pagina.wa_${k}`)}</option>`).join('')}</select></div>
+        <p class="modo">${tr('pagina.notaWa')}</p>`) + grupo('seo', tr('pagina.seo'), `<div class="campo v"><label>${tr('pagina.descripcion')}</label><textarea data-c="description" rows="3" maxlength="500" placeholder="${tr('pagina.descripcionEj')}">${esc(c.description)}</textarea></div>
         <p class="modo">${tr('pagina.notaDescripcion')}</p>
         <div class="campo"><label>${tr('pagina.ogImage')}</label><input data-c="ogImage" value="${esc(c.ogImage)}" placeholder="https://..."></div>
         <p class="modo">${tr('pagina.notaOg')}</p>
         <div class="campo"><label>${tr('pagina.idioma')}</label><input data-c="lang" list="idiomas-pagina" maxlength="12" value="${esc(c.lang)}" placeholder="es"><datalist id="idiomas-pagina"><option value="es"><option value="en"><option value="pt"><option value="fr"><option value="de"><option value="it"><option value="ca"></datalist></div>
         <p class="modo">${tr('pagina.notaIdioma')}</p>`);
     }
+    // Reserva rápida por WhatsApp (core/reserva.js): número y principio del mensaje. Los campos y el botón son sus hijos.
+    const rsvDe = usaReserva(nodo);
+    if (rsvDe) cont += `<div class="campo"><label>${tr('rsv.numero')}</label><input data-rsv="numero" inputmode="tel" maxlength="22" value="${esc(rsvDe.numero)}"></div>
+        <div class="campo v"><label>${tr('rsv.mensaje')}</label><input data-rsv="mensaje" maxlength="120" value="${esc(rsvDe.mensaje)}"></div>
+        <p class="modo">${tr('rsv.nota')}</p>`;
     if (nodo.type === 'icon') {
       const botones = Object.entries(ICONOS).map(([k, ic]) => `<button type="button" data-icono="${k}" title="${esc(ic.t)}" aria-label="${esc(ic.t)}" aria-pressed="${c.name === k}" class="${c.name === k ? 'on' : ''}">${iconoSvg(k, 18)}</button>`).join('');
       cont += `<div class="campo"><label>${tr('tipo.icono')}</label></div><div class="icono-grid" role="group" aria-label="${tr('insp.elegirIcono')}">${botones}</div>`;
@@ -795,6 +804,9 @@ export function initInspector(host) {
         const nodo = findNode(page, id);
         if (p && nodo) { p.innerHTML = avisoPaso(page, nodo, t.value); p.hidden = !p.innerHTML; }
       }
+    } else if (t.dataset.rsv) { // reserva: se guarda tal cual se teclea; al exportar, core/reserva.js limpia el número
+      const n0 = findNode(getState().page, id);
+      if (n0?.content?.reserva) setContent(id, 'reserva', { ...n0.content.reserva, [t.dataset.rsv]: t.value });
     } else if (t.dataset.c) setContent(id, t.dataset.c, t.dataset.bool !== undefined ? (t.value === 'si' ? true : undefined) : t.dataset.num !== undefined ? +t.value : t.value);
     else if (t.dataset.pick) {
       // el selector de color rellena la caja de texto vecina

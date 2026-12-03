@@ -25,6 +25,11 @@ export const MAPA = {
   // ---- Sombra en reposo ----
   'src/core/sombra.js': ['sombra-reposo', 'xss-import', 'hover'],
   'src/core/seo.js': ['seo-pagina', 'xss-import', 'export-igual-vista'],
+  // etapa C de versatilidad: botón flotante de WhatsApp, texto en círculo y reserva rápida
+  'src/core/waflotante.js': ['etapa-c', 'xss-import', 'validar'],
+  'src/core/curva.js': ['etapa-c', 'xss-import', 'fondo', 'validar'],
+  'src/core/reserva.js': ['etapa-c', 'xss-import', 'validar', 'plan-ia'],
+  'tests/etapa-c.mjs': ['etapa-c'],
 
   // ---- Traducción de la interfaz ----
   'src/i18n/': ['i18n', 'i18n-ui', 'inspector', 'inspector-inventario', 'plan-ia-ui'],

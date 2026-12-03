@@ -1,6 +1,7 @@
 // BLOQUE PRODUCTO: un producto destacado para pedir (como Agrumea): la foto en un círculo sobre un círculo del color de
 // acento, y al lado nombre, precio grande, sus detalles (origen, notas…) y "Pedir por WhatsApp".
-// Todo con rejilla y círculos (border-radius 50%): sin posiciones absolutas. El texto en curva es otra pieza (etapa C).
+// Todo con rejilla y círculos (border-radius 50%): sin posiciones absolutas. El texto en círculo es un estilo del
+// círculo (textoCurvo, core/curva.js): se dibuja como fondo SVG, sin JS.
 
 import { t } from '../i18n/index.js';
 import { n, texto, boton, imagen, placeholder, columna, tit, lead, etiqueta, fondoModo } from './util.js';
@@ -18,8 +19,9 @@ const bloque = (m) => n('section', {
   styles: { display: 'grid', gridTemplateColumns: '1.1fr 1fr', gap: '64px', alignItems: 'center', padding: `${AIRE.d} ${lado(ANCHO)}`, ...fondoModo(m) },
   mobile: { gridTemplateColumns: '1fr', gap: '40px', padding: `${AIRE.m} 20px` },
   children: [
-    // círculo de color con la foto redonda dentro
-    n('container', { name: 'Círculo', styles: { display: 'flex', alignItems: 'center', justifyContent: 'center', aspectRatio: '1 / 1', width: '100%', maxWidth: '520px', justifySelf: 'center', borderRadius: RADIO.circulo, background: m.acento, padding: '13%' }, children: [
+    // círculo de color con la foto redonda dentro. Su `color` es el del texto en círculo, si se le pone uno
+    // (inspector → Fondo e imagen → Texto en círculo; core/curva.js). Nace sin él: el texto es de cada negocio.
+    n('container', { name: 'Círculo', styles: { display: 'flex', alignItems: 'center', justifyContent: 'center', aspectRatio: '1 / 1', width: '100%', maxWidth: '520px', justifySelf: 'center', borderRadius: RADIO.circulo, background: m.acento, color: MODOS.acento.fg, padding: '13%' }, children: [
       imagen(placeholder(800, 800, colorPh(2), 'Tu producto'), 'Foto del producto', { aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: RADIO.circulo }, 'Foto'),
     ] }),
     columna('Texto', { gap: '0', alignItems: 'flex-start' }, [

@@ -172,7 +172,7 @@ try {
   v(new Set(exportHTML(p).match(/ id="[^"]+"/g)).size === exportHTML(p).match(/ id="[^"]+"/g).length, 'el export no tiene id repetidos');
   await $('#btn-undo').click(); await $('#btn-undo').click(); await esperar(200); v(anclas(await guardada()).join() === anclas(pd).join(), 'Deshacer lo deja como estaba');
   await cargar(createPage());
-  await js(`const b=document.querySelectorAll('.bloque')[5].querySelector('.variantes button');b.click();b.click()`); await esperar(200);
+  await js(`const b=[...document.querySelectorAll('.bloque')].find((x) => x.querySelector('.bloque-titulo').textContent.trim() === 'Precios').querySelector('.variantes button');b.click();b.click()`); await esperar(200);
   a = anclas(await guardada()); v(a.join() === 'precios,precios-2', `añadir dos veces el mismo bloque: ${a.join(', ')}`);
   console.log(`\n${ok} comprobaciones OK`);
 } finally { await d.quit(); }

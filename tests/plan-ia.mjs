@@ -110,7 +110,7 @@ t('cada variante de la guía tiene etiqueta de tono y las marcas «admite fondo�
   const tono = (b, k) => catalogoHuecos().find((x) => x.bloque === b).variantes.find((x) => x.clave === k).tono;
   assert.deepEqual([tono('navbar', 'claro'), tono('navbar', 'oscuro'), tono('hero', 'claro')], ['claro', 'oscuro', 'claro']);
   const conFondo = g.split('\n').filter((l) => l.startsWith('- variante') && l.includes('admite fondo'));
-  assert.equal(conFondo.length, 2); assert.match(conFondo[0], /variante "fondo"/); assert.match(conFondo[1], /variante "foto"/);
+  assert.equal(conFondo.length, 3); assert.match(conFondo[0], /variante "fondo"/); assert.match(conFondo[1], /variante "foto"/); assert.match(conFondo[2], /variante "reserva"/);
   // efecto: solo donde la lista es una caja de tarjetas o fotos sin otra animación que la coloque
   const ef = (b, k) => admiteEfecto(createBlock(b, k));
   assert.deepEqual([ef('services', 'tarjetas'), ef('gallery', 'cuadricula'), ef('testimonials', 'tarjetas'), ef('pricing', 'tres')], [true, true, true, true]);

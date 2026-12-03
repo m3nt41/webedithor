@@ -121,6 +121,8 @@ export const GRUPOS = [
       { key: 'fondoAjuste', label: t('campo.ajusteImagen'), kind: 'fondoAjuste', cuando: (s) => !!s.fondoImagen },
       { key: 'fondoPosicion', label: t('campo.encuadre'), kind: 'fondoPosicion', cuando: (s) => !!s.fondoImagen },
       { key: 'fondoCapa', label: t('campo.capaOscura'), kind: 'fondoCapa', cuando: (s) => !!s.fondoImagen },
+      // Texto en círculo (core/curva.js): solo en cajas redondas (border-radius 50 %) o que ya lo tienen
+      { key: 'textoCurvo', label: t('campo.textoCurvo'), kind: 'texto', placeholder: t('campo.textoCurvoEj'), cuando: (s) => s.textoCurvo !== undefined || String(s.borderRadius ?? '').trim() === '50%' },
     ],
   },
   {

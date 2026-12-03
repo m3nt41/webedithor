@@ -92,8 +92,9 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['tareas-basicas', 'node tests/tareas-basicas.mjs', 240],
   ['iconos', 'node tests/iconos.mjs', 180],
   ['tema', 'node tests/tema.mjs', 60],
+  ['etapa-c', 'node tests/etapa-c.mjs', 120], // botón flotante de WhatsApp, texto en círculo y reserva rápida
   ['i18n', 'node tests/i18n.mjs', 60],
-  ['i18n-ui', 'node tests/i18n-ui.mjs', 240],
+  ['i18n-ui', 'node tests/i18n-ui.mjs', 480], // revisa cada pieza de la interfaz: crece con cada bloque (17 bloques → ~250 s)
   ['plan-ia', 'node tests/plan-ia.mjs', 60],
   ['plan-ia-ui', 'node tests/plan-ia-ui.mjs', 180],
   ['menu-movil', 'node tests/menu-movil.mjs', 240],

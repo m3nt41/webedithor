@@ -47,9 +47,9 @@ Cada nodo: `{ id, type, name, content, styles: { base, mobile }, animation, chil
 
 ### Tipos de nodo
 
-- `page`: la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques).
+- `page`: la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques), waFlotante (número de WhatsApp, solo dígitos: botón flotante) y waFlotanteDonde (siempre; sin él, solo en el teléfono).
 - `section`: una franja de la página. Hijos: cualquier cosa menos secciones. content: anchor (para enlaces #ancla), menuMovil (true en la barra de navegación = menú hamburguesa en el móvil).
-- `container`: una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor).
+- `container`: una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor); reserva { numero, mensaje } = reserva rápida por WhatsApp: sus hijos "Campo" (texto etiqueta + texto con las opciones separadas por comas) se exportan como desplegables y su botón abre WhatsApp con lo elegido (ver hero "reserva").
 - `heading`: un título. content: text, level (1 a 6; un solo 1 por página), anchor.
 - `text`: un párrafo (los saltos de línea con \n se respetan). content: text, anchor.
 - `button`: un botón o enlace. content: text, href (#ancla, /ruta, https://…, mailto:, tel:).
@@ -68,6 +68,7 @@ Claves propias del editor (no son CSS directo):
 - `hijosAspectRatio`: proporción de las imágenes hijas en una cuadrícula (`"4 / 3"`).
 - `fondoImagen` (https://…), `fondoAjuste` (cover / contain), `fondoPosicion` (center / top / bottom / left / right), `fondoCapa` (0 a 80: capa oscura encima, en %).
 - `sombra`: sombra en reposo con formato de box-shadow (también en imágenes e iconos sin caja).
+- `textoCurvo`: frase corta (≤40) en arco por la parte de arriba de una caja redonda (`borderRadius: "50%"`), del `color` de la caja. Es un fondo SVG: sin JS y quieto.
 
 ### Estilos, colores y letras del tema (para que todo combine)
 
@@ -365,6 +366,7 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `dividido`: 1 título, 1 texto, 1 botón, 1 foto
 - `fondo`: 1 título, 1 texto, 1 botón
 - `foto`: 3 texto, 1 título, 2 botón
+- `reserva`: 9 texto, 1 título, 1 botón → «Reserva» (4 dentro)
 - `degradado`: 1 título, 1 texto, 1 botón
 
 ### `manifiesto`

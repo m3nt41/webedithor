@@ -144,8 +144,10 @@ export function validarPagina(datos) {
       if (principal?.opcionesNodo && sel[g.principal] && !principal.opcionesNodo(limpio).some(([v]) => v === sel[g.principal])) {
         av(`${d}.${g.principal}`, aqui, t('validar.noParaTipo', { v: sel[g.principal], tipo: t(`validar.tipo.${raw.type}`), lista: principal.opcionesNodo(limpio).map(([v]) => v).filter(Boolean).join(', ') }));
       }
-      // las mismas notas que enseña el panel (menos las que solo explican algo: info)
-      for (const f of g.campos) if (f.kind === 'nota' && !f.info && (!f.cuando || f.cuando(sel, sel[g.principal], limpio))) av(d, aqui, f.texto);
+      // las mismas notas que enseña el panel (menos las que solo explican algo: info). Con los valores por defecto puestos:
+      // en el editor el grupo nace con ellos; en un JSON escrito a mano pueden faltar (p. ej. el carrusel sin "ver")
+      const conDefecto = { ...g.defaults, ...sel };
+      for (const f of g.campos) if (f.kind === 'nota' && !f.info && (!f.cuando || f.cuando(conDefecto, conDefecto[g.principal], limpio))) av(d, aqui, f.texto);
       if (g.soloEnEscena && !padre?.animation?.scene?.steps) av(d, aqui, t('escena.sinEscena'));
       if (g.soloEnFiltro && !padre?.animation?.filtro?.effect) av(d, aqui, t('filtroitem.sinFiltro'));
     }

@@ -14,7 +14,7 @@ const leer = (f) => JSON.parse(readFileSync(f, 'utf8'));
 const tiene = (r, donde, trozo) => [...r.errores, ...r.avisos].some((p) => p.donde === donde && p.mensaje.includes(trozo));
 
 // ---- Las páginas buenas del repo pasan limpias ----
-for (const f of ['docs/landing-candela.json', 'docs/demo-estrella.json', 'docs/demo-estilo.json', 'docs/demo-parallax.json', 'docs/ejemplo-pagina.json']) {
+for (const f of ['docs/landing-candela.json', 'docs/demo-estrella.json', 'docs/demo-estilo.json', 'docs/demo-parallax.json', 'docs/ejemplo-pagina.json', 'docs/ejemplo-respira.json']) {
   const r = validarPagina(leer(f));
   v(r.ok && !r.avisos.length, `${f}: sin errores ni avisos`);
 }

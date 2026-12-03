@@ -67,6 +67,7 @@ export const MAPA = {
   'src/core/validar.js': ['validar', 'plan-ia', 'plan-ia-ui'],
   'src/core/referencia.js': ['validar'],
   'tools/gen-referencia.mjs': ['validar'],
+  'tools/gen-ejemplo-respira.mjs': ['validar'],
   'src/core/guiaia.js': ['plan-ia', 'plan-ia-ui'],
   'src/core/guiaia-ejemplos.js': ['plan-ia', 'plan-ia-ui'],
   'src/ui/plania.js': ['plan-ia-ui'],

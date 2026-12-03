@@ -76,6 +76,7 @@ Claves propias del editor (no son CSS directo):
 - `oscuro`: fondo `#0c0c0e`, texto `#f2efe8`, secundario `#a3a09a`, línea `#2c2c30`, tarjeta `#17171a`, botón `#a68a56`/`#0c0c0e`, acento `#a68a56`
 - `oscuro2`: fondo `#17171a`, texto `#f2efe8`, secundario `#a3a09a`, línea `#2c2c30`, tarjeta `#0c0c0e`, botón `#a68a56`/`#0c0c0e`, acento `#a68a56`
 - Títulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
+- Desde un script de Node se importan tal cual de `src/blocks/tema.js`: `MODOS` (colores por fondo), `FUENTE`, y los estilos de texto `H1`, `H2`, `H3`, `LEAD`… (cada uno con `.d` = escritorio y `.m` = móvil).
 - Tamaños de título (escritorio → móvil): H1 64px → 40px, H2 44px → 32px, H3 24px → 21px.
 
 ## Animaciones
@@ -86,47 +87,47 @@ Claves propias del editor (no son CSS directo):
 
 En: `section`, `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"up","trigger":"scroll","duration":0.8,"delay":0,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"distance":40,"angle":-90}`.
-- `effect`: «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
-- `trigger`: `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
-- `duration`: número ≥ 0.1 (de 0.1 en 0.1)
-- `delay`: número ≥ 0 (de 0.1 en 0.1)
-- `ease`: `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
-- `bx1`: número ≥ 0 (de 0.05 en 0.05)
-- `by1`: número ≥ -3 (de 0.05 en 0.05)
-- `bx2`: número ≥ 0 (de 0.05 en 0.05)
-- `by2`: número ≥ -3 (de 0.05 en 0.05)
-- `stiffness`: número ≥ 1 (de 10 en 10)
-- `damping`: número ≥ 0.1 (de 1 en 1)
-- `mass`: número ≥ 0.1 (de 0.1 en 0.1)
-- `distance`: número ≥ 0 (de 5 en 5)
-- `angle`: número ≥ -720 (de 5 en 5)
+- `effect` (Efecto): «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
+- `trigger` (Se dispara): `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
+- `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)
+- `delay` (Retraso (s)): número ≥ 0 (de 0.1 en 0.1)
+- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
+- `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by2` (Bezier y2): número ≥ -3 (de 0.05 en 0.05)
+- `stiffness` (Rigidez): número ≥ 1 (de 10 en 10)
+- `damping` (Amortiguación): número ≥ 0.1 (de 1 en 1)
+- `mass` (Masa): número ≥ 0.1 (de 0.1 en 0.1)
+- `distance` (Distancia (px)): número ≥ 0 (de 5 en 5)
+- `angle` (Ángulo (°)): número ≥ -720 (de 5 en 5)
 
 ### `hover` — Al pasar el mouse
 
 En: `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"lift","duration":0.2,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"textoFijo":"","intensidad":"","color":"#7c5cff","lineaColor":"texto","direccion":"izq","grosor":2,"separacion":0,"modo":"fundido","dirRelleno":"izq","textoCambia":"no","textoColor":"#ffffff"}`.
-- `effect`: «vacío» = apagado · `tint` (Tinte) · `lift` (Elevar) · `grow` (Agrandar) · `shrink` (Encoger) · `tilt` (Inclinar) · `glow` (Resplandor) · `bright` (Aclarar) · `underline` (Subrayado) · `color` (Color) · `soft` (Fondo suave) · `fill` (Relleno) · `bgrow` (Fondo que crece)
-- `intensidad`: «vacío» = apagado · `suave` (Suave) · `media` (Media) · `fuerte` (Fuerte)
-- `direccion`: `izq` (Desde la izquierda) · `der` (Desde la derecha) · `centro` (Desde el centro) · `pasa` (Pasa de lado a lado (puede verse brusca con pasadas rápidas))
-- `grosor`: número ≥ 1 ≤ 4 (de 1 en 1)
-- `separacion`: número ≥ 0 ≤ 8 (de 1 en 1)
-- `lineaColor`: `texto` (El del texto) · `otro` (Otro color)
-- `modo`: `fundido` (Fundido) · `barrido` (Barrido)
-- `dirRelleno`: `izq` (Desde la izquierda) · `der` (Desde la derecha) · `arriba` (Desde arriba) · `abajo` (Desde abajo)
-- `textoCambia`: `no` (Sin cambio) · `si` (Cambiar)
-- `textoColor`: color (#rrggbb, rgb(), …)
-- `textoFijo`: «vacío» = apagado · `si` (Sí) · `sigue` (No, que escale con el botón)
-- `duration`: número ≥ 0.05 (de 0.05 en 0.05)
-- `ease`: `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
-- `bx1`: número ≥ 0 (de 0.05 en 0.05)
-- `by1`: número ≥ -3 (de 0.05 en 0.05)
-- `bx2`: número ≥ 0 (de 0.05 en 0.05)
-- `by2`: número ≥ -3 (de 0.05 en 0.05)
-- `stiffness`: número ≥ 1 (de 10 en 10)
-- `damping`: número ≥ 0.1 (de 1 en 1)
-- `mass`: número ≥ 0.1 (de 0.1 en 0.1)
-- `color`: color (#rrggbb, rgb(), …)
-- `color`: color (#rrggbb, rgb(), …)
+- `effect` (Efecto): «vacío» = apagado · `tint` (Tinte) · `lift` (Elevar) · `grow` (Agrandar) · `shrink` (Encoger) · `tilt` (Inclinar) · `glow` (Resplandor) · `bright` (Aclarar) · `underline` (Subrayado) · `color` (Color) · `soft` (Fondo suave) · `fill` (Relleno) · `bgrow` (Fondo que crece)
+- `intensidad` (Intensidad): «vacío» = apagado · `suave` (Suave) · `media` (Media) · `fuerte` (Fuerte)
+- `direccion` (Dirección): `izq` (Desde la izquierda) · `der` (Desde la derecha) · `centro` (Desde el centro) · `pasa` (Pasa de lado a lado (puede verse brusca con pasadas rápidas))
+- `grosor` (Grosor (px)): número ≥ 1 ≤ 4 (de 1 en 1)
+- `separacion` (Separación del texto (px)): número ≥ 0 ≤ 8 (de 1 en 1)
+- `lineaColor` (Color de la línea): `texto` (El del texto) · `otro` (Otro color)
+- `modo` (Modo): `fundido` (Fundido) · `barrido` (Barrido)
+- `dirRelleno` (Dirección del barrido): `izq` (Desde la izquierda) · `der` (Desde la derecha) · `arriba` (Desde arriba) · `abajo` (Desde abajo)
+- `textoCambia` (Color del texto al pasar): `no` (Sin cambio) · `si` (Cambiar)
+- `textoColor` (Color del texto): color (#rrggbb, rgb(), …)
+- `textoFijo` (Texto fijo): «vacío» = apagado · `si` (Sí) · `sigue` (No, que escale con el botón)
+- `duration` (Duración (s)): número ≥ 0.05 (de 0.05 en 0.05)
+- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
+- `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by2` (Bezier y2): número ≥ -3 (de 0.05 en 0.05)
+- `stiffness` (Rigidez): número ≥ 1 (de 10 en 10)
+- `damping` (Amortiguación): número ≥ 0.1 (de 1 en 1)
+- `mass` (Masa): número ≥ 0.1 (de 0.1 en 0.1)
+- `color` (Color de relleno): color (#rrggbb, rgb(), …)
+- `color` (Color): color (#rrggbb, rgb(), …)
 - Nota: En Firefox el texto cambia de grosor mientras escala. Ponle un fondo o un borde (así solo se mueve la caja), activa «Texto fijo» o usa «Fondo que crece».
 - Nota: Necesita fondo o borde: sin ellos no hay nada que mover y el efecto no se ve. Ponle un fondo o un borde, o desactiva «Texto fijo».
 
@@ -134,54 +135,54 @@ Principal: `effect`. Por defecto: `{"effect":"lift","duration":0.2,"ease":"suave
 
 En: `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"shrink","duration":0.12,"ease":"suave"}`.
-- `effect`: «vacío» = apagado · `shrink` (Encoger) · `sink` (Hundir) · `grow` (Agrandar) · `dim` (Oscurecer) · `bright` (Aclarar)
-- `duration`: número ≥ 0.05 (de 0.05 en 0.05)
-- `ease`: `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
-- `bx1`: número ≥ 0 (de 0.05 en 0.05)
-- `by1`: número ≥ -3 (de 0.05 en 0.05)
-- `bx2`: número ≥ 0 (de 0.05 en 0.05)
-- `by2`: número ≥ -3 (de 0.05 en 0.05)
-- `stiffness`: número ≥ 1 (de 10 en 10)
-- `damping`: número ≥ 0.1 (de 1 en 1)
-- `mass`: número ≥ 0.1 (de 0.1 en 0.1)
+- `effect` (Efecto): «vacío» = apagado · `shrink` (Encoger) · `sink` (Hundir) · `grow` (Agrandar) · `dim` (Oscurecer) · `bright` (Aclarar)
+- `duration` (Duración (s)): número ≥ 0.05 (de 0.05 en 0.05)
+- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
+- `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by2` (Bezier y2): número ≥ -3 (de 0.05 en 0.05)
+- `stiffness` (Rigidez): número ≥ 1 (de 10 en 10)
+- `damping` (Amortiguación): número ≥ 0.1 (de 1 en 1)
+- `mass` (Masa): número ≥ 0.1 (de 0.1 en 0.1)
 
 ### `focus` — Al enfocar (teclado)
 
 En: `button`.
 Principal: `effect`. Por defecto: `{"effect":"ring","duration":0.2,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"color":"#7c5cff"}`.
-- `effect`: «vacío» = apagado · `ring` (Anillo) · `glow` (Resplandor) · `grow` (Agrandar) · `bright` (Aclarar)
-- `duration`: número ≥ 0.05 (de 0.05 en 0.05)
-- `ease`: `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
-- `bx1`: número ≥ 0 (de 0.05 en 0.05)
-- `by1`: número ≥ -3 (de 0.05 en 0.05)
-- `bx2`: número ≥ 0 (de 0.05 en 0.05)
-- `by2`: número ≥ -3 (de 0.05 en 0.05)
-- `stiffness`: número ≥ 1 (de 10 en 10)
-- `damping`: número ≥ 0.1 (de 1 en 1)
-- `mass`: número ≥ 0.1 (de 0.1 en 0.1)
-- `color`: color (#rrggbb, rgb(), …)
+- `effect` (Efecto): «vacío» = apagado · `ring` (Anillo) · `glow` (Resplandor) · `grow` (Agrandar) · `bright` (Aclarar)
+- `duration` (Duración (s)): número ≥ 0.05 (de 0.05 en 0.05)
+- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
+- `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by2` (Bezier y2): número ≥ -3 (de 0.05 en 0.05)
+- `stiffness` (Rigidez): número ≥ 1 (de 10 en 10)
+- `damping` (Amortiguación): número ≥ 0.1 (de 1 en 1)
+- `mass` (Masa): número ≥ 0.1 (de 0.1 en 0.1)
+- `color` (Color): color (#rrggbb, rgb(), …)
 
 ### `drag` — Arrastrar
 
 En: `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"libre","rebote":"medio","resbala":"medio","limite":"seccion","movil":""}`.
-- `effect`: «vacío» = apagado · `libre` (Libre (resbala y rebota)) · `iman` (Imán (vuelve a su sitio))
-- `rebote`: `suave` (Suave) · `medio` (Medio) · `mucho` (Mucho)
-- `resbala`: `nada` (Nada) · `poco` (Poco) · `medio` (Medio) · `mucho` (Mucho)
-- `limite`: `seccion` (Toda su sección) · `padre` (Su contenedor)
-- `movil`: «vacío» = apagado · `si` (Sí) · `no` (No)
+- `effect` (Efecto): «vacío» = apagado · `libre` (Libre (resbala y rebota)) · `iman` (Imán (vuelve a su sitio))
+- `rebote` (Rebote): `suave` (Suave) · `medio` (Medio) · `mucho` (Mucho)
+- `resbala` (Resbala): `nada` (Nada) · `poco` (Poco) · `medio` (Medio) · `mucho` (Mucho)
+- `limite` (Hasta dónde): `seccion` (Toda su sección) · `padre` (Su contenedor)
+- `movil` (Con el dedo): «vacío» = apagado · `si` (Sí) · `no` (No)
 - Nota: Otra animación de este elemento ya lo mueve (parallax, ligado al scroll, paso de escena o un estado con desplazamiento): no se podrá arrastrar.
 
 ### `carrusel` — Carrusel
 
 En: `container`.
 Principal: `effect`. Por defecto: `{"effect":"tarjeta","ver":"3","asoma":"si","verMovil":"1","flechas":"si","puntos":"si"}`.
-- `effect`: «vacío» = apagado · `tarjeta` (Se para en cada tarjeta) · `libre` (Libre (se para donde sea))
-- `ver`: `centro` (1, en el centro) · `1` (1, a todo el ancho) · `2` · `3` · `4` · `propio` (Cada una su ancho)
-- `verMovil`: `centro` (1, en el centro) · `1` (1, a todo el ancho) · `2` · `3` · `4` · `propio` (Cada una su ancho)
-- `asoma`: `si` (Sí) · `no` (No)
-- `flechas`: `si` (Sí) · `no` (No)
-- `puntos`: `si` (Sí) · `no` (No)
+- `effect` (Efecto): «vacío» = apagado · `tarjeta` (Se para en cada tarjeta) · `libre` (Libre (se para donde sea))
+- `ver` (Se ven a la vez): `centro` (1, en el centro) · `1` (1, a todo el ancho) · `2` · `3` · `4` · `propio` (Cada una su ancho)
+- `verMovil` (En el teléfono): `centro` (1, en el centro) · `1` (1, a todo el ancho) · `2` · `3` · `4` · `propio` (Cada una su ancho)
+- `asoma` (Asoma la siguiente): `si` (Sí) · `no` (No)
+- `flechas` (Flechas): `si` (Sí) · `no` (No)
+- `puntos` (Puntos): `si` (Sí) · `no` (No)
 - Nota: Esto es una marquesina: no puede ser también un carrusel.
 - Nota: Se ven todas a la vez, así que no hay nada que pasar. Baja "Se ven a la vez" o añade más.
 
@@ -189,10 +190,10 @@ Principal: `effect`. Por defecto: `{"effect":"tarjeta","ver":"3","asoma":"si","v
 
 En: `container`.
 Principal: `effect`. Por defecto: `{"effect":"abajo","ancho":"320","rebote":"medio","botones":"si"}`.
-- `effect`: «vacío» = apagado · `abajo` (Asoman por abajo) · `lado` (Asoman por un lado) · `abanico` (Abanico)
-- `ancho`: `propio` (Cada una el suyo) · `260` (260 px) · `320` (320 px) · `400` (400 px) · `520` (520 px)
-- `rebote`: `suave` (Suave) · `medio` (Medio) · `mucho` (Mucho)
-- `botones`: `si` (Sí) · `no` (No)
+- `effect` (Efecto): «vacío» = apagado · `abajo` (Asoman por abajo) · `lado` (Asoman por un lado) · `abanico` (Abanico)
+- `ancho` (Ancho de las cartas): `propio` (Cada una el suyo) · `260` (260 px) · `320` (320 px) · `400` (400 px) · `520` (520 px)
+- `rebote` (Rebote): `suave` (Suave) · `medio` (Medio) · `mucho` (Mucho)
+- `botones` (Botones): `si` (Sí) · `no` (No)
 - Nota: Esto ya es una marquesina o un carrusel: no puede ser también un mazo.
 - Nota: Un mazo necesita al menos dos cosas dentro.
 
@@ -200,10 +201,10 @@ Principal: `effect`. Por defecto: `{"effect":"abajo","ancho":"320","rebote":"med
 
 En: `container`.
 Principal: `effect`. Por defecto: `{"effect":"fundido","vel":"medio","rebote":"suave"}`.
-- `effect`: «vacío» = apagado · `fundido` (Se funden) · `sube` (Se funden y suben)
-- `vel`: `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
-- `rebote`: `suave` (Sin rebote) · `medio` (Poco) · `mucho` (Mucho)
-- `todos`: texto (ej. «Todos»)
+- `effect` (Al entrar y salir): «vacío» = apagado · `fundido` (Se funden) · `sube` (Se funden y suben)
+- `vel` (Velocidad): `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
+- `rebote` (Rebote): `suave` (Sin rebote) · `medio` (Poco) · `mucho` (Mucho)
+- `todos` (Botón de todos): texto (ej. «Todos»)
 - Nota: Esto ya es una marquesina, un carrusel, un mazo o tiene lo de dentro superpuesto: no puede ser también una galería con filtro.
 - Nota: Falta ponerle categoría a lo de dentro: selecciona cada cosa y, en Animación, escribe su categoría. Cada categoría distinta sale como un botón.
 
@@ -211,10 +212,10 @@ Principal: `effect`. Por defecto: `{"effect":"fundido","vel":"medio","rebote":"s
 
 En: `container`.
 Principal: `effect`. Por defecto: `{"effect":"una","primera":"si","icono":"flecha","vel":"medio"}`.
-- `effect`: «vacío» = apagado · `una` (Solo una) · `varias` (Varias)
-- `primera`: `si` (La primera abierta) · `no` (Todas cerradas)
-- `icono`: `flecha` (Flecha) · `mas` (Más / menos) · `nada` (Ninguno)
-- `vel`: `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
+- `effect` (Abiertas a la vez): «vacío» = apagado · `una` (Solo una) · `varias` (Varias)
+- `primera` (Al cargar): `si` (La primera abierta) · `no` (Todas cerradas)
+- `icono` (Icono): `flecha` (Flecha) · `mas` (Más / menos) · `nada` (Ninguno)
+- `vel` (Velocidad): `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
 - Nota: Esto ya es una marquesina, un carrusel, un mazo, una galería con filtro o tiene lo de dentro superpuesto: no puede ser también un acordeón.
 - Nota: Dentro hacen falta cajas (contenedores) con la pregunta primero (un título o un texto) y la respuesta después.
 
@@ -222,8 +223,8 @@ Principal: `effect`. Por defecto: `{"effect":"una","primera":"si","icono":"flech
 
 En: `container`.
 Principal: `effect`. Por defecto: `{"effect":"linea","vel":"medio"}`.
-- `effect`: «vacío» = apagado · `linea` (Con rayita debajo) · `pildoras` (Píldoras)
-- `vel`: `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
+- `effect` (Botones): «vacío» = apagado · `linea` (Con rayita debajo) · `pildoras` (Píldoras)
+- `vel` (Velocidad): `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
 - Nota: Esto ya es una marquesina, un carrusel, un mazo, una galería con filtro, un acordeón o tiene lo de dentro superpuesto: no puede tener también pestañas.
 - Nota: Hacen falta al menos dos cajas (contenedores) dentro, cada una con su nombre primero (un título o un texto) y su contenido después.
 
@@ -231,9 +232,9 @@ Principal: `effect`. Por defecto: `{"effect":"linea","vel":"medio"}`.
 
 En: `container`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"raton","fuerza":"media","lado":"izquierda"}`.
-- `effect`: «vacío» = apagado · `fija` (Inclinada fija) · `raton` (Se inclina hacia el ratón) · `scroll` (Se endereza con el scroll) · `entra` (Entra girando)
-- `fuerza`: `suave` (Suave) · `media` (Media) · `fuerte` (Fuerte)
-- `lado`: `izquierda` (La izquierda) · `derecha` (La derecha)
+- `effect` (Efecto): «vacío» = apagado · `fija` (Inclinada fija) · `raton` (Se inclina hacia el ratón) · `scroll` (Se endereza con el scroll) · `entra` (Entra girando)
+- `fuerza` (Intensidad): `suave` (Suave) · `media` (Media) · `fuerte` (Fuerte)
+- `lado` (Hacia): `izquierda` (La izquierda) · `derecha` (La derecha)
 - Nota: En tarjetas con texto solo se ofrece «Se inclina hacia el ratón»: girar texto en 3D lo deja algo blando (en Firefox se nota un poco al moverse). En fotos e iconos están los cuatro.
 - Nota: Esto ya se mueve con Arrastrar, parallax, ligado al scroll, un paso de escena o (si entra girando) Al aparecer: se pisarían, así que el 3D no se aplica.
 
@@ -241,82 +242,82 @@ Principal: `effect`. Por defecto: `{"effect":"raton","fuerza":"media","lado":"iz
 
 En: `container`, `heading`, `text`, `button`, `image`, `icon`. Solo en hijos directos de una galería con filtro (`filtro`).
 Principal: `cats`. Por defecto: `{}`.
-- `cats`: texto (ej. «Web, Logos»)
+- `cats` (Categorías): texto (ej. «Web, Logos»)
 
 ### `text` — Animación de texto
 
 En: `heading`, `text`, `button`.
 Principal: `mode`. Por defecto: `{"mode":"words","effect":"up","trigger":"scroll","duration":0.7,"delay":0,"stagger":0.06,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"distance":30,"angle":-90}`.
-- `mode`: «vacío» = apagado · `words` (Palabras) · `chars` (Letras) · `lines` (Por línea (mis saltos)) · `linesm` (Por línea (medida))
-- `effect`: `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
-- `trigger`: `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
-- `stagger`: número ≥ 0 (de 0.01 en 0.01)
-- `duration`: número ≥ 0.1 (de 0.1 en 0.1)
-- `delay`: número ≥ 0 (de 0.1 en 0.1)
-- `ease`: `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
-- `bx1`: número ≥ 0 (de 0.05 en 0.05)
-- `by1`: número ≥ -3 (de 0.05 en 0.05)
-- `bx2`: número ≥ 0 (de 0.05 en 0.05)
-- `by2`: número ≥ -3 (de 0.05 en 0.05)
-- `stiffness`: número ≥ 1 (de 10 en 10)
-- `damping`: número ≥ 0.1 (de 1 en 1)
-- `mass`: número ≥ 0.1 (de 0.1 en 0.1)
-- `distance`: número ≥ 0 (de 5 en 5)
-- `angle`: número ≥ -720 (de 5 en 5)
+- `mode` (Partir por): «vacío» = apagado · `words` (Palabras) · `chars` (Letras) · `lines` (Por línea (mis saltos)) · `linesm` (Por línea (medida))
+- `effect` (Efecto): `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
+- `trigger` (Se dispara): `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
+- `stagger` (Cascada (s)): número ≥ 0 (de 0.01 en 0.01)
+- `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)
+- `delay` (Retraso (s)): número ≥ 0 (de 0.1 en 0.1)
+- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
+- `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by2` (Bezier y2): número ≥ -3 (de 0.05 en 0.05)
+- `stiffness` (Rigidez): número ≥ 1 (de 10 en 10)
+- `damping` (Amortiguación): número ≥ 0.1 (de 1 en 1)
+- `mass` (Masa): número ≥ 0.1 (de 0.1 en 0.1)
+- `distance` (Distancia (px)): número ≥ 0 (de 5 en 5)
+- `angle` (Ángulo (°)): número ≥ -720 (de 5 en 5)
 
 ### `stagger` — Cascada de hijos
 
 En: `section`, `container`.
 Principal: `effect`. Por defecto: `{"effect":"up","trigger":"scroll","duration":0.7,"delay":0,"step":0.12,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"distance":40,"angle":-90}`.
-- `effect`: «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
-- `trigger`: `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
-- `step`: número ≥ 0 (de 0.01 en 0.01)
-- `duration`: número ≥ 0.1 (de 0.1 en 0.1)
-- `delay`: número ≥ 0 (de 0.1 en 0.1)
-- `ease`: `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
-- `bx1`: número ≥ 0 (de 0.05 en 0.05)
-- `by1`: número ≥ -3 (de 0.05 en 0.05)
-- `bx2`: número ≥ 0 (de 0.05 en 0.05)
-- `by2`: número ≥ -3 (de 0.05 en 0.05)
-- `stiffness`: número ≥ 1 (de 10 en 10)
-- `damping`: número ≥ 0.1 (de 1 en 1)
-- `mass`: número ≥ 0.1 (de 0.1 en 0.1)
-- `distance`: número ≥ 0 (de 5 en 5)
-- `angle`: número ≥ -720 (de 5 en 5)
+- `effect` (Efecto): «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
+- `trigger` (Se dispara): `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
+- `step` (Cascada entre hijos (s)): número ≥ 0 (de 0.01 en 0.01)
+- `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)
+- `delay` (Retraso (s)): número ≥ 0 (de 0.1 en 0.1)
+- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
+- `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
+- `by2` (Bezier y2): número ≥ -3 (de 0.05 en 0.05)
+- `stiffness` (Rigidez): número ≥ 1 (de 10 en 10)
+- `damping` (Amortiguación): número ≥ 0.1 (de 1 en 1)
+- `mass` (Masa): número ≥ 0.1 (de 0.1 en 0.1)
+- `distance` (Distancia (px)): número ≥ 0 (de 5 en 5)
+- `angle` (Ángulo (°)): número ≥ -720 (de 5 en 5)
 
 ### `parallax` — Parallax (scroll)
 
 En: `section`, `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"y","amount":60}`.
-- `effect`: «vacío» = apagado · `y` (Vertical) · `x` (Horizontal)
-- `amount`: número ≥ -2000 (de 5 en 5)
+- `effect` (Dirección): «vacío» = apagado · `y` (Vertical) · `x` (Horizontal)
+- `amount` (Recorrido (px, negativo = más rápido)): número ≥ -2000 (de 5 en 5)
 
 ### `scrolllink` — Ligado al scroll
 
 En: `section`, `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"fade-in","amount":20,"start":0,"end":50}`.
-- `effect`: «vacío» = apagado · `fade-in` (Aparecer (opacidad 0 → 1)) · `fade-out` (Desaparecer (opacidad 1 → 0)) · `zoom-in` (Crecer hasta su tamaño) · `zoom-out` (Encoger) · `rotate` (Girar hasta enderezarse)
-- `amount`: número ≥ -360 (de 5 en 5)
-- `start`: número ≥ 0 (de 5 en 5)
-- `end`: número ≥ 0 (de 5 en 5)
+- `effect` (Efecto): «vacío» = apagado · `fade-in` (Aparecer (opacidad 0 → 1)) · `fade-out` (Desaparecer (opacidad 1 → 0)) · `zoom-in` (Crecer hasta su tamaño) · `zoom-out` (Encoger) · `rotate` (Girar hasta enderezarse)
+- `amount` (Intensidad (% de tamaño / grados)): número ≥ -360 (de 5 en 5)
+- `start` (Empieza (% del recorrido)): número ≥ 0 (de 5 en 5)
+- `end` (Termina (% del recorrido)): número ≥ 0 (de 5 en 5)
 
 ### `scene` — Escena por scroll
 
 En: `section`.
 Principal: `steps`. Por defecto: `{"steps":"3","length":4,"transition":40}`.
-- `steps`: «vacío» = apagado · `2` (2 pasos) · `3` (3 pasos) · `4` (4 pasos)
-- `length`: número ≥ 1 (de 0.5 en 0.5)
-- `transition`: número ≥ 20 ≤ 80 (de 5 en 5)
-- `top`: número ≥ 0 (de 5 en 5)
+- `steps` (Pasos): «vacío» = apagado · `2` (2 pasos) · `3` (3 pasos) · `4` (4 pasos)
+- `length` (Duración (pantallas de scroll)): número ≥ 1 (de 0.5 en 0.5)
+- `transition` (Transición (% del tramo)): número ≥ 20 ≤ 80 (de 5 en 5)
+- `top` (Espacio arriba (px, vacío = medir el navbar)): número ≥ 0 (de 5 en 5)
 
 ### `scenestep` — Paso de escena
 
 En: `container`, `heading`, `text`, `button`, `image`, `icon`. Solo en hijos directos de una sección con escena (`scene`).
 Principal: `effect`. Por defecto: `{"effect":"in","step":2,"move":"up","distance":40}`.
-- `effect`: «vacío» = apagado · `in` (Aparece en el paso) · `out` (Se va en el paso) · `inout` (Aparece y se va en el siguiente)
-- `step`: número ≥ 1 (de 1 en 1)
-- `move`: «vacío» = apagado · `up` (Subir) · `down` (Bajar) · `left` (Izquierda) · `right` (Derecha) · `zoom` (Zoom)
-- `distance`: número ≥ 0 (de 5 en 5)
+- `effect` (Qué hace): «vacío» = apagado · `in` (Aparece en el paso) · `out` (Se va en el paso) · `inout` (Aparece y se va en el siguiente)
+- `step` (Paso): número ≥ 1 (de 1 en 1)
+- `move` (Movimiento): «vacío» = apagado · `up` (Subir) · `down` (Bajar) · `left` (Izquierda) · `right` (Derecha) · `zoom` (Zoom)
+- `distance` (Distancia (px) o zoom (%)): número ≥ 0 (de 5 en 5)
 
 ### `variants` — Estados (variants)
 
@@ -325,6 +326,73 @@ Es una LISTA de estados: `[ { "name": "Encima", "trigger": "hover", "duration": 
 - `trigger`: `hover` · `press` · `focus` · `click` · `load` · `scroll` (`focus` solo en botones)
 - tiempos: `duration`, `delay`, `ease`, `bx1`, `by1`, `bx2`, `by2`, `stiffness`, `damping`, `mass`
 - `props` (lo que cambia): `opacity`, `x`, `y`, `scale`, `rotate`, `blur`, `brightness`, `color`, `bg`, `borderColor`, `radius`, `shadow`. Recuerda la regla del texto: `scale` y `rotate` solo en fotos, iconos o cajas sin texto.
+
+## Bloques del editor (para partir de ellos)
+
+Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devuelve una sección entera ya con el tema, y `huecosDe(seccion)` (`src/core/plan.js`) sus nodos editables (títulos, textos, botones, fotos) en el orden de abajo. Para meter una animación de layout (filtro, carrusel, mazo…) en un bloque, ponla en el **contenedor** que agrupa sus tarjetas o fotos (lo marca → abajo).
+
+### `navbar`
+- `claro`: 1 texto, 5 botón
+- `oscuro`: 1 texto, 5 botón
+- `centrado`: 1 texto, 4 botón
+- `boton`: 1 texto, 4 botón
+
+### `hero` — ancla `#inicio`
+- `oscuro`: 1 título, 1 texto, 1 botón
+- `claro`: 2 texto, 1 título, 2 botón
+- `dividido`: 1 título, 1 texto, 1 botón, 1 foto
+- `fondo`: 1 título, 1 texto, 1 botón
+- `degradado`: 1 título, 1 texto, 1 botón
+
+### `services` — ancla `#servicios`
+- `tarjetas`: 4 título, 3 texto → «Grid» (3 dentro)
+- `iconos`: 4 título, 3 texto → «Grid» (3 dentro)
+- `oscuro`: 4 título, 3 texto → «Grid» (3 dentro)
+- `lista`: 4 título, 6 texto
+
+### `gallery`
+- `cuadricula`: 1 título, 6 foto → «Grid» (6 dentro)
+- `destacada`: 1 título, 5 foto → «Grid» (5 dentro)
+- `fila`: 1 título, 4 foto → «Grid» (4 dentro)
+- `oscura`: 1 título, 3 foto → «Grid» (3 dentro)
+
+### `testimonials`
+- `tarjetas`: 1 título, 9 texto → «Grid» (3 dentro)
+- `cita`: 2 texto
+- `avatares`: 1 título, 3 foto, 6 texto → «Grid» (3 dentro)
+- `oscuro`: 1 título, 6 texto → «Grid» (2 dentro)
+
+### `pricing` — ancla `#precios`
+- `tres`: 1 título, 15 texto, 3 botón → «Grid» (3 dentro), «Ventajas» (3 dentro), «Ventajas» (3 dentro), «Ventajas» (3 dentro)
+- `dos`: 1 título, 8 texto, 2 botón → «Grid» (2 dentro), «Ventajas» (2 dentro), «Ventajas» (2 dentro)
+- `oscuro`: 1 título, 13 texto, 3 botón → «Grid» (3 dentro), «Ventajas» (2 dentro), «Ventajas» (3 dentro), «Ventajas» (2 dentro)
+- `lista`: 4 título, 6 texto
+
+### `scene`
+- `textos`: 3 título, 1 botón
+- `imagenes`: 1 texto, 2 foto
+
+### `marquesina` (no está en la guía de chat)
+- `contornoClaro`: 5 texto
+- `contornoOscuro`: 5 texto
+- `cintaClaro`: 10 texto
+- `cintaOscuro`: 10 texto
+- `logosClaro`: solo iconos
+- `logosOscuro`: solo iconos
+
+### `contact` — ancla `#contacto`
+- `simple`: 1 título, 1 texto, 1 botón
+- `tarjeta`: 1 título, 2 texto, 1 botón
+- `dividido`: 1 título, 4 texto, 1 botón → «Datos» (4 dentro)
+- `oscuro`: 1 título, 1 texto, 1 botón
+
+### `footer`
+- `simple`: 2 texto
+- `columnas`: 6 texto, 3 botón
+- `centrado`: 2 texto, 3 botón
+- `minimo`: 1 texto
+
+El orden exacto de los huecos de cada variante (y su texto de ejemplo) está en `docs/guia-ia.md`, «Bloques, variantes y huecos».
 
 ## Iconos
 

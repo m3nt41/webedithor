@@ -1,0 +1,3473 @@
+{
+  "app": "editor-landings",
+  "version": 1,
+  "page": {
+    "id": "75ca82b50",
+    "type": "page",
+    "name": "Página",
+    "styles": {
+      "base": {},
+      "mobile": {}
+    },
+    "content": {
+      "title": "Respira — Estudio de yoga",
+      "lang": "es",
+      "description": "Clases de yoga para todos los niveles en San José: vinyasa, yin y meditación. Reserva tu primera clase.",
+      "smoothScroll": true
+    },
+    "animation": null,
+    "children": [
+      {
+        "id": "5bf7f0ce8",
+        "type": "section",
+        "name": "Navbar",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "alignItems": "center",
+            "justifyContent": "space-between",
+            "flexWrap": "wrap",
+            "gap": "16px",
+            "padding": "20px max(32px, calc((100% - 1120px) / 2))",
+            "background": "#f7f5f0",
+            "color": "#111111",
+            "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {
+            "padding": "10px 20px",
+            "gap": "10px 16px"
+          }
+        },
+        "content": {
+          "menuMovil": true,
+          "alInicio": true
+        },
+        "animation": null,
+        "children": [
+          {
+            "id": "9fd58c801",
+            "type": "text",
+            "name": "Logo",
+            "styles": {
+              "base": {
+                "margin": "0",
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "22px",
+                "letterSpacing": "-0.01em"
+              },
+              "mobile": {}
+            },
+            "content": {
+              "text": "Respira"
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "e7eb2d1e6",
+            "type": "container",
+            "name": "Enlaces",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "alignItems": "center",
+                "gap": "32px"
+              },
+              "mobile": {
+                "order": "3",
+                "width": "100%",
+                "justifyContent": "center",
+                "gap": "18px",
+                "flexWrap": "wrap"
+              }
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "8e8829c82",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.8",
+                    "display": "inline-block",
+                    "fontSize": "15px",
+                    "fontWeight": "400",
+                    "letterSpacing": "0.02em"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Inicio",
+                  "href": "#inicio"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "92f6522a3",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.8",
+                    "display": "inline-block",
+                    "fontSize": "15px",
+                    "fontWeight": "400",
+                    "letterSpacing": "0.02em"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Clases",
+                  "href": "#clases"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "5f214cba4",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.8",
+                    "display": "inline-block",
+                    "fontSize": "15px",
+                    "fontWeight": "400",
+                    "letterSpacing": "0.02em"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Precios",
+                  "href": "#precios"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "b0ee37765",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.8",
+                    "display": "inline-block",
+                    "fontSize": "15px",
+                    "fontWeight": "400",
+                    "letterSpacing": "0.02em"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Preguntas",
+                  "href": "#preguntas"
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "5379e8bb7",
+            "type": "button",
+            "name": "Botón de acción",
+            "styles": {
+              "base": {
+                "display": "inline-block",
+                "padding": "12px 24px",
+                "fontSize": "16px",
+                "borderRadius": "0",
+                "textDecoration": "none",
+                "fontWeight": "500",
+                "letterSpacing": "0.02em",
+                "background": "transparent",
+                "color": "#111111",
+                "border": "1px solid #111111"
+              },
+              "mobile": {}
+            },
+            "content": {
+              "text": "Reservar",
+              "href": "#contacto"
+            },
+            "animation": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "0bc3c839e",
+        "type": "section",
+        "name": "Hero",
+        "styles": {
+          "base": {
+            "display": "grid",
+            "gridTemplateColumns": "1fr 1fr",
+            "alignItems": "center",
+            "gap": "64px",
+            "padding": "96px max(32px, calc((100% - 1120px) / 2))",
+            "minHeight": "70vh",
+            "background": "#efece4",
+            "color": "#111111"
+          },
+          "mobile": {
+            "gridTemplateColumns": "1fr",
+            "padding": "56px 20px",
+            "gap": "32px"
+          }
+        },
+        "content": {
+          "anchor": "inicio"
+        },
+        "animation": {
+          "stagger": {
+            "effect": "up",
+            "step": 0.12
+          }
+        },
+        "children": [
+          {
+            "id": "0fe506aac",
+            "type": "container",
+            "name": "Textos",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "24px",
+                "alignItems": "flex-start"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "a7e645779",
+                "type": "heading",
+                "name": "Título",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "56px",
+                    "lineHeight": "1.08",
+                    "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {
+                    "fontSize": "38px"
+                  }
+                },
+                "content": {
+                  "text": "Yoga para respirar mejor",
+                  "level": 1
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "48ddd306a",
+                "type": "text",
+                "name": "Subtítulo",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "20px",
+                    "lineHeight": "1.6",
+                    "color": "#5f5c55"
+                  },
+                  "mobile": {
+                    "fontSize": "17px"
+                  }
+                },
+                "content": {
+                  "text": "Clases pequeñas, a tu ritmo, en el centro de San José."
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "c21e3724b",
+                "type": "button",
+                "name": "Botón",
+                "styles": {
+                  "base": {
+                    "display": "inline-block",
+                    "padding": "16px 32px",
+                    "fontSize": "18px",
+                    "borderRadius": "0",
+                    "textDecoration": "none",
+                    "fontWeight": "500",
+                    "letterSpacing": "0.02em",
+                    "background": "#111111",
+                    "color": "#f7f5f0",
+                    "border": "1px solid #111111"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Reserva tu primera clase",
+                  "href": "#contacto"
+                },
+                "animation": {
+                  "hover": {
+                    "effect": "tint"
+                  }
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "306aa76ed",
+            "type": "image",
+            "name": "Imagen",
+            "styles": {
+              "base": {
+                "width": "100%",
+                "borderRadius": "0"
+              },
+              "mobile": {}
+            },
+            "content": {
+              "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22640%22%20viewBox%3D%220%200%20800%20640%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dedad1%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2264%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EImagen%3C%2Ftext%3E%3C%2Fsvg%3E",
+              "alt": "Una clase de yoga al atardecer"
+            },
+            "animation": {
+              "tresd": {
+                "effect": "raton",
+                "fuerza": "suave"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "ac86886ct",
+        "type": "section",
+        "name": "Servicios",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "padding": "112px max(32px, calc((100% - 1120px) / 2))",
+            "gap": "56px",
+            "background": "#efece4",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "content": {
+          "anchor": "servicios"
+        },
+        "animation": {
+          "stagger": {
+            "effect": "up",
+            "step": 0.1
+          }
+        },
+        "children": [
+          {
+            "id": "c0fc66e8f",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+              "base": {
+                "margin": "0",
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "textAlign": "center"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "content": {
+              "text": "Qué practicamos",
+              "level": 2
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "31c848f0s",
+            "type": "container",
+            "name": "Grid",
+            "styles": {
+              "base": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+                "gap": "24px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "e65a8cefj",
+                "type": "container",
+                "name": "Tarjeta",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "36px 28px",
+                    "borderRadius": "0",
+                    "background": "#f7f5f0",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "12px",
+                    "alignItems": "center",
+                    "textAlign": "center"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "abb35e4eg",
+                    "type": "icon",
+                    "name": "Icono",
+                    "styles": {
+                      "base": {
+                        "width": "40px",
+                        "height": "40px",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "name": "zap"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "6652155bh",
+                    "type": "heading",
+                    "name": "Título",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "Vinyasa",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "12343dd5i",
+                    "type": "text",
+                    "name": "Texto",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontSize": "16px",
+                        "lineHeight": "1.65",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Movimiento y respiración en una sola fluidez."
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "58909a68n",
+                "type": "container",
+                "name": "Tarjeta",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "36px 28px",
+                    "borderRadius": "0",
+                    "background": "#f7f5f0",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "12px",
+                    "alignItems": "center",
+                    "textAlign": "center"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "c704bbabk",
+                    "type": "icon",
+                    "name": "Icono",
+                    "styles": {
+                      "base": {
+                        "width": "40px",
+                        "height": "40px",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "name": "palette"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "d534e7c7l",
+                    "type": "heading",
+                    "name": "Título",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "Yin",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "228099e6m",
+                    "type": "text",
+                    "name": "Texto",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontSize": "16px",
+                        "lineHeight": "1.65",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Posturas largas para soltar tensión."
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "b4e92c3ar",
+                "type": "container",
+                "name": "Tarjeta",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "36px 28px",
+                    "borderRadius": "0",
+                    "background": "#f7f5f0",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "12px",
+                    "alignItems": "center",
+                    "textAlign": "center"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "ccf8317co",
+                    "type": "icon",
+                    "name": "Icono",
+                    "styles": {
+                      "base": {
+                        "width": "40px",
+                        "height": "40px",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "name": "smartphone"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "954d4352p",
+                    "type": "heading",
+                    "name": "Título",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "Meditación",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "b07b6608q",
+                    "type": "text",
+                    "name": "Texto",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontSize": "16px",
+                        "lineHeight": "1.65",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Diez minutos que cambian el día."
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c86f12f61a",
+        "type": "section",
+        "name": "section",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "32px",
+            "padding": "96px 24px",
+            "background": "#efece4",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "content": {
+          "anchor": "clases"
+        },
+        "animation": null,
+        "children": [
+          {
+            "id": "a3db4cc619",
+            "type": "heading",
+            "name": "heading",
+            "styles": {
+              "base": {
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "margin": "0",
+                "textAlign": "center",
+                "color": "#111111"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "content": {
+              "text": "Horarios",
+              "level": 2
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "24bee8f418",
+            "type": "container",
+            "name": "Horarios",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "24px",
+                "width": "100%",
+                "maxWidth": "720px",
+                "margin": "0 auto"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": {
+              "pestanas": {
+                "effect": "linea",
+                "vel": "medio"
+              }
+            },
+            "children": [
+              {
+                "id": "d437dd5by",
+                "type": "container",
+                "name": "Mañanas",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "12px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "5907ab1bu",
+                    "type": "heading",
+                    "name": "heading",
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "Mañanas",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "9ac4fc8bv",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "7:00 — Vinyasa suave"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "f6840062w",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "9:00 — Yin"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "68d43270x",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "10:30 — Meditación guiada"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "33dc92c112",
+                "type": "container",
+                "name": "Tardes",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "12px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "eed73268z",
+                    "type": "heading",
+                    "name": "heading",
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "Tardes",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "c6ba352010",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "17:30 — Vinyasa"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "24a88a5811",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "19:00 — Yin y respiración"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "59969e6317",
+                "type": "container",
+                "name": "Fin de semana",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "12px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "b37b6ab413",
+                    "type": "heading",
+                    "name": "heading",
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "Fin de semana",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "2dffc6d914",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Sábado 9:00 — Clase abierta para principiantes"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "4f8b20b715",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Domingo 10:00 — Meditación y estiramientos"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "106e787216",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Domingo 11:30 — Yin largo"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "316717ed1j",
+        "type": "section",
+        "name": "Galería",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "padding": "112px max(32px, calc((100% - 1120px) / 2))",
+            "gap": "56px",
+            "background": "#f7f5f0",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+          {
+            "id": "942dc6d71b",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+              "base": {
+                "margin": "0",
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "textAlign": "center"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "content": {
+              "text": "El estudio",
+              "level": 2
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "f73ffb131i",
+            "type": "container",
+            "name": "Grid",
+            "styles": {
+              "base": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(3, 1fr)",
+                "gap": "20px",
+                "hijosAspectRatio": "4 / 3"
+              },
+              "mobile": {
+                "gridTemplateColumns": "1fr 1fr",
+                "gap": "12px"
+              }
+            },
+            "content": {},
+            "animation": {
+              "filtro": {
+                "effect": "fundido",
+                "vel": "medio",
+                "rebote": "suave"
+              }
+            },
+            "children": [
+              {
+                "id": "4570090f1c",
+                "type": "image",
+                "name": "Foto 1",
+                "styles": {
+                  "base": {
+                    "width": "100%",
+                    "borderRadius": "0",
+                    "objectFit": "cover"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dedad1%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EFoto%201%3C%2Ftext%3E%3C%2Fsvg%3E",
+                  "alt": "Sala principal"
+                },
+                "animation": {
+                  "filtroitem": {
+                    "cats": "Espacio"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "6b9167d31d",
+                "type": "image",
+                "name": "Foto 2",
+                "styles": {
+                  "base": {
+                    "width": "100%",
+                    "borderRadius": "0",
+                    "objectFit": "cover"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23d5d1c7%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EFoto%202%3C%2Ftext%3E%3C%2Fsvg%3E",
+                  "alt": "Clase de vinyasa"
+                },
+                "animation": {
+                  "filtroitem": {
+                    "cats": "Clases"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "d7815de31e",
+                "type": "image",
+                "name": "Foto 3",
+                "styles": {
+                  "base": {
+                    "width": "100%",
+                    "borderRadius": "0",
+                    "objectFit": "cover"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e4e0d8%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EFoto%203%3C%2Ftext%3E%3C%2Fsvg%3E",
+                  "alt": "Rincón de meditación"
+                },
+                "animation": {
+                  "filtroitem": {
+                    "cats": "Espacio"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "ef384c891f",
+                "type": "image",
+                "name": "Foto 4",
+                "styles": {
+                  "base": {
+                    "width": "100%",
+                    "borderRadius": "0",
+                    "objectFit": "cover"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23cfcbc0%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EFoto%204%3C%2Ftext%3E%3C%2Fsvg%3E",
+                  "alt": "Clase de yin"
+                },
+                "animation": {
+                  "filtroitem": {
+                    "cats": "Clases"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "7c79e4961g",
+                "type": "image",
+                "name": "Foto 5",
+                "styles": {
+                  "base": {
+                    "width": "100%",
+                    "borderRadius": "0",
+                    "objectFit": "cover"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23dad6cc%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EFoto%205%3C%2Ftext%3E%3C%2Fsvg%3E",
+                  "alt": "Recepción"
+                },
+                "animation": {
+                  "filtroitem": {
+                    "cats": "Espacio"
+                  }
+                },
+                "children": []
+              },
+              {
+                "id": "6232a7811h",
+                "type": "image",
+                "name": "Foto 6",
+                "styles": {
+                  "base": {
+                    "width": "100%",
+                    "borderRadius": "0",
+                    "objectFit": "cover"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "src": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22450%22%20viewBox%3D%220%200%20600%20450%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e0dcd3%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%238a867c%22%20font-family%3D%22sans-serif%22%20font-size%3D%2245%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3EFoto%206%3C%2Ftext%3E%3C%2Fsvg%3E",
+                  "alt": "Esterillas y bloques"
+                },
+                "animation": {
+                  "filtroitem": {
+                    "cats": "Espacio"
+                  }
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "14df14f521",
+        "type": "section",
+        "name": "Testimonios",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "padding": "112px max(32px, calc((100% - 1120px) / 2))",
+            "gap": "56px",
+            "background": "#f7f5f0",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+          {
+            "id": "d89f1e451k",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+              "base": {
+                "margin": "0",
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "textAlign": "center"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "content": {
+              "text": "Lo que dicen",
+              "level": 2
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "9ac77b1a20",
+            "type": "container",
+            "name": "Grid",
+            "styles": {
+              "base": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(auto-fit, minmax(260px, 1fr))",
+                "gap": "24px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": {
+              "carrusel": {
+                "effect": "tarjeta",
+                "ver": "2"
+              }
+            },
+            "children": [
+              {
+                "id": "31ea202d1p",
+                "type": "container",
+                "name": "Testimonio",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "32px",
+                    "borderRadius": "0",
+                    "background": "#efece4",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "24px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "3a088ad11l",
+                    "type": "text",
+                    "name": "Cita",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "22px",
+                        "lineHeight": "1.45",
+                        "letterSpacing": "-0.01em"
+                      },
+                      "mobile": {
+                        "fontSize": "20px"
+                      }
+                    },
+                    "content": {
+                      "text": "“Salgo de cada clase con la cabeza en silencio.”"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "473e9dc21o",
+                    "type": "container",
+                    "name": "Autor",
+                    "styles": {
+                      "base": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px",
+                        "borderTop": "1px solid #d9d6cf",
+                        "paddingTop": "16px"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {},
+                    "animation": null,
+                    "children": [
+                      {
+                        "id": "ff2933301m",
+                        "type": "text",
+                        "name": "Nombre",
+                        "styles": {
+                          "base": {
+                            "margin": "0",
+                            "fontWeight": "500"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {
+                          "text": "Marta"
+                        },
+                        "animation": null,
+                        "children": []
+                      },
+                      {
+                        "id": "bea037b51n",
+                        "type": "text",
+                        "name": "Cargo",
+                        "styles": {
+                          "base": {
+                            "margin": "0",
+                            "fontSize": "14px",
+                            "lineHeight": "1.5",
+                            "color": "#5f5c55"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {
+                          "text": "Alumna desde 2024"
+                        },
+                        "animation": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "e886852a1u",
+                "type": "container",
+                "name": "Testimonio",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "32px",
+                    "borderRadius": "0",
+                    "background": "#efece4",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "24px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "1e78e8ec1q",
+                    "type": "text",
+                    "name": "Cita",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "22px",
+                        "lineHeight": "1.45",
+                        "letterSpacing": "-0.01em"
+                      },
+                      "mobile": {
+                        "fontSize": "20px"
+                      }
+                    },
+                    "content": {
+                      "text": "“Por fin un sitio sin prisas ni espejos.”"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "396bb9ff1t",
+                    "type": "container",
+                    "name": "Autor",
+                    "styles": {
+                      "base": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px",
+                        "borderTop": "1px solid #d9d6cf",
+                        "paddingTop": "16px"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {},
+                    "animation": null,
+                    "children": [
+                      {
+                        "id": "b59c66b41r",
+                        "type": "text",
+                        "name": "Nombre",
+                        "styles": {
+                          "base": {
+                            "margin": "0",
+                            "fontWeight": "500"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {
+                          "text": "Diego"
+                        },
+                        "animation": null,
+                        "children": []
+                      },
+                      {
+                        "id": "2bd2525a1s",
+                        "type": "text",
+                        "name": "Cargo",
+                        "styles": {
+                          "base": {
+                            "margin": "0",
+                            "fontSize": "14px",
+                            "lineHeight": "1.5",
+                            "color": "#5f5c55"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {
+                          "text": "Principiante"
+                        },
+                        "animation": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "4be20ce71z",
+                "type": "container",
+                "name": "Testimonio",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "32px",
+                    "borderRadius": "0",
+                    "background": "#efece4",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "24px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "261e78631v",
+                    "type": "text",
+                    "name": "Cita",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "22px",
+                        "lineHeight": "1.45",
+                        "letterSpacing": "-0.01em"
+                      },
+                      "mobile": {
+                        "fontSize": "20px"
+                      }
+                    },
+                    "content": {
+                      "text": "“El yin me cambió las noches.”"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "9bb15c021y",
+                    "type": "container",
+                    "name": "Autor",
+                    "styles": {
+                      "base": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "2px",
+                        "borderTop": "1px solid #d9d6cf",
+                        "paddingTop": "16px"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {},
+                    "animation": null,
+                    "children": [
+                      {
+                        "id": "9f653a481w",
+                        "type": "text",
+                        "name": "Nombre",
+                        "styles": {
+                          "base": {
+                            "margin": "0",
+                            "fontWeight": "500"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {
+                          "text": "Lucía"
+                        },
+                        "animation": null,
+                        "children": []
+                      },
+                      {
+                        "id": "036d1e471x",
+                        "type": "text",
+                        "name": "Cargo",
+                        "styles": {
+                          "base": {
+                            "margin": "0",
+                            "fontSize": "14px",
+                            "lineHeight": "1.5",
+                            "color": "#5f5c55"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {
+                          "text": "Alumna de tardes"
+                        },
+                        "animation": null,
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "55f576e43a",
+        "type": "section",
+        "name": "Precios",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "padding": "112px max(32px, calc((100% - 1120px) / 2))",
+            "gap": "56px",
+            "background": "#f7f5f0",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "content": {
+          "anchor": "precios"
+        },
+        "animation": null,
+        "children": [
+          {
+            "id": "e2e7843f22",
+            "type": "heading",
+            "name": "Título",
+            "styles": {
+              "base": {
+                "margin": "0",
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "textAlign": "center"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "content": {
+              "text": "Precios",
+              "level": 2
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "e4b7897339",
+            "type": "container",
+            "name": "Grid",
+            "styles": {
+              "base": {
+                "display": "grid",
+                "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+                "gap": "24px",
+                "alignItems": "stretch"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "57e4be382g",
+                "type": "container",
+                "name": "Plan",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "36px 32px",
+                    "borderRadius": "0",
+                    "background": "#efece4",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "16px",
+                    "color": "#111111"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "351181b723",
+                    "type": "text",
+                    "name": "Nombre",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontSize": "12px",
+                        "lineHeight": "1.4",
+                        "letterSpacing": "0.18em",
+                        "textTransform": "uppercase",
+                        "fontWeight": "500",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Clase suelta"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "a6e3432a24",
+                    "type": "text",
+                    "name": "Precio",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "48px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.02em"
+                      },
+                      "mobile": {
+                        "fontSize": "40px"
+                      }
+                    },
+                    "content": {
+                      "text": "₡6.000"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "15f19a282e",
+                    "type": "container",
+                    "name": "Ventajas",
+                    "styles": {
+                      "base": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px",
+                        "flex": "1",
+                        "paddingTop": "8px"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {},
+                    "animation": null,
+                    "children": [
+                      {
+                        "id": "51f9e98d27",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "a8c01f6225",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "5a392f7c26",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#5f5c55"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Una clase"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "85c2dea42a",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "63ed804228",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "ef74950829",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#5f5c55"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Cualquier horario"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "1f643f722d",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "b87893672b",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "4dc218362c",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#5f5c55"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Esterilla incluida"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "87dbf9be2f",
+                    "type": "button",
+                    "name": "Botón",
+                    "styles": {
+                      "base": {
+                        "display": "inline-block",
+                        "padding": "12px 24px",
+                        "fontSize": "16px",
+                        "borderRadius": "0",
+                        "textDecoration": "none",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.02em",
+                        "background": "transparent",
+                        "color": "#111111",
+                        "border": "1px solid #111111",
+                        "textAlign": "center"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Reservar",
+                      "href": "#contacto"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "459dc6512u",
+                "type": "container",
+                "name": "Plan",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "36px 32px",
+                    "borderRadius": "0",
+                    "background": "#17171a",
+                    "border": "1px solid #2c2c30",
+                    "gap": "16px",
+                    "color": "#f2efe8"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "3b7433e72h",
+                    "type": "text",
+                    "name": "Nombre",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontSize": "12px",
+                        "lineHeight": "1.4",
+                        "letterSpacing": "0.18em",
+                        "textTransform": "uppercase",
+                        "fontWeight": "500",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Bono 10"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "382424da2i",
+                    "type": "text",
+                    "name": "Precio",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "48px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.02em"
+                      },
+                      "mobile": {
+                        "fontSize": "40px"
+                      }
+                    },
+                    "content": {
+                      "text": "₡50.000"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "4b1113542s",
+                    "type": "container",
+                    "name": "Ventajas",
+                    "styles": {
+                      "base": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px",
+                        "flex": "1",
+                        "paddingTop": "8px"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {},
+                    "animation": null,
+                    "children": [
+                      {
+                        "id": "10c0fa472l",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "83ec50e92j",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "1493c2d02k",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#a3a09a"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "10 clases"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "2007a9a62o",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "b3db70032m",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "463ea9d22n",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#a3a09a"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Válido 3 meses"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "b8f2b91d2r",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "b122f3ea2p",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "6ee03e432q",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#a3a09a"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Comparte con alguien"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "4a3964e22t",
+                    "type": "button",
+                    "name": "Botón",
+                    "styles": {
+                      "base": {
+                        "display": "inline-block",
+                        "padding": "12px 24px",
+                        "fontSize": "16px",
+                        "borderRadius": "0",
+                        "textDecoration": "none",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.02em",
+                        "background": "#a68a56",
+                        "color": "#0c0c0e",
+                        "border": "1px solid #a68a56",
+                        "textAlign": "center"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Comprar bono",
+                      "href": "#contacto"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "8329d6b438",
+                "type": "container",
+                "name": "Plan",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "padding": "36px 32px",
+                    "borderRadius": "0",
+                    "background": "#efece4",
+                    "border": "1px solid #d9d6cf",
+                    "gap": "16px",
+                    "color": "#111111"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "e283bbdc2v",
+                    "type": "text",
+                    "name": "Nombre",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontSize": "12px",
+                        "lineHeight": "1.4",
+                        "letterSpacing": "0.18em",
+                        "textTransform": "uppercase",
+                        "fontWeight": "500",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Mensual"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "ad3de1842w",
+                    "type": "text",
+                    "name": "Precio",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "48px",
+                        "lineHeight": "1.1",
+                        "letterSpacing": "-0.02em"
+                      },
+                      "mobile": {
+                        "fontSize": "40px"
+                      }
+                    },
+                    "content": {
+                      "text": "₡65.000"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "133de43436",
+                    "type": "container",
+                    "name": "Ventajas",
+                    "styles": {
+                      "base": {
+                        "display": "flex",
+                        "flexDirection": "column",
+                        "gap": "10px",
+                        "flex": "1",
+                        "paddingTop": "8px"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {},
+                    "animation": null,
+                    "children": [
+                      {
+                        "id": "b7c697f82z",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "ad9454d42x",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "bc6e17122y",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#5f5c55"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Clases ilimitadas"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "95dfa5c832",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "e7e05c9630",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "35744c3131",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#5f5c55"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Una meditación privada"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "e7a52cab35",
+                        "type": "container",
+                        "name": "Ventaja",
+                        "styles": {
+                          "base": {
+                            "display": "flex",
+                            "alignItems": "center",
+                            "gap": "10px"
+                          },
+                          "mobile": {}
+                        },
+                        "content": {},
+                        "animation": null,
+                        "children": [
+                          {
+                            "id": "a5ec130533",
+                            "type": "icon",
+                            "name": "Icono",
+                            "styles": {
+                              "base": {
+                                "width": "18px",
+                                "height": "18px",
+                                "color": "#a68a56"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "name": "check"
+                            },
+                            "animation": null,
+                            "children": []
+                          },
+                          {
+                            "id": "49c772aa34",
+                            "type": "text",
+                            "name": "Texto",
+                            "styles": {
+                              "base": {
+                                "margin": "0",
+                                "fontSize": "15px",
+                                "color": "#5f5c55"
+                              },
+                              "mobile": {}
+                            },
+                            "content": {
+                              "text": "Descuento en talleres"
+                            },
+                            "animation": null,
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "f50161f837",
+                    "type": "button",
+                    "name": "Botón",
+                    "styles": {
+                      "base": {
+                        "display": "inline-block",
+                        "padding": "12px 24px",
+                        "fontSize": "16px",
+                        "borderRadius": "0",
+                        "textDecoration": "none",
+                        "fontWeight": "500",
+                        "letterSpacing": "0.02em",
+                        "background": "transparent",
+                        "color": "#111111",
+                        "border": "1px solid #111111",
+                        "textAlign": "center"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Empezar",
+                      "href": "#contacto"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "a9be7bd83m",
+        "type": "section",
+        "name": "section",
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "32px",
+            "padding": "96px 24px",
+            "background": "#f7f5f0",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "content": {
+          "anchor": "preguntas"
+        },
+        "animation": null,
+        "children": [
+          {
+            "id": "3b6489b13l",
+            "type": "heading",
+            "name": "heading",
+            "styles": {
+              "base": {
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "margin": "0",
+                "textAlign": "center",
+                "color": "#111111"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "content": {
+              "text": "Preguntas",
+              "level": 2
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "bbe5b0e93k",
+            "type": "container",
+            "name": "Preguntas",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "width": "100%",
+                "maxWidth": "720px",
+                "margin": "0 auto"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": {
+              "acordeon": {
+                "effect": "una",
+                "primera": "si",
+                "icono": "mas",
+                "vel": "medio"
+              }
+            },
+            "children": [
+              {
+                "id": "3c73143a3d",
+                "type": "container",
+                "name": "¿Necesito experiencia?",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "padding": "18px 0",
+                    "borderBottom": "1px solid #d9d6cf"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "78f4536c3b",
+                    "type": "heading",
+                    "name": "heading",
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "¿Necesito experiencia?",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "f23419543c",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "No. Los sábados hay clase abierta para empezar desde cero."
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "1b2a2f413g",
+                "type": "container",
+                "name": "¿Qué tengo que traer?",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "padding": "18px 0",
+                    "borderBottom": "1px solid #d9d6cf"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "42220de23e",
+                    "type": "heading",
+                    "name": "heading",
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "¿Qué tengo que traer?",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "1d63c3043f",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Ropa cómoda y agua. Las esterillas y los bloques los ponemos nosotros."
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "2b3041f43j",
+                "type": "container",
+                "name": "¿Puedo cancelar una reserva?",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "padding": "18px 0",
+                    "borderBottom": "1px solid #d9d6cf"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "940694f13h",
+                    "type": "heading",
+                    "name": "heading",
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "content": {
+                      "text": "¿Puedo cancelar una reserva?",
+                      "level": 3
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "aa8477173i",
+                    "type": "text",
+                    "name": "text",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6",
+                        "color": "#5f5c55"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "Sí, hasta dos horas antes, sin coste."
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "f07e4d123t",
+        "type": "section",
+        "name": "Marquesina",
+        "styles": {
+          "base": {
+            "padding": "56px 0",
+            "background": "#0c0c0e",
+            "color": "#f2efe8"
+          },
+          "mobile": {
+            "padding": "34px 0"
+          }
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+          {
+            "id": "a58f9ac93s",
+            "type": "container",
+            "name": "Marquesina contorno",
+            "styles": {
+              "base": {
+                "color": "#f2efe8"
+              },
+              "mobile": {}
+            },
+            "content": {
+              "marquesina": {
+                "mov": true,
+                "vel": 40,
+                "dir": "izq",
+                "pausa": true,
+                "gap": 64,
+                "copias": 4
+              }
+            },
+            "animation": null,
+            "children": [
+              {
+                "id": "3b52ae833n",
+                "type": "text",
+                "name": "Palabra",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "96px",
+                    "lineHeight": "1.35",
+                    "letterSpacing": "-0.02em",
+                    "whiteSpace": "nowrap",
+                    "WebkitTextFillColor": "transparent",
+                    "WebkitTextStroke": "1px #f2efe8"
+                  },
+                  "mobile": {
+                    "fontSize": "56px"
+                  }
+                },
+                "content": {
+                  "text": "Respira"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "1a1569bd3o",
+                "type": "text",
+                "name": "Palabra",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "96px",
+                    "lineHeight": "1.35",
+                    "letterSpacing": "-0.02em",
+                    "whiteSpace": "nowrap",
+                    "WebkitTextFillColor": "transparent",
+                    "WebkitTextStroke": "1px #f2efe8"
+                  },
+                  "mobile": {
+                    "fontSize": "56px"
+                  }
+                },
+                "content": {
+                  "text": "Muévete"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "d4844cff3p",
+                "type": "text",
+                "name": "Palabra",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "96px",
+                    "lineHeight": "1.35",
+                    "letterSpacing": "-0.02em",
+                    "whiteSpace": "nowrap",
+                    "WebkitTextFillColor": "transparent",
+                    "WebkitTextStroke": "1px #f2efe8"
+                  },
+                  "mobile": {
+                    "fontSize": "56px"
+                  }
+                },
+                "content": {
+                  "text": "Suelta"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "7a719e3e3q",
+                "type": "text",
+                "name": "Palabra",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "96px",
+                    "lineHeight": "1.35",
+                    "letterSpacing": "-0.02em",
+                    "whiteSpace": "nowrap",
+                    "WebkitTextFillColor": "transparent",
+                    "WebkitTextStroke": "1px #f2efe8"
+                  },
+                  "mobile": {
+                    "fontSize": "56px"
+                  }
+                },
+                "content": {
+                  "text": "Descansa"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "326695e13r",
+                "type": "text",
+                "name": "Palabra",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "96px",
+                    "lineHeight": "1.35",
+                    "letterSpacing": "-0.02em",
+                    "whiteSpace": "nowrap",
+                    "WebkitTextFillColor": "transparent",
+                    "WebkitTextStroke": "1px #f2efe8"
+                  },
+                  "mobile": {
+                    "fontSize": "56px"
+                  }
+                },
+                "content": {
+                  "text": "Vuelve"
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2675fd7148",
+        "type": "section",
+        "name": "Contacto",
+        "styles": {
+          "base": {
+            "display": "grid",
+            "gridTemplateColumns": "1fr 1fr",
+            "gap": "64px",
+            "alignItems": "center",
+            "padding": "112px max(32px, calc((100% - 1120px) / 2))",
+            "background": "#f7f5f0",
+            "color": "#111111"
+          },
+          "mobile": {
+            "gridTemplateColumns": "1fr",
+            "padding": "64px 20px",
+            "gap": "32px"
+          }
+        },
+        "content": {
+          "anchor": "contacto"
+        },
+        "animation": null,
+        "children": [
+          {
+            "id": "075e916f3w",
+            "type": "container",
+            "name": "Mensaje",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "20px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "ad9fdfd43u",
+                "type": "heading",
+                "name": "Título",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "44px",
+                    "lineHeight": "1.1",
+                    "letterSpacing": "-0.015em"
+                  },
+                  "mobile": {
+                    "fontSize": "32px"
+                  }
+                },
+                "content": {
+                  "text": "Ven a probar",
+                  "level": 2
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "f9df37a83v",
+                "type": "text",
+                "name": "Subtítulo",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "20px",
+                    "lineHeight": "1.6",
+                    "color": "#5f5c55"
+                  },
+                  "mobile": {
+                    "fontSize": "17px"
+                  }
+                },
+                "content": {
+                  "text": "Tu primera clase es gratis. Escríbenos y te reservamos sitio."
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "a51b56cf47",
+            "type": "container",
+            "name": "Datos",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "padding": "36px",
+                "borderRadius": "0",
+                "background": "#efece4",
+                "border": "1px solid #d9d6cf",
+                "gap": "16px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "337541833z",
+                "type": "container",
+                "name": "Teléfono",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "14px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "99cb58dc3x",
+                    "type": "icon",
+                    "name": "Icono",
+                    "styles": {
+                      "base": {
+                        "width": "22px",
+                        "height": "22px",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "name": "phone"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "6e90f7313y",
+                    "type": "text",
+                    "name": "Texto",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "+506 0000 0000"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "8dcd1f6742",
+                "type": "container",
+                "name": "Correo",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "14px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "01df700f40",
+                    "type": "icon",
+                    "name": "Icono",
+                    "styles": {
+                      "base": {
+                        "width": "22px",
+                        "height": "22px",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "name": "mail"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "f80c9cb541",
+                    "type": "text",
+                    "name": "Texto",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "hola@respira.example"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "f2e658ba45",
+                "type": "container",
+                "name": "Ubicación",
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "alignItems": "center",
+                    "gap": "14px"
+                  },
+                  "mobile": {}
+                },
+                "content": {},
+                "animation": null,
+                "children": [
+                  {
+                    "id": "957fde3643",
+                    "type": "icon",
+                    "name": "Icono",
+                    "styles": {
+                      "base": {
+                        "width": "22px",
+                        "height": "22px",
+                        "color": "#a68a56"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "name": "map-pin"
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "6d0cadeb44",
+                    "type": "text",
+                    "name": "Texto",
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "color": "#111111"
+                      },
+                      "mobile": {}
+                    },
+                    "content": {
+                      "text": "San José, Costa Rica"
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "a496b6f246",
+                "type": "button",
+                "name": "Botón WhatsApp",
+                "styles": {
+                  "base": {
+                    "display": "inline-block",
+                    "padding": "12px 24px",
+                    "fontSize": "16px",
+                    "borderRadius": "0",
+                    "textDecoration": "none",
+                    "fontWeight": "500",
+                    "letterSpacing": "0.02em",
+                    "background": "#111111",
+                    "color": "#f7f5f0",
+                    "border": "1px solid #111111",
+                    "textAlign": "center",
+                    "marginTop": "8px"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Escríbenos por WhatsApp",
+                  "href": "#contacto"
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "809cd9d64l",
+        "type": "section",
+        "name": "Footer",
+        "styles": {
+          "base": {
+            "display": "grid",
+            "gridTemplateColumns": "2fr 1fr 1fr",
+            "gap": "48px",
+            "padding": "72px max(32px, calc((100% - 1120px) / 2))",
+            "background": "#0c0c0e",
+            "color": "#f2efe8"
+          },
+          "mobile": {
+            "gridTemplateColumns": "1fr",
+            "padding": "48px 20px",
+            "gap": "32px"
+          }
+        },
+        "content": {},
+        "animation": null,
+        "children": [
+          {
+            "id": "94711c984b",
+            "type": "container",
+            "name": "Marca",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "12px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "54e978ec49",
+                "type": "text",
+                "name": "Marca",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                    "fontWeight": "500",
+                    "fontSize": "22px",
+                    "letterSpacing": "-0.01em"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Respira"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "b2878e074a",
+                "type": "text",
+                "name": "Lema",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "16px",
+                    "lineHeight": "1.65",
+                    "color": "#a3a09a",
+                    "maxWidth": "32ch"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Estudio de yoga en San José."
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "0c60937c4g",
+            "type": "container",
+            "name": "Enlaces",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "7268a53c4c",
+                "type": "text",
+                "name": "Título",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "12px",
+                    "lineHeight": "1.4",
+                    "letterSpacing": "0.18em",
+                    "textTransform": "uppercase",
+                    "fontWeight": "500",
+                    "color": "#a68a56"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Estudio"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "ff73b1c94d",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.75",
+                    "display": "inline-block",
+                    "fontSize": "15px"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Inicio",
+                  "href": "#inicio"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "79bc894a4e",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.75",
+                    "display": "inline-block",
+                    "fontSize": "15px"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Clases",
+                  "href": "#clases"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "a4b650cb4f",
+                "type": "button",
+                "name": "Enlace",
+                "styles": {
+                  "base": {
+                    "color": "inherit",
+                    "textDecoration": "none",
+                    "opacity": "0.75",
+                    "display": "inline-block",
+                    "fontSize": "15px"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Precios",
+                  "href": "#precios"
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "e53d44cf4k",
+            "type": "container",
+            "name": "Contacto",
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "gap": "10px"
+              },
+              "mobile": {}
+            },
+            "content": {},
+            "animation": null,
+            "children": [
+              {
+                "id": "c6a327474h",
+                "type": "text",
+                "name": "Título",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "12px",
+                    "lineHeight": "1.4",
+                    "letterSpacing": "0.18em",
+                    "textTransform": "uppercase",
+                    "fontWeight": "500",
+                    "color": "#a68a56"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "Contacto"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "32953c764i",
+                "type": "text",
+                "name": "Correo",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "16px",
+                    "lineHeight": "1.65",
+                    "color": "#a3a09a"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "hola@respira.example"
+                },
+                "animation": null,
+                "children": []
+              },
+              {
+                "id": "fd96d31e4j",
+                "type": "text",
+                "name": "Teléfono",
+                "styles": {
+                  "base": {
+                    "margin": "0",
+                    "fontSize": "16px",
+                    "lineHeight": "1.65",
+                    "color": "#a3a09a"
+                  },
+                  "mobile": {}
+                },
+                "content": {
+                  "text": "+506 0000 0000"
+                },
+                "animation": null,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

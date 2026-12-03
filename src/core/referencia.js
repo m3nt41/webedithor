@@ -10,6 +10,8 @@ import { PROPIEDADES_CSS } from './seguridad.js';
 import { CLAVES_PROPIAS, FONDO_AJUSTES, FONDO_POSICIONES, FONDO_CAPA_MAX } from './tree.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { MODOS, FUENTE, H1, H2, H3, LEAD } from '../blocks/tema.js';
+import { BLOCKS, createBlock } from '../blocks/index.js';
+import { huecosDe } from './plan.js';
 
 /** Página de ejemplo mínima pero completa (la referencia la enseña y el test comprueba que valida sin avisos). */
 export const EJEMPLO = {
@@ -65,12 +67,14 @@ const TIPOS = {
 };
 
 const opcion = (o) => (o === '' ? '«vacío» = apagado' : `\`${o}\``);
+/** Nombre del campo en el panel (las notas del validador usan esas palabras: así se sabe a qué clave se refieren). */
+const enPanel = (f) => (f.label ? ` (${String(f.label).replace(/\s+/g, ' ')})` : '');
 function campo(f) {
   if (f.kind === 'nota') return null;
-  if (f.kind === 'select') return `- \`${f.key}\`: ${f.options.map(([v, l]) => `${opcion(v)}${v !== '' && l && l !== v ? ` (${String(l).replace(/\s+/g, ' ')})` : ''}`).join(' · ')}`;
-  if (f.kind === 'num') return `- \`${f.key}\`: número${f.min != null ? ` ≥ ${f.min}` : ''}${f.max != null ? ` ≤ ${f.max}` : ''}${f.step ? ` (de ${f.step} en ${f.step})` : ''}`;
-  if (f.kind === 'color') return `- \`${f.key}\`: color (#rrggbb, rgb(), …)`;
-  if (f.kind === 'text') return `- \`${f.key}\`: texto${f.placeholder ? ` (ej. «${f.placeholder}»)` : ''}`;
+  if (f.kind === 'select') return `- \`${f.key}\`${enPanel(f)}: ${f.options.map(([v, l]) => `${opcion(v)}${v !== '' && l && l !== v ? ` (${String(l).replace(/\s+/g, ' ')})` : ''}`).join(' · ')}`;
+  if (f.kind === 'num') return `- \`${f.key}\`${enPanel(f)}: número${f.min != null ? ` ≥ ${f.min}` : ''}${f.max != null ? ` ≤ ${f.max}` : ''}${f.step ? ` (de ${f.step} en ${f.step})` : ''}`;
+  if (f.kind === 'color') return `- \`${f.key}\`${enPanel(f)}: color (#rrggbb, rgb(), …)`;
+  if (f.kind === 'text') return `- \`${f.key}\`${enPanel(f)}: texto${f.placeholder ? ` (ej. «${f.placeholder}»)` : ''}`;
   return `- \`${f.key}\``;
 }
 
@@ -109,6 +113,7 @@ export function referenciaMarkdown() {
   L.push('### Colores y letras del tema (para que todo combine)', '');
   for (const [k, m] of Object.entries(MODOS)) L.push(`- \`${k}\`: fondo \`${m.bg}\`, texto \`${m.fg}\`, secundario \`${m.sec}\`, línea \`${m.linea}\`, tarjeta \`${m.tarjeta}\`, botón \`${m.btnBg}\`/\`${m.btnFg}\`, acento \`${m.acento}\``);
   L.push(`- Títulos: ${FUENTE.titulo}. Cuerpo: ${FUENTE.cuerpo}.`);
+  L.push('- Desde un script de Node se importan tal cual de `src/blocks/tema.js`: `MODOS` (colores por fondo), `FUENTE`, y los estilos de texto `H1`, `H2`, `H3`, `LEAD`… (cada uno con `.d` = escritorio y `.m` = móvil).');
   L.push(`- Tamaños de título (escritorio → móvil): H1 ${H1.d.fontSize} → ${H1.m.fontSize}, H2 ${H2.d.fontSize} → ${H2.m.fontSize}, H3 ${H3.d.fontSize} → ${H3.m.fontSize}.`, '');
 
   L.push('## Animaciones', '');
@@ -129,6 +134,29 @@ export function referenciaMarkdown() {
     if (notas.length) L.push(...notas.map((n) => `- Nota: ${n}`));
     L.push('');
   }
+
+  L.push('## Bloques del editor (para partir de ellos)', '');
+  L.push('Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devuelve una sección entera ya con el tema, y `huecosDe(seccion)` (`src/core/plan.js`) sus nodos editables (títulos, textos, botones, fotos) en el orden de abajo. Para meter una animación de layout (filtro, carrusel, mazo…) en un bloque, ponla en el **contenedor** que agrupa sus tarjetas o fotos (lo marca → abajo).', '');
+  for (const b of BLOCKS) {
+    L.push(`### \`${b.id}\`${b.ancla ? ` — ancla \`#${b.ancla}\`` : ''}${b.excluidoIA ? ' (no está en la guía de chat)' : ''}`);
+    for (const clave of Object.keys(b.variants)) {
+      const s = createBlock(b.id, clave);
+      const cajas = [];
+      (function rec(nodo, prof) {
+        for (const h of nodo.children) {
+          if (h.type !== 'container') continue;
+          const hijos = h.children.length, cuantos = h.children.filter((x) => x.type === 'container').length;
+          if (cuantos >= 2 || h.children.filter((x) => x.type === 'image').length >= 2) cajas.push(`«${h.name}» (${hijos} dentro)`);
+          if (prof < 3) rec(h, prof + 1);
+        }
+      })(s, 0);
+      const huecos = huecosDe(s).map((h) => ({ heading: 'título', text: 'texto', button: 'botón', image: 'foto' })[h.type]);
+      const resumen = Object.entries(huecos.reduce((a, x) => ({ ...a, [x]: (a[x] ?? 0) + 1 }), {})).map(([k, v]) => `${v} ${k}`).join(', ');
+      L.push(`- \`${clave}\`: ${resumen || 'solo iconos'}${cajas.length ? ` → ${cajas.join(', ')}` : ''}`);
+    }
+    L.push('');
+  }
+  L.push('El orden exacto de los huecos de cada variante (y su texto de ejemplo) está en `docs/guia-ia.md`, «Bloques, variantes y huecos».', '');
 
   L.push('## Iconos', '');
   L.push(Object.keys(ICONOS).map((k) => `\`${k}\``).join(', '), '');

@@ -253,6 +253,7 @@
   "data-vact=add|": 1
  },
  "container-flex": {
+  "data-a=acordeon.effect": 1,
   "data-a=appear.effect": 1,
   "data-a=carrusel.effect": 1,
   "data-a=drag.effect": 1,
@@ -327,6 +328,10 @@
   "data-vact=add|": 1
  },
  "container-grid+anim": {
+  "data-a=acordeon.effect": 1,
+  "data-a=acordeon.icono": 1,
+  "data-a=acordeon.primera": 1,
+  "data-a=acordeon.vel": 1,
   "data-a=appear.delay": 1,
   "data-a=appear.duration": 1,
   "data-a=appear.ease": 1,
@@ -479,6 +484,7 @@
   "data-vpick=color": 1
  },
  "container-marquesina": {
+  "data-a=acordeon.effect": 1,
   "data-a=appear.effect": 1,
   "data-a=carrusel.effect": 1,
   "data-a=drag.effect": 1,
@@ -627,6 +633,10 @@
   "data-vact=add|": 1
  },
  "container-paso-escena": {
+  "data-a=acordeon.effect": 1,
+  "data-a=acordeon.icono": 1,
+  "data-a=acordeon.primera": 1,
+  "data-a=acordeon.vel": 1,
   "data-a=appear.delay": 1,
   "data-a=appear.duration": 1,
   "data-a=appear.ease": 1,

@@ -37,7 +37,7 @@ src/
   i18n/                traducción de la interfaz: index.js (t(), idioma) + es.js (base y respaldo) + en.js
   render/renderer.js   árbol -> DOM del preview
   ui/                  sidebar (Añadir y Capas), preview, inspector (pestañas Contenido/Estilo/Animación), fields, controles (lógica pura de los controles visuales), espaciado (lógica de lados), cruceta, mover (flechas y 9 puntos), celda, toolbar, vistaprevia, plania, imagen, iconos
-  animations/          un módulo por animación (appear, hover, press, focus, text, stagger, variants, parallax, scrolllink, scene, scenestep, drag + arrastre (motor), carrusel, mazo, filtro + viaje (motor FLIP de layout)),
+  animations/          un módulo por animación (appear, hover, press, focus, text, stagger, variants, parallax, scrolllink, scene, scenestep, drag + arrastre (motor), carrusel, mazo, filtro + viaje (motor FLIP de layout), acordeon),
                        base (efectos/curvas), index (registro GRUPOS_ANIM), normalizar (valida node.animation), scrollmotor, scrollsuave (+ lenis-min.js GENERADO)
   export/exporter.js   árbol -> .html (una clase por nodo, @media para móvil)
 cli/                   CLI de WebEdiThor (paquete propio, sin dependencias; importa el exportador del editor). Pruebas: `cd cli && npm test`
@@ -66,7 +66,7 @@ Cada función de `FEATURES.md` tiene una etapa asignada (se indica allí con `�
 **Hechas:** 1 estructura, árbol y preview · 2 inspector, edición de texto y export · 3 secciones, móvil, JSON y undo/redo · 4 animaciones base · 5 elementos y bloques · 6 transiciones y estados · 7 scroll (parallax, ligado, sticky, escenas, scroll suave). También hechas como mini-etapas (ver `PROGRESS.md`): marquesina, menú móvil, IA camino 1, tema visual.
 
 **Pendientes**
-8. **Movimiento avanzado.** Hecho: Arrastrar (límites, rebote, inercia), Carrusel, Mazo y Galería con filtro (primera de layout). Falta: el resto de layout (acordeón, tarjeta que se agranda, pestañas) y 3D transforms (perspectiva, rotación X/Y).
+8. **Movimiento avanzado.** Hecho: Arrastrar (límites, rebote, inercia), Carrusel, Mazo, Galería con filtro y Acordeón (layout). Falta: el resto de layout (tarjeta que se agranda, pestañas) y 3D transforms (perspectiva, rotación X/Y).
 9. **Extras.** Cursor personalizado, page transitions (el marquee ya está hecho).
 
 ## Tests

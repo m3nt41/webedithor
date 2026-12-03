@@ -67,11 +67,12 @@ try {
   // Viaje: a medio camino hay animaciones; B sale fuera del flujo en su sitio; E viaja desde su sitio de antes
   const sitio = (nombre) => d.executeScript(`const e=[...document.querySelectorAll('[data-fl]>*')].find(x=>x.textContent.trim()==='${nombre}').getBoundingClientRect();return [Math.round(e.left),Math.round(e.top)]`);
   const e0 = await sitio('E'), b0 = await sitio('B'), debajo0 = await d.executeScript(`return document.querySelector('section>:last-child').getBoundingClientRect().top`);
-  // Fotos: C y E. Lo de debajo se mide dentro de la página, dos fotogramas después del clic (sin depender de lo que tarde Selenium)
-  const debajoYa = await d.executeScript(`document.querySelectorAll('.fl-b label')[3].click();return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(document.querySelector('section>:last-child').getBoundingClientRect().top))))`);
-  await esperar(60);
-  const medio = await d.executeScript(`const l=[...document.querySelectorAll('[data-fl]>:not(.fl-b)')];return {anims:l.filter(e=>e.getAnimations().length).length,saleAbs:getComputedStyle(l[1]).position,bTop:Math.round(l[1].getBoundingClientRect().top),debajo:document.querySelector('section>:last-child').getBoundingClientRect().top}`);
-  const e1 = await sitio('E');
+  // Fotos: C y E. TODO lo de "a medio camino" se mide dentro de la página, dos fotogramas después del clic: con el equipo
+  // cargado, lo que tarda Selenium en ir y volver bastaba para que la que se va ya hubiera terminado (fallo de la suite)
+  const medio = await d.executeScript(`document.querySelectorAll('.fl-b label')[3].click();return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const l=[...document.querySelectorAll('[data-fl]>:not(.fl-b)')],E=l.find(x=>x.textContent.trim()==='E');
+    r({anims:l.filter(e=>e.getAnimations().length).length,saleAbs:getComputedStyle(l[1]).position,bTop:Math.round(l[1].getBoundingClientRect().top),debajo:document.querySelector('section>:last-child').getBoundingClientRect().top,eTop:Math.round(E.getBoundingClientRect().top)})})))`);
+  const debajoYa = medio.debajo, e1 = [0, medio.eTop];
   v(medio.anims >= 3 && medio.saleAbs === 'absolute', `a medio camino: ${medio.anims} tarjetas animándose; la que se va, fuera del flujo`);
   v(Math.abs(medio.bTop - b0[1]) < 2, 'la que se va se queda en su sitio mientras se funde');
   v(e1[1] < e0[1] && e1[1] > e0[1] - 400, 'E viaja (no salta)');

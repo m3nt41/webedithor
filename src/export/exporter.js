@@ -15,7 +15,7 @@ import { cssApilar } from '../core/apilar.js';
 import { langDePagina, metaSeoHtml } from '../core/seo.js';
 import { declaracionesSombra } from '../animations/base.js';
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
-import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO } from '../animations/index.js';
+import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON } from '../animations/index.js';
 
 export const BREAKPOINT_MOVIL = 768;
 
@@ -81,7 +81,7 @@ export function exportHTML(page) {
     // data-rv: el script de scroll le pone .in · data-ld: corre sola al cargar (solo para reduced-motion)
     const idAttr = anchorValido(node.content?.anchor) ? ` id="${node.content.anchor}"` : '';
     const esc = usaEscena(node);
-    const rv = (esc ? ' data-es' : '') + (usaEscena0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node) + atributoCarrusel(node) + atributoMazo(node) + atributoFiltro(node) + atributoCategoria(node, padre);
+    const rv = (esc ? ' data-es' : '') + (usaEscena0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node) + atributoCarrusel(node) + atributoMazo(node) + atributoFiltro(node) + atributoCategoria(node, padre) + atributoAcordeon(node) + atributoItemAcordeon(node, padre);
 
     const tag = tagFor(node);
     const sangria = '  '.repeat(nivel);
@@ -172,6 +172,7 @@ export function exportHTML(page) {
     paginaUsaCarrusel(page) ? CSS_CARRUSEL : '',
     paginaUsaMazo(page) ? CSS_MAZO : '',
     paginaUsaFiltro(page) ? CSS_FILTRO : '',
+    paginaUsaAcordeon(page) ? CSS_ACORDEON : '',
     ...cssAnim,
     // "Reducir movimiento": sin animaciones de entrada y sin transiciones (hover/press/focus/estados cambian de golpe)
     usaEntrada ? '@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*,[data-rv]::before,[data-ld]::before{animation:none!important}}' : '',
@@ -183,7 +184,7 @@ export function exportHTML(page) {
   const noscript = usaRv ? '<noscript><style>[data-rv],[data-rv] .w,[data-rv] .tw,[data-rv]>*{animation:none!important}</style></noscript>\n' : '';
   // El script de medición solo viaja si algún texto usa "Por línea (medida)"
   // (y el de clic solo si algún estado "al hacer clic" lo necesita)
-  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaFiltro(page) ? SCRIPT_FILTRO : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : '', paginaUsaMazo(page) ? scriptMazo(page.content.lang) : ''].filter(Boolean).join('\n');
+  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaFiltro(page) ? SCRIPT_FILTRO : '', paginaUsaAcordeon(page) ? SCRIPT_ACORDEON : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : '', paginaUsaMazo(page) ? scriptMazo(page.content.lang) : ''].filter(Boolean).join('\n');
   const script = scripts ? `<script>\n${scripts}\n</script>\n` : '';
 
   // Último filtro del CSS: un "<" jamás puede estar en el CSS de la página (no hay ninguno legítimo fuera de comillas; urlCss ya lo

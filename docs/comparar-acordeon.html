@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar: cómo entra la respuesta del acordeón</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, sans-serif;color:#111111}
+.n1{display:flex;flex-direction:column;gap:28px;padding:32px 24px 80px;background:#ffffff;min-height:100vh}
+.n2{margin:0;font-size:17px;max-width:760px}
+.n3{display:grid;grid-template-columns:repeat(3, 1fr);gap:40px}
+.n4{display:flex;flex-direction:column;gap:8px;min-width:0}
+.n5{margin:0 0 8px;font-size:15px;font-weight:700;color:#7c3aed}
+.n6{display:flex;flex-direction:column}
+.n7{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n8{margin:0;font-size:18px;font-weight:600}
+.n9{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n10{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n11{margin:0;font-size:18px;font-weight:600}
+.n12{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n13{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n14{margin:0;font-size:18px;font-weight:600}
+.n15{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n16{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n17{margin:0;font-size:18px;font-weight:600}
+.n18{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n19{display:flex;flex-direction:column;gap:8px;min-width:0}
+.n20{margin:0 0 8px;font-size:15px;font-weight:700;color:#7c3aed}
+.n21{display:flex;flex-direction:column}
+.n22{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n23{margin:0;font-size:18px;font-weight:600}
+.n24{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n25{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n26{margin:0;font-size:18px;font-weight:600}
+.n27{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n28{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n29{margin:0;font-size:18px;font-weight:600}
+.n30{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n31{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n32{margin:0;font-size:18px;font-weight:600}
+.n33{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n34{display:flex;flex-direction:column;gap:8px;min-width:0}
+.n35{margin:0 0 8px;font-size:15px;font-weight:700;color:#7c3aed}
+.n36{display:flex;flex-direction:column}
+.n37{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n38{margin:0;font-size:18px;font-weight:600}
+.n39{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n40{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n41{margin:0;font-size:18px;font-weight:600}
+.n42{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n43{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n44{margin:0;font-size:18px;font-weight:600}
+.n45{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+.n46{display:flex;flex-direction:column;gap:12px;padding:18px 4px;border-bottom:1px solid #e2e8f0}
+.n47{margin:0;font-size:18px;font-weight:600}
+.n48{margin:0;font-size:16px;line-height:1.6;opacity:0.8}
+@media (max-width:768px){
+.n3{grid-template-columns:1fr}
+}
+.ac-b{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;cursor:pointer;font:inherit;color:inherit;text-align:inherit;-webkit-tap-highlight-color:transparent}
+.ac-b:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.ac-t{flex:1;min-width:0}
+.ac-i{flex:none;width:1.1em;height:1.1em;opacity:.75;transition:rotate .3s cubic-bezier(.22,1,.36,1)}
+.ac-i path{transition:scale .3s cubic-bezier(.22,1,.36,1);transform-origin:center;transform-box:fill-box}
+.ac-b[aria-expanded=true] .ac-i.fl{rotate:180deg}
+.ac-b[aria-expanded=true] .ac-i .v{scale:1 0}
+.ac-x{display:none!important}
+@media (prefers-reduced-motion:reduce){.ac-i,.ac-i path{transition:none}}
+</style>
+</head>
+<body>
+<div id="mandos" style="position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 24px;background:#f1f5f9;border-bottom:1px solid #e2e8f0;font:15px system-ui,sans-serif">
+<b>En las tres a la vez:</b>
+<button type="button" data-p="0" style="font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #94a3b8;background:#fff;cursor:pointer">Pregunta 1</button>
+<button type="button" data-p="1" style="font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #94a3b8;background:#fff;cursor:pointer">Pregunta 2</button>
+<button type="button" data-p="2" style="font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #94a3b8;background:#fff;cursor:pointer">Pregunta 3</button>
+<button type="button" data-p="3" style="font:inherit;padding:6px 14px;border-radius:999px;border:1px solid #94a3b8;background:#fff;cursor:pointer">Pregunta 4</button>
+<label style="margin-left:12px;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="lento"> Cámara lenta (×4)</label>
+</div>
+<script>
+document.querySelectorAll('#mandos [data-p]').forEach((b) => b.onclick = () => {
+  ['zA', 'zB', 'zC'].forEach((id) => document.querySelectorAll('#' + id + ' .ac-b')[b.dataset.p].click());
+});
+// cámara lenta: cada animación nueva va 4 veces más despacio
+const animar = Element.prototype.animate;
+Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o); if (document.getElementById('lento').checked) a.playbackRate = 0.25; return a; };
+</script>
+
+    <div class="n0">
+      <section class="n1">
+        <p class="n2">Abre la misma pregunta en las tres columnas (o usa los botones de arriba, que lo hacen a la vez). Fíjate solo en cómo aparece el texto de la respuesta: lo demás es igual en las tres.</p>
+        <div class="n3">
+          <div class="n4" id="zA">
+            <p class="n5">A · Antes: se funde y baja 6 px</p>
+            <div class="n6" data-ac="una|no|flecha|medio">
+              <div class="n7" data-ai>
+                <h3 class="n8">¿Cuánto tarda una landing?</h3>
+                <p class="n9">Entre una y dos semanas, según cuántas secciones lleve y lo animada que la quieras.</p>
+              </div>
+              <div class="n10" data-ai>
+                <h3 class="n11">¿Necesito hosting?</h3>
+                <p class="n12">No. Te entrego un solo archivo .html que se sube a cualquier sitio: Vercel, Netlify o tu propio servidor.<br>Si quieres, también te ayudo a publicarla.</p>
+              </div>
+              <div class="n13" data-ai>
+                <h3 class="n14">¿Se ve bien en el teléfono?</h3>
+                <p class="n15">Sí. Cada sección tiene su versión para móvil y se prueba en un teléfono real antes de entregarla.</p>
+              </div>
+              <div class="n16" data-ai>
+                <h3 class="n17">¿Puedo cambiar los textos yo mismo?</h3>
+                <p class="n18">Sí: con el editor visual cambias textos, fotos y colores sin tocar código.</p>
+              </div>
+            </div>
+          </div>
+          <div class="n19" id="zB">
+            <p class="n20">B · ELEGIDA: solo se funde</p>
+            <div class="n21" data-ac="una|no|flecha|medio">
+              <div class="n22" data-ai>
+                <h3 class="n23">¿Cuánto tarda una landing?</h3>
+                <p class="n24">Entre una y dos semanas, según cuántas secciones lleve y lo animada que la quieras.</p>
+              </div>
+              <div class="n25" data-ai>
+                <h3 class="n26">¿Necesito hosting?</h3>
+                <p class="n27">No. Te entrego un solo archivo .html que se sube a cualquier sitio: Vercel, Netlify o tu propio servidor.<br>Si quieres, también te ayudo a publicarla.</p>
+              </div>
+              <div class="n28" data-ai>
+                <h3 class="n29">¿Se ve bien en el teléfono?</h3>
+                <p class="n30">Sí. Cada sección tiene su versión para móvil y se prueba en un teléfono real antes de entregarla.</p>
+              </div>
+              <div class="n31" data-ai>
+                <h3 class="n32">¿Puedo cambiar los textos yo mismo?</h3>
+                <p class="n33">Sí: con el editor visual cambias textos, fotos y colores sin tocar código.</p>
+              </div>
+            </div>
+          </div>
+          <div class="n34" id="zC">
+            <p class="n35">C · Se funde cuando la caja ya casi creció</p>
+            <div class="n36" data-ac="una|no|flecha|medio">
+              <div class="n37" data-ai>
+                <h3 class="n38">¿Cuánto tarda una landing?</h3>
+                <p class="n39">Entre una y dos semanas, según cuántas secciones lleve y lo animada que la quieras.</p>
+              </div>
+              <div class="n40" data-ai>
+                <h3 class="n41">¿Necesito hosting?</h3>
+                <p class="n42">No. Te entrego un solo archivo .html que se sube a cualquier sitio: Vercel, Netlify o tu propio servidor.<br>Si quieres, también te ayudo a publicarla.</p>
+              </div>
+              <div class="n43" data-ai>
+                <h3 class="n44">¿Se ve bien en el teléfono?</h3>
+                <p class="n45">Sí. Cada sección tiene su versión para móvil y se prueba en un teléfono real antes de entregarla.</p>
+              </div>
+              <div class="n46" data-ai>
+                <h3 class="n47">¿Puedo cambiar los textos yo mismo?</h3>
+                <p class="n48">Sí: con el editor visual cambias textos, fotos y colores sin tocar código.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+<script>
+(function acordeon() {
+  const MS = { rapido: 220, medio: 320, lento: 480 };
+  const CURVA = 'cubic-bezier(.22,1,.36,1)';
+  const SVG = {
+    flecha: '<svg class="ac-i fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    mas: '<svg class="ac-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg>',
+  };
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  let n = 0;
+  document.querySelectorAll('#zA [data-ac]').forEach((caja) => {
+    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const ms = MS[vel] || 320;
+    const items = [...caja.querySelectorAll(':scope>[data-ai]')];
+    items.forEach((it, i) => {
+      const preg = it.children[0], resto = [...it.children].slice(1);
+      // El botón se lleva el contenido de la pregunta; si la pregunta era una caja, el botón copia cómo colocaba lo suyo
+      const b = document.createElement('button'), txt = document.createElement('span');
+      b.type = 'button'; b.className = 'ac-b'; txt.className = 'ac-t';
+      if (preg.children.length && !/^H\d|^P$|^A$|^SPAN$/.test(preg.tagName)) {
+        const cs = getComputedStyle(preg);
+        ['display', 'flexDirection', 'flexWrap', 'alignItems', 'justifyContent', 'gap', 'gridTemplateColumns'].forEach((k) => { txt.style[k] = cs[k]; });
+      } else txt.style.display = 'block';
+      txt.append(...preg.childNodes);
+      b.append(txt);
+      if (SVG[icono]) b.insertAdjacentHTML('beforeend', SVG[icono]);
+      preg.append(b);
+      const id = 'ac' + (++n);
+      resto[0].id = resto[0].id || id;
+      b.setAttribute('aria-controls', resto[0].id);
+      it.acPon = (abrir, anima) => {
+        if (it.acAbierto === abrir) return;
+        it.acAbierto = abrir;
+        b.setAttribute('aria-expanded', abrir);
+        const h0 = it.getBoundingClientRect().height;
+        // opacidad que se ve AHORA (a medio fundido incluido): el fundido nuevo sale de ahí, sin saltos
+        const oAhora = resto.map((e) => (e.classList.contains('ac-x') ? 0 : +getComputedStyle(e).opacity));
+        if (it.acAn) { it.acAn.cancel(); it.acAn = null; }
+        (it.acRs || []).forEach((a) => a.cancel()); it.acRs = null;
+        resto.forEach((e) => e.classList.toggle('ac-x', !abrir));
+        if (!anima || quieto.matches) { if (it.acOv != null) { it.style.overflow = it.acOv; it.acOv = null; } return; }
+        const h1 = it.getBoundingClientRect().height;
+        if (!abrir) resto.forEach((e) => e.classList.remove('ac-x')); // se siguen viendo mientras se cierra
+        if (it.acOv == null) it.acOv = it.style.overflow;
+        it.style.overflow = 'clip';
+        it.acAn = it.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: CURVA });
+        // Al abrir, la respuesta se funde (sin moverse: m3nt41 eligió la B en docs/comparar-acordeon.html) hasta SU opacidad,
+        // no hasta 1: un texto con opacidad 0,8 llegaba a 1 y luego saltaba a 0,8. Al cerrar se funde antes de que el alto la recorte.
+        const oFin = resto.map((e) => +getComputedStyle(e).opacity);
+        it.acRs = resto.map((e, i) => e.animate((abrir ? [{ opacity: oAhora[i], translate: '0 -6px' }, { opacity: oFin[i], translate: '0 0' }] : [{ opacity: oAhora[i] }, { opacity: 0 }]), abrir
+          ? { duration: ms, delay: oAhora[i] > 0 ? 0 : ms * 0.15, easing: 'ease-out', fill: 'backwards' }
+          : { duration: ms * 0.6, easing: 'ease-out', fill: 'forwards' }));
+        it.acAn.onfinish = () => {
+          it.acAn = null;
+          it.style.overflow = it.acOv; it.acOv = null;
+          // al abrir, el fundido acaba solo (dura un poco más que el alto; cortarlo aquí hacía parpadear el texto)
+          if (!it.acAbierto) { resto.forEach((e) => e.classList.add('ac-x')); (it.acRs || []).forEach((a) => a.cancel()); it.acRs = null; }
+        };
+      };
+      b.addEventListener('click', () => {
+        const abrir = !it.acAbierto;
+        if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
+        it.acPon(abrir, true);
+      });
+      it.acPon(primera === 'si' && i === 0, false);
+    });
+  });
+})();
+(function acordeon() {
+  const MS = { rapido: 220, medio: 320, lento: 480 };
+  const CURVA = 'cubic-bezier(.22,1,.36,1)';
+  const SVG = {
+    flecha: '<svg class="ac-i fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    mas: '<svg class="ac-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg>',
+  };
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  let n = 0;
+  document.querySelectorAll('#zB [data-ac]').forEach((caja) => {
+    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const ms = MS[vel] || 320;
+    const items = [...caja.querySelectorAll(':scope>[data-ai]')];
+    items.forEach((it, i) => {
+      const preg = it.children[0], resto = [...it.children].slice(1);
+      // El botón se lleva el contenido de la pregunta; si la pregunta era una caja, el botón copia cómo colocaba lo suyo
+      const b = document.createElement('button'), txt = document.createElement('span');
+      b.type = 'button'; b.className = 'ac-b'; txt.className = 'ac-t';
+      if (preg.children.length && !/^H\d|^P$|^A$|^SPAN$/.test(preg.tagName)) {
+        const cs = getComputedStyle(preg);
+        ['display', 'flexDirection', 'flexWrap', 'alignItems', 'justifyContent', 'gap', 'gridTemplateColumns'].forEach((k) => { txt.style[k] = cs[k]; });
+      } else txt.style.display = 'block';
+      txt.append(...preg.childNodes);
+      b.append(txt);
+      if (SVG[icono]) b.insertAdjacentHTML('beforeend', SVG[icono]);
+      preg.append(b);
+      const id = 'ac' + (++n);
+      resto[0].id = resto[0].id || id;
+      b.setAttribute('aria-controls', resto[0].id);
+      it.acPon = (abrir, anima) => {
+        if (it.acAbierto === abrir) return;
+        it.acAbierto = abrir;
+        b.setAttribute('aria-expanded', abrir);
+        const h0 = it.getBoundingClientRect().height;
+        // opacidad que se ve AHORA (a medio fundido incluido): el fundido nuevo sale de ahí, sin saltos
+        const oAhora = resto.map((e) => (e.classList.contains('ac-x') ? 0 : +getComputedStyle(e).opacity));
+        if (it.acAn) { it.acAn.cancel(); it.acAn = null; }
+        (it.acRs || []).forEach((a) => a.cancel()); it.acRs = null;
+        resto.forEach((e) => e.classList.toggle('ac-x', !abrir));
+        if (!anima || quieto.matches) { if (it.acOv != null) { it.style.overflow = it.acOv; it.acOv = null; } return; }
+        const h1 = it.getBoundingClientRect().height;
+        if (!abrir) resto.forEach((e) => e.classList.remove('ac-x')); // se siguen viendo mientras se cierra
+        if (it.acOv == null) it.acOv = it.style.overflow;
+        it.style.overflow = 'clip';
+        it.acAn = it.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: CURVA });
+        // Al abrir, la respuesta se funde (sin moverse: m3nt41 eligió la B en docs/comparar-acordeon.html) hasta SU opacidad,
+        // no hasta 1: un texto con opacidad 0,8 llegaba a 1 y luego saltaba a 0,8. Al cerrar se funde antes de que el alto la recorte.
+        const oFin = resto.map((e) => +getComputedStyle(e).opacity);
+        it.acRs = resto.map((e, i) => e.animate([{ opacity: oAhora[i] }, { opacity: abrir ? oFin[i] : 0 }], abrir
+          ? { duration: ms, delay: oAhora[i] > 0 ? 0 : ms * 0.15, easing: 'ease-out', fill: 'backwards' }
+          : { duration: ms * 0.6, easing: 'ease-out', fill: 'forwards' }));
+        it.acAn.onfinish = () => {
+          it.acAn = null;
+          it.style.overflow = it.acOv; it.acOv = null;
+          // al abrir, el fundido acaba solo (dura un poco más que el alto; cortarlo aquí hacía parpadear el texto)
+          if (!it.acAbierto) { resto.forEach((e) => e.classList.add('ac-x')); (it.acRs || []).forEach((a) => a.cancel()); it.acRs = null; }
+        };
+      };
+      b.addEventListener('click', () => {
+        const abrir = !it.acAbierto;
+        if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
+        it.acPon(abrir, true);
+      });
+      it.acPon(primera === 'si' && i === 0, false);
+    });
+  });
+})();
+(function acordeon() {
+  const MS = { rapido: 220, medio: 320, lento: 480 };
+  const CURVA = 'cubic-bezier(.22,1,.36,1)';
+  const SVG = {
+    flecha: '<svg class="ac-i fl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    mas: '<svg class="ac-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg>',
+  };
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  let n = 0;
+  document.querySelectorAll('#zC [data-ac]').forEach((caja) => {
+    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const ms = MS[vel] || 320;
+    const items = [...caja.querySelectorAll(':scope>[data-ai]')];
+    items.forEach((it, i) => {
+      const preg = it.children[0], resto = [...it.children].slice(1);
+      // El botón se lleva el contenido de la pregunta; si la pregunta era una caja, el botón copia cómo colocaba lo suyo
+      const b = document.createElement('button'), txt = document.createElement('span');
+      b.type = 'button'; b.className = 'ac-b'; txt.className = 'ac-t';
+      if (preg.children.length && !/^H\d|^P$|^A$|^SPAN$/.test(preg.tagName)) {
+        const cs = getComputedStyle(preg);
+        ['display', 'flexDirection', 'flexWrap', 'alignItems', 'justifyContent', 'gap', 'gridTemplateColumns'].forEach((k) => { txt.style[k] = cs[k]; });
+      } else txt.style.display = 'block';
+      txt.append(...preg.childNodes);
+      b.append(txt);
+      if (SVG[icono]) b.insertAdjacentHTML('beforeend', SVG[icono]);
+      preg.append(b);
+      const id = 'ac' + (++n);
+      resto[0].id = resto[0].id || id;
+      b.setAttribute('aria-controls', resto[0].id);
+      it.acPon = (abrir, anima) => {
+        if (it.acAbierto === abrir) return;
+        it.acAbierto = abrir;
+        b.setAttribute('aria-expanded', abrir);
+        const h0 = it.getBoundingClientRect().height;
+        // opacidad que se ve AHORA (a medio fundido incluido): el fundido nuevo sale de ahí, sin saltos
+        const oAhora = resto.map((e) => (e.classList.contains('ac-x') ? 0 : +getComputedStyle(e).opacity));
+        if (it.acAn) { it.acAn.cancel(); it.acAn = null; }
+        (it.acRs || []).forEach((a) => a.cancel()); it.acRs = null;
+        resto.forEach((e) => e.classList.toggle('ac-x', !abrir));
+        if (!anima || quieto.matches) { if (it.acOv != null) { it.style.overflow = it.acOv; it.acOv = null; } return; }
+        const h1 = it.getBoundingClientRect().height;
+        if (!abrir) resto.forEach((e) => e.classList.remove('ac-x')); // se siguen viendo mientras se cierra
+        if (it.acOv == null) it.acOv = it.style.overflow;
+        it.style.overflow = 'clip';
+        it.acAn = it.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: CURVA });
+        // Al abrir, la respuesta se funde (sin moverse: m3nt41 eligió la B en docs/comparar-acordeon.html) hasta SU opacidad,
+        // no hasta 1: un texto con opacidad 0,8 llegaba a 1 y luego saltaba a 0,8. Al cerrar se funde antes de que el alto la recorte.
+        const oFin = resto.map((e) => +getComputedStyle(e).opacity);
+        it.acRs = resto.map((e, i) => e.animate([{ opacity: oAhora[i] }, { opacity: abrir ? oFin[i] : 0 }], abrir
+          ? { duration: ms * 0.65, delay: oAhora[i] > 0 ? 0 : ms * 0.35, easing: 'ease-out', fill: 'backwards' }
+          : { duration: ms * 0.6, easing: 'ease-out', fill: 'forwards' }));
+        it.acAn.onfinish = () => {
+          it.acAn = null;
+          it.style.overflow = it.acOv; it.acOv = null;
+          // al abrir, el fundido acaba solo (dura un poco más que el alto; cortarlo aquí hacía parpadear el texto)
+          if (!it.acAbierto) { resto.forEach((e) => e.classList.add('ac-x')); (it.acRs || []).forEach((a) => a.cancel()); it.acRs = null; }
+        };
+      };
+      b.addEventListener('click', () => {
+        const abrir = !it.acAbierto;
+        if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
+        it.acPon(abrir, true);
+      });
+      it.acPon(primera === 'si' && i === 0, false);
+    });
+  });
+})();
+</script>
+</body>
+</html>

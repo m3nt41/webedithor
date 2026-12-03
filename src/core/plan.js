@@ -56,10 +56,28 @@ export function avisosEnlaces(secciones) {
   return avisos;
 }
 
-/** Extrae el primer objeto JSON válido de un texto de chat (con ``` o texto antes/después). Devuelve el objeto o null. */
-export function extraerJSON(texto) {
-  const t = String(texto ?? '');
-  try { const v = JSON.parse(t.trim()); if (esObjeto(v)) return v; } catch { /* seguimos */ }
+/** ¿Es un plan o una página (lo único que el editor sabe cargar)? */
+const esCargable = (o) => o.plan !== undefined || o.type === 'page' || o.page?.type === 'page';
+
+/** Quita lo que algunos chats meten al COPIAR la respuesta (visto con m3nt41, 2026-12-03): espacios escritos como
+ *  entidades HTML (`&#x20;`, `&nbsp;`), una barra invertida al final de cada línea (salto de línea de Markdown) y
+ *  barras delante de signos (`\[`, `\_`: escapes de Markdown). Nada de eso es JSON válido, así que quitarlo no puede
+ *  estropear un JSON bueno. */
+export function limpiarCopia(texto) {
+  const ent = { nbsp: ' ', quot: '"', amp: '&', lt: '<', gt: '>', apos: "'" };
+  return String(texto ?? '')
+    .replace(/&#x([0-9a-f]{1,6});/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d{1,7});/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&(nbsp|quot|amp|lt|gt|apos);/g, (_, k) => ent[k])
+    .replace(/ /g, ' ')
+    .replace(/\\(\r?\n)/g, '$1')
+    .replace(/\\([[\]_*#(){}>+\-.!~|`])/g, '$1');
+}
+
+/** Todos los objetos JSON válidos de un texto, de fuera hacia dentro (si uno se lee, no se miran los de dentro). */
+function objetosDe(t) {
+  const lista = [];
+  try { const v = JSON.parse(t.trim()); if (esObjeto(v)) return [v]; } catch { /* seguimos */ }
   for (let i = 0; i < t.length; i++) {
     if (t[i] !== '{') continue;
     // busca el cierre que empareja (respetando strings y escapes) y prueba a parsear ese tramo
@@ -70,12 +88,22 @@ export function extraerJSON(texto) {
       if (ch === '"') enStr = true;
       else if (ch === '{') prof++;
       else if (ch === '}' && --prof === 0) {
-        try { const v = JSON.parse(t.slice(i, j + 1)); if (esObjeto(v)) return v; } catch { /* no era JSON: probamos el siguiente '{' */ }
+        try { const v = JSON.parse(t.slice(i, j + 1)); if (esObjeto(v)) { lista.push(v); i = j; } } catch { /* no era JSON: probamos el siguiente '{' */ }
         break;
       }
     }
   }
-  return null;
+  return lista;
+}
+
+/** Extrae el JSON de un texto de chat (con ``` o texto antes/después). Prefiere un plan o una página; si el texto
+ *  pegado viene estropeado por el copiar del chat, lo limpia y vuelve a probar. Devuelve el objeto o null.
+ *  (Antes devolvía el primer objeto que se leyera: con el plan roto, cogía un botón de dentro y decía "no es un plan".) */
+export function extraerJSON(texto) {
+  const t = String(texto ?? '');
+  const crudo = objetosDe(t);
+  const limpio = objetosDe(limpiarCopia(t));
+  return crudo.find(esCargable) ?? limpio.find(esCargable) ?? crudo[0] ?? limpio[0] ?? null;
 }
 
 /** Pone un valor (texto u objeto) en un nodo hueco. Devuelve un aviso (string) si algo se ignoró, o null. */
@@ -151,6 +179,9 @@ export function construirPlan(plan) {
  *  Devuelve { tipo: 'plan'|'pagina', secciones: nodos[], titulo, pagina?, errores, avisos }. No toca el editor. */
 export function leerEntrada(texto, existentes = []) {
   const obj = extraerJSON(texto);
+  // Parece un plan (o una página) pero no se pudo leer entero: decirlo así, no "no es un plan"
+  const roto = /"(plan|secciones)"\s*:/.test(limpiarCopia(texto)) && !(obj && esCargable(obj));
+  if (roto) return { tipo: null, secciones: [], titulo: null, errores: [tr('plan.jsonRoto')], avisos: [] };
   if (!obj) return { tipo: null, secciones: [], titulo: null, errores: [tr('plan.sinJson')], avisos: [] };
   if (obj.plan !== undefined) {
     const r = construirPlan(obj);

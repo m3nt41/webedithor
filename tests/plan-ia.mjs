@@ -373,6 +373,29 @@ t('extraerJSON tolera ``` y texto antes/después, y llaves dentro de strings', (
   assert.equal(e.tipo, 'plan'); assert.equal(e.titulo, 'A } { B'); assert.equal(e.secciones.length, 1);
 });
 
+t('pegado estropeado por el copiar del chat (&#x20; al empezar y \\ al final de cada línea): se limpia y se lee', () => {
+  // caso real de m3nt41 (2026-12-03): el editor cogía un botón de dentro y decía "no es un plan"
+  const bueno = JSON.stringify(ejemplosPlan()[0], null, 2);
+  const malo = bueno.split('\n').map((l) => '&#x20;' + l + '\\').join('\n');
+  const r = leerEntrada('Aquí tienes:\n' + malo);
+  assert.deepEqual([r.tipo, r.errores, r.avisos], ['plan', [], []]);
+  assert.equal(r.secciones.length, ejemplosPlan()[0].secciones.length);
+  assert.deepEqual(extraerJSON(malo), ejemplosPlan()[0]);
+  // &nbsp; y escapes de Markdown (\[ \]) también
+  assert.deepEqual(extraerJSON(bueno.replace(/\[/g, '\\[').replace(/\]/g, '\\]').replace(/ {2}/g, '&nbsp; ')), ejemplosPlan()[0]);
+  // si hay un plan que se lee, va antes que cualquier otro objeto suelto del texto
+  assert.equal(extraerJSON('Botón: { "texto": "Inicio" } y el plan: ' + JSON.stringify(ejemplosPlan()[1])).plan, 2);
+  // cortado o roto de verdad: mensaje claro, no "no es un plan"
+  assert.match(leerEntrada(bueno.slice(0, -40)).errores[0], /Parece un plan, pero su JSON está roto/);
+  assert.match(leerEntrada('{ "plan": 2, "secciones": [ { "bloque": "hero" }, ] } { "texto": "Inicio" }').errores[0], /JSON está roto/);
+  // lo que no parece un plan sigue con sus mensajes de siempre
+  assert.match(leerEntrada('{"type":"section"}').errores[0], /no es un plan/);
+  assert.match(leerEntrada('hola').errores[0], /No encontré ningún JSON/);
+  // un JSON bueno con barras de verdad dentro de un texto no se toca
+  const conBarra = { plan: 2, titulo: 'A\\B [x]', secciones: [{ bloque: 'hero', variante: 'oscuro' }] };
+  assert.deepEqual(extraerJSON(JSON.stringify(conBarra)), conBarra);
+});
+
 t('el formato de página completa (el mismo de Abrir JSON) sigue funcionando', () => {
   const p = createPage(); p.content.title = 'Completa'; p.children = [createBlock('hero', 'oscuro'), createBlock('footer')];
   const e = leerEntrada('Aquí va:\n```json\n' + JSON.stringify(p) + '\n```');

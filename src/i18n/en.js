@@ -363,6 +363,7 @@ export default {
   "plan.sinJson": "I couldn't find any JSON in the pasted text. Paste the AI's full reply.",
   "plan.paginaInvalida": "The page is not valid: {error}",
   "plan.jsonRaro": "The JSON is neither a plan (\"plan\": 2) nor a full page (\"type\": \"page\").",
+  "plan.jsonRoto": "It looks like a plan, but its JSON is broken and cannot be read (a missing or extra comma, brace or quote, or it was cut off at the end). Ask the AI to repeat it in full inside a code block and copy it with its copy button.",
   "plan2.valoresLista": "{ctx}: in plan 2, \"valores\" is a list [\"text\", …] in the block's order.",
   "plan2.sobran": "{ctx}: too many values ({n}, the block has {total}); the last ones were ignored.",
   "plan2.noLista": "{ctx}: a single value goes here, not a list; ignored.",

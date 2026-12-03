@@ -26,8 +26,13 @@ export const paginaUsaAcordeon = (page) => { let u = false; (function rec(n) { i
 /** Un ítem = contenedor con pregunta (título, texto o caja: no imagen, icono ni botón) y al menos una cosa de respuesta. */
 export const esItem = (h) => h.type === 'container' && h.children.length >= 2 && ['heading', 'text', 'container'].includes(h.children[0].type);
 
-/** Atributo de un hijo que es ítem (el script solo toca esos). */
-export const atributoItemAcordeon = (node, padre) => (usaAcordeon(padre) && esItem(node) ? ' data-ai' : '');
+/** Atributo de un hijo que es ítem (el script solo toca esos). El que empieza abierto lleva data-ai="a": el CSS de abajo
+ *  oculta desde el primer pintado las respuestas de los demás, así la página NACE con su alto final. */
+export function atributoItemAcordeon(node, padre) {
+  if (!usaAcordeon(padre) || !esItem(node)) return '';
+  const abierto = de(padre.animation.acordeon.primera, PRIMERA, 'si') === 'si' && padre.children.find(esItem) === node;
+  return abierto ? ' data-ai="a"' : ' data-ai';
+}
 
 /** Atributo de la caja en el export (solo valores de las listas). */
 export function atributoAcordeon(node) {
@@ -46,6 +51,10 @@ export const CSS_ACORDEON = [
   '.ac-b[aria-expanded=true] .ac-i.fl{rotate:180deg}',
   '.ac-b[aria-expanded=true] .ac-i .v{scale:1 0}',
   '.ac-x{display:none!important}',
+  // Antes de que corra el script, las respuestas que van a empezar cerradas ya no se ven (solo si hay JavaScript; sin JS
+  // se ve todo). Si no, la página cargaba con todo abierto y encogía al correr el script: Firefox, al volver a tu sitio
+  // tras un F5, se descolocaba (y el clic siguiente pegaba un tirón), y es un salto de diseño (CLS) que Google penaliza.
+  '@media (scripting:enabled){[data-ac]:not(.ac-js)>[data-ai]:not([data-ai=a])>:not(:first-child){display:none!important}}',
   '@media (prefers-reduced-motion:reduce){.ac-i,.ac-i path{transition:none}}',
 ].join('\n');
 
@@ -75,7 +84,7 @@ export function acordeon() {
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('[data-ac]').forEach((caja) => {
-    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const [modo, , icono, vel] = caja.dataset.ac.split('|'); // el 2.º (la primera abierta) va en data-ai="a"
     const ms = MS[vel] || 320;
     const items = [...caja.querySelectorAll(':scope>[data-ai]')];
     items.forEach((it, i) => {
@@ -128,8 +137,9 @@ export function acordeon() {
         if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
         it.acPon(abrir, true);
       });
-      it.acPon(primera === 'si' && i === 0, false);
+      it.acPon(it.dataset.ai === 'a', false); // el que empieza abierto lo marca el export (el mismo dato que usa el CSS)
     });
+    caja.classList.add('ac-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
   });
 }
 

@@ -32,13 +32,13 @@ const pagina = (a, { hijos = null, content = {} } = {}) => {
 
 // ---- Export ----
 const html = exportHTML(pagina(A()));
-v(html.includes('data-ac="una|si|flecha|medio"') && html.includes(SCRIPT_ACORDEON) && (html.match(/ data-ai/g) || []).length === 4, 'export: atributo, script y los 4 ítems marcados');
+v(html.includes('data-ac="una|si|flecha|medio"') && html.includes(SCRIPT_ACORDEON) && (html.match(/<\w+[^>]*\sdata-ai[\s=>]/g) || []).length === 4, 'export: atributo, script y los 4 ítems marcados');
 v(!/ac-|data-ac|data-ai/.test(exportHTML(pagina(null))), 'export: sin acordeón no viaja nada');
 v(!/<\/script/i.test(SCRIPT_ACORDEON) && SCRIPT_ACORDEON.length < 5000, `el script es corto (${SCRIPT_ACORDEON.length} bytes)`);
 v(exportHTML(pagina(A({ effect: 'zz', icono: '"><b>', vel: 'x' }))).includes('data-ac="una|si|flecha|medio"'), 'export: un valor raro no llega al HTML');
 { // un título suelto (aunque vaya partido en letras), una imagen de pregunta o un botón de pregunta no son ítems
   const raros = [Object.assign(n('heading', { content: { text: 'Título' } }), { animation: { text: { mode: 'chars' } } }), n('container', { children: [n('image', {}), n('text', {})] }), n('container', { children: [n('button', {}), n('text', {})] }), item(1)];
-  v((exportHTML(pagina(A(), { hijos: raros })).match(/ data-ai/g) || []).length === 1, 'solo son ítems las cajas con pregunta (título, texto o caja) y respuesta');
+  v((exportHTML(pagina(A(), { hijos: raros })).match(/<\w+[^>]*\sdata-ai[\s=>]/g) || []).length === 1, 'solo son ítems las cajas con pregunta (título, texto o caja) y respuesta');
 }
 { const m = pagina(A()); m.children[0].children[0].animation.carrusel = { effect: 'tarjeta' }; v(!/data-ac/.test(exportHTML(m)), 'un carrusel no puede ser también acordeón'); }
 igual(normalizarAnimacion({ acordeon: { effect: 'varias', icono: 'nope', vel: 'lento' } }, 'container'), { acordeon: { effect: 'varias', vel: 'lento' } }, 'se guarda y se valida al abrir');
@@ -56,6 +56,17 @@ try {
   await d.manage().window().setRect({ width: 1200, height: 900 });
   await cargar(d, pagina(A()));
   igual(await estado(d), ['1', 'true,false,false,false'], 'empieza con la primera abierta');
+  // Sin salto al cargar: ANTES de que corra el script (aquí, la misma página sin él) ya se ve igual y mide lo mismo.
+  // Si nacía con todo abierto y encogía después, Firefox se descolocaba al volver a tu sitio tras un F5 (lo vio m3nt41).
+  for (const primera of ['si', 'no']) {
+    const p = pagina(A({ primera }));
+    writeFileSync(f, exportHTML(p)); await d.get(pathToFileURL(f).href); await esperar(300);
+    const con = await d.executeScript(`return [Math.round(document.querySelector('[data-ac]').getBoundingClientRect().height), [...document.querySelectorAll('[data-ai]>:nth-child(2)')].map(e=>getComputedStyle(e).display!=='none'?1:0).join('')]`);
+    writeFileSync(f, exportHTML(p).replace(/<script>[\s\S]*?<\/script>/g, '')); await d.get('data:text/html,x'); await d.get(pathToFileURL(f).href); await esperar(300);
+    const sin = await d.executeScript(`return [Math.round(document.querySelector('[data-ac]').getBoundingClientRect().height), [...document.querySelectorAll('[data-ai]>:nth-child(2)')].map(e=>getComputedStyle(e).display!=='none'?1:0).join('')]`);
+    igual(sin, con, `primer pintado = estado final (${primera === 'si' ? 'la primera abierta' : 'todas cerradas'}): mismo alto (${con[0]} px) y mismas respuestas a la vista`);
+  }
+  await cargar(d, pagina(A()));
   v(await d.executeScript(`const h=document.querySelector('[data-ai] h3');return h.firstElementChild.matches('button.ac-b')&&h.textContent.trim()==='Pregunta 1'&&!!h.querySelector('svg.ac-i')&&document.querySelector('.ac-b').getAttribute('aria-controls')===document.querySelector('[data-ai]').children[1].id`), 'la pregunta sigue siendo un h3 con un botón dentro (aria-controls apunta a la respuesta)');
   // Abrir la 3 (solo una: se cierra la 1). A medio camino crece el alto y lo de debajo aún no ha llegado
   const it3 = () => d.executeScript(`return document.querySelectorAll('[data-ai]')[2].getBoundingClientRect().height`);

@@ -73,6 +73,7 @@
 .ac-b[aria-expanded=true] .ac-i.fl{rotate:180deg}
 .ac-b[aria-expanded=true] .ac-i .v{scale:1 0}
 .ac-x{display:none!important}
+@media (scripting:enabled){[data-ac]:not(.ac-js)>[data-ai]:not([data-ai=a])>:not(:first-child){display:none!important}}
 @media (prefers-reduced-motion:reduce){.ac-i,.ac-i path{transition:none}}
 </style>
 </head>
@@ -81,7 +82,7 @@
       <section class="n1">
         <p class="n2">1 · Solo una abierta, flecha, la primera abierta</p>
         <div class="n3" data-ac="una|si|flecha|medio">
-          <div class="n4" data-ai>
+          <div class="n4" data-ai="a">
             <h3 class="n5">¿Cuánto tarda una landing?</h3>
             <p class="n6">Entre una y dos semanas, según cuántas secciones lleve y lo animada que la quieras.</p>
           </div>
@@ -168,7 +169,7 @@
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('[data-ac]').forEach((caja) => {
-    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const [modo, , icono, vel] = caja.dataset.ac.split('|'); // el 2.º (la primera abierta) va en data-ai="a"
     const ms = MS[vel] || 320;
     const items = [...caja.querySelectorAll(':scope>[data-ai]')];
     items.forEach((it, i) => {
@@ -221,8 +222,9 @@
         if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
         it.acPon(abrir, true);
       });
-      it.acPon(primera === 'si' && i === 0, false);
+      it.acPon(it.dataset.ai === 'a', false); // el que empieza abierto lo marca el export (el mismo dato que usa el CSS)
     });
+    caja.classList.add('ac-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
   });
 })();
 </script>

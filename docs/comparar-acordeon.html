@@ -66,6 +66,7 @@
 .ac-b[aria-expanded=true] .ac-i.fl{rotate:180deg}
 .ac-b[aria-expanded=true] .ac-i .v{scale:1 0}
 .ac-x{display:none!important}
+@media (scripting:enabled){[data-ac]:not(.ac-js)>[data-ai]:not([data-ai=a])>:not(:first-child){display:none!important}}
 @media (prefers-reduced-motion:reduce){.ac-i,.ac-i path{transition:none}}
 </style>
 </head>
@@ -168,7 +169,7 @@ Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o);
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('#zA [data-ac]').forEach((caja) => {
-    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const [modo, , icono, vel] = caja.dataset.ac.split('|'); // el 2.º (la primera abierta) va en data-ai="a"
     const ms = MS[vel] || 320;
     const items = [...caja.querySelectorAll(':scope>[data-ai]')];
     items.forEach((it, i) => {
@@ -221,8 +222,9 @@ Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o);
         if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
         it.acPon(abrir, true);
       });
-      it.acPon(primera === 'si' && i === 0, false);
+      it.acPon(it.dataset.ai === 'a', false); // el que empieza abierto lo marca el export (el mismo dato que usa el CSS)
     });
+    caja.classList.add('ac-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
   });
 })();
 (function acordeon() {
@@ -235,7 +237,7 @@ Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o);
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('#zB [data-ac]').forEach((caja) => {
-    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const [modo, , icono, vel] = caja.dataset.ac.split('|'); // el 2.º (la primera abierta) va en data-ai="a"
     const ms = MS[vel] || 320;
     const items = [...caja.querySelectorAll(':scope>[data-ai]')];
     items.forEach((it, i) => {
@@ -288,8 +290,9 @@ Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o);
         if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
         it.acPon(abrir, true);
       });
-      it.acPon(primera === 'si' && i === 0, false);
+      it.acPon(it.dataset.ai === 'a', false); // el que empieza abierto lo marca el export (el mismo dato que usa el CSS)
     });
+    caja.classList.add('ac-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
   });
 })();
 (function acordeon() {
@@ -302,7 +305,7 @@ Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o);
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('#zC [data-ac]').forEach((caja) => {
-    const [modo, primera, icono, vel] = caja.dataset.ac.split('|');
+    const [modo, , icono, vel] = caja.dataset.ac.split('|'); // el 2.º (la primera abierta) va en data-ai="a"
     const ms = MS[vel] || 320;
     const items = [...caja.querySelectorAll(':scope>[data-ai]')];
     items.forEach((it, i) => {
@@ -355,8 +358,9 @@ Element.prototype.animate = function (k, o) { const a = animar.call(this, k, o);
         if (abrir && modo === 'una') items.forEach((o) => { if (o !== it) o.acPon(false, true); });
         it.acPon(abrir, true);
       });
-      it.acPon(primera === 'si' && i === 0, false);
+      it.acPon(it.dataset.ai === 'a', false); // el que empieza abierto lo marca el export (el mismo dato que usa el CSS)
     });
+    caja.classList.add('ac-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
   });
 })();
 </script>

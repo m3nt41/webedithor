@@ -49,7 +49,7 @@ Motion vs CSS puro: m3nt41 ya decidió la opción (a), CSS puro donde se pueda y
 - [x] Revelado por línea: "Por línea (mis saltos)" (CSS puro, cada línea escrita con Enter) y "Por línea (medida)" (script de medición solo si se usa; re-mide al redimensionar y al cargar las fuentes) (Etapa 6)
 
 ## Layout animations
-- [ ] Elementos que se mueven suave al cambiar de lugar o tamaño → Etapa 8
+- [x] Elementos que se mueven suave al cambiar de lugar o tamaño (motor propio `viaje.js`, sin librerías; nada escala el texto: viaja, se funde o se destapa). Incluye Galería con filtro (botones por categoría; filtra sin JS), Acordeón / FAQ y Pestañas, los tres sin saltos al cargar y con teclado. La Tarjeta que se agranda se probó y se archivó (rama `archivo/tarjeta-agrandar`) (Etapa 8, tanda 4, 2026-12-03)
 
 ## Drag
 - [x] Drag con límites ("Arrastrar" Libre: toda su sección o su contenedor; script propio de unos 7 KB, solo si se usa; con el dedo automático, sí o no) (Etapa 8, tanda 1)

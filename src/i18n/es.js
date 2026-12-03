@@ -783,8 +783,6 @@ export default {
   "pestanas.estilo": "Botones",
   "pestanas.linea": "Con rayita debajo",
   "pestanas.pildoras": "Píldoras",
-  "pestanas.cambio": "Al cambiar",
-  "pestanas.sube": "Se funde y sube",
   "pestanas.choca": "Esto ya es una marquesina, un carrusel, un mazo, una galería con filtro, un acordeón o tiene lo de dentro superpuesto: no puede tener también pestañas.",
   "pestanas.pocas": "Hacen falta al menos dos cajas (contenedores) dentro, cada una con su nombre primero (un título o un texto) y su contenido después.",
   "que.press": "Qué hace mientras lo pulsas",

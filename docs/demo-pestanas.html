@@ -117,8 +117,8 @@
 <body>
     <div class="n0">
       <section class="n1">
-        <p class="n2">1 · Con rayita, se funde, velocidad media</p>
-        <div class="n3" data-tb="linea|fundido|medio">
+        <p class="n2">1 · Con rayita, velocidad media</p>
+        <div class="n3" data-tb="linea|medio">
           <div class="tb-b"><button type="button" class="tb-o on">Funciones</button><button type="button" class="tb-o">Precios</button><button type="button" class="tb-o">Preguntas</button></div>
           <div class="n4" data-tp="a">
             <h3 class="n5">Funciones</h3>
@@ -156,8 +156,8 @@
         <p class="n29">Esto de debajo baja y sube suave cuando cambia el alto.</p>
       </section>
       <section class="n30">
-        <p class="n31">2 · Píldoras, se funde y sube</p>
-        <div class="n32" data-tb="pildoras|sube|medio">
+        <p class="n31">2 · Píldoras</p>
+        <div class="n32" data-tb="pildoras|medio">
           <div class="tb-b pi"><button type="button" class="tb-o on">Funciones</button><button type="button" class="tb-o">Precios</button><button type="button" class="tb-o">Preguntas</button></div>
           <div class="n33" data-tp="a">
             <h3 class="n34">Funciones</h3>
@@ -196,7 +196,7 @@
       </section>
       <section class="n59">
         <p class="n60">3 · Con rayita, lenta, fondo oscuro</p>
-        <div class="n61" data-tb="linea|fundido|lento">
+        <div class="n61" data-tb="linea|lento">
           <div class="tb-b"><button type="button" class="tb-o on">Funciones</button><button type="button" class="tb-o">Precios</button><button type="button" class="tb-o">Preguntas</button></div>
           <div class="n62" data-tp="a">
             <h3 class="n63">Funciones</h3>
@@ -241,8 +241,8 @@
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('[data-tb]').forEach((caja) => {
-    const [estilo, cambio, vel] = caja.dataset.tb.split('|');
-    const ms = MS[vel] || 300, sube = cambio === 'sube';
+    const [estilo, vel] = caja.dataset.tb.split('|');
+    const ms = MS[vel] || 300;
     const barra = caja.querySelector(':scope>.tb-b');
     const botones = barra ? [...barra.querySelectorAll('.tb-o')] : [];
     const paneles = [...caja.querySelectorAll(':scope>[data-tp]')];
@@ -273,9 +273,9 @@
         caja.tbAn = caja.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: CURVA });
         caja.tbAn.onfinish = () => { caja.tbAn = null; if (caja.tbOv) { caja.style.cssText = caja.tbOv[0]; caja.tbOv = null; } };
       }
-      // el contenido nuevo aparece (se funde, o se funde y sube): nunca se escala
+      // el contenido nuevo aparece con un fundido: ni se escala ni se mueve
       const p = paneles[i], oFin = +getComputedStyle(p).opacity;
-      caja.tbRs = [p.animate(sube ? [{ opacity: 0, translate: '0px 10px' }, { opacity: oFin, translate: '0px 0px' }] : [{ opacity: 0 }, { opacity: oFin }],
+      caja.tbRs = [p.animate([{ opacity: 0 }, { opacity: oFin }],
         { duration: ms, delay: ms * 0.1, easing: 'ease-out', fill: 'backwards' })];
       // la rayita viaja desde el botón de antes (es una línea: estirarla no afecta a ningún texto)
       if (estilo === 'linea') {

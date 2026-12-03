@@ -30,9 +30,9 @@ const zona = (titulo_, pest, bg = '#ffffff', fg = '#111111', fondo = '#f1f5f9') 
 
 const p = n('page', { name: 'P', content: { title: 'Pestañas' }, styles: { fontFamily: 'system-ui, sans-serif' } });
 p.children.push(
-  zona('1 · Con rayita, se funde, velocidad media', { effect: 'linea', cambio: 'fundido', vel: 'medio' }),
-  zona('2 · Píldoras, se funde y sube', { effect: 'pildoras', cambio: 'sube', vel: 'medio' }, '#f1f5f9', '#111111', '#ffffff'),
-  zona('3 · Con rayita, lenta, fondo oscuro', { effect: 'linea', cambio: 'fundido', vel: 'lento' }, '#111827', '#ffffff', '#1f2937'),
+  zona('1 · Con rayita, velocidad media', { effect: 'linea', vel: 'medio' }),
+  zona('2 · Píldoras', { effect: 'pildoras', vel: 'medio' }, '#f1f5f9', '#111111', '#ffffff'),
+  zona('3 · Con rayita, lenta, fondo oscuro', { effect: 'linea', vel: 'lento' }, '#111827', '#ffffff', '#1f2937'),
 );
 writeFileSync('docs/demo-pestanas.html', exportHTML(p));
 console.log('docs/demo-pestanas.html listo');

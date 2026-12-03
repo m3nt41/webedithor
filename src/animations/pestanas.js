@@ -2,10 +2,11 @@
 // cambia el contenido y la caja ajusta su alto suave.
 // Cada hijo del contenedor que sea a su vez un contenedor con al menos dos cosas es una pestaña: su PRIMER hijo es el
 // nombre del botón (un título o un texto; en el lienzo se edita ahí mismo) y el resto, su contenido.
-// Datos en node.animation.pestanas = { effect: 'linea' | 'pildoras', cambio: 'fundido' | 'sube', vel }
+// Datos en node.animation.pestanas = { effect: 'linea' | 'pildoras', vel }
 //
 // Con lo aprendido en el acordeón y el filtro (regla de m3nt41: el texto NUNCA se escala):
-//   - el contenido nuevo aparece con fundido (o fundido y sube un poco); la caja cambia de alto sin estirar nada;
+//   - el contenido nuevo aparece SOLO con fundido: ni se escala ni se mueve (texto suelto que sube hacía que Firefox
+//     cambiara un pelín el suavizado de las letras al terminar; m3nt41 lo vio). La caja cambia de alto sin estirar nada;
 //   - la rayita de la pestaña activa sí viaja y se estira: es una línea, sin texto;
 //   - la página NACE con su forma final: la barra va en el HTML desde el principio y, con JavaScript, las pestañas que
 //     empiezan ocultas ya salen ocultas en el primer pintado (@media (scripting:enabled)). Sin saltos al cargar;
@@ -22,7 +23,6 @@ import { usaFiltro } from './filtro.js';
 import { usaAcordeon } from './acordeon.js';
 
 const ESTILOS = [['linea', t('pestanas.linea')], ['pildoras', t('pestanas.pildoras')]];
-const CAMBIOS = [['fundido', t('filtro.fundido')], ['sube', t('pestanas.sube')]];
 const VELOCIDADES = [['rapido', t('filtro.rapido')], ['medio', t('arrastre.medio')], ['lento', t('filtro.lento')]];
 const de = (v, lista, def) => (lista.some(([k]) => k === v) ? v : def);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -44,7 +44,7 @@ export function nombrePestana(panel, i) {
 export function atributoPestanas(node) {
   if (!usaPestanas(node)) return '';
   const a = node.animation.pestanas;
-  return ` data-tb="${[de(a.effect, ESTILOS, 'linea'), de(a.cambio, CAMBIOS, 'fundido'), de(a.vel, VELOCIDADES, 'medio')].join('|')}"`;
+  return ` data-tb="${[de(a.effect, ESTILOS, 'linea'), de(a.vel, VELOCIDADES, 'medio')].join('|')}"`;
 }
 /** Atributo de una pestaña: la primera lleva data-tp="a" (la que se ve al cargar; lo usan el CSS y el script). */
 export function atributoPanel(node, padre) {
@@ -85,12 +85,11 @@ export default {
   id: 'pestanas',
   titulo: t('pestanas.titulo'),
   principal: 'effect',
-  defaults: { effect: 'linea', cambio: 'fundido', vel: 'medio' },
+  defaults: { effect: 'linea', vel: 'medio' },
   campos: [
     { key: 'effect', label: t('pestanas.estilo'), kind: 'select', options: [['', t('anim.ninguno')], ...ESTILOS] },
     { kind: 'nota', cuando: (g, e, nodo) => choca(nodo), texto: t('pestanas.choca') },
     { kind: 'nota', cuando: (g, e, nodo) => usaPestanas(nodo) && paneles(nodo).length < 2, texto: t('pestanas.pocas') },
-    { key: 'cambio', label: t('pestanas.cambio'), kind: 'select', options: CAMBIOS },
     { key: 'vel', label: t('filtro.vel'), kind: 'select', options: VELOCIDADES },
   ],
 };
@@ -102,8 +101,8 @@ export function pestanas() {
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
   document.querySelectorAll('[data-tb]').forEach((caja) => {
-    const [estilo, cambio, vel] = caja.dataset.tb.split('|');
-    const ms = MS[vel] || 300, sube = cambio === 'sube';
+    const [estilo, vel] = caja.dataset.tb.split('|');
+    const ms = MS[vel] || 300;
     const barra = caja.querySelector(':scope>.tb-b');
     const botones = barra ? [...barra.querySelectorAll('.tb-o')] : [];
     const paneles = [...caja.querySelectorAll(':scope>[data-tp]')];
@@ -134,9 +133,9 @@ export function pestanas() {
         caja.tbAn = caja.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: CURVA });
         caja.tbAn.onfinish = () => { caja.tbAn = null; if (caja.tbOv) { caja.style.cssText = caja.tbOv[0]; caja.tbOv = null; } };
       }
-      // el contenido nuevo aparece (se funde, o se funde y sube): nunca se escala
+      // el contenido nuevo aparece con un fundido: ni se escala ni se mueve
       const p = paneles[i], oFin = +getComputedStyle(p).opacity;
-      caja.tbRs = [p.animate(sube ? [{ opacity: 0, translate: '0px 10px' }, { opacity: oFin, translate: '0px 0px' }] : [{ opacity: 0 }, { opacity: oFin }],
+      caja.tbRs = [p.animate([{ opacity: 0 }, { opacity: oFin }],
         { duration: ms, delay: ms * 0.1, easing: 'ease-out', fill: 'backwards' })];
       // la rayita viaja desde el botón de antes (es una línea: estirarla no afecta a ningún texto)
       if (estilo === 'linea') {

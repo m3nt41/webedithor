@@ -781,8 +781,6 @@ export default {
   "pestanas.estilo": "Buttons",
   "pestanas.linea": "With an underline",
   "pestanas.pildoras": "Pills",
-  "pestanas.cambio": "On change",
-  "pestanas.sube": "Fade and rise",
   "pestanas.choca": "This is already a marquee, a carousel, a deck, a filter gallery, an accordion or has its content stacked: it cannot also have tabs.",
   "pestanas.pocas": "It needs at least two boxes (containers) inside, each with its name first (a heading or a text) and its content after it.",
   "que.press": "What it does while pressed",

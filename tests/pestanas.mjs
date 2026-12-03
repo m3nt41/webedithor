@@ -18,7 +18,7 @@ const igual = (a, b, m) => { assert.deepEqual(a, b, m); ok++; console.log('OK   
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const LS = 'editor-landings:pagina';
 
-const P = (x = {}) => ({ effect: 'linea', cambio: 'fundido', vel: 'medio', ...x });
+const P = (x = {}) => ({ effect: 'linea', vel: 'medio', ...x });
 // pestañas de alturas distintas: 1 línea, 6 líneas, 3 líneas
 const LINEAS = [1, 6, 3];
 const panel = (i) => n('container', { name: `P${i}`, styles: { display: 'flex', flexDirection: 'column', gap: '8px' }, children: [
@@ -35,15 +35,15 @@ const pagina = (p, { content = {}, hijos = null } = {}) => {
 
 // ---- Export ----
 const html = exportHTML(pagina(P()));
-v(html.includes('data-tb="linea|fundido|medio"') && html.includes(SCRIPT_PESTANAS) && html.includes('data-tp="a"'), 'export: atributo, script y la primera marcada');
+v(html.includes('data-tb="linea|medio"') && html.includes(SCRIPT_PESTANAS) && html.includes('data-tp="a"'), 'export: atributo, script y la primera marcada');
 v(/<div class="tb-b"><button type="button" class="tb-o on">Pestaña 1<\/button><button type="button" class="tb-o">Pestaña 2<\/button><button type="button" class="tb-o">Pestaña 3<\/button><\/div>/.test(html), 'export: la barra va en el HTML con el nombre de cada pestaña (su primer hijo)');
 v(exportHTML(pagina(P({ effect: 'pildoras' }))).includes('class="tb-b pi"'), 'export: estilo píldoras');
 v(!/tb-b|data-tb|data-tp/.test(exportHTML(pagina(null))), 'export: sin pestañas no viaja nada');
 v(!/<\/script/i.test(SCRIPT_PESTANAS) && SCRIPT_PESTANAS.replace(/\r/g, '').length < 7000, `el script es corto (${SCRIPT_PESTANAS.replace(/\r/g, '').length} bytes)`);
-v(exportHTML(pagina(P({ effect: '"><b>', cambio: 'x', vel: 'y' }))).includes('data-tb="linea|fundido|medio"'), 'export: un valor raro no llega al HTML');
+v(exportHTML(pagina(P({ effect: '"><b>', vel: 'y' }))).includes('data-tb="linea|medio"'), 'export: un valor raro no llega al HTML');
 { const h = [panel(1), panel(2)]; h[0].children[0].content.text = '<img src=x onerror=alert(1)>'; v(exportHTML(pagina(P(), { hijos: h })).includes('&lt;img'), 'export: el nombre de la pestaña va escapado'); }
 { const m = pagina(P()); m.children[0].children[0].animation.acordeon = { effect: 'una' }; v(!/data-tb/.test(exportHTML(m)), 'un acordeón no puede tener también pestañas'); }
-igual(normalizarAnimacion({ pestanas: { effect: 'pildoras', cambio: 'zoom', vel: 'lento' } }, 'container'), { pestanas: { effect: 'pildoras', vel: 'lento' } }, 'se guarda y se valida al abrir');
+igual(normalizarAnimacion({ pestanas: { effect: 'pildoras', cambio: 'sube', vel: 'lento' } }, 'container'), { pestanas: { effect: 'pildoras', vel: 'lento' } }, 'se guarda y se valida al abrir (la opción vieja "Al cambiar" se descarta)');
 
 const dir = mkdtempSync(join(tmpdir(), 'pestanas-'));
 const f = join(dir, 'x.html');
@@ -70,12 +70,13 @@ try {
   const h0 = await d.executeScript(`return document.querySelector('[data-tb]').getBoundingClientRect().height`);
   const medio = await d.executeScript(`const c=document.querySelector('[data-tb]'),t=c.querySelectorAll(':scope>[data-tp]')[1].children[1];document.querySelectorAll('.tb-o')[1].click();
     return new Promise(r=>setTimeout(()=>{const an=c.getAnimations({subtree:true}).filter(a=>a.constructor.name!=='CSSTransition');
-      r({h:c.getBoundingClientRect().height,escala:an.filter(a=>a.effect.pseudoElement!=='::after').flatMap(a=>a.effect.getKeyframes()).filter(k=>'scale' in k||'rotate' in k||'transform' in k).length,rayita:an.some(a=>a.effect.pseudoElement==='::after'),lh:t.getBoundingClientRect().height})},90))`);
+      r({h:c.getBoundingClientRect().height,escala:an.filter(a=>a.effect.pseudoElement!=='::after').flatMap(a=>a.effect.getKeyframes()).filter(k=>'scale' in k||'rotate' in k||'transform' in k).length,mueve:an.filter(a=>a.effect.target.matches('[data-tp]')).flatMap(a=>a.effect.getKeyframes()).filter(k=>'translate' in k).length,rayita:an.some(a=>a.effect.pseudoElement==='::after'),lh:t.getBoundingClientRect().height})},90))`);
   await esperar(500);
   const h1 = await d.executeScript(`return document.querySelector('[data-tb]').getBoundingClientRect().height`);
   medio.lh0 = await d.executeScript(`return document.querySelectorAll('[data-tb]>[data-tp]')[1].children[1].getBoundingClientRect().height`);
   v(medio.h > h0 + 2 && medio.h < h1 - 2, `el alto cambia suave (${Math.round(h0)} → ${Math.round(medio.h)} → ${Math.round(h1)} px)`);
   v(medio.escala === 0 && medio.rayita, 'regla: nada escala ni gira (solo la rayita, que es una línea) y la rayita viaja');
+  v(medio.mueve === 0, 'regla: el texto nuevo no se mueve, solo se funde');
   v(Math.abs(medio.lh - medio.lh0) < 2, `el texto nuevo no se deforma a medio camino (${Math.round(medio.lh)} px = ${Math.round(medio.lh0)} px al terminar)`);
   igual(await estado(d), ['2', '2', false], 'al final: la 2 visible y su botón activo');
   v(await limpio(d), 'al final no queda nada puesto');
@@ -109,8 +110,8 @@ try {
   await d.get(url); await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(pg)); await d.get(url); await esperar(900);
   await d.executeScript(`document.querySelector('#preview [data-id="${ids.TB}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(300);
   await d.executeScript(`const s=document.querySelector('[data-a="pestanas.effect"]');s.value='pildoras';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(700);
-  igual(await d.executeScript(`return [...document.querySelectorAll('[data-a^="pestanas."]')].map(s=>s.dataset.a.slice(9)).join()`), 'effect,cambio,vel', 'inspector: sus opciones');
-  { let r; walk(JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)), (x) => { if (x.name === 'TB') r = x; }); igual(r.animation.pestanas, { effect: 'pildoras', cambio: 'fundido', vel: 'medio' }, 'inspector: se guarda con sus valores'); }
+  igual(await d.executeScript(`return [...document.querySelectorAll('[data-a^="pestanas."]')].map(s=>s.dataset.a.slice(9)).join()`), 'effect,vel', 'inspector: sus opciones');
+  { let r; walk(JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)), (x) => { if (x.name === 'TB') r = x; }); igual(r.animation.pestanas, { effect: 'pildoras', vel: 'medio' }, 'inspector: se guarda con sus valores'); }
   igual(await d.executeScript(`return [...document.querySelectorAll('#preview .tb-b .tb-o')].map(e=>e.textContent).join()`), 'Pestaña 1,Pestaña 2,Pestaña 3', 'lienzo: la barra se ve con los nombres');
   v(await d.executeScript(`return [...document.querySelectorAll('#preview [data-id="${ids.TB}"] [data-type=heading],#preview [data-id="${ids.TB}"] [data-type=text]')].every(e=>e.offsetHeight>0)`), 'lienzo: todas las pestañas y sus nombres se ven, para editarlos');
 } finally { await d.quit(); }

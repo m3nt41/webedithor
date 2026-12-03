@@ -20,7 +20,7 @@ const cafeteria = () => ({
       { efecto: 'carrusel' }),
     sec('pricing', 'lista', ['La carta', [['Espresso', 'Doble, de origen único', '₡1.800'], ['Capuchino', 'Con leche entera o de almendra', '₡2.400'], ['Desayuno', 'Gallo pinto, huevo y café', '₡4.500']]], { aparecer: 'fundido' }),
     sec('faq', 'claro', ['Antes de venir', [['¿Hay que reservar?', 'Para grupos de más de seis, sí; si no, pasa sin aviso.'], ['¿Tienen opciones sin gluten?', 'Sí, cada día horneamos dos panes sin gluten.'], ['¿Se puede trabajar con portátil?', 'Claro: hay enchufes y wifi en toda la sala.']]]),
-    sec('contact', 'simple', ['Pasa a tomar un café', 'Abrimos todos los días, de 7:00 a 17:00, en el centro.', b('Reserva por WhatsApp', 'https://wa.me/50612345678')], { aparecer: 'fundido' }),
+    sec('contact', 'simple', ['Pasa a tomar un café', 'Abrimos todos los días, de 7:00 a 17:00, en el centro.', b('Reserva por WhatsApp', 'https://wa.me/50600000000')], { aparecer: 'fundido' }),
     sec('footer', 'centrado', ['Café Almendro', [b('Inicio', '#inicio'), b('La carta', '#precios'), b('Contacto', '#contacto')], '© 2026 Café Almendro']),
   ],
 });
@@ -31,7 +31,7 @@ const masajes = () => ({
     sec('hero', 'dividido', ['Bienestar sin prisa', 'Masajes y terapias en un espacio tranquilo, a tu ritmo.', b('Agendar cita', '#contacto'), null], { aparecer: 'palabras' }),
     sec('tabs', 'linea', ['Terapias', [['Relajante', 'Para soltar la semana', 'Presión suave, aceites tibios y música tranquila.'], ['Descontracturante', 'Para la espalda cargada', 'Trabajo profundo en cuello, hombros y espalda.']]]),
     sec('pricing', 'dos', ['Sesiones y bonos', [['Sesión', '₡25.000', ['60 minutos', 'Aromaterapia incluida'], b('Reservar', '#contacto')], ['Bono de 5', '₡110.000', ['5 sesiones', 'Válido 3 meses'], b('Reservar bono', '#contacto')]]], { aparecer: 'cascada' }),
-    sec('contact', 'oscuro', ['Agenda tu masaje', 'Escríbenos y te guardamos el mejor horario.', b('Escríbenos por WhatsApp', 'https://wa.me/50688887777')]),
+    sec('contact', 'oscuro', ['Agenda tu masaje', 'Escríbenos y te guardamos el mejor horario.', b('Escríbenos por WhatsApp', 'https://wa.me/50600000000')]),
   ],
 });
 

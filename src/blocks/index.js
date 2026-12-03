@@ -14,15 +14,17 @@ import scene from './scene.js';
 import marquesina from './marquesina.js';
 import faq from './faq.js';
 import tabs from './tabs.js';
+import { conEstilo, estiloActivo } from './tema.js';
 
 export const BLOCKS = [navbar, hero, services, gallery, testimonials, pricing, tabs, faq, scene, marquesina, contact, footer];
 
-/** Crea un bloque nuevo. variant opcional (por defecto la primera). */
-export function createBlock(blockId, variant) {
+/** Crea un bloque nuevo. variant opcional (por defecto la primera).
+ *  estilo opcional ('editorial', 'calido'… ver ESTILOS en tema.js): sin él, el estilo activo (Editorial). */
+export function createBlock(blockId, variant, estilo = estiloActivo()) {
   const bloque = BLOCKS.find((b) => b.id === blockId);
   if (!bloque) throw new Error(`Bloque desconocido: ${blockId}`);
   const v = bloque.variants[variant] ?? Object.values(bloque.variants)[0];
-  const nodo = v.crear();
+  const nodo = conEstilo(estilo, () => v.crear());
   // Ancla por defecto del bloque (para que los enlaces #contacto, #precios... funcionen)
   if (bloque.ancla) nodo.content.anchor = bloque.ancla;
   // Marca para que addElement lo ponga arriba de todo (el navbar)

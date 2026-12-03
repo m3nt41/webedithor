@@ -1,4 +1,4 @@
-// ATAJOS PARA ARMAR BLOQUES Y ELEMENTOS
+// ATAJOS PARA ARMAR BLOQUES Y ELEMENTOS (usan el estilo ACTIVO del tema: ver conEstilo en tema.js)
 // Funciones cortas que devuelven nodos nuevos. Las usan los bloques (hero, precios...)
 // y los elementos sueltos (elements.js). Así cada variante queda corta y legible.
 
@@ -52,10 +52,11 @@ export const icono = (name = 'star', styles = {}, nombre = 'Icono') =>
 export const fondoModo = (m) => ({ background: m.bg, color: m.fg });
 
 // ---- Atajos con la tipografía del tema (m = modo de color: MODOS.claro, MODOS.oscuro...) ----
-const NIVELES = { 1: H1, 2: H2, 3: H3 };
+// Función (no constante): H1..H3 son los del estilo ACTIVO en el momento de crear el bloque
+const nivelDe = (k) => ({ 1: H1, 2: H2, 3: H3 })[k];
 /** Título con la escala del tema. nivel 1..3. */
 export const tit = (nivel, text, extra = {}, extraMovil = {}, name = 'Título') =>
-  titulo(text, nivel, { ...NIVELES[nivel].d, ...extra }, { ...NIVELES[nivel].m, ...extraMovil }, name);
+  titulo(text, nivel, { ...nivelDe(nivel).d, ...extra }, { ...nivelDe(nivel).m, ...extraMovil }, name);
 /** Texto de entrada (subtítulo grande, gris del modo). */
 export const lead = (text, m, extra = {}, extraMovil = {}, name = 'Subtítulo') =>
   texto(text, { ...LEAD.d, color: m.sec, ...extra }, { ...LEAD.m, ...extraMovil }, name);

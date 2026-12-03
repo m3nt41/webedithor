@@ -22,6 +22,7 @@ import { GRUPOS } from './fields.js';
 import { SVG_AVISO, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR } from './iconos.js';
 import { copiarGuia, copiarInstruccion, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
+import { NOMBRES_ESTILO, estiloDe } from '../blocks/tema.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
 import { htmlCruceta, pintarCruceta, initCruceta, clavesCruceta } from './cruceta.js';
@@ -382,7 +383,9 @@ export function initInspector(host) {
     if (nodo.type === 'page') {
       cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>`;
       contAv += grupo('pagina', tr('tipo.pagina'), `<div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
-        <p class="modo">${tr('pagina.notaScroll')}</p>`) + grupo('seo', tr('pagina.seo'), `<div class="campo v"><label>${tr('pagina.descripcion')}</label><textarea data-c="description" rows="3" maxlength="500" placeholder="${tr('pagina.descripcionEj')}">${esc(c.description)}</textarea></div>
+        <p class="modo">${tr('pagina.notaScroll')}</p>
+        <div class="campo"><label>${tr('pagina.estilo')}</label><select data-c="estilo">${NOMBRES_ESTILO.map((k) => `<option value="${k}" ${estiloDe(nodo) === k ? 'selected' : ''}>${tr(`estilo.${k}`)}</option>`).join('')}</select></div>
+        <p class="modo">${tr('pagina.notaEstilo')}</p>`) + grupo('seo', tr('pagina.seo'), `<div class="campo v"><label>${tr('pagina.descripcion')}</label><textarea data-c="description" rows="3" maxlength="500" placeholder="${tr('pagina.descripcionEj')}">${esc(c.description)}</textarea></div>
         <p class="modo">${tr('pagina.notaDescripcion')}</p>
         <div class="campo"><label>${tr('pagina.ogImage')}</label><input data-c="ogImage" value="${esc(c.ogImage)}" placeholder="https://..."></div>
         <p class="modo">${tr('pagina.notaOg')}</p>

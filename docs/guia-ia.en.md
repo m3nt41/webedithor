@@ -8,7 +8,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 
 { "plan": 2, "titulo": "Name of the landing page", "secciones": [ { "bloque": "services", "variante": "tarjetas", "valores": ["Title", [["Card 1", "Text 1"], ["Card 2", "Text 2"]]], "efecto": "carrusel", "aparecer": "cascada" } ] }
 
-- "plan": always 2. "titulo": the site name. "secciones": list in page order (top to bottom).
+- "plan": always 2. "titulo": the site name. "secciones": list in page order (top to bottom). "estilo" (optional): "editorial" (paper and ink, classic serif, all square) or "calido" (cream, terracotta, thin titles, rounded corners); if the user does not ask, pick the one that suits the business.
 - "bloque" and "variante": exact keys from the list below (without "variante" the first one is used).
 - "valores": a LIST with one value per number of the variant, in that order. Where it says LIST, the value is an array with as many items as you want (1 to 12); each item is another array with its values in the order of [ … ], or a single value if the item has only one.
 - List notation: «…» = sample text; ≤N = maximum characters; (≤N) = text, (H1/H2/H3 ≤N) = heading, (button ≤N), (image); →target = default link of a button (no arrow: #contacto).

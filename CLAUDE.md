@@ -9,7 +9,7 @@ Editor visual de landings que corre 100% en el navegador (sin backend, hosting n
 
 ## Stack
 - Vite + JS vanilla (módulos ES). Sin frameworks.
-- **Dependencias (decisión de m3nt41):** no ser estricto con CSS puro ni con "sin dependencias" cuando una librería resuelve mejor el problema; lo importante es que quede bien. Se puede añadir una librería si es la mejor solución; solo viaja en el HTML exportado si la página la usa; sigue avisando qué se añade y por qué. Ya añadida: `lenis` (scroll suave, inline en el export).
+- **Dependencias (decisión de m3nt41):** no ser estricto con CSS puro ni con "sin dependencias" cuando una librería resuelve mejor el problema; lo importante es que quede bien. Se puede añadir una librería si es la mejor solución; solo viaja en el HTML exportado si la página la usa; sigue avisando qué se añade y por qué. Ya añadida: `lenis` (scroll suave, inline en el export). Letras propias en `src/fuentes/` (hoy Instrument Serif, OFL, ~21 KB por cara): van DENTRO del export solo si la página las usa (`npm run gen:fuentes` tras cambiar un .woff2).
 - `motion` (npm) está instalado pero **sin usar** todavía. Decisión de m3nt41: opción (a), CSS puro donde se pueda y Motion solo en lo que obliga (drag con rebote, inercia, layout animations, scroll suave, scroll-linked en Firefox); se carga en el `.html` exportado solo si la página lo usa.
 - Guardado: JSON en localStorage + exportar/importar `.json`.
 - Exporta un solo `.html`. Si una animación se puede en CSS puro, se exporta en CSS; solo se añade JS (script mínimo, Motion o propio) cuando el CSS no alcance y m3nt41 lo apruebe.
@@ -20,7 +20,7 @@ Editor visual de landings que corre 100% en el navegador (sin backend, hosting n
 - `styles.base` = CSS camelCase; `styles.mobile` = solo lo que cambia en móvil (se superpone).
 - Layout SOLO con flex/grid, nunca posiciones absolutas libres.
 - `src/core/store.js` es el único estado. Se cambia SIEMPRE con `mutate(fn)` (clona la página; base para undo/redo). La UI se entera con `subscribe`.
-- Bloques: un archivo por bloque en `src/blocks/`, registrados en `blocks/index.js`; cada bloque tiene variantes (funciones que devuelven un árbol nuevo). Hoy son 12 bloques y 46 variantes (navbar, hero, services, gallery, testimonials, pricing, tabs, faq, scene, marquesina, contact, footer). Todo el estilo visual sale de `blocks/tema.js`.
+- Bloques: un archivo por bloque en `src/blocks/`, registrados en `blocks/index.js`; cada bloque tiene variantes (funciones que devuelven un árbol nuevo). Hoy son 12 bloques y 46 variantes (navbar, hero, services, gallery, testimonials, pricing, tabs, faq, scene, marquesina, contact, footer). Todo el estilo visual sale de `blocks/tema.js`, que tiene **estilos** (`ESTILOS`: `editorial` = el de siempre, `calido` = crema/terracota/Instrument Serif/redondeado). La página guarda el suyo en `content.estilo` (Ajustes de la página; la IA con `"estilo"` en el plan) y los bloques se crean con él: `createBlock(id, variante, estilo)` / `conEstilo(estilo, fn)`. Los bloques NO cambian: leen `C`, `MODOS`, `H1`… del estilo activo (son `export let`). Cambiar de estilo viste lo que se añade desde entonces, no lo que ya está.
 - Cada animación = un módulo en `src/animations/`, editable sin romper los demás.
 - Un solo punto de generación por cosa compartida entre editor y export (icono, marquesina, menú móvil, fondo): `renderer.js` y `exporter.js` lo llaman, no lo duplican.
 - Preview del editor: `render/renderer.js` convierte el árbol en DOM (estilos inline, `data-id` para seleccionar). La Vista previa (👁) es un iframe con el HTML exportado real.
@@ -33,15 +33,16 @@ src/
   styles/app.css       estilos del editor
   core/                tree.js (nodos, canContain, normalizePage), store.js (estado, mutate, undo/redo, autoguardado, acciones),
                        icono.js, marquesina.js, menumovil.js, apilar.js (Superponer) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js (plan 1) + plan2.js (plan 2: listas y efectos) + molde.js (listas de un bloque) + guiaia.js + guiaia-ejemplos.js (IA de chat), validar.js (validador que explica: compara con normalizePage) + referencia.js (formato JSON, genera docs/referencia-json.md)
-  blocks/              un archivo por bloque + index.js (registro), tema.js (estilo único), util.js (atajos), elements.js (elementos sueltos), iconos-data.js
+  blocks/              un archivo por bloque + index.js (registro), tema.js (estilos: editorial, calido), util.js (atajos), elements.js (elementos sueltos), iconos-data.js
   i18n/                traducción de la interfaz: index.js (t(), idioma) + es.js (base y respaldo) + en.js
   render/renderer.js   árbol -> DOM del preview
   ui/                  sidebar (Añadir y Capas), preview, inspector (pestañas Contenido/Estilo/Animación), fields, controles (lógica pura de los controles visuales), espaciado (lógica de lados), cruceta, mover (flechas y 9 puntos), celda, toolbar, vistaprevia, plania, imagen, iconos
   animations/          un módulo por animación (appear, hover, press, focus, text, stagger, variants, parallax, scrolllink, scene, scenestep, drag + arrastre (motor), carrusel, mazo, filtro + viaje (motor FLIP de layout), acordeon, pestanas, tresd (3D)),
                        base (efectos/curvas), index (registro GRUPOS_ANIM), normalizar (valida node.animation), scrollmotor, scrollsuave (+ lenis-min.js GENERADO)
+  fuentes/             letras propias: .woff2 + OFL.txt, fuentes-data.js (GENERADO por gen-fuentes), index.js (qué caras usa una página, @font-face)
   export/exporter.js   árbol -> .html (una clase por nodo, @media para móvil)
 cli/                   CLI de WebEdiThor (paquete propio, sin dependencias; importa el exportador del editor). Pruebas: `cd cli && npm test`
-tools/                 test-todo, test-cambios, mapa-tests, lib-tests, test-firefox, gen-guia-ia, gen-demo-estilo, gen-lenis, renombrar-build
+tools/                 test-todo, test-cambios, mapa-tests, lib-tests, test-firefox, gen-guia-ia, gen-demo-estilo, gen-lenis, gen-fuentes, renombrar-build
 tests/                 un .mjs por área (Selenium/Node), firefox.spec.js (Playwright), golden/
 docs/                  historial.md, guia-ia.md y plan-ejemplo.json (GENERADOS), demo-estilo.json (generado)
 dist/editor.html       editor compilado en un solo archivo (doble clic)

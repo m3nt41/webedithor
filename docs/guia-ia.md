@@ -8,7 +8,7 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
 
 { "plan": 2, "titulo": "Nombre de la landing", "secciones": [ { "bloque": "services", "variante": "tarjetas", "valores": ["Título", [["Tarjeta 1", "Texto 1"], ["Tarjeta 2", "Texto 2"]]], "efecto": "carrusel", "aparecer": "cascada" } ] }
 
-- "plan": siempre 2. "titulo": el nombre del sitio. "secciones": lista en el orden de la página (de arriba abajo).
+- "plan": siempre 2. "titulo": el nombre del sitio. "secciones": lista en el orden de la página (de arriba abajo). "estilo" (opcional): "editorial" (papel y tinta, serif clásica, todo recto) o "calido" (crema, terracota, títulos finos, esquinas redondas); si el usuario no lo pide, elige el que pegue con el negocio.
 - "bloque" y "variante": claves exactas de la lista de abajo (sin "variante" se usa la primera).
 - "valores": una LISTA con un valor por cada número de la variante, en ese orden. Donde dice LISTA, el valor es un array con los elementos que quieras (de 1 a 12); cada elemento es otro array con sus valores en el orden de [ … ], o un valor solo si el elemento tiene uno.
 - Notación de la lista: «…» = texto de ejemplo; ≤N = máximo de caracteres; (≤N) = texto, (H1/H2/H3 ≤N) = título, (botón ≤N), (imagen); →destino = enlace por defecto de un botón (sin flecha: #contacto).

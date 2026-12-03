@@ -13,6 +13,7 @@ import { usaMenuMovil, paginaUsaMenuMovil, cssMenuMovil, varsMenu, necesitaAncla
 import { usaMarquesina, cssMarquesina, htmlMarquesina, keyframesMarquesina } from '../core/marquesina.js';
 import { cssApilar } from '../core/apilar.js';
 import { langDePagina, metaSeoHtml } from '../core/seo.js';
+import { cssFuentes } from '../fuentes/index.js';
 import { declaracionesSombra } from '../animations/base.js';
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
 import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON, usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT, paginaUsa3d, atributo3d, SCRIPT_3D, CSS_3D } from '../animations/index.js';
@@ -194,6 +195,8 @@ export function exportHTML(page) {
   // Último filtro del CSS: un "<" jamás puede estar en el CSS de la página (no hay ninguno legítimo fuera de comillas; urlCss ya lo
   // escribe como \3c). Escapado así no puede cerrar el <style>, venga de donde venga.
   const aCss = (t) => t.replace(/</g, '\\3c ');
+  // Letras propias (Instrument Serif…): DENTRO del .html y solo las caras que la página usa (base64: no lleva "<")
+  const fuentes = cssFuentes(page);
   return `<!doctype html>
 <html lang="${langDePagina(page.content)}">
 <head>
@@ -201,7 +204,8 @@ export function exportHTML(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(page.content.title || 'Landing')}</title>
 ${metaSeoHtml(page.content, page.content.title || 'Landing', escAttr)}<style>
-${aCss(`${reset}
+${fuentes ? `${fuentes}
+` : ''}${aCss(`${reset}
 ${margenEscr}${css.join('\n')}
 ${media}
 ${animaciones}`)}

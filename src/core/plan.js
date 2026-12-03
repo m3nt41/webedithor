@@ -15,6 +15,7 @@ import { BLOCKS, createBlock } from '../blocks/index.js';
 import { walk, normalizePage } from './tree.js';
 import { validarPagina } from './validar.js';
 import { construirPlan2 } from './plan2.js';
+import { NOMBRES_ESTILO } from '../blocks/tema.js';
 
 export const TIPOS_HUECO = ['heading', 'text', 'button', 'image'];
 const MAX_TEXTO = 2000; // tope de seguridad por valor (la guía sugiere límites mucho más cortos)
@@ -137,12 +138,23 @@ export function aplicarValor(nodo, num, valor, ctx) {
   return av.length ? av.map(aviso).join(' ') : null;
 }
 
-/** Valida un plan y construye sus secciones. Devuelve { nodos, errores, avisos, titulo }. Si hay errores no se aplica nada. */
-export function construirPlan(plan) {
+/** Estilo con que se visten las secciones: el que pide el plan ("estilo": "calido"…) o, si no pide ninguno
+ *  (o pide uno que no existe, con aviso), el de la página (estiloBase). */
+export function estiloDelPlan(plan, estiloBase, avisos) {
+  if (plan.estilo == null) return estiloBase;
+  if (NOMBRES_ESTILO.includes(plan.estilo)) return plan.estilo;
+  avisos.push(tr('plan.estiloNoExiste', { valor: String(plan.estilo).slice(0, 30), lista: NOMBRES_ESTILO.join(', ') }));
+  return estiloBase;
+}
+
+/** Valida un plan y construye sus secciones. Devuelve { nodos, errores, avisos, titulo, estilo }. Si hay errores no se aplica nada.
+ *  estiloBase = estilo de la página (se usa si el plan no pide otro). */
+export function construirPlan(plan, estiloBase = 'editorial') {
   const errores = [], avisos = [], nodos = [];
-  if (esObjeto(plan) && plan.plan === 2) return construirPlan2(plan); // plan 2: listas y efectos (core/plan2.js)
+  if (esObjeto(plan) && plan.plan === 2) return construirPlan2(plan, estiloBase); // plan 2: listas y efectos (core/plan2.js)
   if (!esObjeto(plan) || plan.plan !== 1) { return { nodos, errores: [tr('plan.noEsPlan')], avisos, titulo: null }; }
   if (!Array.isArray(plan.secciones) || !plan.secciones.length) { return { nodos, errores: [tr('plan.sinSecciones')], avisos, titulo: null }; }
+  const estilo = estiloDelPlan(plan, estiloBase, avisos);
 
   plan.secciones.forEach((s, i) => {
     const ctx = tr('plan.seccion', { n: i + 1 });
@@ -152,7 +164,7 @@ export function construirPlan(plan) {
     const claves = Object.keys(b.variants);
     if (s.variante != null && !claves.includes(s.variante)) { errores.push(tr('plan.varianteNoExiste', { ctx: `${ctx} (${b.id})`, variante: s.variante, lista: claves.join(', ') })); return; }
     if (s.valores != null && !esObjeto(s.valores)) { errores.push(tr('plan.valoresTipo', { ctx: `${ctx} (${b.id})` })); return; }
-    const nodo = createBlock(b.id, s.variante ?? claves[0]);
+    const nodo = createBlock(b.id, s.variante ?? claves[0], estilo);
     delete nodo.content.alInicio; // marca solo para "Añadir bloque" del editor: el plan ya fija el orden
     const huecos = huecosDe(nodo);
     for (const [k, v] of Object.entries(s.valores ?? {})) {
@@ -171,22 +183,23 @@ export function construirPlan(plan) {
     nodos.push(nodo);
   });
   const titulo = typeof plan.titulo === 'string' && plan.titulo.trim() ? limpiar(plan.titulo.trim()) : null;
-  return { nodos: errores.length ? [] : nodos, errores, avisos, titulo };
+  return { nodos: errores.length ? [] : nodos, errores, avisos, titulo, estilo };
 }
 
 /** Interpreta lo que el usuario pegó: un plan o una página completa (el mismo JSON de "Abrir JSON").
  *  `existentes` = secciones que ya están en la página y se conservan (modo "añadir"): cuentan como destinos de enlaces.
+ *  `estiloBase` = estilo de la página: con él se visten las secciones si el plan no pide otro.
  *  Devuelve { tipo: 'plan'|'pagina', secciones: nodos[], titulo, pagina?, errores, avisos }. No toca el editor. */
-export function leerEntrada(texto, existentes = []) {
+export function leerEntrada(texto, existentes = [], estiloBase = 'editorial') {
   const obj = extraerJSON(texto);
   // Parece un plan (o una página) pero no se pudo leer entero: decirlo así, no "no es un plan"
   const roto = /"(plan|secciones)"\s*:/.test(limpiarCopia(texto)) && !(obj && esCargable(obj));
   if (roto) return { tipo: null, secciones: [], titulo: null, errores: [tr('plan.jsonRoto')], avisos: [] };
   if (!obj) return { tipo: null, secciones: [], titulo: null, errores: [tr('plan.sinJson')], avisos: [] };
   if (obj.plan !== undefined) {
-    const r = construirPlan(obj);
+    const r = construirPlan(obj, estiloBase);
     const avisos = r.errores.length ? r.avisos : [...r.avisos, ...avisosEnlaces([...existentes, ...r.nodos])];
-    return { tipo: 'plan', secciones: r.nodos, titulo: r.titulo, errores: r.errores, avisos };
+    return { tipo: 'plan', secciones: r.nodos, titulo: r.titulo, estilo: r.estilo, errores: r.errores, avisos };
   }
   // la página sola o el .json entero de "Guardar JSON" ({ app, version, page }): así se puede pegar lo que escribe un agente
   const datos = obj.type === 'page' ? obj : obj.page?.type === 'page' ? obj.page : null;

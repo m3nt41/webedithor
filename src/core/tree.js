@@ -17,6 +17,7 @@ import { normalizarMarquesina } from './marquesina.js';
 import { APILAR } from './apilar.js';
 import { sanearEstilos, urlPermitida, idSeguro, nivelValido, quitar, leerQuitados } from './seguridad.js';
 import { langValido, limpiarDescripcion, ogImagenValida } from './seo.js';
+import { ESTILOS } from '../blocks/tema.js';
 
 let contador = 0;
 
@@ -169,6 +170,8 @@ const objeto = (v) => (v !== null && typeof v === 'object' && !Array.isArray(v) 
 function limpiarContenido(n) {
   const c = { ...objeto(n.content) };
   if (n.type === 'page' && c.smoothScroll !== true) delete c.smoothScroll;
+  // estilo de los bloques (Editorial, Cálido… ver blocks/tema.js): solo en la página y solo uno que exista
+  if ('estilo' in c && (n.type !== 'page' || !Object.hasOwn(ESTILOS, c.estilo))) delete c.estilo;
   if (n.type === 'page') limpiarSeoPagina(c); // idioma, meta description e imagen para compartir (core/seo.js)
   if (c.menuMovil !== true || n.type !== 'section') delete c.menuMovil; // menú hamburguesa del Navbar: solo vale exactamente true y en secciones
   if ('marquesina' in c) { // marquesina: solo en contenedores y con sus campos validados (ver core/marquesina.js)

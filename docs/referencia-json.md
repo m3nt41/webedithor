@@ -47,7 +47,7 @@ Cada nodo: `{ id, type, name, content, styles: { base, mobile }, animation, chil
 
 ### Tipos de nodo
 
-- `page`: la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave).
+- `page`: la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques).
 - `section`: una franja de la página. Hijos: cualquier cosa menos secciones. content: anchor (para enlaces #ancla), menuMovil (true en la barra de navegación = menú hamburguesa en el móvil).
 - `container`: una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor).
 - `heading`: un título. content: text, level (1 a 6; un solo 1 por página), anchor.
@@ -69,15 +69,31 @@ Claves propias del editor (no son CSS directo):
 - `fondoImagen` (https://…), `fondoAjuste` (cover / contain), `fondoPosicion` (center / top / bottom / left / right), `fondoCapa` (0 a 80: capa oscura encima, en %).
 - `sombra`: sombra en reposo con formato de box-shadow (también en imágenes e iconos sin caja).
 
-### Colores y letras del tema (para que todo combine)
+### Estilos, colores y letras del tema (para que todo combine)
+
+- La página elige un estilo en `content.estilo`: `editorial` o `calido` (sin él, `editorial`). Viste las secciones que se crean desde entonces; las que ya están no cambian.
+- Desde un script de Node: `createBlock(id, variante, estilo)` y `conEstilo(estilo, fn)` (`src/blocks/tema.js`); dentro de `conEstilo` los nombres de abajo (`MODOS`, `FUENTE`, `H1`…) son los de ese estilo. Cada estilo está entero en `ESTILOS[estilo]`.
+- Letras propias (hoy `Instrument Serif`, la del estilo `calido`): van DENTRO del .html exportado, y solo si algún nodo las usa en `fontFamily` (la cursiva, solo si además lleva `fontStyle: italic`).
+
+**`editorial`**
 
 - `claro`: fondo `#f7f5f0`, texto `#111111`, secundario `#5f5c55`, línea `#d9d6cf`, tarjeta `#efece4`, botón `#111111`/`#f7f5f0`, acento `#a68a56`
 - `claro2`: fondo `#efece4`, texto `#111111`, secundario `#5f5c55`, línea `#d9d6cf`, tarjeta `#f7f5f0`, botón `#111111`/`#f7f5f0`, acento `#a68a56`
 - `oscuro`: fondo `#0c0c0e`, texto `#f2efe8`, secundario `#a3a09a`, línea `#2c2c30`, tarjeta `#17171a`, botón `#a68a56`/`#0c0c0e`, acento `#a68a56`
 - `oscuro2`: fondo `#17171a`, texto `#f2efe8`, secundario `#a3a09a`, línea `#2c2c30`, tarjeta `#0c0c0e`, botón `#a68a56`/`#0c0c0e`, acento `#a68a56`
 - Títulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
-- Desde un script de Node se importan tal cual de `src/blocks/tema.js`: `MODOS` (colores por fondo), `FUENTE`, y los estilos de texto `H1`, `H2`, `H3`, `LEAD`… (cada uno con `.d` = escritorio y `.m` = móvil).
+- Esquinas: botón `0`, tarjeta `0`, foto `0`.
 - Tamaños de título (escritorio → móvil): H1 64px → 40px, H2 44px → 32px, H3 24px → 21px.
+
+**`calido`**
+
+- `claro`: fondo `#f3ece1`, texto `#1f1a14`, secundario `#6b6157`, línea `#e2d8c8`, tarjeta `#faf6ef`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
+- `claro2`: fondo `#faf6ef`, texto `#1f1a14`, secundario `#6b6157`, línea `#e2d8c8`, tarjeta `#f3ece1`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
+- `oscuro`: fondo `#2a1f17`, texto `#f3ece1`, secundario `#bcae9c`, línea `#4a3b2f`, tarjeta `#352820`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
+- `oscuro2`: fondo `#352820`, texto `#f3ece1`, secundario `#bcae9c`, línea `#4a3b2f`, tarjeta `#2a1f17`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
+- Títulos: "Instrument Serif", Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
+- Esquinas: botón `999px`, tarjeta `24px`, foto `20px`.
+- Tamaños de título (escritorio → móvil): H1 76px → 44px, H2 52px → 36px, H3 28px → 23px.
 
 ## Animaciones
 

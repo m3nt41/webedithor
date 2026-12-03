@@ -52,12 +52,12 @@ page.children.push(createBlock('navbar', 'claro'), createBlock('hero', 'oscuro')
 writeFileSync('pagina.json', JSON.stringify({ app: 'editor-landings', version: 1, page }, null, 2));
 ```
 
-`createNode` writes `styles.base` from `styles` and `styles.mobile` from `mobile`. `createBlock(id, variant)` returns a whole themed section with new ids. Blocks are a good base: replace their texts and add the features you need inside or next to them.
+`createNode` writes `styles.base` from `styles` and `styles.mobile` from `mobile`. `createBlock(id, variant, style)` returns a whole themed section with new ids (`style` = `'editorial'` (default) or `'calido'`; set the same value in `page.content.estilo`). Blocks are a good base: replace their texts and add the features you need inside or next to them.
 
 - **Change a block's texts:** `huecosDe(section)` from `src/core/plan.js` returns its editable nodes (headings, texts, buttons, images) in a fixed order; set `node.content.text` (and `href` on buttons, `src`/`alt` on images). Every variant and its sample texts are listed in `docs/guia-ia.md` («Bloques, variantes y valores»), grouped by its lists (cards, photos, links…).
 - **More or fewer cards, photos, links or questions:** `moldeDe(section)` and `ajustarLista(list, n)` from `src/core/molde.js` find a block's repeated items and resize the list (copies take the most common look, e.g. a normal pricing plan, not the highlighted one). Or just build the plan 2 JSON (`docs/guia-ia.md`) and run it through `construirPlan` from `src/core/plan.js`: it returns the finished sections with texts, lists and effects.
 - **What is inside each block** (its anchor, which container holds the cards or photos, how many) is in the reference, «Bloques del editor». Layout animations (`filtro`, `carrusel`, `mazo`…) go on that container.
-- **Theme:** import `MODOS` (colors per background), `FUENTE` and the text styles `H1`, `H2`, `H3`, `LEAD` from `src/blocks/tema.js` (each style has `.d` desktop and `.m` mobile) so your own sections match the blocks.
+- **Theme:** import `MODOS` (colors per background), `FUENTE` and the text styles `H1`, `H2`, `H3`, `LEAD` from `src/blocks/tema.js` (each style has `.d` desktop and `.m` mobile) so your own sections match the blocks. The theme has several styles (`ESTILOS`: `editorial`, `calido`); those names point to the ACTIVE one, so read them inside `conEstilo('calido', () => …)` when the page uses Cálido.
 
 Keep the script outside the repo (or delete it) unless the user wants it.
 
@@ -72,7 +72,7 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 - **Navigation must work:** every `#anchor` link points to a section whose `content.anchor` exists (`audit` reports broken ones).
 - **No invented facts.** Real phone numbers, prices, addresses or clients only if the user gave them. Photos: real `https://` URLs from the user, or leave the block's placeholder.
 - Use the theme colors and sizes from the reference so the page looks consistent; do not invent a new palette unless asked.
-- System fonts only (the exported page works offline).
+- Fonts: the system fonts of the theme, plus `"Instrument Serif", Georgia, serif` (Cálido titles). That one is embedded in the exported .html only when a node uses it, so the page still works offline.
 
 ### Feature cheat sheet (all are `animation` groups; options in the reference)
 

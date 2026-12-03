@@ -83,7 +83,9 @@ export const MAPA = {
 
   // ---- Bloques y tema ----
   // tema.js lo usan todos los bloques: además de `tema` se rozan los tests que miran valores de bloques (inspector, fondo).
-  'src/blocks/tema.js': ['tema', 'controles', 'inspector', 'fondo'],
+  'src/blocks/tema.js': ['tema', 'controles', 'inspector', 'fondo', 'plan-ia', 'validar'],
+  // letras propias (Instrument Serif): el export las incrusta solo si se usan (tema), y el editor las instala al arrancar
+  'src/fuentes/': ['tema', 'editor-file'],
   'src/blocks/': ['tema', 'plan-ia', 'plan-ia-ui', 'ronda7'], // cualquier otro bloque (hero, services, gallery, index.js, util.js...)
 
   // ---- Animaciones (CSS exportado, validación y su panel) ----
@@ -131,6 +133,7 @@ export const MAPA = {
   'docs/demo-estrella.json': ['demo-inicial'],
   'src/core/demo.js': ['demo-inicial', 'editor-file'],
   'tools/gen-lenis.mjs': ['selenium'],
+  'tools/gen-fuentes.mjs': ['tema'],
   'tools/renombrar-build.mjs': ['editor-file'],
   'tools/test-cambios.mjs': NINGUNO,  // este runner y su mapa no tienen test propio: se prueban a mano con --archivos
   'tools/mapa-tests.mjs': NINGUNO,

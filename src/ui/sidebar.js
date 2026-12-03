@@ -10,6 +10,7 @@ import { getState, subscribe, select, addElement, removeNode, duplicateNode, mov
 import { findNode, findParent, canContain, walk } from '../core/tree.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { ELEMENTS } from '../blocks/elements.js';
+import { conEstilo, estiloDe } from '../blocks/tema.js';
 import { iconoSvg } from '../core/icono.js';
 import { renderNode, effectiveStyles } from '../render/renderer.js';
 import { usaMarquesina } from '../core/marquesina.js';
@@ -82,12 +83,15 @@ export function initSidebar(host) {
     if (id === 'capas') verActiva();
   }
 
+  // Estilo de la página (Ajustes de la página): con él se crean los bloques, los elementos y sus miniaturas
+  const estiloPagina = () => estiloDe(getState().page);
+
   // ---- Elementos sueltos ----
   ELEMENTS.forEach((e) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.innerHTML = `${SVG_TIPO[e.id] ?? SVG_TIPO[e.type]}<span>${e.label}</span>`;
-    btn.addEventListener('click', () => addElement(e.crear()));
+    btn.addEventListener('click', () => addElement(conEstilo(estiloPagina(), () => e.crear())));
     botonesEl.appendChild(btn);
   });
 
@@ -173,14 +177,20 @@ export function initSidebar(host) {
       const nombre = document.createElement('span');
       nombre.textContent = `+ ${v.label}`;
       vb.append(nombre);
-      pendientes.push(() => vb.prepend(miniatura(createBlock(b.id, clave))));
+      // la miniatura se (re)dibuja con el estilo de la página: si cambia, se tira la vieja
+      pendientes.push(() => { vb.querySelector('.mini-caja')?.remove(); vb.prepend(miniatura(createBlock(b.id, clave, estiloPagina()))); });
       // los bloques son secciones: se añaden tras la sección seleccionada (o al final)
-      vb.addEventListener('click', () => addElement(createBlock(b.id, clave)));
+      vb.addEventListener('click', () => addElement(createBlock(b.id, clave, estiloPagina())));
       vars.appendChild(vb);
     });
     cuerpo.appendChild(vars);
     el.append(btn, cuerpo);
-    const bl = { el, btn, cuerpo, miniaturas: () => pendientes.splice(0).forEach((f) => f()) };
+    // miniaturas(): dibuja las de este bloque si faltan o si se hicieron con otro estilo
+    const bl = { el, btn, cuerpo, hechas: null, miniaturas() {
+      if (bl.hechas === estiloPagina()) return;
+      bl.hechas = estiloPagina();
+      pendientes.forEach((f) => f());
+    } };
     btn.addEventListener('click', () => alternar(bl));
     fijar(bl, false);
     bloques.push(bl);
@@ -364,7 +374,11 @@ export function initSidebar(host) {
   if (total > NODOS_PARA_PLEGAR) getState().page.children.forEach((s) => walk(s, (n) => { if (n.children.length) plegados.add(n.id); }));
   activar(getState().page.children.length ? 'capas' : 'anadir');
 
-  subscribe(() => { dibujar(); actualizarHint(); });
+  subscribe(() => {
+    dibujar(); actualizarHint();
+    // si cambió el estilo de la página, el bloque abierto rehace sus miniaturas (los cerrados, al abrirse)
+    bloques.forEach((bl) => { if (bl.el.classList.contains('abierto')) bl.miniaturas(); });
+  });
   dibujar();
   actualizarHint();
 }

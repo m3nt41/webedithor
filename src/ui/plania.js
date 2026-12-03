@@ -4,6 +4,7 @@
 import { t as tr, idioma } from '../i18n/index.js';
 import { guiaIA, URL_GUIA } from '../core/guiaia.js';
 import { leerEntrada } from '../core/plan.js';
+import { estiloDe } from '../blocks/tema.js';
 import { aplicarEntrada, getState } from '../core/store.js';
 import { SVG_AVISO } from './iconos.js';
 
@@ -89,7 +90,8 @@ export function abrirDialogoPlan() {
       if (dialogo.dataset.hecho === '1') { dialogo.close(); return; } // ya aplicado con avisos: "Listo" solo cierra
       const modo = dialogo.querySelector('input[name="dlg-plan-modo"]:checked').value;
       // en "Añadir" las secciones que ya hay también cuentan como destino de los enlaces
-      const r = leerEntrada(txt.value, modo === 'anadir' ? getState().page.children : []);
+      // las secciones se visten con el estilo de la página, salvo que el plan pida otro ("estilo")
+      const r = leerEntrada(txt.value, modo === 'anadir' ? getState().page.children : [], estiloDe(getState().page));
       const lista = (arr) => `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
       if (r.errores.length || !r.secciones.length) {
         // No se cambia nada: se muestran los problemas

@@ -407,4 +407,19 @@ t('el formato de página completa (el mismo de Abrir JSON) sigue funcionando', (
   assert.match(leerEntrada('nada de json').errores[0], /ningún JSON/);
 });
 
+t('estilo: el plan lo pide ("estilo": "calido"), si no usa el de la página, y uno raro avisa sin romper', () => {
+  const base = ejemplosPlan()[0];
+  const fuente = (secs) => { let f = null; for (const s of secs) walk(s, (x) => { if (!f && x.type === 'heading') f = x.styles.base.fontFamily; }); return f; };
+  const conCalido = leerEntrada(JSON.stringify({ ...base, estilo: 'calido' }));
+  assert.equal(conCalido.estilo, 'calido'); assert.deepEqual(conCalido.avisos, []);
+  assert.match(fuente(conCalido.secciones), /Instrument Serif/, 'títulos con la letra de Cálido');
+  assert.equal(leerEntrada(JSON.stringify(base)).estilo, 'editorial', 'sin estilo y página Editorial');
+  assert.equal(leerEntrada(JSON.stringify(base), [], 'calido').estilo, 'calido', 'sin estilo: el de la página');
+  assert.equal(leerEntrada(JSON.stringify({ ...base, estilo: 'editorial' }), [], 'calido').estilo, 'editorial', 'el plan manda');
+  const raro = leerEntrada(JSON.stringify({ ...base, estilo: 'neon' }), [], 'calido');
+  assert.equal(raro.estilo, 'calido'); assert.equal(raro.errores.length, 0); assert.match(raro.avisos[0], /neon/);
+  const p1 = construirPlan({ plan: 1, estilo: 'calido', secciones: [{ bloque: 'hero' }] });
+  assert.equal(p1.estilo, 'calido'); assert.match(fuente(p1.nodos), /Instrument Serif/, 'el plan 1 también');
+});
+
 console.log(`\n${ok} pruebas OK`);

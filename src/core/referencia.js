@@ -9,7 +9,7 @@ import { CAMPOS_PROPS, CAMPOS_TIEMPO, DISPAROS_VARIANT } from '../animations/var
 import { PROPIEDADES_CSS } from './seguridad.js';
 import { CLAVES_PROPIAS, FONDO_AJUSTES, FONDO_POSICIONES, FONDO_CAPA_MAX } from './tree.js';
 import { ICONOS } from '../blocks/iconos-data.js';
-import { MODOS, FUENTE, H1, H2, H3, LEAD } from '../blocks/tema.js';
+import { MODOS, FUENTE, H1, H2, H3, LEAD, ESTILOS, NOMBRES_ESTILO } from '../blocks/tema.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { huecosDe } from './plan.js';
 
@@ -56,7 +56,7 @@ export const EJEMPLO = {
 };
 
 const TIPOS = {
-  page: 'la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave)',
+  page: 'la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques)',
   section: 'una franja de la página. Hijos: cualquier cosa menos secciones. content: anchor (para enlaces #ancla), menuMovil (true en la barra de navegación = menú hamburguesa en el móvil)',
   container: 'una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor)',
   heading: 'un título. content: text, level (1 a 6; un solo 1 por página), anchor',
@@ -110,11 +110,18 @@ export function referenciaMarkdown() {
   L.push('- `hijosAspectRatio`: proporción de las imágenes hijas en una cuadrícula (`"4 / 3"`).');
   L.push(`- \`fondoImagen\` (https://…), \`fondoAjuste\` (${FONDO_AJUSTES.join(' / ')}), \`fondoPosicion\` (${FONDO_POSICIONES.join(' / ')}), \`fondoCapa\` (0 a ${FONDO_CAPA_MAX}: capa oscura encima, en %).`);
   L.push('- `sombra`: sombra en reposo con formato de box-shadow (también en imágenes e iconos sin caja).', '');
-  L.push('### Colores y letras del tema (para que todo combine)', '');
-  for (const [k, m] of Object.entries(MODOS)) L.push(`- \`${k}\`: fondo \`${m.bg}\`, texto \`${m.fg}\`, secundario \`${m.sec}\`, línea \`${m.linea}\`, tarjeta \`${m.tarjeta}\`, botón \`${m.btnBg}\`/\`${m.btnFg}\`, acento \`${m.acento}\``);
-  L.push(`- Títulos: ${FUENTE.titulo}. Cuerpo: ${FUENTE.cuerpo}.`);
-  L.push('- Desde un script de Node se importan tal cual de `src/blocks/tema.js`: `MODOS` (colores por fondo), `FUENTE`, y los estilos de texto `H1`, `H2`, `H3`, `LEAD`… (cada uno con `.d` = escritorio y `.m` = móvil).');
-  L.push(`- Tamaños de título (escritorio → móvil): H1 ${H1.d.fontSize} → ${H1.m.fontSize}, H2 ${H2.d.fontSize} → ${H2.m.fontSize}, H3 ${H3.d.fontSize} → ${H3.m.fontSize}.`, '');
+  L.push('### Estilos, colores y letras del tema (para que todo combine)', '');
+  L.push(`- La página elige un estilo en \`content.estilo\`: ${NOMBRES_ESTILO.map((k) => `\`${k}\``).join(' o ')} (sin él, \`editorial\`). Viste las secciones que se crean desde entonces; las que ya están no cambian.`);
+  L.push('- Desde un script de Node: `createBlock(id, variante, estilo)` y `conEstilo(estilo, fn)` (`src/blocks/tema.js`); dentro de `conEstilo` los nombres de abajo (`MODOS`, `FUENTE`, `H1`…) son los de ese estilo. Cada estilo está entero en `ESTILOS[estilo]`.');
+  L.push('- Letras propias (hoy `Instrument Serif`, la del estilo `calido`): van DENTRO del .html exportado, y solo si algún nodo las usa en `fontFamily` (la cursiva, solo si además lleva `fontStyle: italic`).', '');
+  for (const k of NOMBRES_ESTILO) {
+    const e = ESTILOS[k];
+    L.push(`**\`${k}\`**`, '');
+    for (const [nm, m] of Object.entries(e.MODOS)) L.push(`- \`${nm}\`: fondo \`${m.bg}\`, texto \`${m.fg}\`, secundario \`${m.sec}\`, línea \`${m.linea}\`, tarjeta \`${m.tarjeta}\`, botón \`${m.btnBg}\`/\`${m.btnFg}\`, acento \`${m.acento}\``);
+    L.push(`- Títulos: ${e.FUENTE.titulo}. Cuerpo: ${e.FUENTE.cuerpo}.`);
+    L.push(`- Esquinas: botón \`${e.RADIO.boton}\`, tarjeta \`${e.RADIO.tarjeta}\`, foto \`${e.RADIO.foto}\`.`);
+    L.push(`- Tamaños de título (escritorio → móvil): H1 ${e.H1.d.fontSize} → ${e.H1.m.fontSize}, H2 ${e.H2.d.fontSize} → ${e.H2.m.fontSize}, H3 ${e.H3.d.fontSize} → ${e.H3.m.fontSize}.`, '');
+  }
 
   L.push('## Animaciones', '');
   L.push('`animation` es un objeto con uno o varios grupos: `{ "appear": { "effect": "up" }, "hover": { "effect": "tint" } }`. Cada grupo se enciende con su **campo principal** (si está vacío o no vale, el grupo entero se descarta). Los campos que no pongas usan su valor por defecto.', '');

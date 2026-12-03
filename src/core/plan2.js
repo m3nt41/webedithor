@@ -17,7 +17,7 @@
 import { t as tr } from '../i18n/index.js';
 import { createBlock } from '../blocks/index.js';
 import { walk } from './tree.js';
-import { aplicarValor, bloqueDe, bloquesIA, esObjeto, limpiar, fondoValido } from './plan.js';
+import { aplicarValor, bloqueDe, bloquesIA, esObjeto, limpiar, fondoValido, estiloDelPlan } from './plan.js';
 import { moldeDe, moldeItem, ajustarLista, listaPrincipal, MAX_ITEMS } from './molde.js';
 
 export const EFECTOS = ['carrusel', 'mazo', 'filtro', 'arrastrar', '3d'];
@@ -109,10 +109,12 @@ function aplicarAparecer(seccion, modo, efecto) {
 
 // ---- el plan ----
 
-/** Valida un plan 2 y construye sus secciones. Devuelve { nodos, errores, avisos, titulo } (lo mismo que el plan 1). */
-export function construirPlan2(plan) {
+/** Valida un plan 2 y construye sus secciones. Devuelve { nodos, errores, avisos, titulo, estilo } (lo mismo que el plan 1).
+ *  estiloBase = estilo de la página (se usa si el plan no trae "estilo"). */
+export function construirPlan2(plan, estiloBase = 'editorial') {
   const errores = [], avisos = [], nodos = [];
   if (!Array.isArray(plan.secciones) || !plan.secciones.length) return { nodos, errores: [tr('plan.sinSecciones')], avisos, titulo: null };
+  const estilo = estiloDelPlan(plan, estiloBase, avisos);
 
   plan.secciones.forEach((s, i) => {
     const ctx0 = tr('plan.seccion', { n: i + 1 });
@@ -123,7 +125,7 @@ export function construirPlan2(plan) {
     const ctx = `${ctx0} (${b.id})`;
     if (s.variante != null && !claves.includes(s.variante)) { errores.push(tr('plan.varianteNoExiste', { ctx, variante: s.variante, lista: claves.join(', ') })); return; }
     if (s.valores != null && !Array.isArray(s.valores)) { errores.push(tr('plan2.valoresLista', { ctx })); return; }
-    const nodo = createBlock(b.id, s.variante ?? claves[0]);
+    const nodo = createBlock(b.id, s.variante ?? claves[0], estilo);
     delete nodo.content.alInicio; // marca solo para "Añadir bloque" del editor: el plan ya fija el orden
 
     aplicarCasillas(moldeDe(nodo), s.valores ?? [], ctx, avisos);
@@ -156,5 +158,5 @@ export function construirPlan2(plan) {
     nodos.push(nodo);
   });
   const titulo = typeof plan.titulo === 'string' && plan.titulo.trim() ? limpiar(plan.titulo.trim()) : null;
-  return { nodos: errores.length ? [] : nodos, errores, avisos, titulo };
+  return { nodos: errores.length ? [] : nodos, errores, avisos, titulo, estilo };
 }

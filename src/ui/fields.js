@@ -32,6 +32,8 @@ const FUENTES = [
   ['"Trebuchet MS", sans-serif', 'Trebuchet'],
   ['"Courier New", monospace', 'Courier (mono)'],
   ['Impact, sans-serif', 'Impact'],
+  // Letra propia: viaja DENTRO del .html exportado (~21 KB) solo si la página la usa. Mismo valor que los títulos del estilo Cálido.
+  ['"Instrument Serif", Georgia, serif', 'Instrument Serif'],
 ];
 
 export const GRUPOS = [

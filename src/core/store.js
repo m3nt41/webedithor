@@ -619,7 +619,7 @@ export function iniciarCon(obj) {
 }
 
 /** Aplica lo que devolvió leerEntrada() (core/plan.js) en UN solo paso de Undo.
- *  modo 'reemplazar': plan → cambia las secciones (y el título si lo trae) y conserva los ajustes de la página;
+ *  modo 'reemplazar': plan → cambia las secciones (y el título y el estilo) y conserva los ajustes de la página;
  *                     página completa → igual que Abrir JSON. modo 'anadir': las secciones van al final con ids nuevos. */
 export function aplicarEntrada(entrada, modo) {
   if (!entrada.secciones.length && !entrada.pagina) return;
@@ -631,6 +631,7 @@ export function aplicarEntrada(entrada, modo) {
   mutate((page) => {
     page.children = entrada.secciones;
     if (entrada.titulo) page.content.title = entrada.titulo;
+    if (entrada.estilo) page.content.estilo = entrada.estilo; // el estilo con que se vistieron las secciones del plan
   });
   select(null);
 }

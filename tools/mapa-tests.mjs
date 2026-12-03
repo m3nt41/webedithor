@@ -36,6 +36,8 @@ export const MAPA = {
 
   // ---- Marquesina (ticker) ----
   'src/core/marquesina.js': ['marquesina', 'marquesina-ui'],
+  'src/blocks/faq.js': ['acordeon', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
+  'src/blocks/tabs.js': ['pestanas', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
   'src/blocks/marquesina.js': ['marquesina', 'marquesina-ui', 'tema', 'plan-ia', 'plan-ia-ui'],
 
   // ---- Inspector y controles visuales ----
@@ -69,6 +71,8 @@ export const MAPA = {
   'tools/gen-referencia.mjs': ['validar'],
   'tools/gen-ejemplo-respira.mjs': ['validar'],
   'src/core/guiaia.js': ['plan-ia', 'plan-ia-ui'],
+  'src/core/molde.js': ['plan-ia', 'plan-ia-ui', 'validar'], // listas del plan 2 (fase C)
+  'src/core/plan2.js': ['plan-ia', 'plan-ia-ui', 'validar'],
   'src/core/guiaia-ejemplos.js': ['plan-ia', 'plan-ia-ui'],
   'src/ui/plania.js': ['plan-ia-ui'],
 

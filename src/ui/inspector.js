@@ -19,8 +19,8 @@ import { modoSombra } from '../animations/base.js';
 import { effectiveStyles, TIPOS_TEXTO } from '../render/renderer.js';
 import { srcSeguro } from '../core/seguridad.js';
 import { GRUPOS } from './fields.js';
-import { SVG_AVISO, SVG_COPIAR, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR } from './iconos.js';
-import { copiarGuia, abrirDialogoPlan, toast } from './plania.js';
+import { SVG_AVISO, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR } from './iconos.js';
+import { copiarGuia, copiarInstruccion, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { ICONOS } from '../blocks/iconos-data.js';
 import { iconoSvg, TAMANOS_ICONO, TAMANO_ICONO_DEFECTO } from '../core/icono.js';
@@ -412,7 +412,7 @@ export function initInspector(host) {
     let iaPage = '';
     if (nodo.type === 'page') {
       iaPage = grupo('ia', tr('ia.titulo'), `<p class="modo">${tr('ia.ayuda')}</p>
-        <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
+        <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="enlace">${SVG_ENLACE} ${tr('ia.copiarEnlace')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
     }
     // Menú hamburguesa en móvil: en cualquier sección que parezca una barra (por su forma o su nombre) o que ya lo tenga
     if (nodo.type === 'section' && (c.menuMovil === true || pareceBarra(nodo))) {
@@ -940,7 +940,9 @@ export function initInspector(host) {
   host.addEventListener('click', (e) => {
     const b = e.target.closest('[data-ia]');
     if (!b) return;
-    if (b.dataset.ia === 'copiar') copiarGuia(); else abrirDialogoPlan();
+    if (b.dataset.ia === 'copiar') copiarGuia();
+    else if (b.dataset.ia === 'enlace') copiarInstruccion();
+    else abrirDialogoPlan();
   });
 
   // Copiar / pegar efectos (el panel se redibuja solo: pegarEfectos emite 'efectos')

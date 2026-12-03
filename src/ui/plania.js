@@ -1,8 +1,8 @@
 // INTERFAZ DEL CAMINO 1 DE LA IA (sin servidor): "Copiar guía para IA" y "Pegar plan o JSON".
 // La lógica vive en core/plan.js y core/guiaia.js; aquí solo hay diálogo, aviso y portapapeles.
 
-import { t as tr } from '../i18n/index.js';
-import { guiaIA } from '../core/guiaia.js';
+import { t as tr, idioma } from '../i18n/index.js';
+import { guiaIA, URL_GUIA } from '../core/guiaia.js';
 import { leerEntrada } from '../core/plan.js';
 import { aplicarEntrada, getState } from '../core/store.js';
 import { SVG_AVISO } from './iconos.js';
@@ -25,9 +25,8 @@ export function toast(texto, error = false, ms = 2600) {
   t._h = setTimeout(() => { t.hidden = true; }, ms);
 }
 
-/** Copia la guía al portapapeles. Si el navegador no deja (sin permiso), cae a un textarea temporal. */
-export async function copiarGuia() {
-  const texto = guiaIA();
+/** Copia un texto al portapapeles y avisa. Si el navegador no deja (sin permiso), cae a un textarea temporal. */
+async function copiarTexto(texto, aviso, avisoError) {
   try {
     await navigator.clipboard.writeText(texto);
   } catch {
@@ -36,11 +35,18 @@ export async function copiarGuia() {
     document.body.append(ta); ta.select();
     const ok = document.execCommand?.('copy');
     ta.remove();
-    if (!ok) { toast(tr('ia.noCopiado'), true); return false; }
+    if (!ok) { toast(avisoError, true); return false; }
   }
-  toast(tr('ia.copiada'));
+  toast(aviso, false, 4000);
   return true;
 }
+
+/** Copia la guía entera (nivel 1: para IAs de chat que no abren enlaces). */
+export const copiarGuia = () => copiarTexto(guiaIA(), tr('ia.copiada'), tr('ia.noCopiado'));
+
+/** Copia una instrucción corta con el enlace a la guía del repo (nivel 2: IAs de chat que abren enlaces).
+ *  La guía del enlace es la de GitHub (rama main): solo está al día después de subir los cambios. */
+export const copiarInstruccion = () => copiarTexto(tr('ia.instruccion', { url: URL_GUIA[idioma] ?? URL_GUIA.es }), tr('ia.copiadaInstruccion'), tr('ia.noCopiadoInstruccion'));
 
 let dialogo = null;
 
@@ -54,7 +60,7 @@ export function abrirDialogoPlan() {
       <form method="dialog" id="dlg-plan-f" novalidate>
         <h2 id="dlg-plan-t">${tr('ia.pegar')}</h2>
         <p class="modo">${tr('ia.dlgAyuda')}</p>
-        <textarea id="dlg-plan-txt" rows="12" spellcheck="false" aria-label="${tr('ia.dlgCampo')}" placeholder='{ "plan": 1, "titulo": "…", "secciones": [ … ] }'></textarea>
+        <textarea id="dlg-plan-txt" rows="12" spellcheck="false" aria-label="${tr('ia.dlgCampo')}" placeholder='{ "plan": 2, "titulo": "…", "secciones": [ … ] }'></textarea>
         <div class="dlg-modo" role="radiogroup" aria-label="${tr('ia.dlgModo')}">
           <label><input type="radio" name="dlg-plan-modo" value="reemplazar" checked> ${tr('ia.reemplazar')}</label>
           <label><input type="radio" name="dlg-plan-modo" value="anadir"> ${tr('ia.anadir')}</label>

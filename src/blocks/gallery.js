@@ -44,6 +44,16 @@ export default {
       ]);
     } },
 
+    // Galería con filtro (fase C de la IA): botones arriba por categoría; cada foto lleva la suya (animation.filtroitem)
+    filtro: { label: tr('bloque.conFiltro'), crear: () => {
+      const m = MODOS.claro;
+      const grid = n('container', { name: 'Grid', styles: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', hijosAspectRatio: '4 / 3' }, mobile: { gridTemplateColumns: '1fr 1fr', gap: '12px' },
+        children: [0, 1, 2, 3, 4, 5].map((i) => foto(i)) });
+      grid.animation = { filtro: { effect: 'fundido', vel: 'medio', rebote: 'suave' } }; // "Todos" sale en el idioma de la página
+      ['Interiores', 'Exteriores', 'Interiores', 'Detalles', 'Exteriores', 'Detalles'].forEach((c, i) => { grid.children[i].animation = { filtroitem: { cats: c } }; });
+      return seccion('Galería', { gap: '40px', ...fondoModo(m) }, [cabecera('Proyectos'), grid]);
+    } },
+
     oscura: { label: tr('bloque.oscura'), crear: () => {
       const m = MODOS.oscuro;
       return seccion('Galería', { gap: '56px', ...fondoModo(m) }, [

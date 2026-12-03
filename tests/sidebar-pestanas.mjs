@@ -113,7 +113,7 @@ try {
   await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(300);
   v(await ancho('#sidebar') === ANCHO, 'tras abrir/cerrar Vista previa el panel mide lo mismo');
 
-  v(!(await d.executeScript('return localStorage.getItem("editor-landings:pagina")||""')).includes('pestana'), 'la pestaña activa no se guarda con la landing');
+  v(!(await d.executeScript('return localStorage.getItem("editor-landings:pagina")||""')).match(/"pestana(?!s")/), 'la pestaña activa no se guarda con la landing'); // "pestanas" sí puede estar: es la animación del bloque Pestañas
   const errs = await d.executeScript('return __err');
   assert.deepEqual(errs, [], 'errores JS: ' + errs.join(' | '));
   console.log(`\n${ok} comprobaciones OK, sin errores de JS`);

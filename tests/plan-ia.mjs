@@ -1,106 +1,244 @@
-// Prueba de la lógica del camino 1 de la IA (plan, guía, extracción de JSON). Node, sin navegador.
+// Prueba de la lógica de la IA de chat (plan 1 y plan 2, guía, extracción de JSON). Node, sin navegador.
+// La guía enseña el plan 2 (fase C: listas de largo libre y efectos); el plan 1 se sigue leyendo al pegar.
 // Ejecutar: node tests/plan-ia.mjs
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { BLOCKS, createBlock } from '../src/blocks/index.js';
 import { huecosDe, construirPlan, leerEntrada, extraerJSON, enlaceValido, srcValido, fondoValido, avisosEnlaces } from '../src/core/plan.js';
-import { guiaIA, catalogoHuecos, limite } from '../src/core/guiaia.js';
+import { guiaIA, catalogoHuecos, limite, URL_GUIA } from '../src/core/guiaia.js';
 import { ejemplosPlan } from '../src/core/guiaia-ejemplos.js';
+import { moldeDe, listaPrincipal, MAX_ITEMS } from '../src/core/molde.js';
+import { EFECTOS, APARECER, admiteEfecto } from '../src/core/plan2.js';
 import { normalizePage, createPage, walk } from '../src/core/tree.js';
+import { validarPagina } from '../src/core/validar.js';
 import { exportHTML } from '../src/export/exporter.js';
 
 let ok = 0;
 const t = (nombre, fn) => { fn(); ok++; console.log('OK  ', nombre); };
 const heroClaro = (valores) => ({ plan: 1, titulo: 'X', secciones: [{ bloque: 'hero', variante: 'claro', valores }] });
+const sinNumero = (s) => String(s ?? '').replace(/\s*\d+$/, '');
+const plan2 = (...secciones) => construirPlan({ plan: 2, titulo: 'X', secciones });
 
-t('la guía lista todos los bloques, variantes y huecos', () => {
+t('la guía lista todos los bloques y variantes, con una línea por casilla del molde', () => {
   const g = guiaIA();
   for (const b of BLOCKS.filter((x) => !x.excluidoIA)) {
     assert.ok(g.includes(`### ${b.id} `), `falta el bloque ${b.id}`);
     for (const k of Object.keys(b.variants)) {
       assert.ok(g.includes(`variante "${k}"`), `falta ${b.id}/${k}`);
-      const total = huecosDe(createBlock(b.id, k)).length;
       const cat = catalogoHuecos().find((x) => x.bloque === b.id).variantes.find((x) => x.clave === k);
-      assert.equal(cat.huecos.length, total, `${b.id}/${k}: huecos del catálogo`);
-      assert.equal(cat.lineas.length, total);
+      assert.equal(cat.huecos.length, huecosDe(createBlock(b.id, k)).length, `${b.id}/${k}: huecos del catálogo`);
+      assert.equal(cat.lineas.length, moldeDe(createBlock(b.id, k)).length, `${b.id}/${k}: una línea por casilla`);
+      cat.lineas.forEach((l, i) => { assert.ok(g.includes(l), `falta la línea ${b.id}/${k}/${i + 1}`); assert.ok(l.startsWith(`  ${i + 1} `)); });
     }
   }
-  assert.ok(g.includes('"plan": 1') && g.includes('#contacto') && g.includes('H1') && /SOLO con un objeto JSON/.test(g));
-  assert.ok(!g.includes('undefined'), 'la guía no debe contener "undefined"');
+  assert.ok(g.includes('"plan": 2') && !g.includes('"plan": 1') && g.includes('#contacto') && g.includes('H1') && /SOLO con un objeto JSON/.test(g));
+  assert.ok(!g.includes('undefined') && !/\{\w+\}/.test(g.split('## Ejemplos')[0]), 'sin "undefined" ni {claves} sin rellenar');
 });
 
-t('los ejemplos de la guía y docs/plan-ejemplo.json son planes válidos sin errores ni avisos', () => {
+t('las listas de la guía: tarjetas, fotos, enlaces, planes con sus ventajas, preguntas y pestañas (y no los pasos de una escena)', () => {
+  const g = guiaIA();
+  for (const re of [/LISTA de «Tarjeta»/, /LISTA de «Foto», cada uno: Foto \(imagen\)/, /LISTA de «Enlace», cada uno: Enlace \(botón ≤24\)/, /LISTA de «Plan», cada uno: \[Nombre .*LISTA de «Ventaja», cada uno: Texto/, /LISTA de «Pregunta», cada uno: \[Pregunta \(H3/, /LISTA de «Pestaña»/]) assert.match(g, re);
+  assert.ok(!/LISTA de «Paso»/.test(g), 'los pasos de la escena van atados a sus pasos');
+  assert.ok(!/LISTA de «Palabra»/.test(g), 'la marquesina no está en la guía');
+  assert.match(g, new RegExp(`de 1 a ${MAX_ITEMS}`));
+});
+
+t('los ejemplos de la guía y docs/plan-ejemplo.json son planes 2 válidos sin errores ni avisos', () => {
   const g = guiaIA();
   const ejemplos = g.split('## Ejemplos completos')[1].split('\n').filter((l) => l.startsWith('{'));
   assert.equal(ejemplos.length, 2);
   for (const e of ejemplos) { const r = construirPlan(JSON.parse(e)); assert.deepEqual(r.errores, []); assert.deepEqual(r.avisos, [], r.avisos.join(' | ')); assert.ok(r.nodos.length >= 2); }
   assert.deepEqual(ejemplos.map((e) => JSON.parse(e)), ejemplosPlan(), 'la guía incluye los ejemplos de guiaia-ejemplos.js');
+  assert.ok(ejemplosPlan().every((e) => e.plan === 2));
   const doc = JSON.parse(readFileSync('docs/plan-ejemplo.json', 'utf8'));
   assert.deepEqual(doc, ejemplosPlan()[0]);
   const r = construirPlan(doc);
-  assert.deepEqual(r.errores, []); assert.deepEqual(r.avisos, []); assert.equal(r.nodos.length, 8);
+  assert.deepEqual(r.errores, []); assert.deepEqual(r.avisos, []); assert.equal(r.nodos.length, doc.secciones.length);
 });
 
-t('ejemplos: se aplican con el importador, rellenan TODOS los textos (solo las imágenes se omiten) y sus enlaces #ancla existen', () => {
+t('ejemplos: rellenan TODOS los textos con texto propio, respetan los límites, sus enlaces #ancla existen y usan efectos', () => {
+  const usados = new Set();
   for (const plan of ejemplosPlan()) {
     const entrada = leerEntrada(JSON.stringify(plan));
     assert.deepEqual(entrada.errores, [], plan.titulo);
     assert.deepEqual(entrada.avisos, [], `${plan.titulo}: ${entrada.avisos.join(' | ')}`); // incluye enlaces rotos
     plan.secciones.forEach((s, i) => {
       const ref = huecosDe(createBlock(s.bloque, s.variante));
-      const nodos = huecosDe(entrada.secciones[i]);
-      ref.forEach((h, k) => {
-        const clave = String(k + 1);
-        if (h.type === 'image') return; // las imágenes pueden omitirse
-        const ctx = `${plan.titulo} · ${s.bloque}/${s.variante} · hueco ${clave} (${h.name})`;
-        assert.ok(clave in s.valores, `${ctx}: sin rellenar`);
-        const nuevo = nodos[k].content.text;
-        assert.ok(typeof nuevo === 'string' && nuevo.trim(), `${ctx}: vacío`);
-        if (h.type !== 'button' && String(h.content.text).length > 3) assert.notEqual(nuevo, h.content.text, `${ctx}: conserva el texto de ejemplo`);
-        assert.ok(nuevo.length <= limite(h), `${ctx}: «${nuevo}» pasa del límite ${limite(h)}`);
-      });
+      const defectos = new Set(ref.filter((h) => h.type !== 'image' && h.type !== 'button').map((h) => h.content.text).filter((x) => String(x).length > 3));
+      const tope = new Map();
+      ref.forEach((h) => { const k = `${h.type}|${sinNumero(h.name)}`; tope.set(k, Math.max(tope.get(k) ?? 0, limite(h))); });
+      for (const h of huecosDe(entrada.secciones[i])) {
+        if (h.type === 'image') continue; // las imágenes pueden ir a null
+        const ctx = `${plan.titulo} · ${s.bloque}/${s.variante} · ${h.name}`;
+        const txt = h.content.text;
+        assert.ok(typeof txt === 'string' && txt.trim(), `${ctx}: vacío`);
+        assert.ok(!defectos.has(txt), `${ctx}: conserva el texto de ejemplo «${txt}»`);
+        assert.ok(txt.length <= tope.get(`${h.type}|${sinNumero(h.name)}`), `${ctx}: «${txt}» pasa del límite`);
+      }
+      if (s.efecto) usados.add(s.efecto);
+      if (s.aparecer) usados.add(s.aparecer);
     });
     assert.ok(!JSON.stringify(plan).includes('Mi Marca') && !JSON.stringify(plan).includes('tumarca'), 'sin textos de marca de ejemplo');
-    // todos los enlaces del navbar y del footer son #anclas de secciones que SÍ existen en el plan
     const anclas = new Set(entrada.secciones.map((x) => x.content.anchor).filter(Boolean));
-    let enlaces = 0;
     for (const sec of entrada.secciones.filter((x) => ['Navbar', 'Footer'].includes(x.name))) {
-      walk(sec, (x) => { if (x.type === 'button') { enlaces++; assert.ok(x.content.href.startsWith('#') && anclas.has(x.content.href.slice(1)), `${plan.titulo}: «${x.content.text}» → ${x.content.href} no existe`); } });
+      walk(sec, (x) => { if (x.type === 'button') assert.ok(x.content.href.startsWith('#') && anclas.has(x.content.href.slice(1)), `${plan.titulo}: «${x.content.text}» → ${x.content.href} no existe`); });
     }
-    assert.ok(enlaces >= 7, 'el navbar y el footer del ejemplo tienen enlaces');
+    // la página que sale pasa el validador sin errores
+    const p = createPage(); p.children = entrada.secciones;
+    assert.deepEqual(validarPagina(JSON.parse(JSON.stringify(p))).errores, [], plan.titulo);
   }
+  for (const k of ['carrusel', '3d', 'cascada', 'fundido', 'palabras']) assert.ok(usados.has(k), `los ejemplos enseñan «${k}»`);
 });
 
-t('cada variante de la guía tiene etiqueta de tono (claro/oscuro/acento) y las del fondo lo indican', () => {
+t('cada variante de la guía tiene etiqueta de tono y las marcas «admite fondo», «efecto» y «categorías» son las del código', () => {
   const g = guiaIA();
   let n = 0;
   for (const b of catalogoHuecos()) for (const v of b.variantes) {
     n++;
     assert.ok(['claro', 'oscuro', 'acento'].includes(v.tono), `${b.bloque}/${v.clave}: tono ${v.tono}`);
-    assert.ok(g.includes(`- variante "${v.clave}" (${v.etiqueta}) · fondo ${v.tono}`), `${b.bloque}/${v.clave}: sin etiqueta en la guía`);
+    const trozo = g.slice(g.indexOf(`### ${b.bloque} `)).split('\n### ')[0]; // solo las líneas de ESTE bloque
+    const linea = trozo.split('\n').find((l) => l.startsWith(`- variante "${v.clave}" (${v.etiqueta}) · fondo ${v.tono}`));
+    assert.ok(linea, `${b.bloque}/${v.clave}: sin etiqueta en la guía`);
+    assert.equal(/· efecto/.test(linea), v.efecto, `${b.bloque}/${v.clave}: marca efecto`);
+    assert.equal(/· categorías/.test(linea), v.categorias, `${b.bloque}/${v.clave}: marca categorías`);
   }
   assert.equal(g.split('\n').filter((l) => /^- variante .* · fondo (claro|oscuro|acento)/.test(l)).length, n, 'todas las líneas de variante llevan etiqueta');
   const tono = (b, k) => catalogoHuecos().find((x) => x.bloque === b).variantes.find((x) => x.clave === k).tono;
   assert.deepEqual([tono('navbar', 'claro'), tono('navbar', 'oscuro'), tono('hero', 'claro')], ['claro', 'oscuro', 'claro']);
-  // «admite fondo» solo en variantes que traen fondoImagen
   const conFondo = g.split('\n').filter((l) => l.startsWith('- variante') && l.includes('admite fondo'));
   assert.equal(conFondo.length, 1); assert.match(conFondo[0], /variante "fondo"/);
+  // efecto: solo donde la lista es una caja de tarjetas o fotos sin otra animación que la coloque
+  const ef = (b, k) => admiteEfecto(createBlock(b, k));
+  assert.deepEqual([ef('services', 'tarjetas'), ef('gallery', 'cuadricula'), ef('testimonials', 'tarjetas'), ef('pricing', 'tres')], [true, true, true, true]);
+  assert.deepEqual([ef('services', 'lista'), ef('navbar', 'claro'), ef('faq', 'claro'), ef('tabs', 'linea'), ef('gallery', 'filtro'), ef('hero', 'oscuro'), ef('scene', 'textos')], [false, false, false, false, false, false, false]);
 });
 
-t('la guía trae las reglas nuevas (todos los huecos, enlaces navbar/footer, cantidades fijas, WhatsApp, alternar fondos)', () => {
+t('la guía trae las reglas (todos los valores, enlaces en lista, cantidades libres, WhatsApp, fondos, efectos y aparecer)', () => {
   const g = guiaIA();
-  for (const re of [/Rellena TODOS los huecos de texto de cada sección que uses/, /Solo las imágenes pueden omitirse/, /no se pueden quitar ni añadir/, /#inicio solo existe si hay hero/, /Las cantidades son fijas por variante/, /https:\/\/wa\.me\/506NÚMERO/, /no inventes uno/, /Alterna fondo claro y oscuro/, /"fondo" \(opcional/]) assert.match(g, re);
+  for (const re of [/Rellena TODOS los valores de texto/, /Solo las imágenes pueden ser null/, /navbar y del footer son una LISTA/, /#inicio solo existe si hay hero/, /no copies el número del ejemplo/, /https:\/\/wa\.me\/506NÚMERO/, /no inventes uno/, /Alterna fondo claro y oscuro/, /"fondo" \(opcional/, /## Efectos y movimiento/, /"categorias"/, /Como mucho 3 secciones con "efecto"/]) assert.match(g, re);
+  for (const e of [...EFECTOS, ...APARECER]) assert.ok(g.includes(`"${e}"`), `la guía explica «${e}»`);
   assert.equal((g.match(/enlace por defecto/g) || []).length, 1, 'el texto sobre el enlace por defecto va una sola vez, no en cada hueco');
   assert.equal((g.match(/\{"src":/g) || []).length, 1, 'el formato de imagen se explica una sola vez');
 });
 
-t('la guía es corta (≥30 % menos que los 25 582 caracteres anteriores) y sigue listando todos los huecos numerados', () => {
+t('la guía es corta (≤17 900 caracteres, 30 % menos que los 25 582 de la primera)', () => {
   const g = guiaIA();
-  assert.ok(g.length <= 17900, `la guía mide ${g.length} caracteres (máximo 17 900 = 30 % menos que los 25 582 de antes)`);
-  for (const b of catalogoHuecos()) for (const v of b.variantes) {
-    v.lineas.forEach((l, i) => { assert.ok(g.includes(l), `falta la línea ${b.bloque}/${v.clave}/${i + 1}`); assert.ok(l.startsWith(`  ${i + 1} `)); });
-  }
+  assert.ok(g.length <= 17900, `la guía mide ${g.length} caracteres (máximo 17 900)`);
+});
+
+t('plan 2: las listas crecen y encogen; las copias salen del aspecto que más se repite (un plan normal, no el destacado)', () => {
+  const r = plan2(
+    { bloque: 'services', variante: 'tarjetas', valores: ['Hola', [['a', '1'], ['b', '2'], ['c', '3'], ['d', '4'], ['e', '5']]] },
+    { bloque: 'pricing', variante: 'tres', valores: ['P', [['A', '1', ['x'], 'Va'], ['B', '2', ['y', 'z', 'w', 'v'], 'Vb'], ['C', '3', ['q'], 'Vc'], ['D', '4', ['r'], 'Vd']]] },
+    { bloque: 'gallery', variante: 'cuadricula', valores: ['G', [null, null]] },
+    { bloque: 'navbar', variante: 'claro', valores: ['M', [{ texto: 'Uno', enlace: '#inicio' }]] },
+  );
+  assert.deepEqual([r.errores, r.avisos], [[], []]);
+  const [serv, prec, gal, nav] = r.nodos;
+  assert.deepEqual(huecosDe(serv).map((h) => h.content.text), ['Hola', 'a', '1', 'b', '2', 'c', '3', 'd', '4', 'e', '5']);
+  assert.equal(listaPrincipal(serv).items.length, 5);
+  const planes = listaPrincipal(prec).items;
+  assert.equal(planes.length, 4);
+  assert.deepEqual(planes[3].styles, planes[0].styles, 'el 4.º plan copia uno normal');
+  assert.notDeepEqual(planes[1].styles, planes[0].styles, 'el 2.º sigue siendo el destacado');
+  assert.equal(planes[1].children.find((x) => x.name === 'Ventajas').children.length, 4, 'listas anidadas: 4 ventajas');
+  assert.deepEqual(huecosDe(planes[1]).map((h) => h.content.text), ['B', '2', 'y', 'z', 'w', 'v', 'Vb']);
+  assert.deepEqual(listaPrincipal(gal).items.map((x) => x.name), ['Foto 1', 'Foto 2']);
+  assert.deepEqual(huecosDe(nav).map((h) => h.content.text), ['M', 'Uno', 'Contacto']);
+  // ids únicos en todo lo copiado
+  const ids = []; r.nodos.forEach((n) => walk(n, (x) => ids.push(x.id)));
+  assert.equal(new Set(ids).size, ids.length);
+  const crece = plan2({ bloque: 'gallery', variante: 'cuadricula', valores: ['G', Array(8).fill(null)] });
+  assert.deepEqual(listaPrincipal(crece.nodos[0]).items.map((x) => x.name).slice(5), ['Foto 6', 'Foto 7', 'Foto 8'], 'el número del nombre sigue la cuenta');
+});
+
+t('plan 2: avisos claros (lista donde va un valor, valor donde va lista, lista vacía, tope, sobran, elemento sin corchetes)', () => {
+  const r = plan2({ bloque: 'services', variante: 'tarjetas', valores: [['x'], 'no-lista', 'sobra'] });
+  assert.deepEqual(r.errores, []);
+  assert.ok(r.avisos.some((a) => /sobran valores \(hay 3 y el bloque tiene 2\)/.test(a)), r.avisos.join(' | '));
+  assert.ok(r.avisos.some((a) => /valor 1: aquí va un solo valor/.test(a)));
+  assert.ok(r.avisos.some((a) => /valor 2: aquí va una lista de «Tarjeta»/.test(a)));
+  const v = plan2({ bloque: 'services', variante: 'tarjetas', valores: ['T', []] });
+  assert.ok(v.avisos.some((a) => /la lista está vacía/.test(a)));
+  assert.equal(listaPrincipal(v.nodos[0]).items.length, 3, 'se deja la de ejemplo');
+  const tope = plan2({ bloque: 'gallery', valores: ['G', Array(MAX_ITEMS + 3).fill(null)] });
+  assert.ok(tope.avisos.some((a) => new RegExp(`como mucho ${MAX_ITEMS}`).test(a)));
+  assert.equal(listaPrincipal(tope.nodos[0]).items.length, MAX_ITEMS);
+  const uno = plan2({ bloque: 'services', variante: 'tarjetas', valores: ['T', ['solo título']] });
+  assert.ok(uno.avisos.some((a) => /elemento 1: este elemento tiene 2 huecos/.test(a)));
+  assert.equal(huecosDe(uno.nodos[0])[1].content.text, 'solo título');
+  const mal = plan2({ bloque: 'hero', valores: { 1: 'x' } });
+  assert.equal(mal.errores.length, 1); assert.match(mal.errores[0], /"valores" es una lista/);
+});
+
+t('plan 2: efectos (carrusel, mazo, filtro con categorías, arrastrar, 3d) y dónde no se admiten', () => {
+  const lista = (r) => listaPrincipal(r.nodos[0]);
+  const car = plan2({ bloque: 'testimonials', valores: ['T', [['a', 'b', 'c'], ['d', 'e', 'f'], ['g', 'h', 'i'], ['j', 'k', 'l']]], efecto: 'carrusel' });
+  assert.deepEqual(car.avisos, []);
+  assert.deepEqual([lista(car).padre.animation.carrusel.effect, lista(car).padre.animation.carrusel.ver], ['tarjeta', '3']);
+  const mazo = plan2({ bloque: 'gallery', variante: 'fila', efecto: 'mazo' });
+  assert.equal(lista(mazo).padre.animation.mazo.effect, 'abajo');
+  const fil = plan2({ bloque: 'gallery', valores: ['G', [null, null, null]], efecto: 'filtro', categorias: ['A', 'B', 'A'] });
+  assert.deepEqual(fil.avisos, []);
+  assert.equal(lista(fil).padre.animation.filtro.effect, 'fundido');
+  assert.deepEqual(lista(fil).items.map((x) => x.animation.filtroitem.cats), ['A', 'B', 'A']);
+  const arr = plan2({ bloque: 'services', efecto: 'arrastrar' });
+  assert.ok(lista(arr).items.every((x) => x.animation.drag.effect === 'iman'));
+  const tres = plan2({ bloque: 'gallery', variante: 'oscura', efecto: '3d' });
+  assert.ok(lista(tres).items.every((x) => x.animation.tresd.effect === 'raton'));
+  // galería con filtro de serie: categorías sin "efecto"
+  const gf = plan2({ bloque: 'gallery', variante: 'filtro', valores: ['G', [null, null]], categorias: ['X', 'Y'] });
+  assert.deepEqual(gf.avisos, []);
+  assert.deepEqual(lista(gf).items.map((x) => x.animation.filtroitem.cats), ['X', 'Y']);
+  // avisos
+  const av = (s) => plan2(s).avisos.join(' | ');
+  assert.match(av({ bloque: 'services', efecto: 'girar' }), /el efecto «girar» no existe/);
+  assert.match(av({ bloque: 'faq', efecto: 'carrusel' }), /no admite "efecto"/);
+  assert.match(av({ bloque: 'services', variante: 'lista', efecto: 'mazo' }), /no admite "efecto"/);
+  assert.match(av({ bloque: 'gallery', efecto: 'filtro' }), /necesita "categorias"/);
+  assert.match(av({ bloque: 'gallery', categorias: ['A'] }), /solo vale con "efecto": "filtro"/);
+  assert.match(av({ bloque: 'gallery', categorias: 'A' }), /debe ser una lista de textos/);
+  assert.match(av({ bloque: 'gallery', variante: 'filtro', categorias: ['A'] }), /hay 1 categorías para 6 elementos/);
+  // todo pasa el validador y se exporta con su efecto
+  const p = createPage(); p.children = [...car.nodos, ...mazo.nodos, ...fil.nodos, ...arr.nodos, ...tres.nodos, ...gf.nodos];
+  const v = validarPagina(JSON.parse(JSON.stringify(p)));
+  assert.deepEqual(v.errores, [], JSON.stringify(v.errores));
+  const html = exportHTML(normalizePage(JSON.parse(JSON.stringify(p))));
+  for (const marca of ['data-cr=', 'data-mz=', 'data-fl=', 'data-dg=']) assert.ok(html.includes(marca), `el export lleva ${marca}`);
+});
+
+t('plan 2: "aparecer" nunca escala ni mueve texto suelto (fundido, cascada de cajas, palabras con fundido)', () => {
+  const r = plan2(
+    { bloque: 'hero', variante: 'oscuro', aparecer: 'fundido' },
+    { bloque: 'services', aparecer: 'cascada' },
+    { bloque: 'navbar', aparecer: 'cascada' },
+    { bloque: 'services', efecto: 'carrusel', aparecer: 'cascada' },
+    { bloque: 'services', efecto: '3d', aparecer: 'cascada' },
+    { bloque: 'faq', aparecer: 'palabras' },
+  );
+  assert.deepEqual([r.errores, r.avisos], [[], []]);
+  const [hero, serv, nav, car, tres, faq] = r.nodos;
+  assert.equal(hero.animation.appear.effect, 'fade');
+  assert.equal(listaPrincipal(serv).padre.animation.stagger.effect, 'up', 'suben las tarjetas (cajas enteras)');
+  assert.equal(nav.animation.stagger.effect, 'fade', 'los enlaces (texto) solo se funden');
+  assert.equal(car.animation.stagger.effect, 'fade', 'con carrusel, la cascada va en la sección y es de fundido');
+  assert.equal(listaPrincipal(tres).padre.animation.stagger.effect, 'fade', 'con 3D, solo fundido');
+  const h = huecosDe(faq)[0];
+  assert.deepEqual([h.animation.text.mode, h.animation.text.effect], ['words', 'fade']);
+  // nada usa efectos que escalen o giren
+  const prohibidos = /"(zoom|flip|rotate|blur|grow)"/;
+  r.nodos.forEach((n) => walk(n, (x) => assert.ok(!prohibidos.test(JSON.stringify(x.animation ?? {})), `${x.name}: ${JSON.stringify(x.animation)}`)));
+  assert.match(plan2({ bloque: 'scene', aparecer: 'fundido' }).avisos.join(), /una escena ya se anima/);
+  assert.match(plan2({ bloque: 'hero', aparecer: 'rebote' }).avisos.join(), /«rebote» no existe/);
+});
+
+t('instrucción con enlace: apunta a la guía del repo en texto plano, en los dos idiomas, y esos archivos existen', () => {
+  assert.equal(URL_GUIA.es, 'https://raw.githubusercontent.com/m3nt41/webedithor/main/docs/guia-ia.md');
+  assert.equal(URL_GUIA.en, 'https://raw.githubusercontent.com/m3nt41/webedithor/main/docs/guia-ia.en.md');
+  assert.ok(existsSync('docs/guia-ia.md') && existsSync('docs/guia-ia.en.md'));
+  const en = readFileSync('docs/guia-ia.en.md', 'utf8');
+  assert.ok(en.startsWith('# Guide to building') && en.length <= 17900 && en.includes('"plan": 2'));
 });
 
 t('"fondo" en una sección del plan: solo http(s) o ruta; ajuste y capa de la variante no se tocan; lo demás se descarta con aviso', () => {
@@ -217,7 +355,8 @@ t('bloque o variante inválidos dan error claro y no se construye nada', () => {
   assert.match(r.errores[0], /Sección 2: el bloque "inventado" no existe\. Bloques válidos: navbar,/);
   assert.match(r.errores[1], /Sección 3 \(footer\): la variante "zzz" no existe\. Variantes válidas: /);
   assert.match(construirPlan({ plan: 1, secciones: [] }).errores[0], /secciones/);
-  assert.match(construirPlan({ plan: 2 }).errores[0], /"plan": 1/);
+  assert.match(construirPlan({ plan: 3 }).errores[0], /"plan": 2/); // ni 1 ni 2: no es un plan
+  assert.match(construirPlan({ plan: 2 }).errores[0], /secciones/);
   assert.match(construirPlan({ plan: 1, secciones: [{ bloque: 'hero', valores: [1] }] }).errores[0], /"valores" debe ser un objeto/);
 });
 

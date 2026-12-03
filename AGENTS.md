@@ -54,7 +54,8 @@ writeFileSync('pagina.json', JSON.stringify({ app: 'editor-landings', version: 1
 
 `createNode` writes `styles.base` from `styles` and `styles.mobile` from `mobile`. `createBlock(id, variant)` returns a whole themed section with new ids. Blocks are a good base: replace their texts and add the features you need inside or next to them.
 
-- **Change a block's texts:** `huecosDe(section)` from `src/core/plan.js` returns its editable nodes (headings, texts, buttons, images) in a fixed order; set `node.content.text` (and `href` on buttons, `src`/`alt` on images). The order and the sample text of every variant are listed in `docs/guia-ia.md` («Bloques, variantes y huecos»).
+- **Change a block's texts:** `huecosDe(section)` from `src/core/plan.js` returns its editable nodes (headings, texts, buttons, images) in a fixed order; set `node.content.text` (and `href` on buttons, `src`/`alt` on images). Every variant and its sample texts are listed in `docs/guia-ia.md` («Bloques, variantes y valores»), grouped by its lists (cards, photos, links…).
+- **More or fewer cards, photos, links or questions:** `moldeDe(section)` and `ajustarLista(list, n)` from `src/core/molde.js` find a block's repeated items and resize the list (copies take the most common look, e.g. a normal pricing plan, not the highlighted one). Or just build the plan 2 JSON (`docs/guia-ia.md`) and run it through `construirPlan` from `src/core/plan.js`: it returns the finished sections with texts, lists and effects.
 - **What is inside each block** (its anchor, which container holds the cards or photos, how many) is in the reference, «Bloques del editor». Layout animations (`filtro`, `carrusel`, `mazo`…) go on that container.
 - **Theme:** import `MODOS` (colors per background), `FUENTE` and the text styles `H1`, `H2`, `H3`, `LEAD` from `src/blocks/tema.js` (each style has `.d` desktop and `.m` mobile) so your own sections match the blocks.
 
@@ -84,9 +85,9 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 | Multi-step scroll scene | `scene` on a section + `scenestep` on its children |
 | Draggable things | `drag` |
 | Carousel / deck of cards | `carrusel` / `mazo` on a container |
-| Filter gallery | `filtro` on the grid + `filtroitem` (`cats: "Web, Logos"`) on each item |
-| FAQ / accordion | `acordeon` on a container whose children are containers (question first, answer after) |
-| Tabs | `pestanas` on a container whose children are containers (tab name first, content after) |
+| Filter gallery | the `gallery` / `filtro` variant, or `filtro` on the grid + `filtroitem` (`cats: "Web, Logos"`) on each item |
+| FAQ / accordion | the `faq` block, or `acordeon` on a container whose children are containers (question first, answer after) |
+| Tabs | the `tabs` block, or `pestanas` on a container whose children are containers (tab name first, content after) |
 | 3D | `tresd` (photos and icons: `fija`, `raton`, `scroll`, `entra`; cards: only `raton`) |
 | Custom states (hover, click, load, scroll) | `variants` (a list) |
 | Smooth scroll for the page | `page.content.smoothScroll: true` |

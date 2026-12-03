@@ -6,7 +6,7 @@ import { t as tr, idioma, IDIOMAS, NOMBRES, guardarIdioma } from '../i18n/index.
 import { getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMode, replacePage, newPage, select } from '../core/store.js';
 import { exportHTML, descargar } from '../export/exporter.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
-import { toast, copiarGuia, abrirDialogoPlan } from './plania.js';
+import { toast, copiarGuia, copiarInstruccion, abrirDialogoPlan } from './plania.js';
 import { avisoQuitados } from '../core/seguridad.js';
 import { PAGINA_DEMO } from '../core/demo.js';
 
@@ -35,6 +35,7 @@ export function initToolbar(host) {
         <hr>
         <span class="menu-titulo">${tr('ia.titulo')}</span>
         <button id="btn-ia-copiar">${tr('ia.copiar')}</button>
+        <button id="btn-ia-enlace">${tr('ia.copiarEnlace')}</button>
         <button id="btn-ia-pegar">${tr('ia.pegar')}</button>
         <hr>
         <label class="menu-campo">${tr('barra.idioma')}
@@ -71,6 +72,7 @@ export function initToolbar(host) {
 
   $('#btn-pagina').addEventListener('click', () => select(getState().page.id));
   $('#btn-ia-copiar').addEventListener('click', copiarGuia);
+  $('#btn-ia-enlace').addEventListener('click', copiarInstruccion);
   $('#btn-ia-pegar').addEventListener('click', abrirDialogoPlan);
 
   // Menú Archivo: se cierra al elegir algo, al hacer clic fuera o con Esc

@@ -354,6 +354,7 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `cuadricula`: 1 título, 6 foto → «Grid» (6 dentro)
 - `destacada`: 1 título, 5 foto → «Grid» (5 dentro)
 - `fila`: 1 título, 4 foto → «Grid» (4 dentro)
+- `filtro`: 1 título, 6 foto → «Grid» (6 dentro)
 - `oscura`: 1 título, 3 foto → «Grid» (3 dentro)
 
 ### `testimonials`
@@ -367,6 +368,14 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `dos`: 1 título, 8 texto, 2 botón → «Grid» (2 dentro), «Ventajas» (2 dentro), «Ventajas» (2 dentro)
 - `oscuro`: 1 título, 13 texto, 3 botón → «Grid» (3 dentro), «Ventajas» (2 dentro), «Ventajas» (3 dentro), «Ventajas» (2 dentro)
 - `lista`: 4 título, 6 texto
+
+### `tabs`
+- `linea`: 4 título, 6 texto → «Pestañas» (3 dentro)
+- `foto`: 4 título, 6 texto, 3 foto → «Pestañas» (3 dentro)
+
+### `faq` — ancla `#preguntas`
+- `claro`: 4 título, 3 texto → «Preguntas» (3 dentro)
+- `oscuro`: 4 título, 3 texto → «Preguntas» (3 dentro)
 
 ### `scene`
 - `textos`: 3 título, 1 botón

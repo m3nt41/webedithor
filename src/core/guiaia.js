@@ -1,13 +1,22 @@
 // GUÍA PARA IA, generada del código (nunca se escribe a mano: así no queda desactualizada).
-// Recorre BLOCKS, crea cada variante y lista sus "huecos" numerados, con su etiqueta de tono (claro/oscuro/acento)
-// y si admite foto de fondo. La usa el botón "Copiar guía para IA" y tools/gen-guia-ia.mjs (docs/guia-ia.md).
-// Lógica pura, sin DOM. Los ejemplos viven en guiaia-ejemplos.js.
+// Enseña el PLAN 2 (fase C, 2026-12-03): recorre BLOCKS, crea cada variante y escribe su molde (core/molde.js):
+// los valores en orden y, donde hay una lista (tarjetas, fotos, enlaces, preguntas…), cómo es UN elemento.
+// Lleva la etiqueta de tono (claro/oscuro/acento), si admite foto de fondo y si admite "efecto" o "categorias".
+// La usan el botón "Copiar guía para IA" y tools/gen-guia-ia.mjs (docs/guia-ia.md). Lógica pura, sin DOM.
+// Los ejemplos viven en guiaia-ejemplos.js. El plan 1 se sigue leyendo al pegar, pero ya no se enseña.
 
 import { t } from '../i18n/index.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { MODOS } from '../blocks/tema.js';
 import { huecosDe } from './plan.js';
+import { moldeDe, moldeItem, MAX_ITEMS } from './molde.js';
+import { admiteEfecto, traeFiltro } from './plan2.js';
 import { ejemplosPlan } from './guiaia-ejemplos.js';
+
+/** La guía publicada en el repo (texto plano, sin la página de GitHub alrededor: las IAs la leen mejor). La genera
+ *  tools/gen-guia-ia.mjs en los dos idiomas; el botón "Copiar instrucción con enlace" apunta a la del idioma del editor. */
+const RAW = 'https://raw.githubusercontent.com/m3nt41/webedithor/main/docs/';
+export const URL_GUIA = { es: `${RAW}guia-ia.md`, en: `${RAW}guia-ia.en.md` };
 
 /** Longitud máxima sugerida: algo más que el ejemplo, con mínimos razonables por tipo. */
 export function limite(nodo) {
@@ -32,19 +41,35 @@ function destino(href) {
   try { return new URL(h).host; } catch { return h.slice(0, 12); }
 }
 
-/** Una línea por hueco de una variante (formato corto; la notación se explica una sola vez en las reglas). */
-function lineasHuecos(nodo) {
-  return huecosDe(nodo).map((h, i) => {
-    const num = i + 1;
-    if (h.type === 'image') return `  ${num} ${h.name} (${t('guia.imagen')})`;
-    const ej = String(h.content.text ?? '').replace(/\s+/g, ' ');
-    if (h.type === 'button') return `  ${num} ${h.name} (${t('guia.boton')} ≤${limite(h)}) «${ej}»${h.content.href === '#contacto' ? '' : ` →${destino(h.content.href)}`}`;
-    const tipo = h.type === 'heading' ? `H${h.content.level} ` : '';
-    return `  ${num} ${h.name} (${tipo}≤${limite(h)}) «${ej}»`;
-  });
+const sinNumero = (s) => String(s ?? '').replace(/\s*\d+$/, '');
+
+/** Un hueco en formato corto: «Título (H2 ≤45) «Lo que hacemos»» (la notación se explica una vez en las reglas). */
+function hueco(h) {
+  const nombre = sinNumero(h.name);
+  if (h.type === 'image') return `${nombre} (${t('guia.imagen')})`;
+  const ej = String(h.content.text ?? '').replace(/\s+/g, ' ');
+  if (h.type === 'button') return `${nombre} (${t('guia.boton')} ≤${limite(h)}) «${ej}»${h.content.href === '#contacto' ? '' : ` →${destino(h.content.href)}`}`;
+  const tipo = h.type === 'heading' ? `H${h.content.level} ` : '';
+  return `${nombre} (${tipo}≤${limite(h)}) «${ej}»`;
 }
 
-/** Lista de bloques y variantes con sus huecos (también la usan los tests). */
+/** Cómo es UN elemento de una lista: un hueco solo, o [a, b, LISTA…] si tiene varios. */
+function elemento(item) {
+  const m = moldeItem(item);
+  const partes = m.map(casilla);
+  return m.length === 1 && m[0].tipo === 'hueco' ? partes[0] : `[${partes.join(', ')}]`;
+}
+
+/** Una casilla del molde: un hueco o una LISTA de «Nombre» (con el aspecto de su primer elemento). */
+function casilla(c) {
+  if (c.tipo === 'hueco') return hueco(c.nodo);
+  return `${t('guia.lista', { nombre: sinNumero(c.items[0].name), n: c.items.length })}: ${elemento(c.items[0])}`;
+}
+
+/** Una línea por casilla de la sección, numeradas desde 1 (el orden de "valores"). */
+const lineasMolde = (nodo) => moldeDe(nodo).map((c, i) => `  ${i + 1} ${casilla(c)}`);
+
+/** Lista de bloques y variantes con su molde (también la usan los tests). */
 export function catalogoHuecos() {
   return BLOCKS.filter((b) => !b.excluidoIA).map((b) => ({
     bloque: b.id, etiqueta: b.label, ancla: b.ancla ?? null,
@@ -52,8 +77,10 @@ export function catalogoHuecos() {
       const nodo = createBlock(b.id, clave);
       return {
         clave, etiqueta: v.label, tono: tonoDe(nodo), fondo: !!nodo.styles?.base?.fondoImagen,
+        efecto: admiteEfecto(nodo), categorias: traeFiltro(nodo),
         huecos: huecosDe(nodo).map((h, i) => ({ num: i + 1, nombre: h.name, tipo: h.type, defecto: h.content.text ?? h.content.alt ?? '' })),
-        lineas: lineasHuecos(nodo),
+        casillas: moldeDe(nodo).length,
+        lineas: lineasMolde(nodo),
       };
     }),
   }));
@@ -62,46 +89,22 @@ export function catalogoHuecos() {
 // El tono es un dato (lo usan los tests); aquí solo se traduce al escribirlo en la guía
 const TONOS = { claro: () => t('guia.claro'), oscuro: () => t('guia.oscuro'), acento: () => t('guia.acento') };
 
+// Las líneas fijas de la guía, en orden ('' = línea en blanco). Los textos están en i18n (guia.lNN y guia.eN).
+const CABECERA = ['l01', '', 'l02', '', 'l03', '', 'l04', '', 'l05', '', 'l06', 'l07', 'l08', 'l09', 'l10', 'l11', 'l12', 'l13', '',
+  'e0', '', 'e1', 'e2', 'e3', 'e4', 'e5', '',
+  'l14', '', 'l15', 'l16', 'l17', 'l18', 'l19', 'l20', 'l21', 'l22', 'l23', 'l24', '', 'l25', ''];
+
 export function guiaIA() {
-  const out = [];
-  out.push(t('guia.l01'));
-  out.push('');
-  out.push(t('guia.l02'));
-  out.push('');
-  out.push(t('guia.l03'));
-  out.push('');
-  out.push(t('guia.l04'));
-  out.push('');
-  out.push(t('guia.l05'));
-  out.push('');
-  out.push(t('guia.l06'));
-  out.push(t('guia.l07'));
-  out.push(t('guia.l08'));
-  out.push(t('guia.l09'));
-  out.push(t('guia.l10'));
-  out.push(t('guia.l11'));
-  out.push(t('guia.l12'));
-  out.push(t('guia.l13'));
-  out.push('');
-  out.push(t('guia.l14'));
-  out.push('');
-  out.push(t('guia.l15'));
-  out.push(t('guia.l16'));
-  out.push(t('guia.l17'));
-  out.push(t('guia.l18'));
-  out.push(t('guia.l19'));
-  out.push(t('guia.l20'));
-  out.push(t('guia.l21'));
-  out.push(t('guia.l22'));
-  out.push(t('guia.l23'));
-  out.push(t('guia.l24'));
-  out.push('');
-  out.push(t('guia.l25'));
-  out.push('');
+  const out = CABECERA.map((k) => (k ? t(`guia.${k}`, { max: MAX_ITEMS }) : ''));
   for (const b of catalogoHuecos()) {
     out.push(`### ${b.bloque} — ${b.etiqueta}${b.ancla ? ` (${t('guia.ancla')} #${b.ancla})` : ''}`);
     for (const v of b.variantes) {
-      out.push(`- ${t('guia.variante')} "${v.clave}" (${v.etiqueta}) · ${t('guia.fondo')} ${TONOS[v.tono]()}${v.fondo ? ` · ${t('guia.admiteFondo')}` : ''}${v.lineas.length ? '' : ` · ${t('guia.sinTextos')}`}`);
+      const marcas = [`${t('guia.fondo')} ${TONOS[v.tono]()}`];
+      if (v.fondo) marcas.push(t('guia.admiteFondo'));
+      if (v.efecto) marcas.push(t('guia.efecto'));
+      if (v.categorias) marcas.push(t('guia.categorias'));
+      if (!v.lineas.length) marcas.push(t('guia.sinTextos'));
+      out.push(`- ${t('guia.variante')} "${v.clave}" (${v.etiqueta}) · ${marcas.join(' · ')}`);
       out.push(...v.lineas);
     }
     out.push('');

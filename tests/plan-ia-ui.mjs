@@ -25,6 +25,7 @@ const pegar = async (texto, modo) => {
   await $('#dlg-plan-ok').click(); await esperar(300);
 };
 const plan = readFileSync('docs/plan-ejemplo.json', 'utf8');
+const N = JSON.parse(plan).secciones.length; // secciones del plan de ejemplo (plan 2: hoy 9)
 
 try {
   await d.manage().window().setRect({ width: 1300, height: 900 });
@@ -50,7 +51,7 @@ try {
   // 3. Pegar el plan de ejemplo con ruido de chat (``` y texto alrededor), Reemplazar
   await pegar('Claro, aquí tienes:\n```json\n' + plan + '\n```\nAvísame si quieres cambios.', 'reemplazar');
   v(await d.executeScript('return !document.getElementById("dlg-plan")'), 'el diálogo se cierra al aplicar sin avisos');
-  v((await secciones()) === 8, 'Reemplazar: la página tiene las 8 secciones del plan');
+  v((await secciones()) === N, `Reemplazar: la página tiene las ${N} secciones del plan`);
   const g1 = await guardado();
   v(g1.content.title === 'Café Almendro', 'el título del plan pasa a la página');
   const textos = await d.executeScript('return [...document.querySelectorAll(".stage h1,.stage h2")].map(e=>e.textContent).join("|")');
@@ -62,19 +63,19 @@ try {
   await $('#btn-undo').click(); await esperar(300);
   v((await secciones()) === 0, 'un solo Undo deshace todo el plan');
   await $('#btn-redo').click(); await esperar(300);
-  v((await secciones()) === 8, 'Redo lo recupera');
+  v((await secciones()) === N, 'Redo lo recupera');
 
   // 5. Añadir al final: +2 secciones con ids distintos y un solo Undo
   const mini = JSON.stringify({ plan: 1, secciones: [{ bloque: 'hero', variante: 'oscuro', valores: { 1: 'Añadido uno' } }, { bloque: 'footer' }] });
   await pegar(mini, 'anadir');
-  v((await secciones()) === 10, 'Añadir al final: 8 + 2 = 10 secciones');
+  v((await secciones()) === N + 2, `Añadir al final: ${N} + 2 = ${N + 2} secciones`);
   const g2 = await guardado();
-  v(g2.children[8].children.some((h) => h.content?.text === 'Añadido uno'), 'las nuevas quedan al final, en orden');
+  v(g2.children[N].children.some((h) => h.content?.text === 'Añadido uno'), 'las nuevas quedan al final, en orden');
   const ids = new Set(); let dup = false; const rec = (n) => { if (ids.has(n.id)) dup = true; ids.add(n.id); n.children.forEach(rec); }; rec(g2);
   v(!dup, 'sin ids repetidos');
   v(g2.content.title === 'Café Almendro', 'Añadir no cambia el título');
   await $('#btn-undo').click(); await esperar(300);
-  v((await secciones()) === 8, 'un solo Undo quita las dos añadidas');
+  v((await secciones()) === N, 'un solo Undo quita las dos añadidas');
 
   // 6. Plan roto: error visible y no cambia nada
   const antes = await d.executeScript('return localStorage.getItem("editor-landings:pagina")');

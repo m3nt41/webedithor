@@ -20,7 +20,7 @@ Editor visual de landings que corre 100% en el navegador (sin backend, hosting n
 - `styles.base` = CSS camelCase; `styles.mobile` = solo lo que cambia en móvil (se superpone).
 - Layout SOLO con flex/grid, nunca posiciones absolutas libres.
 - `src/core/store.js` es el único estado. Se cambia SIEMPRE con `mutate(fn)` (clona la página; base para undo/redo). La UI se entera con `subscribe`.
-- Bloques: un archivo por bloque en `src/blocks/`, registrados en `blocks/index.js`; cada bloque tiene variantes (funciones que devuelven un árbol nuevo). Hoy son 10 bloques y 41 variantes (navbar, hero, services, gallery, testimonials, pricing, scene, marquesina, contact, footer). Todo el estilo visual sale de `blocks/tema.js`.
+- Bloques: un archivo por bloque en `src/blocks/`, registrados en `blocks/index.js`; cada bloque tiene variantes (funciones que devuelven un árbol nuevo). Hoy son 12 bloques y 46 variantes (navbar, hero, services, gallery, testimonials, pricing, tabs, faq, scene, marquesina, contact, footer). Todo el estilo visual sale de `blocks/tema.js`.
 - Cada animación = un módulo en `src/animations/`, editable sin romper los demás.
 - Un solo punto de generación por cosa compartida entre editor y export (icono, marquesina, menú móvil, fondo): `renderer.js` y `exporter.js` lo llaman, no lo duplican.
 - Preview del editor: `render/renderer.js` convierte el árbol en DOM (estilos inline, `data-id` para seleccionar). La Vista previa (👁) es un iframe con el HTML exportado real.
@@ -32,7 +32,7 @@ src/
   main.js              arranque
   styles/app.css       estilos del editor
   core/                tree.js (nodos, canContain, normalizePage), store.js (estado, mutate, undo/redo, autoguardado, acciones),
-                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js + guiaia.js + guiaia-ejemplos.js (IA camino 1), validar.js (validador que explica: compara con normalizePage) + referencia.js (formato JSON, genera docs/referencia-json.md)
+                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js (plan 1) + plan2.js (plan 2: listas y efectos) + molde.js (listas de un bloque) + guiaia.js + guiaia-ejemplos.js (IA de chat), validar.js (validador que explica: compara con normalizePage) + referencia.js (formato JSON, genera docs/referencia-json.md)
   blocks/              un archivo por bloque + index.js (registro), tema.js (estilo único), util.js (atajos), elements.js (elementos sueltos), iconos-data.js
   i18n/                traducción de la interfaz: index.js (t(), idioma) + es.js (base y respaldo) + en.js
   render/renderer.js   árbol -> DOM del preview
@@ -55,7 +55,7 @@ dist/editor.html       editor compilado en un solo archivo (doble clic)
 - **Inspector: leer nunca escribe.** Abrir un nodo con un valor raro lo marca "Otro" y no lo toca; solo se escribe cuando m3nt41 pulsa o teclea algo.
 - **`AGENTS.md`** (raíz, en inglés) es lo que lee un agente de código que viene a CONSTRUIR una página; si cambia el formato, el bucle `check`/`export` o se añade una función grande, ponerlo al día (la chuleta de funciones).
 - **Referencia del formato JSON** (`docs/referencia-json.md`, para agentes y para quien escriba el JSON a mano): se genera sola del código. **Al añadir o cambiar animaciones, estilos permitidos o iconos, correr `npm run gen:referencia`** (`tests/validar.mjs` avisa si se quedó vieja). El validador (`core/validar.js`, CLI `webedithor check`) no tiene reglas propias: compara con `normalizePage`, así que solo hay que mantener una cosa.
-- **Guía de IA**: se genera sola del código. Al cambiar bloques o variantes, correr `npm run gen:guia-ia` (regenera `docs/guia-ia.md` y `docs/plan-ejemplo.json`). La guía tiene tope de longitud (≤17 900 caracteres, lo vigila `tests/plan-ia.mjs`). Un bloque con `excluidoIA: true` (hoy la marquesina) no entra en la guía y el plan lo rechaza.
+- **Guía de IA**: se genera sola del código. Al cambiar bloques o variantes, correr `npm run gen:guia-ia` (regenera `docs/guia-ia.md`, `docs/guia-ia.en.md` y `docs/plan-ejemplo.json`; el botón "Copiar instrucción con enlace" apunta a esas guías EN GITHUB, así que solo están al día después de subir). La guía tiene tope de longitud (≤17 900 caracteres, lo vigila `tests/plan-ia.mjs`). Un bloque con `excluidoIA: true` (hoy la marquesina) no entra en la guía y el plan lo rechaza.
 - **Al tocar un motor de animación** (arrastre, carrusel, mazo…): `node tools/gen-landing-candela.mjs` (el test `lienzo-vw` vigila que `docs/landing-candela.html` sea el export de su .json).
 - **Después de los cambios, `npm run build`** para que `dist/editor.html` (el de doble clic) quede al día.
 - Probar en local con `npm run dev` antes de cualquier deploy; avisa si hace falta tenerlo corriendo.

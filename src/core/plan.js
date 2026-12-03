@@ -1,4 +1,5 @@
-// FORMATO "PLAN" (camino 1 de la IA, sin servidor ni API)
+// FORMATO "PLAN" (camino 1 de la IA, sin servidor ni API). Este archivo es el plan 1 (huecos numerados, cantidades
+// fijas); la guía de hoy enseña el plan 2 (core/plan2.js: listas de largo libre y efectos). Los dos se siguen leyendo.
 // Una IA de chat devuelve un JSON corto con bloques y textos; aquí se convierte en nodos reales con
 // createBlock() (así conserva el tema, las animaciones y todo lo editable).
 //
@@ -13,6 +14,7 @@ import { t as tr } from '../i18n/index.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { walk, normalizePage } from './tree.js';
 import { validarPagina } from './validar.js';
+import { construirPlan2 } from './plan2.js';
 
 export const TIPOS_HUECO = ['heading', 'text', 'button', 'image'];
 const MAX_TEXTO = 2000; // tope de seguridad por valor (la guía sugiere límites mucho más cortos)
@@ -25,10 +27,10 @@ export function huecosDe(nodo) {
 }
 
 // Los bloques con excluidoIA (marquesina) no se ofrecen a la IA: el plan los trata como inexistentes
-const bloquesIA = () => BLOCKS.filter((b) => !b.excluidoIA);
-const bloqueDe = (id) => bloquesIA().find((b) => b.id === id);
-const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const limpiar = (s) => (s.length > MAX_TEXTO ? s.slice(0, MAX_TEXTO) : s);
+export const bloquesIA = () => BLOCKS.filter((b) => !b.excluidoIA);
+export const bloqueDe = (id) => bloquesIA().find((b) => b.id === id);
+export const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+export const limpiar = (s) => (s.length > MAX_TEXTO ? s.slice(0, MAX_TEXTO) : s);
 
 /** Enlace permitido: ancla, ruta, http(s), mailto o tel. Cualquier otra cosa (p. ej. javascript:) se rechaza. */
 export const enlaceValido = (h) => typeof h === 'string' && /^(#[A-Za-z0-9_-]*|\/[^\s]*|https?:\/\/[^\s]+|mailto:[^\s]+|tel:[^\s]+)$/i.test(h.trim());
@@ -77,7 +79,7 @@ export function extraerJSON(texto) {
 }
 
 /** Pone un valor (texto u objeto) en un nodo hueco. Devuelve un aviso (string) si algo se ignoró, o null. */
-function aplicarValor(nodo, num, valor, ctx) {
+export function aplicarValor(nodo, num, valor, ctx) {
   const t = nodo.type;
   const aviso = (m) => tr('plan.hueco', { ctx, num, nombre: nodo.name, mensaje: m });
   const av = [];
@@ -110,6 +112,7 @@ function aplicarValor(nodo, num, valor, ctx) {
 /** Valida un plan y construye sus secciones. Devuelve { nodos, errores, avisos, titulo }. Si hay errores no se aplica nada. */
 export function construirPlan(plan) {
   const errores = [], avisos = [], nodos = [];
+  if (esObjeto(plan) && plan.plan === 2) return construirPlan2(plan); // plan 2: listas y efectos (core/plan2.js)
   if (!esObjeto(plan) || plan.plan !== 1) { return { nodos, errores: [tr('plan.noEsPlan')], avisos, titulo: null }; }
   if (!Array.isArray(plan.secciones) || !plan.secciones.length) { return { nodos, errores: [tr('plan.sinSecciones')], avisos, titulo: null }; }
 

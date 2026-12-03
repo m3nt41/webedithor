@@ -744,7 +744,7 @@ export default {
   "filtro.titulo": "Galería con filtro",
   "filtro.efecto": "Al entrar y salir",
   "filtro.fundido": "Se funden",
-  "filtro.zoom": "Se funden y encogen",
+  "filtro.sube": "Se funden y suben",
   "filtro.vel": "Velocidad",
   "filtro.rapido": "Rápida",
   "filtro.lento": "Lenta",

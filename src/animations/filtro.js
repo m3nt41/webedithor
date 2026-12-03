@@ -1,6 +1,6 @@
 // GALERÍA CON FILTRO (Etapa 8, layout animations, tanda 4a): botones arriba de un contenedor ("Todos", "Web", "Logos"…);
 // al pulsar uno, lo que no es de esa categoría se va y lo demás viaja suave a ocupar el hueco (motor: viaje.js).
-// Datos: el contenedor lleva node.animation.filtro = { effect: 'fundido' | 'zoom', vel, rebote, todos }
+// Datos: el contenedor lleva node.animation.filtro = { effect: 'fundido' | 'sube', vel, rebote, todos }
 //        cada hijo lleva node.animation.filtroitem = { cats: 'Web, Logos' } (separadas por comas)
 //
 // Los botones son radios de verdad (<input type=radio> + <label>): el teclado, los lectores de pantalla y el filtro
@@ -15,7 +15,8 @@ import { usaCarrusel } from './carrusel.js';
 import { usaMazo } from './mazo.js';
 import { viaje } from './viaje.js';
 
-const EFECTOS = [['fundido', t('filtro.fundido')], ['zoom', t('filtro.zoom')]];
+// Nada se escala (regla de m3nt41: el texto escalado se redibuja feo en Firefox y Chrome): se funden, o se funden y suben un poco
+const EFECTOS = [['fundido', t('filtro.fundido')], ['sube', t('filtro.sube')]];
 const VELOCIDADES = [['rapido', t('filtro.rapido')], ['medio', t('arrastre.medio')], ['lento', t('filtro.lento')]];
 const REBOTES = [['suave', t('filtro.sinRebote')], ['medio', t('filtro.poco')], ['mucho', t('arrastre.mucho')]];
 const de = (v, lista, def) => (lista.some(([k]) => k === v) ? v : def);

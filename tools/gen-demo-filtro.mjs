@@ -21,7 +21,7 @@ const zona = (titulo, filtro, rejilla, bg = '#ffffff', fg = '#111111') => n('sec
 const p = n('page', { name: 'P', content: { title: 'Galería con filtro' }, styles: { fontFamily: 'system-ui, sans-serif' } });
 p.children.push(
   zona('1 · Se funden, velocidad media, sin rebote (3 columnas fijas)', { effect: 'fundido', vel: 'medio', rebote: 'suave' }, { gridTemplateColumns: 'repeat(3, 1fr)' }),
-  zona('2 · Se funden y encogen, rebote poco (columnas que se estiran: auto-fit)', { effect: 'zoom', vel: 'medio', rebote: 'medio' }, { gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }, '#f1f5f9'),
+  zona('2 · Se funden y suben, rebote poco (columnas que se estiran: auto-fit)', { effect: 'sube', vel: 'medio', rebote: 'medio' }, { gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }, '#f1f5f9'),
   zona('3 · Rápida, fondo oscuro, botón "Todo"', { effect: 'fundido', vel: 'rapido', rebote: 'suave', todos: 'Todo' }, { gridTemplateColumns: 'repeat(4, 1fr)' }, '#111827', '#ffffff'),
 );
 writeFileSync('docs/demo-filtro.html', exportHTML(p));

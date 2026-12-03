@@ -92,7 +92,9 @@ try {
     const salto = Math.max(...o.slice(1).map((x, k) => Math.abs(x - o[k])));
     v(quieto && sube && salto < 0.35 && (abre ? o.at(-1) === 0.8 && Math.max(...o) <= 0.8 : true), `${abre ? 'abrir' : 'cerrar'}: ${o.length} fotogramas, opacidad ${abre ? 'sube' : 'baja'} sin saltos (máx. ${salto.toFixed(2)} por fotograma)${abre ? ', acaba en 0,8 sin pasarse' : ''} y el texto no se mueve`);
   }
-  await pulsar(d, 2); await esperar(600); // deja abierta la 3, como antes
+  // REGLA: nada se escala ni gira (el texto escalado se redibuja feo en Firefox y Chrome); la flecha es un icono, no texto
+  igual(await d.executeScript(`document.querySelectorAll('.ac-b')[2].click();return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(document.getAnimations().filter(a=>a.constructor.name!=='CSSTransition').flatMap(a=>a.effect.getKeyframes()).filter(k=>'scale' in k||'rotate' in k||'transform' in k).length))))`), 0, 'regla: al abrir, ninguna animación escala ni gira');
+  await esperar(600); // deja abierta la 3, como antes
   // Teclado: el botón es un botón de verdad (Enter y Espacio)
   await d.executeScript(`document.querySelectorAll('.ac-b')[1].focus()`);
   await d.switchTo().activeElement().sendKeys(Key.ENTER); await esperar(600);

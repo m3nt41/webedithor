@@ -40,11 +40,11 @@ v(exportHTML(pagina(F(), { content: { lang: 'en' } })).includes('>All</span>'), 
 v(exportHTML(pagina(F({ todos: 'Todo' }))).includes('>Todo</span>'), 'export: texto propio del botón de todos');
 v(!/fl-|data-fl|data-fc/.test(exportHTML(pagina(null))), 'export: sin galería con filtro no viaja nada');
 // Se mide sin \r: Git en Windows puede dejar los .js con CRLF y el script viaja tal cual (1 byte más por línea, mismo código)
-v(!/<\/script/i.test(SCRIPT_FILTRO) && SCRIPT_FILTRO.replace(/\r/g, '').length < 6000, `el script es corto (${SCRIPT_FILTRO.replace(/\r/g, '').length} bytes, sin contar los saltos de línea de Windows)`);
+v(!/<\/script/i.test(SCRIPT_FILTRO) && SCRIPT_FILTRO.replace(/\r/g, '').length < 7000, `el script es corto (${SCRIPT_FILTRO.replace(/\r/g, '').length} bytes, sin contar los saltos de línea de Windows)`);
 v(exportHTML(pagina(F({ effect: 'zz', vel: '"><b>', rebote: 'x' }))).includes('data-fl="fundido|medio|suave"'), 'export: un valor raro no llega al HTML');
 v(exportHTML(pagina(F(), { obras: [['A', '<img src=x onerror=alert(1)>']] })).includes('&lt;img'), 'export: el nombre de una categoría va escapado');
 { const m = pagina(F()); m.children[0].children[0].animation.mazo = { effect: 'abajo' }; v(!/data-fl/.test(exportHTML(m)), 'un mazo no puede ser también galería con filtro'); }
-igual(normalizarAnimacion({ filtro: { effect: 'zoom', vel: 'nada', todos: 'Todo' } }, 'container'), { filtro: { effect: 'zoom', todos: 'Todo' } }, 'se guarda y se valida al abrir');
+igual(normalizarAnimacion({ filtro: { effect: 'sube', vel: 'nada', todos: 'Todo' } }, 'container'), { filtro: { effect: 'sube', todos: 'Todo' } }, 'se guarda y se valida al abrir');
 igual(normalizarAnimacion({ filtroitem: { cats: 'Web, Logos' } }, 'image'), { filtroitem: { cats: 'Web, Logos' } }, 'la categoría de un hijo se guarda');
 {
   const g = pagina(F()).children[0].children[0], suelto = n('container', {});
@@ -96,6 +96,24 @@ try {
   v(await d.executeScript(`return document.activeElement.matches('.fl-b input')&&getComputedStyle(document.activeElement.nextElementSibling).outlineStyle!=='none'`), 'teclado: se ve dónde está el foco');
   await pulsar(d, 0); await esperar(900);
   igual(await visibles(d), 'A,B,C,D,E,F', 'Todos: vuelven todas');
+  // REGLA: nada se escala (el texto escalado se redibuja feo en Firefox y Chrome). Tarjetas que crecen al filtrar +
+  // "Se funden y suben": a medio camino ninguna animación usa scale/rotate/transform, la que crece se destapa con
+  // clip-path y el título de una tarjeta mide lo mismo que en reposo.
+  // (en cuadrícula las tarjetas no cambian de ancho: la barra ocupa todas las columnas; en una fila flexible sí crecen)
+  await cargar(d, pagina(F({ effect: 'sube' })));
+  await d.executeScript(`const st=document.createElement('style');st.textContent='[data-fl]{display:flex!important;flex-wrap:wrap}[data-fl]>:not(.fl-b){flex:1 1 200px}';document.head.append(st)`);
+  const regla = await d.executeScript(`const t=[...document.querySelectorAll('[data-fl]>:not(.fl-b)')].find(x=>x.textContent.trim()==='C'),h0=t.firstElementChild.getBoundingClientRect().height,w0=t.getBoundingClientRect().width;
+    document.querySelectorAll('.fl-b label')[3].click();
+    return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const an=document.getAnimations(),kf=an.flatMap(a=>a.effect.getKeyframes());
+      r({escala:kf.filter(k=>'scale' in k||'rotate' in k||'transform' in k).length,recorte:kf.some(k=>'clipPath' in k),sube:kf.some(k=>k.translate==='0px 14px'),h:t.firstElementChild.getBoundingClientRect().height,h0,w0,w1:t.getBoundingClientRect().width})})))`);
+  v(regla.escala === 0, `regla: ninguna animación escala ni gira (${regla.escala} con scale/rotate/transform)`);
+  v(regla.w1 > regla.w0 + 20 && regla.recorte, `la que crece (${Math.round(regla.w0)} → ${Math.round(regla.w1)} px) se destapa con un recorte`);
+  v(Math.abs(regla.h - regla.h0) < 1, `su texto mide lo mismo a medio camino (${regla.h.toFixed(1)} = ${regla.h0.toFixed(1)} px)`);
+  await esperar(900);
+  const vuelven = await d.executeScript(`document.querySelectorAll('.fl-b label')[0].click();return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const kf=document.getAnimations().flatMap(a=>a.effect.getKeyframes());r([kf.some(k=>k.translate==='0px 14px'),kf.filter(k=>'scale' in k||'rotate' in k||'transform' in k).length])})))`);
+  igual(vuelven, [true, 0], 'las que vuelven a entrar suben un poco (no crecen) y nada escala');
+  await esperar(900);
+  v(await limpio(d), 'y al final no queda nada puesto');
   // Teléfono: cabe
   const ifr = async (fn) => { await d.executeScript(`document.body.innerHTML='<iframe style="border:0;width:360px;height:700px"></iframe>';const i=document.body.firstChild;i.src=location.href.split('#')[0];return new Promise(r=>i.onload=r)`); await d.switchTo().frame(0); await esperar(300); const r = await d.executeScript(fn); await d.switchTo().defaultContent(); return r; };
   igual(await ifr(`return [document.documentElement.scrollWidth<=innerWidth, getComputedStyle(document.querySelector('[data-fl]')).gridTemplateColumns.split(' ').length]`), [true, 2], 'teléfono: cabe y usa sus 2 columnas');
@@ -110,7 +128,7 @@ try {
   await elegir(ids.A);
   v(!(await d.executeScript(`return !!document.querySelector('[data-a="filtroitem.cats"]')`)), 'inspector: fuera de una galería con filtro no se ofrece la categoría');
   await elegir(ids.G);
-  await d.executeScript(`const s=document.querySelector('[data-a="filtro.effect"]');s.value='zoom';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(700);
+  await d.executeScript(`const s=document.querySelector('[data-a="filtro.effect"]');s.value='sube';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(700);
   igual(await d.executeScript(`return [...document.querySelectorAll('[data-a^="filtro."]')].map(s=>s.dataset.a.slice(7)).join()`), 'effect,vel,rebote,todos', 'inspector: sus opciones');
   v(await d.executeScript(`return document.querySelector('[data-grupo="filtro"]').textContent.includes('Falta ponerle categoría')`), 'inspector: avisa si nada tiene categoría');
   await elegir(ids.A);

@@ -742,7 +742,7 @@ export default {
   "filtro.titulo": "Filter gallery",
   "filtro.efecto": "On enter and leave",
   "filtro.fundido": "Fade",
-  "filtro.zoom": "Fade and shrink",
+  "filtro.sube": "Fade and rise",
   "filtro.vel": "Speed",
   "filtro.rapido": "Fast",
   "filtro.lento": "Slow",

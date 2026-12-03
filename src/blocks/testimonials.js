@@ -70,7 +70,7 @@ export default {
       ]);
       return seccion('Testimonios', { gap: '56px', ...fondoModo(m) }, [
         n('container', { name: 'Cabecera', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px', flexWrap: 'wrap' }, children: [
-          tit(2, 'Lo que dicen en el barrio'),
+          tit(2, 'Opiniones de clientes'),
           n('container', { name: 'Nota', styles: { display: 'flex', alignItems: 'baseline', gap: '12px' }, children: [
             texto('4,8', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: '72px', lineHeight: '1', color: m.fg }, { fontSize: '56px' }, 'Nota'),
             pequeno('de 5 · 320 opiniones en Google', m, {}, 'Fuente'),

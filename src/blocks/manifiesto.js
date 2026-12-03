@@ -20,13 +20,13 @@ const bloque = (m) => seccion('Manifiesto', { gap: '72px', ...fondoModo(m), padd
   // fontSize 0 en la caja: el salto de línea que el export pone entre los dos textos no ocupa nada, así el lienzo y la
   // página se ven iguales (el espacio entre los dos tonos lo pone el margin-right del primero)
   n('container', { name: 'Frase', styles: { display: 'block', maxWidth: '1140px', fontSize: '0' }, children: [
-    texto('Tostamos cada semana a dos cuadras de aquí, servimos sin prisas', { ...frase(), color: m.fg, marginRight: '0.25em' }, FRASE_M, 'Frase'),
-    texto('y conocemos a cada productor por su nombre. Así de sencillo, así de rico.', { ...frase(), color: m.sec }, FRASE_M, 'Frase apagada'),
+    texto('Tostamos el café cada martes a dos cuadras de aquí', { ...frase(), color: m.fg, marginRight: '0.25em' }, FRASE_M, 'Frase'),
+    texto('y lo compramos directo a seis fincas de Tarrazú y Naranjo.', { ...frase(), color: m.sec }, FRASE_M, 'Frase apagada'),
   ] }),
   n('container', { name: 'Datos', styles: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '28px', maxWidth: '900px', paddingTop: '28px', borderTop: `1px solid ${m.linea}` }, mobile: { gap: '14px' }, children: [
     dato(m, '6', 'fincas de Tarrazú y Naranjo'),
     dato(m, '48 h', 'del tueste a tu taza'),
-    dato(m, '2018', 'en el barrio'),
+    dato(m, '2018', 'abiertos en Escalante'),
   ] }),
 ], { paddingTop: '96px', paddingBottom: '80px', gap: '48px' });
 

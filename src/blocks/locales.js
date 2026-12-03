@@ -38,7 +38,7 @@ const bloque = (m) => n('section', {
   children: [
     columna('Cabecera', { gap: '14px' }, [
       etiqueta('Dónde estamos', m),
-      tit(2, 'Dos barras, el mismo café'),
+      tit(2, 'Dos locales en San José'),
     ]),
     n('container', { name: 'Lista de locales', styles: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '24px' }, mobile: { gridTemplateColumns: '1fr' }, children: [
       local(m, 3, 'Escalante', 'Calle 33, frente al parque, San José', [['Lunes a viernes', '7:00 – 19:00'], ['Sábado', '8:00 – 19:00'], ['Domingo', '8:00 – 14:00']]),

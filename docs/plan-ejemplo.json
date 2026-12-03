@@ -41,7 +41,7 @@
       "valores": [
         "Hoy horneamos desde las 6:00 · Sabana Norte",
         "Pan de masa madre",
-        "con 30 horas de calma",
+        "horneado en piedra",
         "Harinas de molino, fermentación lenta y horno de piedra. Pasa temprano: a mediodía ya no queda.",
         {
           "texto": "Encargar pan",
@@ -59,8 +59,8 @@
       "bloque": "manifiesto",
       "variante": "claro",
       "valores": [
-        "Amasamos de madrugada para que",
-        "el pan llegue tibio a tu mesa, sin aditivos ni prisas.",
+        "Fermentamos la masa 30 horas",
+        "y usamos harina de molino, sin aditivos.",
         [
           [
             "30 h",

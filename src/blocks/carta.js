@@ -29,7 +29,7 @@ const bloque = (m) => n('section', {
     columna('Carta', { gap: '40px' }, [
       columna('Cabecera', { gap: '14px' }, [
         etiqueta('La carta', m),
-        tit(2, 'Lo que sale de la barra'),
+        tit(2, 'Café, desayunos y pan'),
       ]),
       columna('Grupos', { gap: '44px' }, [
         grupo(m, 'Café', [['Espresso de la casa', 'Tarrazú, notas de cacao y naranja', '₡1 400'], ['Flat white', 'Doble ristretto y leche texturizada', '₡2 300'], ['Filtrado V60', 'El origen de la semana, al momento', '₡2 600']]),

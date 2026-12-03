@@ -665,7 +665,7 @@ export default {
   "guia.l18": "- WhatsApp: pide al usuario su número. El enlace del botón de WhatsApp es https://wa.me/506NÚMERO sin espacios ni signos (código de país + número). Si no te lo dio, no inventes uno: deja el valor por defecto y avisa al usuario de que debe cambiarlo después.",
   "guia.l19": "- Todo el texto en español, conciso y concreto; respeta los límites de caracteres (los textos largos rompen el diseño).",
   "guia.l20": "- Un solo H1 en toda la página: el del hero. No pongas otro hero.",
-  "guia.l21": "- Tono sobrio: sin exclamaciones, emoticonos, mayúsculas sostenidas ni frases de venta exageradas.",
+  "guia.l21": "- Textos concretos del negocio (qué, dónde, cuándo, precio): sin frases hechas o poéticas («hecho con calma», «sin prisas»), exclamaciones, emoticonos ni mayúsculas sostenidas.",
   "guia.l22": "- No hay un orden fijo ni hace falta usar todo: el primer pantallazo dice qué es el negocio y cómo reservar o escribir; si el negocio tiene carta, locales o un producto estrella, usa esos bloques.",
   "guia.l23": "- Alterna fondo claro y oscuro en secciones seguidas usando la etiqueta «fondo» de cada variante.",
   "guia.l24": "- No inventes datos reales (teléfonos, precios exactos, direcciones, clientes) si el usuario no los dio: usa textos genéricos o pídele el dato.",

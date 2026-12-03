@@ -122,6 +122,7 @@ Los tests ya miden estados finales en Firefox real; esto es lo que pide ojos o t
 - Páginas guardadas antes de la Etapa 5.5 no tienen anclas (se ponen a mano).
 
 ## Decisiones vigentes
+- **Textos sin clichés (m3nt41, 2026-12-03):** nada de cursivas de acento en los títulos ni frases hechas o poéticas ("hecho con calma", "sin prisas", "así de sencillo"): datos concretos del negocio. Los bloques y el ejemplo de la guía ya van así, y la guía se lo pide a la IA (regla l21).
 - **Versatilidad (m3nt41, 2026-12-03):** nada de estilos genéricos "de IA" (degradados, brillos, sombras duras); partir de webs reales y variar también la composición, no solo la piel. Una landing debe decir en el primer pantallazo qué es y cómo reservar/escribir. Letras: una propia para los títulos dentro del .html (opción b), solo si la página la usa; el texto, letra del sistema.
 - **IA de chat, plan 2 (m3nt41, 2026-12-03):** efectos con nombres cortos (el editor pone los ajustes buenos; se afinan después en el editor); la guía enseña solo el plan 2 y el plan 1 se sigue aceptando al pegar; bloques nuevos para la IA: Preguntas, Pestañas y Galería con filtro.
 - **El lienzo del editor está quieto (m3nt41, 2026-11-29):** ni hover, presionar, enfocar, estados, transiciones, ni sticky pegado; todo el movimiento se ve solo en la Vista previa y en el export. Única excepción: "Ver este estado" (foto fija que se pide). `cssPagina` sin `scroll` solo emite la sombra en reposo; `renderNode` convierte `sticky` en `relative` solo en el editor. Lo vigila `lienzo-quieto`.

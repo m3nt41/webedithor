@@ -75,7 +75,8 @@ export default {
     } },
 
     // Portada a sangre (de Delta Cafés / % Arabica / Extrafazant): la foto ocupa toda la pantalla y el texto va ABAJO a la
-    // izquierda; el titular mezcla una línea gruesa en mayúsculas y otra en cursiva fina; debajo, la frase y los botones.
+    // izquierda; el titular mezcla una línea gruesa en mayúsculas y otra en serif fina (sin cursiva: m3nt41 no quiere
+    // cursivas de acento); debajo, la frase y los botones.
     // Arriba, "abierto hoy y dónde": lo práctico se ve en el primer pantallazo.
     foto: { label: t('bloque.fotoCompleta'), crear: () => {
       const m = MODOS.oscuro;
@@ -84,9 +85,9 @@ export default {
         padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
         fondoImagen: placeholder(1600, 1000, C.oscuro2, 'Tu foto a toda pantalla'), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
-        texto('Abierto hoy de 7 a 19 h · Barrio Escalante, San José', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
+        texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
         tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),
-        texto('hecho con calma', { fontFamily: FUENTE.titulo, fontStyle: 'italic', fontWeight: '400', fontSize: 'clamp(52px, 8.6vw, 130px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '48px' }, 'Título en cursiva'),
+        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(50px, 8.2vw, 124px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '46px' }, 'Segunda línea'),
         n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
           lead('Tostamos en el barrio cada semana. Ven por un espresso, quédate a desayunar o llévate tu bolsa a casa.', m, { maxWidth: '30em', color: C.textoClaro }),
           n('container', { name: 'Botones', styles: { display: 'flex', gap: '12px', flexWrap: 'wrap' }, children: [

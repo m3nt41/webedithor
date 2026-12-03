@@ -663,7 +663,7 @@ export default {
   "guia.l18": "- WhatsApp: ask the user for their number. The WhatsApp button link is https://wa.me/NUMBER with no spaces or symbols (country code + number). If they did not give it, do not make one up: keep the default and tell the user to change it later.",
   "guia.l19": "- Write all text in the language of the user's request, concise and concrete; respect the character limits (long texts break the design). The slot names and sample texts below are in Spanish because they come from the templates: never copy them, write your own.",
   "guia.l20": "- A single H1 on the whole page: the hero one. Do not add a second hero.",
-  "guia.l21": "- Sober tone: no exclamation marks, emoji, sustained capitals or exaggerated sales lines.",
+  "guia.l21": "- Concrete business facts (what, where, when, price): no stock or poetic phrases («made with calm», «no rush»), exclamation marks, emoji or sustained capitals.",
   "guia.l22": "- There is no fixed order and you need not use everything: the first screen says what the business is and how to book or write; if it has a menu, locations or a star product, use those blocks.",
   "guia.l23": "- Alternate light and dark backgrounds in consecutive sections using each variant's «background» tag.",
   "guia.l24": "- Do not make up real data (phone numbers, exact prices, addresses, clients) if the user did not give it: use generic text or ask for it.",

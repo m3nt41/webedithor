@@ -33,7 +33,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 - WhatsApp: ask the user for their number. The WhatsApp button link is https://wa.me/NUMBER with no spaces or symbols (country code + number). If they did not give it, do not make one up: keep the default and tell the user to change it later.
 - Write all text in the language of the user's request, concise and concrete; respect the character limits (long texts break the design). The slot names and sample texts below are in Spanish because they come from the templates: never copy them, write your own.
 - A single H1 on the whole page: the hero one. Do not add a second hero.
-- Sober tone: no exclamation marks, emoji, sustained capitals or exaggerated sales lines.
+- Concrete business facts (what, where, when, price): no stock or poetic phrases («made with calm», «no rush»), exclamation marks, emoji or sustained capitals.
 - There is no fixed order and you need not use everything: the first screen says what the business is and how to book or write; if it has a menu, locations or a star product, use those blocks.
 - Alternate light and dark backgrounds in consecutive sections using each variant's «background» tag.
 - Do not make up real data (phone numbers, exact prices, addresses, clients) if the user did not give it: use generic text or ask for it.
@@ -75,17 +75,17 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   2 Subtítulo (≤140) «Sube tu foto en el panel "Fo…»
   3 Botón (button ≤24) «Reservar»
 - variant "foto" (Full-screen photo, background dark) · takes background
-  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ba…»
+  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ca…»
   2 Título (H1 ≤70) «Café de especialidad»
-  3 Título en cursiva (≤30) «hecho con calma»
+  3 Segunda línea (≤30) «tostado en San José»
   4 Subtítulo (≤160) «Tostamos en el barrio cada s…»
   5 Botón (button ≤24) «Reservar mesa»
   6 Botón secundario (button ≤24) «Ver la carta» →#carta
 
 ### manifiesto — Manifesto
 - variants "claro" (background light) · "oscuro" (background dark) · effect
-  1 Frase (≤100) «Tostamos cada semana a dos c…»
-  2 Frase apagada (≤110) «y conocemos a cada productor…»
+  1 Frase (≤80) «Tostamos el café cada martes…»
+  2 Frase apagada (≤90) «y lo compramos directo a sei…»
   3 LIST of «Dato», each: [Cifra (≤30) «6», Texto (≤50) «fincas de Tarrazú y Naranjo»]
 
 ### services — Services (anchor #servicios)
@@ -100,7 +100,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
   2 Etiqueta (≤30) «La carta»
-  3 Título (H2 ≤45) «Lo que sale de la barra»
+  3 Título (H2 ≤45) «Café, desayunos y pan»
   4 LIST of «Grupo», each: [Nombre del grupo (≤30) «Café», LIST of «Plato», each: [Nombre (≤30) «Espresso de la casa», Descripción (≤50) «Tarrazú, notas de cacao y na…», Precio (≤30) «₡1 400»]]
   5 Botón (button ≤24) «Reservar mesa»
   6 Botón secundario (button ≤28) «Descargar la carta» →#
@@ -134,7 +134,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   1 Título (H2 ≤45) «Clientes felices»
   2 LIST of «Testimonio», each: [Foto (image), Cita (≤40) «“Atención de primera.”», Nombre (≤30) «María León»]
 - variant "nota" (With rating, background dark) · effect
-  1 Título (H2 ≤45) «Lo que dicen en el barrio»
+  1 Título (H2 ≤45) «Opiniones de clientes»
   2 Nota (≤30) «4,8»
   3 Fuente (≤50) «de 5 · 320 opiniones en Google»
   4 LIST of «Opinión», each: [Cita (≤110) «“El flat white más rico de S…», Autor (≤30) «Andrea · Google»]
@@ -163,7 +163,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 ### locales — Locations and hours (anchor #locales)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Etiqueta (≤30) «Dónde estamos»
-  2 Título (H2 ≤45) «Dos barras, el mismo café»
+  2 Título (H2 ≤45) «Dos locales en San José»
   3 LIST of «Local», each: [Foto (image), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, frente al parque,…», LIST of «Horario», each: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (button ≤24) «Cómo llegar» →www.google.com, Botón secundario (button ≤24) «Escribir» →wa.me]
 
 ### scene — Scene
@@ -195,7 +195,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   5 Texto (≤30) «San José, Costa Rica»
   6 Botón WhatsApp (button ≤30) «Escríbenos por WhatsApp» →wa.me
 - variant "franja" (Color band, background light)
-  1 Título (H2 ≤60) «Te guardamos una mesa junto…»
+  1 Título (H2 ≤55) «Reserva tu mesa para el fin…»
   2 Botón WhatsApp (button ≤30) «Escríbenos por WhatsApp» →wa.me
 
 ### footer — Footer
@@ -224,7 +224,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 
 ## Complete examples (in Spanish)
 
-{"plan":2,"titulo":"Panadería La Hogaza","estilo":"calido","secciones":[{"bloque":"aviso","variante":"oscuro","valores":["Pan de muerto todo noviembre, por encargo",{"texto":"Encargar","enlace":"#contacto"}]},{"bloque":"navbar","variante":"boton","valores":["La Hogaza",[{"texto":"El pan","enlace":"#carta"},{"texto":"Dónde","enlace":"#locales"}],{"texto":"Encargar","enlace":"#contacto"}]},{"bloque":"hero","variante":"foto","valores":["Hoy horneamos desde las 6:00 · Sabana Norte","Pan de masa madre","con 30 horas de calma","Harinas de molino, fermentación lenta y horno de piedra. Pasa temprano: a mediodía ya no queda.",{"texto":"Encargar pan","enlace":"#contacto"},{"texto":"Ver el pan","enlace":"#carta"}],"fondo":"https://ejemplo.com/fotos/la-hogaza.jpg","aparecer":"palabras"},{"bloque":"manifiesto","variante":"claro","valores":["Amasamos de madrugada para que","el pan llegue tibio a tu mesa, sin aditivos ni prisas.",[["30 h","de fermentación"],["4","harinas de molino"],["2015","horneando aquí"]]],"aparecer":"cascada"},{"bloque":"carta","variante":"claro","valores":[null,"El pan","Lo que sale del horno",[["Panes",[["Hogaza de campo","Trigo y centeno, corteza crujiente","₡3 200"],["Baguette","Larga fermentación","₡1 500"]]],["Dulces",[["Rol de canela","Con glaseado de vainilla","₡1 800"]]]],{"texto":"Encargar","enlace":"#contacto"},{"texto":"Lista de precios","enlace":"#"}],"aparecer":"fundido"},{"bloque":"testimonials","variante":"nota","valores":["Lo que dicen los vecinos","4,9","de 5 · 210 opiniones en Google",[["La hogaza dura toda la semana.","Silvia · Google"],["El rol de canela vale el madrugón.","Tomás · Google"],["Te explican cada pan con cariño.","Inés · Google"],["Encargué para una fiesta y todo puntual.","Raúl · Google"]]],"efecto":"carrusel"},{"bloque":"locales","variante":"claro","valores":["Visítanos","Un horno, una barra",[[null,"Sabana Norte","Avenida 3, junto a la escuela",[["Lunes a sábado","6:00 – 18:00"],["Domingos y feriados","7:00 – 12:00"]],{"texto":"Cómo llegar","enlace":"https://maps.google.com/?q=Sabana+Norte"},{"texto":"Escribir","enlace":"https://wa.me/50600000000"}]]],"efecto":"3d"},{"bloque":"contact","variante":"franja","valores":["Encarga tu pan para el fin de semana",{"texto":"Encargar por WhatsApp","enlace":"https://wa.me/50600000000"}]},{"bloque":"footer","variante":"gigante","valores":[[["Encargos","Por WhatsApp, un día antes"],["Redes","Instagram"]],"Hogaza","© 2026 La Hogaza","San José"]}]}
+{"plan":2,"titulo":"Panadería La Hogaza","estilo":"calido","secciones":[{"bloque":"aviso","variante":"oscuro","valores":["Pan de muerto todo noviembre, por encargo",{"texto":"Encargar","enlace":"#contacto"}]},{"bloque":"navbar","variante":"boton","valores":["La Hogaza",[{"texto":"El pan","enlace":"#carta"},{"texto":"Dónde","enlace":"#locales"}],{"texto":"Encargar","enlace":"#contacto"}]},{"bloque":"hero","variante":"foto","valores":["Hoy horneamos desde las 6:00 · Sabana Norte","Pan de masa madre","horneado en piedra","Harinas de molino, fermentación lenta y horno de piedra. Pasa temprano: a mediodía ya no queda.",{"texto":"Encargar pan","enlace":"#contacto"},{"texto":"Ver el pan","enlace":"#carta"}],"fondo":"https://ejemplo.com/fotos/la-hogaza.jpg","aparecer":"palabras"},{"bloque":"manifiesto","variante":"claro","valores":["Fermentamos la masa 30 horas","y usamos harina de molino, sin aditivos.",[["30 h","de fermentación"],["4","harinas de molino"],["2015","horneando aquí"]]],"aparecer":"cascada"},{"bloque":"carta","variante":"claro","valores":[null,"El pan","Lo que sale del horno",[["Panes",[["Hogaza de campo","Trigo y centeno, corteza crujiente","₡3 200"],["Baguette","Larga fermentación","₡1 500"]]],["Dulces",[["Rol de canela","Con glaseado de vainilla","₡1 800"]]]],{"texto":"Encargar","enlace":"#contacto"},{"texto":"Lista de precios","enlace":"#"}],"aparecer":"fundido"},{"bloque":"testimonials","variante":"nota","valores":["Lo que dicen los vecinos","4,9","de 5 · 210 opiniones en Google",[["La hogaza dura toda la semana.","Silvia · Google"],["El rol de canela vale el madrugón.","Tomás · Google"],["Te explican cada pan con cariño.","Inés · Google"],["Encargué para una fiesta y todo puntual.","Raúl · Google"]]],"efecto":"carrusel"},{"bloque":"locales","variante":"claro","valores":["Visítanos","Un horno, una barra",[[null,"Sabana Norte","Avenida 3, junto a la escuela",[["Lunes a sábado","6:00 – 18:00"],["Domingos y feriados","7:00 – 12:00"]],{"texto":"Cómo llegar","enlace":"https://maps.google.com/?q=Sabana+Norte"},{"texto":"Escribir","enlace":"https://wa.me/50600000000"}]]],"efecto":"3d"},{"bloque":"contact","variante":"franja","valores":["Encarga tu pan para el fin de semana",{"texto":"Encargar por WhatsApp","enlace":"https://wa.me/50600000000"}]},{"bloque":"footer","variante":"gigante","valores":[[["Encargos","Por WhatsApp, un día antes"],["Redes","Instagram"]],"Hogaza","© 2026 La Hogaza","San José"]}]}
 
 {"plan":2,"titulo":"Estudio Magnolia","secciones":[{"bloque":"navbar","variante":"boton","valores":["Estudio Magnolia",[{"texto":"Inicio","enlace":"#inicio"},{"texto":"Tarifas","enlace":"#precios"}],{"texto":"Agendar cita","enlace":"#contacto"}]},{"bloque":"hero","variante":"dividido","valores":["Bienestar sin prisa","Masajes y terapias en un espacio tranquilo, a tu ritmo.",{"texto":"Agendar cita","enlace":"#contacto"},null],"aparecer":"palabras"},{"bloque":"tabs","variante":"linea","valores":["Terapias",[["Relajante","Para soltar la semana","Presión suave, aceites tibios y música tranquila."],["Descontracturante","Para la espalda cargada","Trabajo profundo en cuello, hombros y espalda."]]]},{"bloque":"pricing","variante":"dos","valores":["Sesiones y bonos",[["Sesión","₡25.000",["60 minutos","Aromaterapia incluida"],{"texto":"Reservar","enlace":"#contacto"}],["Bono de 5","₡110.000",["5 sesiones","Válido 3 meses"],{"texto":"Reservar bono","enlace":"#contacto"}]]],"aparecer":"cascada"},{"bloque":"contact","variante":"oscuro","valores":["Agenda tu masaje","Escríbenos y te guardamos el mejor horario.",{"texto":"Escríbenos por WhatsApp","enlace":"https://wa.me/50600000000"}]}]}
 

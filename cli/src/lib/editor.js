@@ -7,3 +7,4 @@
 export { exportHTML } from '../../../src/export/exporter.js';
 export { normalizePage, createPage } from '../../../src/core/tree.js';
 export { createBlock } from '../../../src/blocks/index.js';
+export { validarPagina } from '../../../src/core/validar.js';

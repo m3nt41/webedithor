@@ -196,3 +196,28 @@ test('audit: mide también las imágenes de fondo (sección y versión móvil)',
     writeFileSync(f, pagina({ base: {}, mobile: {} })); assert.equal(cuenta(), 0);
   } finally { limpiar(d); }
 });
+
+test('check: dice qué se descartaría, dónde y qué vale; códigos de salida', () => {
+  const d = carpeta();
+  try {
+    const f = join(d, 'p.json');
+    const buena = nodo('page', { content: { title: 'Bien' }, children: [nodo('section', { name: 'S', children: [nodo('heading', { name: 'h', content: { text: 'Hola', level: 1 } })] })] });
+    writeFileSync(f, JSON.stringify({ app: 'editor-landings', version: 1, page: buena }));
+    let r = run(['check', f]);
+    assert.equal(r.status, 0); assert.match(r.stdout, /Todo bien/);
+    const mala = structuredClone(buena); mala.children[0].styles.base.colour = 'red'; mala.children[0].animation = { tresd: { effect: 'fija' } };
+    writeFileSync(f, JSON.stringify(mala));
+    r = run(['check', f]);
+    assert.equal(r.status, 0, 'solo avisos: se abre');
+    assert.match(r.stdout, /«color»/); assert.match(r.stdout, /page\.children\[0\]\.styles\.base\.colour/);
+    assert.equal(run(['check', f, '--strict']).status, 1, '--strict: los avisos cuentan como fallo');
+    const j = JSON.parse(run(['check', f, '--json']).stdout);
+    assert.equal(j.ok, true); assert.ok(j.avisos.length >= 2 && j.avisos.every((a) => a.donde && a.mensaje));
+    const dup = structuredClone(buena); dup.children[0].children.push({ ...dup.children[0].children[0] });
+    writeFileSync(f, JSON.stringify(dup));
+    assert.equal(run(['check', f]).status, 1, 'ids repetidos: error, salida 1');
+    writeFileSync(f, '{ esto no es json');
+    assert.equal(JSON.parse(run(['check', f, '--json']).stdout).ok, false);
+    assert.equal(run(['check']).status, 2, 'sin archivo: uso incorrecto');
+  } finally { limpiar(d); }
+});

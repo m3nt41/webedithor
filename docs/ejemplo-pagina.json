@@ -1,0 +1,325 @@
+{
+  "app": "editor-landings",
+  "version": 1,
+  "page": {
+    "id": "pagina",
+    "type": "page",
+    "name": "Página",
+    "content": {
+      "title": "Café Almendro",
+      "lang": "es",
+      "smoothScroll": true
+    },
+    "styles": {
+      "base": {
+        "fontFamily": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+      },
+      "mobile": {}
+    },
+    "animation": null,
+    "children": [
+      {
+        "id": "inicio",
+        "type": "section",
+        "name": "Hero",
+        "content": {
+          "anchor": "inicio"
+        },
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "alignItems": "center",
+            "gap": "24px",
+            "padding": "120px 24px",
+            "background": "#0c0c0e",
+            "color": "#f2efe8",
+            "textAlign": "center"
+          },
+          "mobile": {
+            "padding": "72px 20px"
+          }
+        },
+        "animation": {
+          "stagger": {
+            "effect": "up",
+            "step": 0.12
+          }
+        },
+        "children": [
+          {
+            "id": "titulo",
+            "type": "heading",
+            "name": "Título",
+            "content": {
+              "text": "Café de especialidad",
+              "level": 1
+            },
+            "styles": {
+              "base": {
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "64px",
+                "lineHeight": "1.08",
+                "letterSpacing": "-0.02em",
+                "margin": "0"
+              },
+              "mobile": {
+                "fontSize": "40px"
+              }
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "sub",
+            "type": "text",
+            "name": "Subtítulo",
+            "content": {
+              "text": "Tostado aquí, servido sin prisa."
+            },
+            "styles": {
+              "base": {
+                "fontSize": "20px",
+                "lineHeight": "1.6",
+                "margin": "0",
+                "maxWidth": "560px"
+              },
+              "mobile": {
+                "fontSize": "17px"
+              }
+            },
+            "animation": null,
+            "children": []
+          },
+          {
+            "id": "cta",
+            "type": "button",
+            "name": "Botón",
+            "content": {
+              "text": "Ver la carta",
+              "href": "#carta"
+            },
+            "styles": {
+              "base": {
+                "display": "inline-block",
+                "width": "fit-content",
+                "padding": "14px 28px",
+                "borderRadius": "999px",
+                "background": "#a68a56",
+                "color": "#0c0c0e",
+                "textDecoration": "none"
+              },
+              "mobile": {}
+            },
+            "animation": {
+              "hover": {
+                "effect": "tint"
+              }
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "carta",
+        "type": "section",
+        "name": "Preguntas",
+        "content": {
+          "anchor": "carta"
+        },
+        "styles": {
+          "base": {
+            "display": "flex",
+            "flexDirection": "column",
+            "gap": "16px",
+            "padding": "96px 24px",
+            "background": "#f7f5f0",
+            "color": "#111111"
+          },
+          "mobile": {
+            "padding": "64px 20px"
+          }
+        },
+        "animation": null,
+        "children": [
+          {
+            "id": "h2",
+            "type": "heading",
+            "name": "Título",
+            "content": {
+              "text": "Preguntas",
+              "level": 2
+            },
+            "styles": {
+              "base": {
+                "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                "fontWeight": "500",
+                "fontSize": "44px",
+                "lineHeight": "1.15",
+                "letterSpacing": "-0.015em",
+                "margin": "0",
+                "textAlign": "center"
+              },
+              "mobile": {
+                "fontSize": "32px"
+              }
+            },
+            "animation": {
+              "appear": {
+                "effect": "up"
+              }
+            },
+            "children": []
+          },
+          {
+            "id": "faq",
+            "type": "container",
+            "name": "Acordeón",
+            "content": {},
+            "styles": {
+              "base": {
+                "display": "flex",
+                "flexDirection": "column",
+                "width": "100%",
+                "maxWidth": "720px",
+                "margin": "0 auto"
+              },
+              "mobile": {}
+            },
+            "animation": {
+              "acordeon": {
+                "effect": "una",
+                "primera": "si",
+                "icono": "flecha",
+                "vel": "medio"
+              }
+            },
+            "children": [
+              {
+                "id": "p1",
+                "type": "container",
+                "name": "Pregunta 1",
+                "content": {},
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "padding": "18px 0",
+                    "borderBottom": "1px solid #d9d6cf"
+                  },
+                  "mobile": {}
+                },
+                "animation": null,
+                "children": [
+                  {
+                    "id": "p1q",
+                    "type": "heading",
+                    "name": "Pregunta",
+                    "content": {
+                      "text": "¿Abren los domingos?",
+                      "level": 3
+                    },
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "p1r",
+                    "type": "text",
+                    "name": "Respuesta",
+                    "content": {
+                      "text": "Sí, de 8:00 a 14:00."
+                    },
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6"
+                      },
+                      "mobile": {}
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "p2",
+                "type": "container",
+                "name": "Pregunta 2",
+                "content": {},
+                "styles": {
+                  "base": {
+                    "display": "flex",
+                    "flexDirection": "column",
+                    "gap": "10px",
+                    "padding": "18px 0",
+                    "borderBottom": "1px solid #d9d6cf"
+                  },
+                  "mobile": {}
+                },
+                "animation": null,
+                "children": [
+                  {
+                    "id": "p2q",
+                    "type": "heading",
+                    "name": "Pregunta",
+                    "content": {
+                      "text": "¿Tienen opciones sin lactosa?",
+                      "level": 3
+                    },
+                    "styles": {
+                      "base": {
+                        "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                        "fontWeight": "500",
+                        "fontSize": "24px",
+                        "lineHeight": "1.25",
+                        "letterSpacing": "-0.005em",
+                        "margin": "0"
+                      },
+                      "mobile": {
+                        "fontSize": "21px"
+                      }
+                    },
+                    "animation": null,
+                    "children": []
+                  },
+                  {
+                    "id": "p2r",
+                    "type": "text",
+                    "name": "Respuesta",
+                    "content": {
+                      "text": "Sí: leche de almendra y de avena."
+                    },
+                    "styles": {
+                      "base": {
+                        "margin": "0",
+                        "lineHeight": "1.6"
+                      },
+                      "mobile": {}
+                    },
+                    "animation": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

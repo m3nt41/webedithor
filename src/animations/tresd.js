@@ -74,7 +74,8 @@ export default {
   campos: [
     { key: 'effect', label: t('anim.efecto'), kind: 'select', options: [['', t('anim.ninguno')], ...EFECTOS],
       opcionesNodo: (nodo) => [['', t('anim.ninguno')], ...EFECTOS.filter(([k]) => permitidos(nodo.type).includes(k))] },
-    { kind: 'nota', cuando: (g, e, nodo) => nodo?.type === 'container', texto: t('tresd.notaTexto') },
+    // info: solo explica (no es un problema); el validador (core/validar.js) no la cuenta como aviso
+    { kind: 'nota', info: true, cuando: (g, e, nodo) => nodo?.type === 'container', texto: t('tresd.notaTexto') },
     { kind: 'nota', cuando: (g, e, nodo) => chocaCon(nodo), texto: t('tresd.choca') },
     { key: 'fuerza', label: t('tresd.fuerza'), kind: 'select', options: FUERZAS },
     { key: 'lado', label: t('tresd.lado'), kind: 'select', options: LADOS, cuando: (g, e) => e === 'fija' },

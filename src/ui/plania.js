@@ -60,6 +60,7 @@ export function abrirDialogoPlan() {
           <label><input type="radio" name="dlg-plan-modo" value="anadir"> ${tr('ia.anadir')}</label>
         </div>
         <div id="dlg-plan-msg" role="alert" hidden></div>
+        <button type="button" id="dlg-plan-copiar" hidden>${tr('ia.copiarParaIA')}</button>
         <div class="dlg-botones">
           <button type="button" id="dlg-plan-cancel">${tr('comun.cancelar')}</button>
           <button type="submit" id="dlg-plan-ok" class="primario">${tr('comun.aplicar')}</button>
@@ -68,6 +69,14 @@ export function abrirDialogoPlan() {
     document.body.append(dialogo);
     const txt = dialogo.querySelector('#dlg-plan-txt');
     const msg = dialogo.querySelector('#dlg-plan-msg');
+    const copiar = dialogo.querySelector('#dlg-plan-copiar');
+    // Los problemas, en texto plano y con una frase para la IA: se copian y se le devuelven para que corrija su JSON
+    let problemas = [];
+    const mostrarCopiar = (lista) => { problemas = lista; copiar.hidden = !lista.length; };
+    copiar.addEventListener('click', async () => {
+      const texto = `${tr('ia.paraIA')}\n\n${problemas.map((p) => `- ${p}`).join('\n')}`;
+      try { await navigator.clipboard.writeText(texto); toast(tr('ia.copiadoParaIA')); } catch { toast(tr('ia.noCopiado'), true); }
+    });
     dialogo.querySelector('#dlg-plan-cancel').addEventListener('click', () => dialogo.close());
     dialogo.querySelector('#dlg-plan-f').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -81,6 +90,7 @@ export function abrirDialogoPlan() {
         const errs = r.errores.length ? r.errores : [tr('ia.sinSecciones')];
         msg.className = 'error'; msg.hidden = false;
         msg.innerHTML = `${SVG_AVISO}<strong>${tr('ia.nada')}</strong>${lista(errs)}`;
+        mostrarCopiar([...errs, ...r.avisos]);
         return;
       }
       aplicarEntrada(r, modo);
@@ -91,6 +101,7 @@ export function abrirDialogoPlan() {
         msg.innerHTML = `<strong>${tr(n === 1 ? 'ia.conAvisosUno' : 'ia.conAvisos', { n })}</strong>${lista(r.avisos)}`;
         dialogo.querySelector('#dlg-plan-ok').textContent = tr('comun.listo');
         dialogo.dataset.hecho = '1';
+        mostrarCopiar(r.avisos);
         return;
       }
       dialogo.close();

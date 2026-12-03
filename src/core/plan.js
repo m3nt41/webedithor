@@ -12,7 +12,7 @@
 import { t as tr } from '../i18n/index.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { walk, normalizePage } from './tree.js';
-import { avisoQuitados } from './seguridad.js';
+import { validarPagina } from './validar.js';
 
 export const TIPOS_HUECO = ['heading', 'text', 'button', 'image'];
 const MAX_TEXTO = 2000; // tope de seguridad por valor (la guía sugiere límites mucho más cortos)
@@ -154,12 +154,14 @@ export function leerEntrada(texto, existentes = []) {
     const avisos = r.errores.length ? r.avisos : [...r.avisos, ...avisosEnlaces([...existentes, ...r.nodos])];
     return { tipo: 'plan', secciones: r.nodos, titulo: r.titulo, errores: r.errores, avisos };
   }
-  if (obj.type === 'page') {
+  // la página sola o el .json entero de "Guardar JSON" ({ app, version, page }): así se puede pegar lo que escribe un agente
+  const datos = obj.type === 'page' ? obj : obj.page?.type === 'page' ? obj.page : null;
+  if (datos) {
     try {
-      const informe = {};
-      const pagina = normalizePage(obj, informe);
-      const avisos = avisosEnlaces([...existentes, ...pagina.children]);
-      if (informe.quitados > 0) avisos.unshift(avisoQuitados(informe.quitados));
+      const pagina = normalizePage(datos);
+      // en vez de "se descartaron N valores": QUÉ se descartó, dónde y qué vale (core/validar.js), para poder corregirlo
+      const v = validarPagina(datos);
+      const avisos = [...[...v.errores, ...v.avisos].map((p) => `${p.ruta}: ${p.mensaje} (${p.donde})`), ...avisosEnlaces([...existentes, ...pagina.children])];
       return { tipo: 'pagina', secciones: pagina.children, titulo: pagina.content?.title ?? null, pagina, errores: [], avisos };
     } catch (e) {
       return { tipo: 'pagina', secciones: [], titulo: null, errores: [tr('plan.paginaInvalida', { error: e.message })], avisos: [] };

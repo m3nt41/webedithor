@@ -12,6 +12,7 @@ No runtime dependencies: just Node.js 20.19+. The package bundles the editor's o
 npx webedithor create my-site --template landing
 cd my-site
 npx webedithor dev                        # opens the visual editor
+npx webedithor check page.json           # what the editor would drop, and why
 npx webedithor audit page.json
 npx webedithor export page.json -o dist/index.html
 npx webedithor publish page.json --to static
@@ -33,6 +34,7 @@ node cli/bin/webedithor.js create my-site --template landing
 |---|---|
 | `create <folder> [--template minimal\|landing]` | Creates a project folder with a `page.json` built from the editor's own blocks, a short README and a `.gitignore`. Refuses to touch a folder that already has files. `--list` shows the templates. |
 | `dev [--port 5180] [--open]` | Serves the compiled editor (bundled in the package) at `http://127.0.0.1:<port>`. Serves that one file and nothing else. |
+| `check <page.json> [--json] [--strict]` | Validates a page JSON written by hand or by an AI: says what the editor would silently drop, where (`page.children[1].animation.tresd.effect`) and what is valid instead. Uses the editor's own validator. Exit code 1 on errors (or warnings with `--strict`). Messages are in Spanish, like the AI guide. Format reference: [`docs/referencia-json.md`](../docs/referencia-json.md). |
 | `audit <page.json> [--json] [--strict] [--check-external]` | Accessibility, links, heavy assets and basic SEO. Exit code 1 on errors (or on warnings with `--strict`), so it works in CI. |
 | `export <page.json> [-o out.html]` | Writes the single static `.html`. Same bytes as the editor's export button. |
 | `publish <page.json> [--to static\|github-pages] [--out site]` | Prepares a folder ready to upload. **It does not upload anything**: no network, no tokens. `--list` shows the targets. |

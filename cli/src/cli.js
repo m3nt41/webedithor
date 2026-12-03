@@ -9,8 +9,9 @@ import dev from './commands/dev.js';
 import audit from './commands/audit.js';
 import exportCmd from './commands/export.js';
 import publish from './commands/publish.js';
+import check from './commands/check.js';
 
-const COMMANDS = [create, dev, audit, exportCmd, publish];
+const COMMANDS = [create, dev, check, audit, exportCmd, publish];
 // package.json queda un nivel por encima tanto de src/cli.js como de dist/cli.js (el bundle publicado). La ruta va en una
 // variable a propósito: así el empaquetador no la trata como un recurso que hay que copiar.
 const RUTA_PACKAGE = '../package.json';

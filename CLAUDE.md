@@ -32,7 +32,7 @@ src/
   main.js              arranque
   styles/app.css       estilos del editor
   core/                tree.js (nodos, canContain, normalizePage), store.js (estado, mutate, undo/redo, autoguardado, acciones),
-                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js + guiaia.js + guiaia-ejemplos.js (IA camino 1)
+                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js + guiaia.js + guiaia-ejemplos.js (IA camino 1), validar.js (validador que explica: compara con normalizePage) + referencia.js (formato JSON, genera docs/referencia-json.md)
   blocks/              un archivo por bloque + index.js (registro), tema.js (estilo único), util.js (atajos), elements.js (elementos sueltos), iconos-data.js
   i18n/                traducción de la interfaz: index.js (t(), idioma) + es.js (base y respaldo) + en.js
   render/renderer.js   árbol -> DOM del preview
@@ -53,6 +53,7 @@ dist/editor.html       editor compilado en un solo archivo (doble clic)
 - **Textos de la interfaz:** siempre con `t('clave')`, y la clave en `src/i18n/es.js` Y `en.js` (lo vigila `tests/i18n.mjs`).
 - **Movimiento: el texto nunca se escala ni se gira (m3nt41, 2026-12-03).** Mientras un navegador anima `scale`/`rotate`, dibuja el texto como una foto estirada y al terminar lo redibuja: en Firefox (y en Chrome) las letras "se reacomodan". En todo lo NUEVO solo se anima posición (`translate`), opacidad y recortes (`clip-path`); escalar, solo fotos y fondos (como la capa de los hovers). **Y el texto suelto (párrafos, títulos que aparecen) ni siquiera se mueve: aparece solo con fundido** (al subir, Firefox cambia un pelín el suavizado de las letras al terminar; m3nt41 lo notó en las pestañas). Moverse pueden tarjetas y cajas enteras (el filtro, las de "suben"), que m3nt41 vio limpias. **Única excepción aprobada (2026-12-03): 3D "Se inclina hacia el ratón" en tarjetas con texto** (en Firefox se nota un poco; en Chrome se ve muy bien y le gusta). El resto del 3D, solo en fotos e iconos. Lo que crece se destapa, no se estira. La página nace con su alto final (nada que encoja o crezca al cargar). Antes de enseñarle un efecto: fotogramas a medio camino (Selenium, pausando las animaciones) y mirarlos. Los tests de layout fallan si algo usa `scale`/`rotate`/`transform`. Las animaciones viejas que aún escalan texto (Al aparecer Zoom/Voltear/Rotar, estados con escala, ligado Acercar/Girar, paso Zoom, mazo) están en `FEATURES.md`: no se tocan sin preguntarle.
 - **Inspector: leer nunca escribe.** Abrir un nodo con un valor raro lo marca "Otro" y no lo toca; solo se escribe cuando m3nt41 pulsa o teclea algo.
+- **Referencia del formato JSON** (`docs/referencia-json.md`, para agentes y para quien escriba el JSON a mano): se genera sola del código. **Al añadir o cambiar animaciones, estilos permitidos o iconos, correr `npm run gen:referencia`** (`tests/validar.mjs` avisa si se quedó vieja). El validador (`core/validar.js`, CLI `webedithor check`) no tiene reglas propias: compara con `normalizePage`, así que solo hay que mantener una cosa.
 - **Guía de IA**: se genera sola del código. Al cambiar bloques o variantes, correr `npm run gen:guia-ia` (regenera `docs/guia-ia.md` y `docs/plan-ejemplo.json`). La guía tiene tope de longitud (≤17 900 caracteres, lo vigila `tests/plan-ia.mjs`). Un bloque con `excluidoIA: true` (hoy la marquesina) no entra en la guía y el plan lo rechaza.
 - **Al tocar un motor de animación** (arrastre, carrusel, mazo…): `node tools/gen-landing-candela.mjs` (el test `lienzo-vw` vigila que `docs/landing-candela.html` sea el export de su .json).
 - **Después de los cambios, `npm run build`** para que `dist/editor.html` (el de doble clic) quede al día.
@@ -78,4 +79,4 @@ Cada función de `FEATURES.md` tiene una etapa asignada (se indica allí con `�
 - No abras ni cierres servidores o navegadores de más; al terminar no dejes procesos abiertos de prueba (`npm run dev`, geckodriver, Firefox de prueba). Los Firefox sin perfil temporal son de m3nt41: no se tocan.
 
 ## Comandos
-`npm install` · `npm run dev` (http://localhost:5173) · `npm run build` · `npm run gen:guia-ia`
+`npm install` · `npm run dev` (http://localhost:5173) · `npm run build` · `npm run gen:guia-ia` · `npm run gen:referencia` · `node cli/bin/webedithor.js check pagina.json`

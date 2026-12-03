@@ -1,202 +1,218 @@
 {
   "plan": 2,
-  "titulo": "Café Almendro",
+  "titulo": "Panadería La Hogaza",
+  "estilo": "calido",
   "secciones": [
     {
-      "bloque": "navbar",
-      "variante": "claro",
+      "bloque": "aviso",
+      "variante": "oscuro",
       "valores": [
-        "Café Almendro",
+        "Pan de muerto todo noviembre, por encargo",
+        {
+          "texto": "Encargar",
+          "enlace": "#contacto"
+        }
+      ]
+    },
+    {
+      "bloque": "navbar",
+      "variante": "boton",
+      "valores": [
+        "La Hogaza",
         [
           {
-            "texto": "Inicio",
-            "enlace": "#inicio"
+            "texto": "El pan",
+            "enlace": "#carta"
           },
           {
-            "texto": "La carta",
-            "enlace": "#precios"
-          },
-          {
-            "texto": "Preguntas",
-            "enlace": "#preguntas"
+            "texto": "Dónde",
+            "enlace": "#locales"
           }
         ],
         {
-          "texto": "Reservar mesa",
+          "texto": "Encargar",
           "enlace": "#contacto"
         }
       ]
     },
     {
       "bloque": "hero",
-      "variante": "fondo",
+      "variante": "foto",
       "valores": [
-        "Café de especialidad en el centro del barrio",
-        "Tostamos cada semana, horneamos cada mañana y abrimos la puerta todo el día.",
+        "Hoy horneamos desde las 6:00 · Sabana Norte",
+        "Pan de masa madre",
+        "con 30 horas de calma",
+        "Harinas de molino, fermentación lenta y horno de piedra. Pasa temprano: a mediodía ya no queda.",
         {
-          "texto": "Reservar mesa",
+          "texto": "Encargar pan",
           "enlace": "#contacto"
+        },
+        {
+          "texto": "Ver el pan",
+          "enlace": "#carta"
         }
       ],
-      "fondo": "https://ejemplo.com/fotos/cafe-almendro.jpg",
+      "fondo": "https://ejemplo.com/fotos/la-hogaza.jpg",
       "aparecer": "palabras"
     },
     {
-      "bloque": "services",
-      "variante": "iconos",
+      "bloque": "manifiesto",
+      "variante": "claro",
       "valores": [
-        "Lo que servimos",
+        "Amasamos de madrugada para que",
+        "el pan llegue tibio a tu mesa, sin aditivos ni prisas.",
         [
           [
-            "Café de origen",
-            "Granos de fincas cercanas."
+            "30 h",
+            "de fermentación"
           ],
           [
-            "Panadería",
-            "Pan horneado cada mañana."
+            "4",
+            "harinas de molino"
           ],
           [
-            "Desayunos",
-            "Platos sencillos y caseros."
+            "2015",
+            "horneando aquí"
           ]
         ]
       ],
-      "efecto": "3d",
       "aparecer": "cascada"
     },
     {
-      "bloque": "gallery",
-      "variante": "filtro",
+      "bloque": "carta",
+      "variante": "claro",
       "valores": [
-        "Un día en el café",
+        null,
+        "El pan",
+        "Lo que sale del horno",
         [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ]
-      ],
-      "categorias": [
-        "Barra",
-        "Sala",
-        "Barra",
-        "Terraza",
-        "Sala",
-        "Terraza"
+          [
+            "Panes",
+            [
+              [
+                "Hogaza de campo",
+                "Trigo y centeno, corteza crujiente",
+                "₡3 200"
+              ],
+              [
+                "Baguette",
+                "Larga fermentación",
+                "₡1 500"
+              ]
+            ]
+          ],
+          [
+            "Dulces",
+            [
+              [
+                "Rol de canela",
+                "Con glaseado de vainilla",
+                "₡1 800"
+              ]
+            ]
+          ]
+        ],
+        {
+          "texto": "Encargar",
+          "enlace": "#contacto"
+        },
+        {
+          "texto": "Lista de precios",
+          "enlace": "#"
+        }
       ],
       "aparecer": "fundido"
     },
     {
       "bloque": "testimonials",
-      "variante": "tarjetas",
+      "variante": "nota",
       "valores": [
-        "Lo que dicen en la barra",
+        "Lo que dicen los vecinos",
+        "4,9",
+        "de 5 · 210 opiniones en Google",
         [
           [
-            "“El mejor flat white de la ciudad.”",
-            "Camila Solís",
-            "Diseñadora"
+            "La hogaza dura toda la semana.",
+            "Silvia · Google"
           ],
           [
-            "“Vengo a trabajar y siempre hay lugar.”",
-            "Diego Araya",
-            "Programador"
+            "El rol de canela vale el madrugón.",
+            "Tomás · Google"
           ],
           [
-            "“El pan sale caliente y el trato es de casa.”",
-            "Paula Quesada",
-            "Maestra"
+            "Te explican cada pan con cariño.",
+            "Inés · Google"
           ],
           [
-            "“Mi rincón favorito para leer.”",
-            "Andrés Mora",
-            "Estudiante"
+            "Encargué para una fiesta y todo puntual.",
+            "Raúl · Google"
           ]
         ]
       ],
       "efecto": "carrusel"
     },
     {
-      "bloque": "pricing",
-      "variante": "lista",
+      "bloque": "locales",
+      "variante": "claro",
       "valores": [
-        "La carta",
+        "Visítanos",
+        "Un horno, una barra",
         [
           [
-            "Espresso",
-            "Doble, de origen único",
-            "₡1.800"
-          ],
-          [
-            "Capuchino",
-            "Con leche entera o de almendra",
-            "₡2.400"
-          ],
-          [
-            "Desayuno",
-            "Gallo pinto, huevo y café",
-            "₡4.500"
+            null,
+            "Sabana Norte",
+            "Avenida 3, junto a la escuela",
+            [
+              [
+                "Lunes a sábado",
+                "6:00 – 18:00"
+              ],
+              [
+                "Domingos y feriados",
+                "7:00 – 12:00"
+              ]
+            ],
+            {
+              "texto": "Cómo llegar",
+              "enlace": "https://maps.google.com/?q=Sabana+Norte"
+            },
+            {
+              "texto": "Escribir",
+              "enlace": "https://wa.me/50600000000"
+            }
           ]
         ]
       ],
-      "aparecer": "fundido"
-    },
-    {
-      "bloque": "faq",
-      "variante": "claro",
-      "valores": [
-        "Antes de venir",
-        [
-          [
-            "¿Hay que reservar?",
-            "Para grupos de más de seis, sí; si no, pasa sin aviso."
-          ],
-          [
-            "¿Tienen opciones sin gluten?",
-            "Sí, cada día horneamos dos panes sin gluten."
-          ],
-          [
-            "¿Se puede trabajar con portátil?",
-            "Claro: hay enchufes y wifi en toda la sala."
-          ]
-        ]
-      ]
+      "efecto": "3d"
     },
     {
       "bloque": "contact",
-      "variante": "simple",
+      "variante": "franja",
       "valores": [
-        "Pasa a tomar un café",
-        "Abrimos todos los días, de 7:00 a 17:00, en el centro.",
+        "Encarga tu pan para el fin de semana",
         {
-          "texto": "Reserva por WhatsApp",
+          "texto": "Encargar por WhatsApp",
           "enlace": "https://wa.me/50600000000"
         }
-      ],
-      "aparecer": "fundido"
+      ]
     },
     {
       "bloque": "footer",
-      "variante": "centrado",
+      "variante": "gigante",
       "valores": [
-        "Café Almendro",
         [
-          {
-            "texto": "Inicio",
-            "enlace": "#inicio"
-          },
-          {
-            "texto": "La carta",
-            "enlace": "#precios"
-          },
-          {
-            "texto": "Contacto",
-            "enlace": "#contacto"
-          }
+          [
+            "Encargos",
+            "Por WhatsApp, un día antes"
+          ],
+          [
+            "Redes",
+            "Instagram"
+          ]
         ],
-        "© 2026 Café Almendro"
+        "Hogaza",
+        "© 2026 La Hogaza",
+        "San José"
       ]
     }
   ]

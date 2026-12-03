@@ -81,6 +81,7 @@ Claves propias del editor (no son CSS directo):
 - `claro2`: fondo `#efece4`, texto `#111111`, secundario `#5f5c55`, línea `#d9d6cf`, tarjeta `#f7f5f0`, botón `#111111`/`#f7f5f0`, acento `#a68a56`
 - `oscuro`: fondo `#0c0c0e`, texto `#f2efe8`, secundario `#a3a09a`, línea `#2c2c30`, tarjeta `#17171a`, botón `#a68a56`/`#0c0c0e`, acento `#a68a56`
 - `oscuro2`: fondo `#17171a`, texto `#f2efe8`, secundario `#a3a09a`, línea `#2c2c30`, tarjeta `#0c0c0e`, botón `#a68a56`/`#0c0c0e`, acento `#a68a56`
+- `acento`: fondo `#a68a56`, texto `#0c0c0e`, secundario `#0c0c0e`, línea `#0c0c0e`, tarjeta `#a68a56`, botón `#111111`/`#f7f5f0`, acento `#0c0c0e`
 - Títulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
 - Esquinas: botón `0`, tarjeta `0`, foto `0`.
 - Tamaños de título (escritorio → móvil): H1 64px → 40px, H2 44px → 32px, H3 24px → 21px.
@@ -91,6 +92,7 @@ Claves propias del editor (no son CSS directo):
 - `claro2`: fondo `#faf6ef`, texto `#1f1a14`, secundario `#6b6157`, línea `#e2d8c8`, tarjeta `#f3ece1`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
 - `oscuro`: fondo `#2a1f17`, texto `#f3ece1`, secundario `#bcae9c`, línea `#4a3b2f`, tarjeta `#352820`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
 - `oscuro2`: fondo `#352820`, texto `#f3ece1`, secundario `#bcae9c`, línea `#4a3b2f`, tarjeta `#2a1f17`, botón `#b4471f`/`#faf6ef`, acento `#b4471f`
+- `acento`: fondo `#b4471f`, texto `#faf6ef`, secundario `#faf6ef`, línea `#faf6ef`, tarjeta `#b4471f`, botón `#1f1a14`/`#f3ece1`, acento `#faf6ef`
 - Títulos: "Instrument Serif", Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
 - Esquinas: botón `999px`, tarjeta `24px`, foto `20px`.
 - Tamaños de título (escritorio → móvil): H1 76px → 44px, H2 52px → 36px, H3 28px → 23px.
@@ -347,6 +349,10 @@ Es una LISTA de estados: `[ { "name": "Encima", "trigger": "hover", "duration": 
 
 Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devuelve una sección entera ya con el tema, y `huecosDe(seccion)` (`src/core/plan.js`) sus nodos editables (títulos, textos, botones, fotos) en el orden de abajo. Para meter una animación de layout (filtro, carrusel, mazo…) en un bloque, ponla en el **contenedor** que agrupa sus tarjetas o fotos (lo marca → abajo).
 
+### `aviso`
+- `oscuro`: 1 texto, 1 botón
+- `claro`: 1 texto, 1 botón
+
 ### `navbar`
 - `claro`: 1 texto, 5 botón
 - `oscuro`: 1 texto, 5 botón
@@ -358,13 +364,26 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `claro`: 2 texto, 1 título, 2 botón
 - `dividido`: 1 título, 1 texto, 1 botón, 1 foto
 - `fondo`: 1 título, 1 texto, 1 botón
+- `foto`: 3 texto, 1 título, 2 botón
 - `degradado`: 1 título, 1 texto, 1 botón
+
+### `manifiesto`
+- `claro`: 8 texto → «Datos» (3 dentro)
+- `oscuro`: 8 texto → «Datos» (3 dentro)
 
 ### `services` — ancla `#servicios`
 - `tarjetas`: 4 título, 3 texto → «Grid» (3 dentro)
 - `iconos`: 4 título, 3 texto → «Grid» (3 dentro)
 - `oscuro`: 4 título, 3 texto → «Grid» (3 dentro)
 - `lista`: 4 título, 6 texto
+
+### `carta` — ancla `#carta`
+- `claro`: 1 foto, 18 texto, 1 título, 2 botón → «Carta» (3 dentro), «Grupos» (2 dentro), «Grupo» (4 dentro), «Grupo» (3 dentro)
+- `oscuro`: 1 foto, 18 texto, 1 título, 2 botón → «Carta» (3 dentro), «Grupos» (2 dentro), «Grupo» (4 dentro), «Grupo» (3 dentro)
+
+### `producto` — ancla `#tienda`
+- `claro`: 1 foto, 9 texto, 1 título, 1 botón → «Detalles» (3 dentro)
+- `oscuro`: 1 foto, 9 texto, 1 título, 1 botón → «Detalles» (3 dentro)
 
 ### `gallery`
 - `cuadricula`: 1 título, 6 foto → «Grid» (6 dentro)
@@ -377,6 +396,7 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `tarjetas`: 1 título, 9 texto → «Grid» (3 dentro)
 - `cita`: 2 texto
 - `avatares`: 1 título, 3 foto, 6 texto → «Grid» (3 dentro)
+- `nota`: 1 título, 8 texto → «Grid» (3 dentro)
 - `oscuro`: 1 título, 6 texto → «Grid» (2 dentro)
 
 ### `pricing` — ancla `#precios`
@@ -392,6 +412,10 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 ### `faq` — ancla `#preguntas`
 - `claro`: 4 título, 3 texto → «Preguntas» (3 dentro)
 - `oscuro`: 4 título, 3 texto → «Preguntas» (3 dentro)
+
+### `locales` — ancla `#locales`
+- `claro`: 17 texto, 1 título, 2 foto, 4 botón → «Lista de locales» (2 dentro), «Datos» (4 dentro), «Horarios» (3 dentro), «Datos» (4 dentro), «Horarios» (3 dentro)
+- `oscuro`: 17 texto, 1 título, 2 foto, 4 botón → «Lista de locales» (2 dentro), «Datos» (4 dentro), «Horarios» (3 dentro), «Datos» (4 dentro), «Horarios» (3 dentro)
 
 ### `scene`
 - `textos`: 3 título, 1 botón
@@ -409,12 +433,14 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `simple`: 1 título, 1 texto, 1 botón
 - `tarjeta`: 1 título, 2 texto, 1 botón
 - `dividido`: 1 título, 4 texto, 1 botón → «Datos» (4 dentro)
+- `franja`: 1 título, 1 botón
 - `oscuro`: 1 título, 1 texto, 1 botón
 
 ### `footer`
 - `simple`: 2 texto
 - `columnas`: 6 texto, 3 botón
 - `centrado`: 2 texto, 3 botón
+- `gigante`: 9 texto → «Columnas» (3 dentro)
 - `minimo`: 1 texto
 
 El orden exacto de los huecos de cada variante (y su texto de ejemplo) está en `docs/guia-ia.md`, «Bloques, variantes y huecos».

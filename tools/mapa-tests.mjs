@@ -38,6 +38,12 @@ export const MAPA = {
   'src/core/marquesina.js': ['marquesina', 'marquesina-ui'],
   'src/blocks/faq.js': ['acordeon', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
   'src/blocks/tabs.js': ['pestanas', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
+  // bloques de la etapa B de versatilidad (2026-12-03): sin motor propio, se prueban como los demás bloques
+  'src/blocks/aviso.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/manifiesto.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/carta.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/producto.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/locales.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
   'src/blocks/marquesina.js': ['marquesina', 'marquesina-ui', 'tema', 'plan-ia', 'plan-ia-ui'],
 
   // ---- Inspector y controles visuales ----

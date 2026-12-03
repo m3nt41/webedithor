@@ -93,7 +93,7 @@ try {
   v(pleg < total && /Desplegar/.test(await $('#btn-plegar-todo').getText()), `Plegar todo: ${total} → ${pleg} filas`);
   await $('#btn-plegar-todo').click();
   v(await filas() === total, 'Desplegar todo las devuelve');
-  await d.executeScript('document.querySelectorAll("#botones-bloques .bloque")[6].querySelector(".variantes button").click()'); await esperar(200); // una Escena: sus filas llevan distintivo
+  await d.executeScript('[...document.querySelectorAll("#botones-bloques .bloque")].find((b) => b.querySelector(".bloque-titulo").textContent.trim() === "Escena").querySelector(".variantes button").click()'); await esperar(200); // una Escena (buscada por su nombre, no por posición): sus filas llevan distintivo
   const conMarca = await $('#arbol li:not(.activa) .marca-capa');
   const x0 = (await conMarca.getRect()).x;
   await d.actions().move({ origin: conMarca }).perform(); await esperar(150);

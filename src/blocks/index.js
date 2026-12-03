@@ -14,9 +14,14 @@ import scene from './scene.js';
 import marquesina from './marquesina.js';
 import faq from './faq.js';
 import tabs from './tabs.js';
+import aviso from './aviso.js';
+import manifiesto from './manifiesto.js';
+import carta from './carta.js';
+import producto from './producto.js';
+import locales from './locales.js';
 import { conEstilo, estiloActivo } from './tema.js';
 
-export const BLOCKS = [navbar, hero, services, gallery, testimonials, pricing, tabs, faq, scene, marquesina, contact, footer];
+export const BLOCKS = [aviso, navbar, hero, manifiesto, services, carta, producto, gallery, testimonials, pricing, tabs, faq, locales, scene, marquesina, contact, footer];
 
 /** Crea un bloque nuevo. variant opcional (por defecto la primera).
  *  estilo opcional ('editorial', 'calido'… ver ESTILOS en tema.js): sin él, el estilo activo (Editorial). */

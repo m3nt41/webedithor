@@ -33,168 +33,176 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
 - WhatsApp: pide al usuario su número. El enlace del botón de WhatsApp es https://wa.me/506NÚMERO sin espacios ni signos (código de país + número). Si no te lo dio, no inventes uno: deja el valor por defecto y avisa al usuario de que debe cambiarlo después.
 - Todo el texto en español, conciso y concreto; respeta los límites de caracteres (los textos largos rompen el diseño).
 - Un solo H1 en toda la página: el del hero. No pongas otro hero.
-- Tono sobrio y editorial: sin signos de exclamación, emoticonos, mayúsculas sostenidas ni frases de venta exageradas.
-- Orden típico: navbar, hero, servicios, pestañas, galería, testimonios, precios, preguntas, contacto, footer. Usa solo lo que tenga sentido para el negocio.
+- Tono sobrio: sin exclamaciones, emoticonos, mayúsculas sostenidas ni frases de venta exageradas.
+- No hay un orden fijo ni hace falta usar todo: el primer pantallazo dice qué es el negocio y cómo reservar o escribir; si el negocio tiene carta, locales o un producto estrella, usa esos bloques.
 - Alterna fondo claro y oscuro en secciones seguidas usando la etiqueta «fondo» de cada variante.
 - No inventes datos reales (teléfonos, precios exactos, direcciones, clientes) si el usuario no los dio: usa textos genéricos o pídele el dato.
 
 ## Bloques, variantes y valores
 
+### aviso — Aviso
+- variantes "oscuro" (fondo oscuro) · "claro" (fondo claro)
+  1 Texto (≤60) «Nuevo: brunch los domingos d…»
+  2 Enlace (botón ≤24) «Ver la carta» →#carta
+
 ### navbar — Navbar
-- variante "claro" (Claro) · fondo claro
+- variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · "boton" (Con botón, fondo claro)
   1 Logo (≤30) «Mi Marca»
   2 LISTA de «Enlace», cada uno: Enlace (botón ≤24) «Inicio» →#inicio
   3 Botón de acción (botón ≤24) «Contacto»
-- variante "oscuro" (Oscuro) · fondo oscuro
+- variante "centrado" (Centrado, fondo claro)
   1 Logo (≤30) «Mi Marca»
   2 LISTA de «Enlace», cada uno: Enlace (botón ≤24) «Inicio» →#inicio
-  3 Botón de acción (botón ≤24) «Hablemos»
-- variante "centrado" (Centrado) · fondo claro
-  1 Logo (≤30) «Mi Marca»
-  2 LISTA de «Enlace», cada uno: Enlace (botón ≤24) «Inicio» →#inicio
-- variante "boton" (Con botón) · fondo claro
-  1 Logo (≤30) «Mi Marca»
-  2 LISTA de «Enlace», cada uno: Enlace (botón ≤24) «Servicios» →#servicios
-  3 Botón de acción (botón ≤24) «Cotizar ahora»
 
 ### hero — Hero (ancla #inicio)
-- variante "oscuro" (Oscuro) · fondo oscuro
-  1 Título (H1 ≤70) «Tu idea, en una landing inolvidable»
-  2 Subtítulo (≤90) «Diseño a medida, animaciones suaves y cero complicaciones.»
+- variantes "oscuro" (fondo oscuro) · "degradado" (Acento, fondo oscuro)
+  1 Título (H1 ≤70) «Tu idea, en una landing inol…»
+  2 Subtítulo (≤90) «Diseño a medida, animaciones…»
   3 Botón (botón ≤24) «Hablemos»
-- variante "claro" (Claro) · fondo claro
+- variante "claro" (fondo claro)
   1 Etiqueta (≤30) «Nuevo»
   2 Título (H1 ≤70) «Hacemos que tu marca se note»
-  3 Subtítulo (≤110) «Una landing clara, rápida y pensada para convertir visitas en clientes.»
+  3 Subtítulo (≤110) «Una landing clara, rápida y…»
   4 Botón (botón ≤24) «Empezar»
   5 Botón secundario (botón ≤24) «Ver más» →#servicios
-- variante "dividido" (Texto + imagen) · fondo claro
-  1 Título (H1 ≤70) «Todo lo que tu negocio necesita»
-  2 Subtítulo (≤110) «Un hero en dos columnas: mensaje a la izquierda, imagen a la derecha.»
+- variante "dividido" (Texto + imagen, fondo claro)
+  1 Título (H1 ≤70) «Todo lo que tu negocio neces…»
+  2 Subtítulo (≤110) «Un hero en dos columnas: men…»
   3 Botón (botón ≤24) «Cotizar»
   4 Imagen (imagen)
-- variante "fondo" (Con fondo) · fondo oscuro · admite fondo
-  1 Título (H1 ≤70) «Un lugar que se queda en la memoria»
-  2 Subtítulo (≤140) «Sube tu foto en el panel "Fondo e imagen" y ajusta la capa oscura para que el texto se lea.»
+- variante "fondo" (Con fondo, fondo oscuro) · admite fondo
+  1 Título (H1 ≤70) «Un lugar que se queda en la…»
+  2 Subtítulo (≤140) «Sube tu foto en el panel "Fo…»
   3 Botón (botón ≤24) «Reservar»
-- variante "degradado" (Acento) · fondo oscuro
-  1 Título (H1 ≤70) «Hazlo con estilo»
-  2 Subtítulo (≤70) «Un mensaje directo, con espacio para respirar.»
-  3 Botón (botón ≤24) «Quiero la mía»
+- variante "foto" (Foto a toda pantalla, fondo oscuro) · admite fondo
+  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ba…»
+  2 Título (H1 ≤70) «Café de especialidad»
+  3 Título en cursiva (≤30) «hecho con calma»
+  4 Subtítulo (≤160) «Tostamos en el barrio cada s…»
+  5 Botón (botón ≤24) «Reservar mesa»
+  6 Botón secundario (botón ≤24) «Ver la carta» →#carta
+
+### manifiesto — Manifiesto
+- variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
+  1 Frase (≤100) «Tostamos cada semana a dos c…»
+  2 Frase apagada (≤110) «y conocemos a cada productor…»
+  3 LISTA de «Dato», cada uno: [Cifra (≤30) «6», Texto (≤50) «fincas de Tarrazú y Naranjo»]
 
 ### services — Servicios (ancla #servicios)
-- variante "tarjetas" (Tarjetas) · fondo claro · efecto
+- variantes "tarjetas" (Tarjetas, fondo claro) · "iconos" (Con iconos, fondo claro) · "oscuro" (fondo oscuro) · efecto
   1 Título (H2 ≤45) «Lo que hacemos»
-  2 LISTA de «Tarjeta», cada uno: [Título (H3 ≤45) «Diseño», Texto (≤60) «Interfaces claras que se sienten únicas.»]
-- variante "iconos" (Con iconos) · fondo claro · efecto
-  1 Título (H2 ≤45) «Por qué elegirnos»
-  2 LISTA de «Tarjeta», cada uno: [Título (H3 ≤45) «Rápido», Texto (≤40) «Cargas en un parpadeo.»]
-- variante "oscuro" (Oscuro) · fondo oscuro · efecto
-  1 Título (H2 ≤45) «Nuestros servicios»
-  2 LISTA de «Tarjeta», cada uno: [Título (H3 ≤45) «Marca», Texto (≤60) «Identidad que se queda en la memoria.»]
-- variante "lista" (Lista numerada) · fondo claro
+  2 LISTA de «Tarjeta», cada uno: [Título (H3 ≤45) «Diseño», Texto (≤60) «Interfaces claras que se sie…»]
+- variante "lista" (Lista numerada, fondo claro)
   1 Título (H2 ≤45) «Cómo trabajamos»
-  2 LISTA de «Fila», cada uno: [Número (≤30) «01», Título (H3 ≤45) «Conversamos», Texto (≤70) «Entendemos tu negocio y lo que necesitas.»]
+  2 LISTA de «Fila», cada uno: [Número (≤30) «01», Título (H3 ≤45) «Conversamos», Texto (≤70) «Entendemos tu negocio y lo q…»]
+
+### carta — Carta (menú) (ancla #carta)
+- variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
+  1 Foto (imagen)
+  2 Etiqueta (≤30) «La carta»
+  3 Título (H2 ≤45) «Lo que sale de la barra»
+  4 LISTA de «Grupo», cada uno: [Nombre del grupo (≤30) «Café», LISTA de «Plato», cada uno: [Nombre (≤30) «Espresso de la casa», Descripción (≤50) «Tarrazú, notas de cacao y na…», Precio (≤30) «₡1 400»]]
+  5 Botón (botón ≤24) «Reservar mesa»
+  6 Botón secundario (botón ≤28) «Descargar la carta» →#
+
+### producto — Producto (ancla #tienda)
+- variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
+  1 Foto (imagen)
+  2 Etiqueta (≤30) «Café en casa»
+  3 Título (H2 ≤45) «Nuestra mezcla, recién tostada»
+  4 Precio (≤30) «₡7 500»
+  5 Subtítulo (≤70) «Bolsa de 340 g, en grano o m…»
+  6 LISTA de «Detalle», cada uno: [Nombre (≤30) «Origen», Valor (≤30) «Tarrazú y Naranjo»]
+  7 Botón WhatsApp (botón ≤28) «Pedir por WhatsApp» →wa.me
 
 ### gallery — Galería
-- variante "cuadricula" (Cuadrícula 3) · fondo claro · efecto
+- variantes "cuadricula" (Cuadrícula 3, fondo claro) · "destacada" (Foto destacada, fondo claro) · "fila" (Fila de 4, fondo claro) · "oscura" (Oscura, fondo oscuro) · efecto
   1 Título (H2 ≤45) «Galería»
   2 LISTA de «Foto», cada uno: Foto (imagen)
-- variante "destacada" (Foto destacada) · fondo claro · efecto
-  1 Título (H2 ≤45) «Nuestro trabajo»
-  2 LISTA de «Foto», cada uno: Foto (imagen)
-- variante "fila" (Fila de 4) · fondo claro · efecto
-  1 Título (H2 ≤45) «Momentos»
-  2 LISTA de «Foto», cada uno: Foto (imagen)
-- variante "filtro" (Con filtro) · fondo claro · categorías
+- variante "filtro" (Con filtro, fondo claro) · categorías
   1 Título (H2 ≤45) «Proyectos»
-  2 LISTA de «Foto», cada uno: Foto (imagen)
-- variante "oscura" (Oscura) · fondo oscuro · efecto
-  1 Título (H2 ≤45) «Portafolio»
   2 LISTA de «Foto», cada uno: Foto (imagen)
 
 ### testimonials — Testimonios
-- variante "tarjetas" (Tarjetas) · fondo claro · efecto
+- variantes "tarjetas" (Tarjetas, fondo claro) · "oscuro" (fondo oscuro) · efecto
   1 Título (H2 ≤45) «Lo que dicen de nosotros»
-  2 LISTA de «Testimonio», cada uno: [Cita (≤80) «“Quedó mejor de lo que imaginaba. Súper rápido.”», Nombre (≤30) «Ana Mora», Cargo (≤30) «Dueña de cafetería»]
-- variante "cita" (Cita grande) · fondo claro
-  1 Cita (≤110) «“Pasamos de tener una página olvidada a recibir clientes cada semana.”»
-  2 Autor (≤70) «Carla Jiménez · Directora, Estudio Aurora»
-- variante "avatares" (Con foto) · fondo claro · efecto
+  2 LISTA de «Testimonio», cada uno: [Cita (≤80) «“Quedó mejor de lo que imagi…», Nombre (≤30) «Ana Mora», Cargo (≤30) «Dueña de cafetería»]
+- variante "cita" (Cita grande, fondo claro)
+  1 Cita (≤110) «“Pasamos de tener una página…»
+  2 Autor (≤70) «Carla Jiménez · Directora, E…»
+- variante "avatares" (Con foto, fondo claro) · efecto
   1 Título (H2 ≤45) «Clientes felices»
   2 LISTA de «Testimonio», cada uno: [Foto (imagen), Cita (≤40) «“Atención de primera.”», Nombre (≤30) «María León»]
-- variante "oscuro" (Oscuro) · fondo oscuro · efecto
-  1 Título (H2 ≤45) «Opiniones»
-  2 LISTA de «Testimonio», cada uno: [Cita (≤80) «“Una experiencia impecable de principio a fin.”», Nombre (≤30) «Marco Díaz», Cargo (≤30) «Emprendedor»]
+- variante "nota" (Con nota, fondo oscuro) · efecto
+  1 Título (H2 ≤45) «Lo que dicen en el barrio»
+  2 Nota (≤30) «4,8»
+  3 Fuente (≤50) «de 5 · 320 opiniones en Google»
+  4 LISTA de «Opinión», cada uno: [Cita (≤110) «“El flat white más rico de S…», Autor (≤30) «Andrea · Google»]
 
 ### pricing — Precios (ancla #precios)
-- variante "tres" (3 planes) · fondo claro · efecto
+- variantes "tres" (3 planes, fondo claro) · "dos" (2 planes, fondo claro) · "oscuro" (fondo oscuro) · efecto
   1 Título (H2 ≤45) «Planes y precios»
   2 LISTA de «Plan», cada uno: [Nombre (≤30) «Básico», Precio (≤30) «$99», LISTA de «Ventaja», cada uno: Texto (≤30) «1 sección», Botón (botón ≤24) «Elegir»]
-- variante "dos" (2 planes) · fondo claro · efecto
-  1 Título (H2 ≤45) «Elige tu plan»
-  2 LISTA de «Plan», cada uno: [Nombre (≤30) «Mensual», Precio (≤30) «$29/mes», LISTA de «Ventaja», cada uno: Texto (≤30) «Todo incluido», Botón (botón ≤24) «Elegir»]
-- variante "oscuro" (Oscuro) · fondo oscuro · efecto
-  1 Título (H2 ≤45) «Precios»
-  2 LISTA de «Plan», cada uno: [Nombre (≤30) «Starter», Precio (≤30) «$79», LISTA de «Ventaja», cada uno: Texto (≤30) «1 página», Botón (botón ≤24) «Elegir»]
-- variante "lista" (Lista simple) · fondo claro
+- variante "lista" (Lista simple, fondo claro)
   1 Título (H2 ≤45) «Tarifas»
-  2 LISTA de «Fila», cada uno: [Título (H3 ≤45) «Consulta», Texto (≤60) «Una charla para conocer tu proyecto», Precio (≤30) «Gratis»]
+  2 LISTA de «Fila», cada uno: [Título (H3 ≤45) «Consulta», Texto (≤60) «Una charla para conocer tu p…», Precio (≤30) «Gratis»]
 
 ### tabs — Pestañas
-- variante "linea" (Con rayita) · fondo claro
+- variante "linea" (Con rayita, fondo claro)
   1 Título (H2 ≤45) «Cómo trabajamos»
-  2 LISTA de «Pestaña», cada uno: [Nombre (≤30) «Idea», Título (H3 ≤45) «Empezamos por escuchar», Texto (≤90) «Una charla corta para entender qué quieres contar y a quién.»]
-- variante "foto" (Con foto (oscuro)) · fondo oscuro
+  2 LISTA de «Pestaña», cada uno: [Nombre (≤30) «Idea», Título (H3 ≤45) «Empezamos por escuchar», Texto (≤90) «Una charla corta para entend…»]
+- variante "foto" (Con foto (oscuro), fondo oscuro)
   1 Título (H2 ≤45) «Lo que ofrecemos»
-  2 LISTA de «Pestaña», cada uno: [Nombre (≤30) «Diseño», Título (H3 ≤45) «Una imagen que se recuerda», Texto (≤80) «Colores, letras y fotos que hablan de tu marca.», Foto (imagen)]
+  2 LISTA de «Pestaña», cada uno: [Nombre (≤30) «Diseño», Título (H3 ≤45) «Una imagen que se recuerda», Texto (≤80) «Colores, letras y fotos que…», Foto (imagen)]
 
 ### faq — Preguntas (ancla #preguntas)
-- variante "claro" (Claro) · fondo claro
+- variantes "claro" (fondo claro) · "oscuro" (fondo oscuro)
   1 Título (H2 ≤45) «Preguntas frecuentes»
-  2 LISTA de «Pregunta», cada uno: [Pregunta (H3 ≤45) «¿Cuánto tarda?», Respuesta (≤90) «Depende del proyecto; casi siempre entre una y dos semanas.»]
-- variante "oscuro" (Oscuro) · fondo oscuro
-  1 Título (H2 ≤45) «Dudas comunes»
-  2 LISTA de «Pregunta», cada uno: [Pregunta (H3 ≤45) «¿Cuánto tarda?», Respuesta (≤90) «Depende del proyecto; casi siempre entre una y dos semanas.»]
+  2 LISTA de «Pregunta», cada uno: [Pregunta (H3 ≤45) «¿Cuánto tarda?», Respuesta (≤90) «Depende del proyecto; casi s…»]
+
+### locales — Locales y horario (ancla #locales)
+- variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
+  1 Etiqueta (≤30) «Dónde estamos»
+  2 Título (H2 ≤45) «Dos barras, el mismo café»
+  3 LISTA de «Local», cada uno: [Foto (imagen), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, frente al parque,…», LISTA de «Horario», cada uno: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (botón ≤24) «Cómo llegar» →www.google.com, Botón secundario (botón ≤24) «Escribir» →wa.me]
 
 ### scene — Escena
-- variante "textos" (Tres mensajes) · fondo oscuro
+- variante "textos" (Tres mensajes, fondo oscuro)
   1 Paso (H2 ≤45) «Primero, una idea»
   2 Paso (H2 ≤45) «Luego, el diseño»
   3 Título (H2 ≤45) «Y al final, tu landing»
   4 Botón (botón ≤24) «Hablemos»
-- variante "imagenes" (Texto + imagen) · fondo claro
-  1 Texto inicial (≤50) «Mira cómo cambia mientras bajas»
+- variante "imagenes" (Texto + imagen, fondo claro)
+  1 Texto inicial (≤50) «Mira cómo cambia mientras ba…»
   2 Imagen paso (imagen)
   3 Imagen paso (imagen)
 
 ### contact — Contacto WhatsApp (ancla #contacto)
-- variante "simple" (Centrado) · fondo claro
+- variantes "simple" (Centrado, fondo claro) · "oscuro" (fondo oscuro)
   1 Título (H2 ≤45) «¿Hablamos?»
-  2 Subtítulo (≤70) «Cuéntanos tu idea y te respondemos hoy mismo.»
+  2 Subtítulo (≤70) «Cuéntanos tu idea y te respo…»
   3 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
-- variante "tarjeta" (Tarjeta) · fondo claro
+- variante "tarjeta" (Tarjeta, fondo claro)
   1 Título (H2 ≤45) «Pide tu cotización»
-  2 Subtítulo (≤50) «Respuesta en menos de 24 horas.»
+  2 Subtítulo (≤50) «Respuesta en menos de 24 hor…»
   3 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
   4 Horario (≤40) «Lun a Vie · 8:00 – 18:00»
-- variante "dividido" (Texto + datos) · fondo claro
+- variante "dividido" (Texto + datos, fondo claro)
   1 Título (H2 ≤45) «Estamos a un mensaje»
-  2 Subtítulo (≤60) «Escríbenos y armamos juntos tu proyecto.»
+  2 Subtítulo (≤60) «Escríbenos y armamos juntos…»
   3 Texto (≤30) «+506 0000 0000»
   4 Texto (≤30) «hola@tumarca.com»
   5 Texto (≤30) «San José, Costa Rica»
   6 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
-- variante "oscuro" (Oscuro) · fondo oscuro
-  1 Título (H2 ≤45) «Empecemos hoy»
-  2 Subtítulo (≤60) «Un mensaje y tu proyecto está en marcha.»
-  3 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
+- variante "franja" (Franja de color, fondo claro)
+  1 Título (H2 ≤60) «Te guardamos una mesa junto…»
+  2 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
 
 ### footer — Footer
-- variante "simple" (Simple) · fondo oscuro
+- variante "simple" (Simple, fondo oscuro)
   1 Marca (≤30) «Mi Marca»
-  2 Copyright (≤60) «© 2026 Todos los derechos reservados»
-- variante "columnas" (Columnas) · fondo oscuro
+  2 Copyright (≤60) «© 2026 Todos los derechos re…»
+- variante "columnas" (Columnas, fondo oscuro)
   1 Marca (≤30) «Mi Marca»
   2 Lema (≤50) «Landings que se sienten vivas.»
   3 Título (≤30) «Sitio»
@@ -202,16 +210,21 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
   5 Título (≤30) «Contacto»
   6 Correo (≤30) «hola@tumarca.com»
   7 Teléfono (≤30) «+506 0000 0000»
-- variante "centrado" (Centrado) · fondo claro
+- variante "centrado" (Centrado, fondo claro)
   1 Marca (≤30) «Mi Marca»
   2 LISTA de «Enlace», cada uno: Enlace (botón ≤24) «Inicio» →#inicio
-  3 Copyright (≤60) «© 2026 Todos los derechos reservados»
-- variante "minimo" (Mínimo) · fondo claro
+  3 Copyright (≤60) «© 2026 Todos los derechos re…»
+- variante "gigante" (Nombre gigante, fondo claro) · efecto
+  1 LISTA de «Columna», cada uno: [Título (≤30) «Escríbenos», Texto (≤40) «WhatsApp +506 0000 0000»]
+  2 Nombre gigante (≤30) «Almendro»
+  3 Copyright (≤30) «© 2026 Café Almendro»
+  4 Lugar (≤30) «San José, Costa Rica»
+- variante "minimo" (Mínimo, fondo claro)
   1 Copyright (≤30) «© 2026 Mi Marca»
 
 ## Ejemplos completos
 
-{"plan":2,"titulo":"Café Almendro","secciones":[{"bloque":"navbar","variante":"claro","valores":["Café Almendro",[{"texto":"Inicio","enlace":"#inicio"},{"texto":"La carta","enlace":"#precios"},{"texto":"Preguntas","enlace":"#preguntas"}],{"texto":"Reservar mesa","enlace":"#contacto"}]},{"bloque":"hero","variante":"fondo","valores":["Café de especialidad en el centro del barrio","Tostamos cada semana, horneamos cada mañana y abrimos la puerta todo el día.",{"texto":"Reservar mesa","enlace":"#contacto"}],"fondo":"https://ejemplo.com/fotos/cafe-almendro.jpg","aparecer":"palabras"},{"bloque":"services","variante":"iconos","valores":["Lo que servimos",[["Café de origen","Granos de fincas cercanas."],["Panadería","Pan horneado cada mañana."],["Desayunos","Platos sencillos y caseros."]]],"efecto":"3d","aparecer":"cascada"},{"bloque":"gallery","variante":"filtro","valores":["Un día en el café",[null,null,null,null,null,null]],"categorias":["Barra","Sala","Barra","Terraza","Sala","Terraza"],"aparecer":"fundido"},{"bloque":"testimonials","variante":"tarjetas","valores":["Lo que dicen en la barra",[["“El mejor flat white de la ciudad.”","Camila Solís","Diseñadora"],["“Vengo a trabajar y siempre hay lugar.”","Diego Araya","Programador"],["“El pan sale caliente y el trato es de casa.”","Paula Quesada","Maestra"],["“Mi rincón favorito para leer.”","Andrés Mora","Estudiante"]]],"efecto":"carrusel"},{"bloque":"pricing","variante":"lista","valores":["La carta",[["Espresso","Doble, de origen único","₡1.800"],["Capuchino","Con leche entera o de almendra","₡2.400"],["Desayuno","Gallo pinto, huevo y café","₡4.500"]]],"aparecer":"fundido"},{"bloque":"faq","variante":"claro","valores":["Antes de venir",[["¿Hay que reservar?","Para grupos de más de seis, sí; si no, pasa sin aviso."],["¿Tienen opciones sin gluten?","Sí, cada día horneamos dos panes sin gluten."],["¿Se puede trabajar con portátil?","Claro: hay enchufes y wifi en toda la sala."]]]},{"bloque":"contact","variante":"simple","valores":["Pasa a tomar un café","Abrimos todos los días, de 7:00 a 17:00, en el centro.",{"texto":"Reserva por WhatsApp","enlace":"https://wa.me/50600000000"}],"aparecer":"fundido"},{"bloque":"footer","variante":"centrado","valores":["Café Almendro",[{"texto":"Inicio","enlace":"#inicio"},{"texto":"La carta","enlace":"#precios"},{"texto":"Contacto","enlace":"#contacto"}],"© 2026 Café Almendro"]}]}
+{"plan":2,"titulo":"Panadería La Hogaza","estilo":"calido","secciones":[{"bloque":"aviso","variante":"oscuro","valores":["Pan de muerto todo noviembre, por encargo",{"texto":"Encargar","enlace":"#contacto"}]},{"bloque":"navbar","variante":"boton","valores":["La Hogaza",[{"texto":"El pan","enlace":"#carta"},{"texto":"Dónde","enlace":"#locales"}],{"texto":"Encargar","enlace":"#contacto"}]},{"bloque":"hero","variante":"foto","valores":["Hoy horneamos desde las 6:00 · Sabana Norte","Pan de masa madre","con 30 horas de calma","Harinas de molino, fermentación lenta y horno de piedra. Pasa temprano: a mediodía ya no queda.",{"texto":"Encargar pan","enlace":"#contacto"},{"texto":"Ver el pan","enlace":"#carta"}],"fondo":"https://ejemplo.com/fotos/la-hogaza.jpg","aparecer":"palabras"},{"bloque":"manifiesto","variante":"claro","valores":["Amasamos de madrugada para que","el pan llegue tibio a tu mesa, sin aditivos ni prisas.",[["30 h","de fermentación"],["4","harinas de molino"],["2015","horneando aquí"]]],"aparecer":"cascada"},{"bloque":"carta","variante":"claro","valores":[null,"El pan","Lo que sale del horno",[["Panes",[["Hogaza de campo","Trigo y centeno, corteza crujiente","₡3 200"],["Baguette","Larga fermentación","₡1 500"]]],["Dulces",[["Rol de canela","Con glaseado de vainilla","₡1 800"]]]],{"texto":"Encargar","enlace":"#contacto"},{"texto":"Lista de precios","enlace":"#"}],"aparecer":"fundido"},{"bloque":"testimonials","variante":"nota","valores":["Lo que dicen los vecinos","4,9","de 5 · 210 opiniones en Google",[["La hogaza dura toda la semana.","Silvia · Google"],["El rol de canela vale el madrugón.","Tomás · Google"],["Te explican cada pan con cariño.","Inés · Google"],["Encargué para una fiesta y todo puntual.","Raúl · Google"]]],"efecto":"carrusel"},{"bloque":"locales","variante":"claro","valores":["Visítanos","Un horno, una barra",[[null,"Sabana Norte","Avenida 3, junto a la escuela",[["Lunes a sábado","6:00 – 18:00"],["Domingos y feriados","7:00 – 12:00"]],{"texto":"Cómo llegar","enlace":"https://maps.google.com/?q=Sabana+Norte"},{"texto":"Escribir","enlace":"https://wa.me/50600000000"}]]],"efecto":"3d"},{"bloque":"contact","variante":"franja","valores":["Encarga tu pan para el fin de semana",{"texto":"Encargar por WhatsApp","enlace":"https://wa.me/50600000000"}]},{"bloque":"footer","variante":"gigante","valores":[[["Encargos","Por WhatsApp, un día antes"],["Redes","Instagram"]],"Hogaza","© 2026 La Hogaza","San José"]}]}
 
 {"plan":2,"titulo":"Estudio Magnolia","secciones":[{"bloque":"navbar","variante":"boton","valores":["Estudio Magnolia",[{"texto":"Inicio","enlace":"#inicio"},{"texto":"Tarifas","enlace":"#precios"}],{"texto":"Agendar cita","enlace":"#contacto"}]},{"bloque":"hero","variante":"dividido","valores":["Bienestar sin prisa","Masajes y terapias en un espacio tranquilo, a tu ritmo.",{"texto":"Agendar cita","enlace":"#contacto"},null],"aparecer":"palabras"},{"bloque":"tabs","variante":"linea","valores":["Terapias",[["Relajante","Para soltar la semana","Presión suave, aceites tibios y música tranquila."],["Descontracturante","Para la espalda cargada","Trabajo profundo en cuello, hombros y espalda."]]]},{"bloque":"pricing","variante":"dos","valores":["Sesiones y bonos",[["Sesión","₡25.000",["60 minutos","Aromaterapia incluida"],{"texto":"Reservar","enlace":"#contacto"}],["Bono de 5","₡110.000",["5 sesiones","Válido 3 meses"],{"texto":"Reservar bono","enlace":"#contacto"}]]],"aparecer":"cascada"},{"bloque":"contact","variante":"oscuro","valores":["Agenda tu masaje","Escríbenos y te guardamos el mejor horario.",{"texto":"Escríbenos por WhatsApp","enlace":"https://wa.me/50600000000"}]}]}
 

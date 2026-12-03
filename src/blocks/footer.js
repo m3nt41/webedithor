@@ -2,7 +2,7 @@
 
 import { t as tr } from '../i18n/index.js';
 import { n, texto, columna, etiqueta, cuerpo, pequeno, fondoModo } from './util.js';
-import { MODOS, FUENTE, lado, ANCHO } from './tema.js';
+import { MODOS, FUENTE, GIGANTE, lado, ANCHO } from './tema.js';
 
 const ANCLAS = { Inicio: '#inicio', Servicios: '#servicios', Precios: '#precios', Contacto: '#contacto' };
 const enlaces = (lista) =>
@@ -53,6 +53,35 @@ export default {
           marca(),
           n('container', { name: 'Enlaces', styles: { display: 'flex', gap: '28px', flexWrap: 'wrap', justifyContent: 'center' }, children: enlaces(['Inicio', 'Servicios', 'Contacto']) }),
           pequeno('© 2026 Todos los derechos reservados', m, {}, 'Copyright'),
+        ],
+      });
+    } },
+
+    // Pie con el NOMBRE GIGANTE a todo el ancho (de Santal, pero al final, donde ya se sabe de qué va la página):
+    // arriba tres columnas cortas (escribir, redes, otro dato), abajo el nombre enorme y la línea legal.
+    // El tamaño del nombre va en vw (GIGANTE, según la letra del estilo): con 8 letras llena el ancho; con un nombre
+    // más largo, bájalo en el inspector.
+    gigante: { label: tr('bloque.nombreGigante'), crear: () => {
+      const m = MODOS.claro;
+      const col = (titulo, txt, nombre) => columna(nombre, { gap: '6px' }, [
+        texto(titulo, { fontWeight: '600', fontSize: '15px' }, {}, 'Título'),
+        cuerpo(txt, m, { fontSize: '15px' }, 'Texto'),
+      ]);
+      return n('section', {
+        name: 'Footer',
+        styles: { display: 'flex', flexDirection: 'column', gap: '0', padding: '72px 0 24px', overflow: 'hidden', ...fondoModo(m) },
+        mobile: { padding: '48px 0 20px' },
+        children: [
+          n('container', { name: 'Columnas', styles: { display: 'flex', gap: '64px', flexWrap: 'wrap', padding: `0 ${lado(ANCHO)}`, marginBottom: '48px' }, mobile: { gap: '28px', padding: '0 20px' }, children: [
+            col('Escríbenos', 'WhatsApp +506 0000 0000', 'Columna 1'),
+            col('Síguenos', 'Instagram · TikTok', 'Columna 2'),
+            col('Mayoristas', 'Café para tu negocio', 'Columna 3'),
+          ] }),
+          texto('Almendro', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: GIGANTE, lineHeight: '0.95', letterSpacing: '-0.035em', whiteSpace: 'nowrap', textAlign: 'center', color: m.fg }, {}, 'Nombre gigante'),
+          n('container', { name: 'Legal', styles: { display: 'flex', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', padding: `24px ${lado(ANCHO)} 0` }, mobile: { padding: '20px 20px 0' }, children: [
+            pequeno('© 2026 Café Almendro', m, {}, 'Copyright'),
+            pequeno('San José, Costa Rica', m, {}, 'Lugar'),
+          ] }),
         ],
       });
     } },

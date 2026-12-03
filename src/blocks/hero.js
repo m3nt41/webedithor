@@ -4,8 +4,8 @@
 // Estilo: ver tema.js (claras: oscuro/claro alternables; botones Grande en el hero).
 
 import { t } from '../i18n/index.js';
-import { n, boton, imagen, placeholder, columna, seccion, tit, lead, etiqueta, fondoModo } from './util.js';
-import { C, MODOS, botonTema, colorPh, AIRE, lado, ANCHO } from './tema.js';
+import { n, boton, imagen, placeholder, columna, seccion, tit, lead, etiqueta, texto, fondoModo } from './util.js';
+import { C, MODOS, FUENTE, TITULAR, PEQUENO, botonTema, colorPh, AIRE, lado, ANCHO } from './tema.js';
 
 const CENTRADO = { alignItems: 'center', justifyContent: 'center', gap: '28px', minHeight: '80vh', textAlign: 'center' };
 const MOVIL = { padding: `${AIRE.m} 20px`, minHeight: '70vh' };
@@ -72,6 +72,29 @@ export default {
         lead('Sube tu foto en el panel "Fondo e imagen" y ajusta la capa oscura para que el texto se lea.', MODOS.oscuro, { maxWidth: '46ch', color: C.textoClaro }),
         boton('Reservar', '#contacto', botonTema(m, 'l')),
       ], { ...MOVIL, minHeight: '80vh' });
+    } },
+
+    // Portada a sangre (de Delta Cafés / % Arabica / Extrafazant): la foto ocupa toda la pantalla y el texto va ABAJO a la
+    // izquierda; el titular mezcla una línea gruesa en mayúsculas y otra en cursiva fina; debajo, la frase y los botones.
+    // Arriba, "abierto hoy y dónde": lo práctico se ve en el primer pantallazo.
+    foto: { label: t('bloque.fotoCompleta'), crear: () => {
+      const m = MODOS.oscuro;
+      return seccion('Hero', {
+        justifyContent: 'flex-end', alignItems: 'stretch', gap: '0', minHeight: '80vh',
+        padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
+        fondoImagen: placeholder(1600, 1000, C.oscuro2, 'Tu foto a toda pantalla'), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
+      }, [
+        texto('Abierto hoy de 7 a 19 h · Barrio Escalante, San José', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
+        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),
+        texto('hecho con calma', { fontFamily: FUENTE.titulo, fontStyle: 'italic', fontWeight: '400', fontSize: 'clamp(52px, 8.6vw, 130px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '48px' }, 'Título en cursiva'),
+        n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
+          lead('Tostamos en el barrio cada semana. Ven por un espresso, quédate a desayunar o llévate tu bolsa a casa.', m, { maxWidth: '30em', color: C.textoClaro }),
+          n('container', { name: 'Botones', styles: { display: 'flex', gap: '12px', flexWrap: 'wrap' }, children: [
+            boton('Reservar mesa', '#contacto', botonTema(m, 'm'), 'Botón'),
+            boton('Ver la carta', '#carta', botonTema(m, 'm', 'secundario'), 'Botón secundario'),
+          ] }),
+        ] }),
+      ], { padding: '96px 20px 40px', minHeight: '82vh' });
     } },
 
     // Antes "degradado" (violeta-rosa): ahora editorial oscuro con una línea de acento

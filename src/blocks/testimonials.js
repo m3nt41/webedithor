@@ -1,8 +1,8 @@
 // BLOQUE TESTIMONIOS
 
 import { t as tr } from '../i18n/index.js';
-import { n, texto, imagen, placeholder, columna, seccion, tit, cuerpo, pequeno, etiqueta, fondoModo } from './util.js';
-import { MODOS, CITA, tarjetaTema, colorPh } from './tema.js';
+import { n, texto, imagen, placeholder, columna, seccion, tit, cuerpo, pequeno, etiqueta, icono, fondoModo } from './util.js';
+import { MODOS, CITA, FUENTE, RADIO, tarjetaTema, colorPh } from './tema.js';
 
 const GRID = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px' };
 const cabecera = (t) => tit(2, t, { textAlign: 'center' });
@@ -54,6 +54,32 @@ export default {
           persona(0, 'Atención de primera.', 'María León'),
           persona(1, 'Entregaron antes de lo prometido.', 'Pablo Soto'),
           persona(2, 'Lo recomiendo sin dudar.', 'Daniela Cruz'),
+        ] }),
+      ]);
+    } },
+
+    // Con NOTA (como los locales que enseñan su 4,8 de Google): título a la izquierda, la nota grande a la derecha y
+    // opiniones con estrellas y de dónde salen. Que se vean reales: nombre de pila y fuente.
+    nota: { label: tr('bloque.conNota'), crear: () => {
+      const m = MODOS.oscuro;
+      const op = (cita, autor) => columna('Opinión', { gap: '16px', padding: '28px', borderRadius: RADIO.tarjeta, border: `1px solid ${m.linea}` }, [
+        // estrellas = iconos (no son texto que rellenar); para quitar una, bórrala en Capas
+        n('container', { name: 'Estrellas', styles: { display: 'flex', gap: '3px', color: m.etiqueta }, children: [1, 2, 3, 4, 5].map(() => icono('star', { width: '15px', height: '15px' }, 'Estrella')) }),
+        texto(`“${cita}”`, { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: '24px', lineHeight: '1.3', color: m.fg }, { fontSize: '21px' }, 'Cita'),
+        pequeno(autor, m, {}, 'Autor'),
+      ]);
+      return seccion('Testimonios', { gap: '56px', ...fondoModo(m) }, [
+        n('container', { name: 'Cabecera', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '24px', flexWrap: 'wrap' }, children: [
+          tit(2, 'Lo que dicen en el barrio'),
+          n('container', { name: 'Nota', styles: { display: 'flex', alignItems: 'baseline', gap: '12px' }, children: [
+            texto('4,8', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: '72px', lineHeight: '1', color: m.fg }, { fontSize: '56px' }, 'Nota'),
+            pequeno('de 5 · 320 opiniones en Google', m, {}, 'Fuente'),
+          ] }),
+        ] }),
+        n('container', { name: 'Grid', styles: GRID, children: [
+          op('El flat white más rico de San José y un sitio donde da gusto quedarse.', 'Andrea · Google'),
+          op('Me explicaron cada origen sin pizca de postureo. Volví con mi bolsa.', 'Diego · Google'),
+          op('El brunch del domingo vale la espera. Reserva antes.', 'Mariela · Google'),
         ] }),
       ]);
     } },

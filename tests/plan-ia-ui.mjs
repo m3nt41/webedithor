@@ -53,9 +53,10 @@ try {
   v(await d.executeScript('return !document.getElementById("dlg-plan")'), 'el diálogo se cierra al aplicar sin avisos');
   v((await secciones()) === N, `Reemplazar: la página tiene las ${N} secciones del plan`);
   const g1 = await guardado();
-  v(g1.content.title === 'Café Almendro', 'el título del plan pasa a la página');
+  v(g1.content.title === JSON.parse(plan).titulo, 'el título del plan pasa a la página');
+  v(g1.content.estilo === (JSON.parse(plan).estilo ?? 'editorial'), 'el estilo del plan pasa a la página');
   const textos = await d.executeScript('return [...document.querySelectorAll(".stage h1,.stage h2")].map(e=>e.textContent).join("|")');
-  v(textos.includes('Café de especialidad en el centro del barrio'), 'la landing se ve en el preview con el texto del plan');
+  v(textos.includes(JSON.parse(plan).secciones.find((s) => s.bloque === 'hero').valores[1]), 'la landing se ve en el preview con el texto del plan');
   const fondo = await d.executeScript('const s=document.querySelector(".stage section");return getComputedStyle(document.querySelectorAll(".stage section")[1]).fontFamily');
   v(/Georgia|Palatino|serif/i.test(fondo), 'tiene el tema (tipografía serif del tema) aplicado');
 
@@ -73,7 +74,7 @@ try {
   v(g2.children[N].children.some((h) => h.content?.text === 'Añadido uno'), 'las nuevas quedan al final, en orden');
   const ids = new Set(); let dup = false; const rec = (n) => { if (ids.has(n.id)) dup = true; ids.add(n.id); n.children.forEach(rec); }; rec(g2);
   v(!dup, 'sin ids repetidos');
-  v(g2.content.title === 'Café Almendro', 'Añadir no cambia el título');
+  v(g2.content.title === JSON.parse(plan).titulo, 'Añadir no cambia el título');
   await $('#btn-undo').click(); await esperar(300);
   v((await secciones()) === N, 'un solo Undo quita las dos añadidas');
 

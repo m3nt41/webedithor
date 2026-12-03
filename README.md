@@ -54,7 +54,7 @@ Most visual builders host your site, own your data and hand you markup you can't
 
 | | |
 |---|---|
-| **Blocks** | 10 blocks and 41 variants: navbar, hero, services, gallery, testimonials, pricing, scroll scene, marquee, contact, footer. One consistent visual theme. |
+| **Blocks** | 17 blocks and 60 variants: notice bar, navbar, hero, manifesto, services, menu, product, gallery, testimonials, pricing, tabs, FAQ, locations and hours, scroll scene, marquee, contact, footer. Two visual styles (Editorial and Warm). |
 | **Edit visually** | Click to select, double-click to edit text, drag spacing handles right on the canvas, undo/redo, layers tree, desktop and mobile views (mobile only stores what changes). |
 | **Animate** | Appear (fade, slide, zoom, blur, rotate), per-letter / word / line text reveals, stagger, hover / press / focus, named states with transitions, spring and cubic-bezier curves. |
 | **Scroll** | Native-CSS parallax, scroll-linked effects, sticky, multi-step scroll scenes, optional smooth scroll ([Lenis](https://github.com/darkroomengineering/lenis)). |

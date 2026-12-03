@@ -4,7 +4,7 @@
 
 import { t } from '../i18n/index.js';
 import { n, texto, boton, columna, seccion, icono, tit, lead, pequeno, etiqueta, fondoModo } from './util.js';
-import { MODOS, botonTema, tarjetaTema, lado, ANCHO, AIRE } from './tema.js';
+import { MODOS, RADIO, botonTema, tarjetaTema, lado, ANCHO, AIRE } from './tema.js';
 
 // Fila de dato de contacto: icono + texto
 const dato = (m, ic, txt, nombre) =>
@@ -61,6 +61,17 @@ export default {
           ]),
         ],
       });
+    } },
+
+    // Franja final del color de acento (como el cierre de la landing de prueba): una frase grande y reservar.
+    franja: { label: t('bloque.franja'), crear: () => {
+      const fondo = MODOS.claro, m = MODOS.acento;
+      return seccion('Contacto', { ...fondoModo(fondo), paddingTop: '24px', paddingBottom: '40px' }, [
+        n('container', { name: 'Franja', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '32px', flexWrap: 'wrap', padding: '72px 56px', borderRadius: RADIO.franja, ...fondoModo(m) }, mobile: { padding: '48px 28px' }, children: [
+          tit(2, 'Te guardamos una mesa junto a la ventana', { color: m.fg, maxWidth: '11em', fontSize: '60px' }, { fontSize: '38px' }),
+          botonWa(m, botonTema(m, 'l')),
+        ] }),
+      ], { paddingTop: '16px', paddingBottom: '32px', paddingLeft: '16px', paddingRight: '16px' });
     } },
 
     oscuro: { label: t('bloque.oscuro'), crear: () => {

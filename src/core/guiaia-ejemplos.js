@@ -7,21 +7,20 @@
 const sec = (bloque, variante, valores, extra = {}) => ({ bloque, variante, valores, ...extra });
 const b = (texto, enlace) => ({ texto, enlace });
 
+// Ejemplo 1 (2026-12-03): la composición de las webs reales que le gustaron a m3nt41 (estilo Cálido, portada con foto,
+// manifiesto, carta, locales, franja y pie con nombre gigante), para que la IA no repita siempre el mismo esqueleto.
 const cafeteria = () => ({
-  plan: 2, titulo: 'Café Almendro', secciones: [
-    sec('navbar', 'claro', ['Café Almendro', [b('Inicio', '#inicio'), b('La carta', '#precios'), b('Preguntas', '#preguntas')], b('Reservar mesa', '#contacto')]),
-    sec('hero', 'fondo', ['Café de especialidad en el centro del barrio', 'Tostamos cada semana, horneamos cada mañana y abrimos la puerta todo el día.', b('Reservar mesa', '#contacto')],
-      { fondo: 'https://ejemplo.com/fotos/cafe-almendro.jpg', aparecer: 'palabras' }),
-    sec('services', 'iconos', ['Lo que servimos', [['Café de origen', 'Granos de fincas cercanas.'], ['Panadería', 'Pan horneado cada mañana.'], ['Desayunos', 'Platos sencillos y caseros.']]],
-      { efecto: '3d', aparecer: 'cascada' }),
-    sec('gallery', 'filtro', ['Un día en el café', [null, null, null, null, null, null]],
-      { categorias: ['Barra', 'Sala', 'Barra', 'Terraza', 'Sala', 'Terraza'], aparecer: 'fundido' }),
-    sec('testimonials', 'tarjetas', ['Lo que dicen en la barra', [['“El mejor flat white de la ciudad.”', 'Camila Solís', 'Diseñadora'], ['“Vengo a trabajar y siempre hay lugar.”', 'Diego Araya', 'Programador'], ['“El pan sale caliente y el trato es de casa.”', 'Paula Quesada', 'Maestra'], ['“Mi rincón favorito para leer.”', 'Andrés Mora', 'Estudiante']]],
-      { efecto: 'carrusel' }),
-    sec('pricing', 'lista', ['La carta', [['Espresso', 'Doble, de origen único', '₡1.800'], ['Capuchino', 'Con leche entera o de almendra', '₡2.400'], ['Desayuno', 'Gallo pinto, huevo y café', '₡4.500']]], { aparecer: 'fundido' }),
-    sec('faq', 'claro', ['Antes de venir', [['¿Hay que reservar?', 'Para grupos de más de seis, sí; si no, pasa sin aviso.'], ['¿Tienen opciones sin gluten?', 'Sí, cada día horneamos dos panes sin gluten.'], ['¿Se puede trabajar con portátil?', 'Claro: hay enchufes y wifi en toda la sala.']]]),
-    sec('contact', 'simple', ['Pasa a tomar un café', 'Abrimos todos los días, de 7:00 a 17:00, en el centro.', b('Reserva por WhatsApp', 'https://wa.me/50600000000')], { aparecer: 'fundido' }),
-    sec('footer', 'centrado', ['Café Almendro', [b('Inicio', '#inicio'), b('La carta', '#precios'), b('Contacto', '#contacto')], '© 2026 Café Almendro']),
+  plan: 2, titulo: 'Panadería La Hogaza', estilo: 'calido', secciones: [
+    sec('aviso', 'oscuro', ['Pan de muerto todo noviembre, por encargo', b('Encargar', '#contacto')]),
+    sec('navbar', 'boton', ['La Hogaza', [b('El pan', '#carta'), b('Dónde', '#locales')], b('Encargar', '#contacto')]),
+    sec('hero', 'foto', ['Hoy horneamos desde las 6:00 · Sabana Norte', 'Pan de masa madre', 'con 30 horas de calma', 'Harinas de molino, fermentación lenta y horno de piedra. Pasa temprano: a mediodía ya no queda.', b('Encargar pan', '#contacto'), b('Ver el pan', '#carta')],
+      { fondo: 'https://ejemplo.com/fotos/la-hogaza.jpg', aparecer: 'palabras' }),
+    sec('manifiesto', 'claro', ['Amasamos de madrugada para que', 'el pan llegue tibio a tu mesa, sin aditivos ni prisas.', [['30 h', 'de fermentación'], ['4', 'harinas de molino'], ['2015', 'horneando aquí']]], { aparecer: 'cascada' }),
+    sec('carta', 'claro', [null, 'El pan', 'Lo que sale del horno', [['Panes', [['Hogaza de campo', 'Trigo y centeno, corteza crujiente', '₡3 200'], ['Baguette', 'Larga fermentación', '₡1 500']]], ['Dulces', [['Rol de canela', 'Con glaseado de vainilla', '₡1 800']]]], b('Encargar', '#contacto'), b('Lista de precios', '#')], { aparecer: 'fundido' }),
+    sec('testimonials', 'nota', ['Lo que dicen los vecinos', '4,9', 'de 5 · 210 opiniones en Google', [['La hogaza dura toda la semana.', 'Silvia · Google'], ['El rol de canela vale el madrugón.', 'Tomás · Google'], ['Te explican cada pan con cariño.', 'Inés · Google'], ['Encargué para una fiesta y todo puntual.', 'Raúl · Google']]], { efecto: 'carrusel' }),
+    sec('locales', 'claro', ['Visítanos', 'Un horno, una barra', [[null, 'Sabana Norte', 'Avenida 3, junto a la escuela', [['Lunes a sábado', '6:00 – 18:00'], ['Domingos y feriados', '7:00 – 12:00']], b('Cómo llegar', 'https://maps.google.com/?q=Sabana+Norte'), b('Escribir', 'https://wa.me/50600000000')]]], { efecto: '3d' }),
+    sec('contact', 'franja', ['Encarga tu pan para el fin de semana', b('Encargar por WhatsApp', 'https://wa.me/50600000000')]),
+    sec('footer', 'gigante', [[['Encargos', 'Por WhatsApp, un día antes'], ['Redes', 'Instagram']], 'Hogaza', '© 2026 La Hogaza', 'San José']),
   ],
 });
 

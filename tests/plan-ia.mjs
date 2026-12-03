@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { BLOCKS, createBlock } from '../src/blocks/index.js';
 import { huecosDe, construirPlan, leerEntrada, extraerJSON, enlaceValido, srcValido, fondoValido, avisosEnlaces } from '../src/core/plan.js';
-import { guiaIA, catalogoHuecos, limite, URL_GUIA } from '../src/core/guiaia.js';
+import { guiaIA, catalogoHuecos, limite, URL_GUIA, sinEjemplos } from '../src/core/guiaia.js';
 import { ejemplosPlan } from '../src/core/guiaia-ejemplos.js';
 import { moldeDe, listaPrincipal, MAX_ITEMS } from '../src/core/molde.js';
 import { EFECTOS, APARECER, admiteEfecto } from '../src/core/plan2.js';
@@ -25,11 +25,12 @@ t('la guía lista todos los bloques y variantes, con una línea por casilla del 
   for (const b of BLOCKS.filter((x) => !x.excluidoIA)) {
     assert.ok(g.includes(`### ${b.id} `), `falta el bloque ${b.id}`);
     for (const k of Object.keys(b.variants)) {
-      assert.ok(g.includes(`variante "${k}"`), `falta ${b.id}/${k}`);
+      assert.ok(g.includes(`"${k}" (`), `falta ${b.id}/${k}`);
       const cat = catalogoHuecos().find((x) => x.bloque === b.id).variantes.find((x) => x.clave === k);
       assert.equal(cat.huecos.length, huecosDe(createBlock(b.id, k)).length, `${b.id}/${k}: huecos del catálogo`);
       assert.equal(cat.lineas.length, moldeDe(createBlock(b.id, k)).length, `${b.id}/${k}: una línea por casilla`);
-      cat.lineas.forEach((l, i) => { assert.ok(g.includes(l), `falta la línea ${b.id}/${k}/${i + 1}`); assert.ok(l.startsWith(`  ${i + 1} `)); });
+      // las variantes con las mismas casillas van agrupadas con los ejemplos de la primera: se comparan sin ejemplos
+      cat.lineas.forEach((l, i) => { assert.ok(sinEjemplos(g).includes(sinEjemplos(l)), `falta la línea ${b.id}/${k}/${i + 1}`); assert.ok(l.startsWith(`  ${i + 1} `)); });
     }
   }
   assert.ok(g.includes('"plan": 2') && !g.includes('"plan": 1') && g.includes('#contacto') && g.includes('H1') && /SOLO con un objeto JSON/.test(g));
@@ -98,16 +99,18 @@ t('cada variante de la guía tiene etiqueta de tono y las marcas «admite fondo�
     n++;
     assert.ok(['claro', 'oscuro', 'acento'].includes(v.tono), `${b.bloque}/${v.clave}: tono ${v.tono}`);
     const trozo = g.slice(g.indexOf(`### ${b.bloque} `)).split('\n### ')[0]; // solo las líneas de ESTE bloque
-    const linea = trozo.split('\n').find((l) => l.startsWith(`- variante "${v.clave}" (${v.etiqueta}) · fondo ${v.tono}`));
+    // cabecera de la variante (sola o agrupada con las que tienen las mismas casillas): "clave" (Etiqueta, fondo tono)
+    const linea = trozo.split('\n').find((l) => l.startsWith('- variante') && l.includes(`"${v.clave}" (`));
     assert.ok(linea, `${b.bloque}/${v.clave}: sin etiqueta en la guía`);
+    assert.ok(new RegExp(`"${v.clave}" \\(.*?fondo ${v.tono}\\)`).test(linea), `${b.bloque}/${v.clave}: tono en la guía`);
     assert.equal(/· efecto/.test(linea), v.efecto, `${b.bloque}/${v.clave}: marca efecto`);
     assert.equal(/· categorías/.test(linea), v.categorias, `${b.bloque}/${v.clave}: marca categorías`);
   }
-  assert.equal(g.split('\n').filter((l) => /^- variante .* · fondo (claro|oscuro|acento)/.test(l)).length, n, 'todas las líneas de variante llevan etiqueta');
+  assert.equal((g.match(/"[a-z0-9]+" \(.*?fondo (claro|oscuro|acento)\)/g) || []).length, n, 'todas las variantes llevan etiqueta de tono');
   const tono = (b, k) => catalogoHuecos().find((x) => x.bloque === b).variantes.find((x) => x.clave === k).tono;
   assert.deepEqual([tono('navbar', 'claro'), tono('navbar', 'oscuro'), tono('hero', 'claro')], ['claro', 'oscuro', 'claro']);
   const conFondo = g.split('\n').filter((l) => l.startsWith('- variante') && l.includes('admite fondo'));
-  assert.equal(conFondo.length, 1); assert.match(conFondo[0], /variante "fondo"/);
+  assert.equal(conFondo.length, 2); assert.match(conFondo[0], /variante "fondo"/); assert.match(conFondo[1], /variante "foto"/);
   // efecto: solo donde la lista es una caja de tarjetas o fotos sin otra animación que la coloque
   const ef = (b, k) => admiteEfecto(createBlock(b, k));
   assert.deepEqual([ef('services', 'tarjetas'), ef('gallery', 'cuadricula'), ef('testimonials', 'tarjetas'), ef('pricing', 'tres')], [true, true, true, true]);
@@ -352,7 +355,7 @@ t('bloque o variante inválidos dan error claro y no se construye nada', () => {
   let r = construirPlan({ plan: 1, secciones: [{ bloque: 'hero' }, { bloque: 'inventado' }, { bloque: 'footer', variante: 'zzz' }] });
   assert.equal(r.nodos.length, 0);
   assert.equal(r.errores.length, 2);
-  assert.match(r.errores[0], /Sección 2: el bloque "inventado" no existe\. Bloques válidos: navbar,/);
+  assert.match(r.errores[0], /Sección 2: el bloque "inventado" no existe\. Bloques válidos: aviso, navbar,/);
   assert.match(r.errores[1], /Sección 3 \(footer\): la variante "zzz" no existe\. Variantes válidas: /);
   assert.match(construirPlan({ plan: 1, secciones: [] }).errores[0], /secciones/);
   assert.match(construirPlan({ plan: 3 }).errores[0], /"plan": 2/); // ni 1 ni 2: no es un plan
@@ -408,8 +411,11 @@ t('el formato de página completa (el mismo de Abrir JSON) sigue funcionando', (
 });
 
 t('estilo: el plan lo pide ("estilo": "calido"), si no usa el de la página, y uno raro avisa sin romper', () => {
-  const base = ejemplosPlan()[0];
-  const fuente = (secs) => { let f = null; for (const s of secs) walk(s, (x) => { if (!f && x.type === 'heading') f = x.styles.base.fontFamily; }); return f; };
+  const base = { ...ejemplosPlan()[1] }; // el de masajes: no trae "estilo"
+  assert.equal(base.estilo, undefined);
+  assert.equal(ejemplosPlan()[0].estilo, 'calido', 'el ejemplo grande de la guía enseña el estilo');
+  // letra de los títulos H2 (el H1 de la portada con foto va en sans gruesa a propósito)
+  const fuente = (secs) => { let f = null; for (const s of secs) walk(s, (x) => { if (!f && x.type === 'heading' && x.content.level === 2) f = x.styles.base.fontFamily; }); return f; };
   const conCalido = leerEntrada(JSON.stringify({ ...base, estilo: 'calido' }));
   assert.equal(conCalido.estilo, 'calido'); assert.deepEqual(conCalido.avisos, []);
   assert.match(fuente(conCalido.secciones), /Instrument Serif/, 'títulos con la letra de Cálido');
@@ -418,7 +424,7 @@ t('estilo: el plan lo pide ("estilo": "calido"), si no usa el de la página, y u
   assert.equal(leerEntrada(JSON.stringify({ ...base, estilo: 'editorial' }), [], 'calido').estilo, 'editorial', 'el plan manda');
   const raro = leerEntrada(JSON.stringify({ ...base, estilo: 'neon' }), [], 'calido');
   assert.equal(raro.estilo, 'calido'); assert.equal(raro.errores.length, 0); assert.match(raro.avisos[0], /neon/);
-  const p1 = construirPlan({ plan: 1, estilo: 'calido', secciones: [{ bloque: 'hero' }] });
+  const p1 = construirPlan({ plan: 1, estilo: 'calido', secciones: [{ bloque: 'services' }] });
   assert.equal(p1.estilo, 'calido'); assert.match(fuente(p1.nodos), /Instrument Serif/, 'el plan 1 también');
 });
 

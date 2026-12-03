@@ -31,9 +31,9 @@ t('hay al menos dos estilos y fuera de conEstilo el activo es Editorial', () => 
 });
 
 for (const est of NOMBRES_ESTILO) {
-const { C, MODOS, FUENTE, RADIO } = ESTILOS[est];
+const { C, MODOS, FUENTE, RADIO, TITULAR, PESO_MAX_TITULO } = ESTILOS[est];
 const COLORES_TEMA = coloresDe(est);
-const FUENTES_OK = new Set([FUENTE.titulo, FUENTE.cuerpo]);
+const FUENTES_OK = new Set([FUENTE.titulo, FUENTE.cuerpo, TITULAR.fontFamily]);
 const RADIOS_OK = new Set(['0', '0px', ...Object.values(RADIO)]);
 const todos = [];
 for (const b of BLOCKS) for (const v of Object.keys(b.variants)) todos.push([`${est} ${b.id}/${v}`, createBlock(b.id, v, est)]);
@@ -65,9 +65,9 @@ t(`${est}: fuentes solo del tema, sin sombras y esquinas del estilo`, () => {
       if (e.fontFamily) assert.ok(FUENTES_OK.has(e.fontFamily), `${id} (${x.name}): fuente fuera del tema`);
       assert.ok(!e.boxShadow && !e.textShadow && !e.filter, `${id} (${x.name}): sombra o filtro`);
       if (e.borderRadius !== undefined) assert.ok(RADIOS_OK.has(String(e.borderRadius)), `${id} (${x.name}): borderRadius ${e.borderRadius}`);
-      if (x.type === 'heading' || /Título|Precio|Cita/.test(x.name)) if (e.fontWeight) assert.ok(Number(e.fontWeight) <= 600 || x.type !== 'heading', `${id}: título demasiado grueso`);
+      if (x.type === 'heading' || /Título|Precio|Cita/.test(x.name)) if (e.fontWeight) assert.ok(Number(e.fontWeight) <= PESO_MAX_TITULO || x.type !== 'heading', `${id}: título demasiado grueso`);
     }
-    if (x.type === 'heading') assert.ok(!['700', '800', '900'].includes(x.styles.base.fontWeight), `${id}: peso de título ${x.styles.base.fontWeight}`);
+    if (x.type === 'heading') assert.ok(!(Number(x.styles.base.fontWeight) > PESO_MAX_TITULO), `${id}: peso de título ${x.styles.base.fontWeight}`);
   });
 });
 

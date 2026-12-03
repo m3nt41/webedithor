@@ -47,7 +47,9 @@ const sinNumero = (s) => String(s ?? '').replace(/\s*\d+$/, '');
 function hueco(h) {
   const nombre = sinNumero(h.name);
   if (h.type === 'image') return `${nombre} (${t('guia.imagen')})`;
-  const ej = String(h.content.text ?? '').replace(/\s+/g, ' ');
+  // el ejemplo, recortado: con el límite (≤N) al lado basta el principio para dar el tono (la guía tiene tope de longitud)
+  const ej0 = String(h.content.text ?? '').replace(/\s+/g, ' ');
+  const ej = ej0.length > 30 ? `${ej0.slice(0, 28).trimEnd()}…` : ej0;
   if (h.type === 'button') return `${nombre} (${t('guia.boton')} ≤${limite(h)}) «${ej}»${h.content.href === '#contacto' ? '' : ` →${destino(h.content.href)}`}`;
   const tipo = h.type === 'heading' ? `H${h.content.level} ` : '';
   return `${nombre} (${tipo}≤${limite(h)}) «${ej}»`;
@@ -94,17 +96,36 @@ const CABECERA = ['l01', '', 'l02', '', 'l03', '', 'l04', '', 'l05', '', 'l06', 
   'e0', '', 'e1', 'e2', 'e3', 'e4', 'e5', '',
   'l14', '', 'l15', 'l16', 'l17', 'l18', 'l19', 'l20', 'l21', 'l22', 'l23', 'l24', '', 'l25', ''];
 
+/** Una línea del molde sin sus textos de ejemplo ni destinos: dos variantes con las mismas casillas dan lo mismo. */
+export const sinEjemplos = (l) => l.replace(/«[^»]*»/g, '«»').replace(/ →\S+/g, '').replace(/≤\d+/g, '≤');
+
+/** Variantes de un bloque agrupadas: las que tienen las MISMAS casillas y marcas (solo cambia el fondo o los textos de
+ *  ejemplo o los límites) van juntas en una entrada, con los ejemplos y límites de la primera. Así la guía cabe en su tope. */
+function grupos(variantes) {
+  const out = [];
+  for (const v of variantes) {
+    const clave = JSON.stringify([v.lineas.map(sinEjemplos), v.fondo, v.efecto, v.categorias]);
+    const g = out.find((x) => x.clave === clave);
+    if (g) g.vs.push(v); else out.push({ clave, vs: [v] });
+  }
+  return out.map((g) => g.vs);
+}
+
 export function guiaIA() {
   const out = CABECERA.map((k) => (k ? t(`guia.${k}`, { max: MAX_ITEMS }) : ''));
   for (const b of catalogoHuecos()) {
     out.push(`### ${b.bloque} — ${b.etiqueta}${b.ancla ? ` (${t('guia.ancla')} #${b.ancla})` : ''}`);
-    for (const v of b.variantes) {
-      const marcas = [`${t('guia.fondo')} ${TONOS[v.tono]()}`];
+    for (const vs of grupos(b.variantes)) {
+      const v = vs[0];
+      const marcas = [];
       if (v.fondo) marcas.push(t('guia.admiteFondo'));
       if (v.efecto) marcas.push(t('guia.efecto'));
       if (v.categorias) marcas.push(t('guia.categorias'));
       if (!v.lineas.length) marcas.push(t('guia.sinTextos'));
-      out.push(`- ${t('guia.variante')} "${v.clave}" (${v.etiqueta}) · ${marcas.join(' · ')}`);
+      // "claro" (fondo claro): si la etiqueta solo repite el tono, no se escribe (ahorra sitio)
+      const nombre = (x) => { const tono = TONOS[x.tono](); const et = x.etiqueta.toLowerCase() === tono.toLowerCase() ? '' : `${x.etiqueta}, `; return `"${x.clave}" (${et}${t('guia.fondo')} ${tono})`; };
+      const cab = vs.length === 1 ? `${t('guia.variante')} ${nombre(v)}` : `${t('guia.variantes')} ${vs.map(nombre).join(' · ')}`;
+      out.push(`- ${cab}${marcas.length ? ` · ${marcas.join(' · ')}` : ''}`);
       out.push(...v.lineas);
     }
     out.push('');

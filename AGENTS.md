@@ -92,6 +92,9 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 | Custom states (hover, click, load, scroll) | `variants` (a list) |
 | Smooth scroll for the page | `page.content.smoothScroll: true` |
 | Marquee | the `marquesina` block |
+| Practical sections of a real business | `aviso` (thin notice bar on top), `carta` (menu with prices next to a photo), `producto` (one product to order), `locales` (locations with hours and "how to get there"), `testimonials` / `nota` (rating + reviews), `contact` / `franja` (closing color band), `footer` / `gigante` (giant name) |
+| Full-screen photo hero, two-tone statement | `hero` / `foto` (photo behind, mixed heavy + italic title, bottom-left), `manifiesto` (big two-tone paragraph + figures) |
+| A whole different look | `page.content.estilo: "calido"` + `createBlock(id, variant, 'calido')` (cream, terracotta, Instrument Serif, rounded) |
 
 ### Seeing the result
 

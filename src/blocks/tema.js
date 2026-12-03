@@ -19,6 +19,7 @@ export const padSeccion = (ancho = ANCHO) => `${AIRE.d} ${lado(ancho)}`;
 export const BORDE = '1px solid'; // se completa con el color de la línea
 // Presets EXACTOS del inspector (src/ui/controles.js, TAMANOS_BOTON): así el botón marca su tamaño activo
 export const TAM = {
+  s: { padding: '8px 16px', fontSize: '14px' },  // Chico (botones dentro de tarjetas estrechas)
   m: { padding: '12px 24px', fontSize: '16px' }, // Mediano
   l: { padding: '16px 32px', fontSize: '18px' }, // Grande
 };
@@ -32,6 +33,8 @@ const modosDe = (C, btnClaro, btnOscuro, etiquetaClara, etiquetaOscura) => ({
   claro2:  { bg: C.papel2,  fg: C.tinta,      sec: C.gris,      linea: C.linea,       tarjeta: C.papel,   ...btnClaro,  acento: C.acento, etiqueta: etiquetaClara },
   oscuro:  { bg: C.oscuro,  fg: C.textoClaro, sec: C.grisClaro, linea: C.lineaOscura, tarjeta: C.oscuro2, ...btnOscuro, acento: C.acento, etiqueta: etiquetaOscura },
   oscuro2: { bg: C.oscuro2, fg: C.textoClaro, sec: C.grisClaro, linea: C.lineaOscura, tarjeta: C.oscuro,  ...btnOscuro, acento: C.acento, etiqueta: etiquetaOscura },
+  // franja del color de acento (cierre "Te guardamos una mesa"): texto y botón con el contraste que pide ese fondo
+  acento:  { bg: C.acento,  fg: C.sobreAcento, sec: C.sobreAcento, linea: C.sobreAcento, tarjeta: C.acento, btnBg: C.tinta, btnFg: C.papel, acento: C.sobreAcento, etiqueta: C.sobreAcento },
 });
 
 /** Escala de letra: { d: escritorio, m: móvil }. t = estilo base de los títulos (fuente y grosor). */
@@ -58,6 +61,7 @@ const C_EDITORIAL = {
   grisClaro: '#a3a09a',   // texto secundario sobre oscuro
   lineaOscura: '#2c2c30', // borde fino sobre oscuro
   acento: '#a68a56',      // arena/dorado apagado: nunca "grita"
+  sobreAcento: '#0c0c0e', // texto sobre una franja del acento (contraste AA)
   ph: ['#dedad1', '#d5d1c7', '#e4e0d8', '#cfcbc0', '#dad6cc', '#e0dcd3'], // placeholders de imagen
   phOscuro: '#c8c3b8',
   phTexto: '#8a867c',
@@ -81,6 +85,7 @@ const C_CALIDO = {
   lineaOscura: '#4a3b2f', // borde fino sobre oscuro
   acento: '#b4471f',      // terracota (texto claro encima: contraste AA)
   acentoClaro: '#eba584', // terracota clara para detalles sobre café oscuro
+  sobreAcento: '#faf6ef', // texto sobre una franja terracota (contraste AA)
   ph: ['#e6dccb', '#dfd3bf', '#ebe3d5', '#d9ccb6', '#e3d8c6', '#e8dfd0'],
   phOscuro: '#cfc1aa',
   phTexto: '#8f8270',
@@ -96,8 +101,12 @@ export const ESTILOS = {
     ...escalaDe({ fontFamily: F_EDITORIAL.titulo, fontWeight: '500' },
       { h1: ['64px', '40px'], h2: ['44px', '32px'], h3: ['24px', '21px'], cita: ['36px', '26px'], precio: ['48px', '40px'], alto: ['1.08', '1.15', '1.25'] }),
     ETIQUETA: { d: { fontSize: '12px', lineHeight: '1.4', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: '500' }, m: {} },
-    RADIO: { boton: '0', tarjeta: '0', foto: '0' },
+    RADIO: { boton: '0', tarjeta: '0', foto: '0', franja: '0', circulo: '50%' },
     BOTON: { fontWeight: '500', letterSpacing: '0.02em' },
+    // Titular "fuerte" (portada con foto): sans del sistema en mayúsculas. En Editorial, sin pasarse de grueso.
+    TITULAR: { fontFamily: CUERPO_SISTEMA, fontWeight: '600', textTransform: 'uppercase', letterSpacing: '-0.03em', lineHeight: '0.98' },
+    PESO_MAX_TITULO: 600, // los títulos de este estilo no pasan de aquí (lo vigila tests/tema.mjs)
+    GIGANTE: '18.5vw',    // nombre gigante del pie: la Palatino es ancha (8 letras llenan el ancho)
   },
   calido: {
     C: C_CALIDO,
@@ -108,15 +117,19 @@ export const ESTILOS = {
     ...escalaDe({ fontFamily: F_CALIDO.titulo, fontWeight: '400' },
       { h1: ['76px', '44px'], h2: ['52px', '36px'], h3: ['28px', '23px'], cita: ['40px', '28px'], precio: ['56px', '44px'], alto: ['1.02', '1.08', '1.2'] }),
     ETIQUETA: { d: { fontSize: '12px', lineHeight: '1.4', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: '600' }, m: {} },
-    RADIO: { boton: '999px', tarjeta: '24px', foto: '20px' },
+    RADIO: { boton: '999px', tarjeta: '24px', foto: '20px', franja: '32px', circulo: '50%' },
     BOTON: { fontWeight: '600', letterSpacing: '0' },
+    // Titular "fuerte" (portada con foto, como Extrafazant): sans muy gruesa en mayúsculas, junto a una línea en cursiva fina
+    TITULAR: { fontFamily: CUERPO_SISTEMA, fontWeight: '800', textTransform: 'uppercase', letterSpacing: '-0.045em', lineHeight: '0.92' },
+    PESO_MAX_TITULO: 800,
+    GIGANTE: '30vw',      // Instrument Serif es estrecha: va más grande para llenar el ancho
   },
 };
 export const NOMBRES_ESTILO = Object.keys(ESTILOS);
 export const ESTILO_DEFECTO = 'editorial';
 
 // ---- Valores del estilo ACTIVO (los importan los bloques). Se rellenan en usarEstilo(). ----
-export let C, MODOS, FUENTE, H1, H2, H3, CITA, PRECIO, ETIQUETA, RADIO, BOTON;
+export let C, MODOS, FUENTE, H1, H2, H3, CITA, PRECIO, ETIQUETA, RADIO, BOTON, TITULAR, GIGANTE;
 /** Esquina de las fotos (nombre antiguo; en Editorial es 0, de ahí "recto"). */
 export let RECTO;
 export const LEAD = { d: { fontSize: '20px', lineHeight: '1.6' }, m: { fontSize: '17px' } };
@@ -128,7 +141,7 @@ let activo = null;
 function usarEstilo(nombre) {
   const antes = activo;
   activo = ESTILOS[nombre] ? nombre : ESTILO_DEFECTO;
-  ({ C, MODOS, FUENTE, H1, H2, H3, CITA, PRECIO, ETIQUETA, RADIO, BOTON } = ESTILOS[activo]);
+  ({ C, MODOS, FUENTE, H1, H2, H3, CITA, PRECIO, ETIQUETA, RADIO, BOTON, TITULAR, GIGANTE } = ESTILOS[activo]);
   RECTO = RADIO.foto;
   return antes;
 }

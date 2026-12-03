@@ -39,7 +39,8 @@ v(html.includes('data-fc="c1 c2"') && (html.match(/type="radio"/g) || []).length
 v(exportHTML(pagina(F(), { content: { lang: 'en' } })).includes('>All</span>'), 'export: "Todos" según el idioma');
 v(exportHTML(pagina(F({ todos: 'Todo' }))).includes('>Todo</span>'), 'export: texto propio del botón de todos');
 v(!/fl-|data-fl|data-fc/.test(exportHTML(pagina(null))), 'export: sin galería con filtro no viaja nada');
-v(!/<\/script/i.test(SCRIPT_FILTRO) && SCRIPT_FILTRO.length < 6000, `el script es corto (${SCRIPT_FILTRO.length} bytes)`);
+// Se mide sin \r: Git en Windows puede dejar los .js con CRLF y el script viaja tal cual (1 byte más por línea, mismo código)
+v(!/<\/script/i.test(SCRIPT_FILTRO) && SCRIPT_FILTRO.replace(/\r/g, '').length < 6000, `el script es corto (${SCRIPT_FILTRO.replace(/\r/g, '').length} bytes, sin contar los saltos de línea de Windows)`);
 v(exportHTML(pagina(F({ effect: 'zz', vel: '"><b>', rebote: 'x' }))).includes('data-fl="fundido|medio|suave"'), 'export: un valor raro no llega al HTML');
 v(exportHTML(pagina(F(), { obras: [['A', '<img src=x onerror=alert(1)>']] })).includes('&lt;img'), 'export: el nombre de una categoría va escapado');
 { const m = pagina(F()); m.children[0].children[0].animation.mazo = { effect: 'abajo' }; v(!/data-fl/.test(exportHTML(m)), 'un mazo no puede ser también galería con filtro'); }

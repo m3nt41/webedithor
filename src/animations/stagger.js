@@ -7,7 +7,7 @@
 
 import { t } from '../i18n/index.js';
 import { estadosEntrada } from './variants.js';
-import { EFECTOS, camposComunes, campoDisparo, campoRecorrido, animEntrada, cargaInmediata, curva, duracion, pideAncho, esTextoSuelto, DEF_CURVA } from './base.js';
+import { EFECTOS, camposComunes, campoDisparo, campoRecorrido, CAPA_LISTA, animEntrada, cargaInmediata, curva, duracion, pideAncho, esTextoSuelto, DEF_CURVA } from './base.js';
 
 // Incluye los estados "al cargar"/"al entrar" (variants): llevan su propio `animation` y la regla
 // `:nth-child` de la cascada (más específica) se lo pisaría.
@@ -43,7 +43,7 @@ export default {
       const hijo = `${sel} > :nth-child(${k + 1})`;
       const efecto = ancho && esTextoSuelto(h) ? 'fade' : s.effect;
       const anim = animEntrada(efecto, d, curva(s), `calc(${de}s + ${k}*${paso}s)`, s);
-      reglas.push(`${hijo}{--ad:${ancho ? '100%' : `${s.distance ?? 40}px`};--ar:${s.angle ?? -90}deg;animation:${anim}}`);
+      reglas.push(`${hijo}{--ad:${ancho ? '100%' : `${s.distance ?? 40}px`};${ancho && efecto !== 'fade' ? `${CAPA_LISTA};` : ''}--ar:${s.angle ?? -90}deg;animation:${anim}}`);
       corriendo.push(`${sel}.in > :nth-child(${k + 1})`);
     });
     if (!reglas.length) return '';

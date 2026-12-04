@@ -2,7 +2,7 @@
 // Datos en node.animation.appear = { effect, recorrido, duration, delay, ease, distance }
 
 import { t } from '../i18n/index.js';
-import { EFECTOS, camposComunes, campoDisparo, campoRecorrido, animEntrada, cargaInmediata, curva, curvaFundido, duracion, pideAncho, esTextoSuelto, DEF_CURVA } from './base.js';
+import { EFECTOS, camposComunes, campoDisparo, campoRecorrido, CAPA_LISTA, animEntrada, cargaInmediata, curva, curvaFundido, duracion, pideAncho, esTextoSuelto, DEF_CURVA } from './base.js';
 
 export default {
   id: 'appear',
@@ -24,10 +24,11 @@ export default {
     if (ancho && efecto !== 'fade' && !cargaInmediata(a)) {
       // Mientras espera, SOLO el fundido: si ya estuviera desplazada su ancho, el detector de "entró en pantalla"
       // (IntersectionObserver, que mide la caja movida) no la vería al borde de la pantalla. El movimiento empieza con .in.
-      return `${sel}{--ad:${distancia};animation:a-fade ${d}s ${curvaFundido(a)} ${de}s backwards paused}
+      return `${sel}{--ad:${distancia};${CAPA_LISTA};animation:a-fade ${d}s ${curvaFundido(a)} ${de}s backwards paused}
 ${sel}.in{animation:${anim};animation-play-state:running}`;
     }
-    const base = `${sel}{--ad:${distancia};--ar:${a.angle ?? -90}deg;animation:${anim}}`;
+    const capa = ancho && efecto !== 'fade' ? `${CAPA_LISTA};` : ''; // "Al cargar la página" con Todo su ancho
+    const base = `${sel}{--ad:${distancia};${capa}--ar:${a.angle ?? -90}deg;animation:${anim}}`;
     return cargaInmediata(a) ? base : `${base}\n${sel}.in{animation-play-state:running}`;
   },
 };

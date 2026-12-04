@@ -63,9 +63,12 @@ t('campos: Recorrido solo desde un lado y nunca en un título o párrafo; con "T
 
 const html = exportHTML(paginaPrueba());
 t('export: 100 %, el que espera solo con fundido, texto sin movimiento y la sección recorta en horizontal', () => {
-  assert.match(html, /--ad:100%;animation:a-fade 1\.2s cubic-bezier\(\.33,1,\.68,1\) 0s backwards paused\}/);
+  assert.match(html, /--ad:100%;will-change:translate,opacity;animation:a-fade 1\.2s cubic-bezier\(\.33,1,\.68,1\) 0s backwards paused\}/);
   assert.match(html, /\.in\{animation:a-left 1\.08s cubic-bezier\(\.25,\.8,\.25,1\)/);
   assert.equal((html.match(/overflow-x:clip/g) || []).length, 1, 'solo la sección que lo usa');
+  // capa preparada: en la caja y en los 3 hijos-caja de la cascada; nunca en el título ni en el párrafo (solo se funden)
+  assert.equal((html.match(/will-change:translate,opacity/g) || []).length, 5);
+  assert.match(html, /:nth-child\(4\)\{--ad:100%;--ar:-90deg;animation:a-fade/);
   const p = paginaPrueba();
   assert.ok(entraDeLado(p.children[1].children[0]) && !entraDeLado(p.children[1].children[2]), 'el título no cuenta');
   // sin "Todo su ancho" el export de siempre no cambia

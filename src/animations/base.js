@@ -67,6 +67,9 @@ export const campoRecorrido = {
   key: 'recorrido', label: tr('anim.recorrido'), kind: 'select', options: RECORRIDOS,
   cuando: (g, efecto, nodo) => DE_LADO.includes(efecto) && !esTextoSuelto(nodo),
 };
+/** Capa preparada desde que carga la página: el navegador dibuja la caja antes de que arranque, no en el primer fotograma
+ *  del movimiento (en Chrome, las tarjetas con texto y foto daban un tirón al empezar; m3nt41 lo vio arreglado así, 2026-12-04). */
+export const CAPA_LISTA = 'will-change:translate,opacity';
 /** ¿Algún elemento de este nodo entra desde su ancho? (la sección que lo contiene recorta en horizontal: sin barra de scroll) */
 export const entraDeLado = (n) => (pideAncho(n?.animation?.appear) && !esTextoSuelto(n)) || pideAncho(n?.animation?.stagger);
 

@@ -10,10 +10,11 @@
 //     se miden sus líneas con la misma función (medirLineas) y se anima esa copia.
 //   - Hovers (botón, tarjeta): el CSS queda activo unos segundos y se pide pasar el ratón por encima.
 
-import { t } from '../i18n/index.js';
+import { t, idioma } from '../i18n/index.js';
 import { getState, mutate } from '../core/store.js';
 import { findNode } from '../core/tree.js';
-import { receta, recetasDe, quitarReceta, reemplaza } from '../animations/recetas.js';
+import { receta, recetasDe, quitarReceta, reemplaza, EXACTA } from '../animations/recetas.js';
+import { ponerModo } from '../core/modo.js';
 import { ordenTrenDom, trenDom } from '../animations/tren.js';
 import { cssNodo, KEYFRAMES, saltosCascada, usaContenedor } from '../animations/index.js';
 import { medirLineas } from '../animations/text.js';
@@ -26,16 +27,25 @@ const MINI = { suave: 1, cascada: 3, lado: 3, texto: 3, boton: 1, tarjeta: 1 }; 
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const opcion = (val, txt, actual) => `<option value="${esc(val)}"${val === actual ? ' selected' : ''}>${txt}</option>`;
+const segs = (v) => `${Number(v).toLocaleString(idioma)} s`; // 0,8 s en español
+
+/** Un ajuste: su desplegable y, si tiene "Exacta…", el campo de segundos (escondido hasta elegirla). */
+function htmlCampo(a, puesta) {
+  const v = puesta[a.key] ?? '';
+  const opts = a.options.map(([val, clave, s]) => opcion(val, s != null ? `${t(clave)} · ${segs(s)}` : t(clave), v)).join('');
+  let h = `<select data-receta-campo="${a.key}">${v ? '' : opcion('', t('receta.otra'), '')}${opts}`; // un valor a mano: "Otra"
+  if (a.exacta) {
+    h += opcion(EXACTA, t('receta.exacta'), v) + '</select>';
+    const n = puesta[a.exacta.key] ?? '';
+    h += `<span class="receta-seg"${v === EXACTA ? '' : ' hidden'}><input type="number" data-receta-num="${a.exacta.key}" data-receta-de="${a.key}" step="0.05" min="${a.exacta.min}" max="${a.exacta.max}" value="${n}" aria-label="${t(a.label)} (s)"> s</span>`;
+  } else h += '</select>';
+  return `<div class="campo"><label>${t(a.label)}</label><div class="receta-valor">${h}</div></div>`;
+}
 
 function htmlReceta(nodo, r) {
   const puesta = r.leer(nodo);
   let campos = '';
-  if (puesta) for (const a of r.ajustes(nodo)) {
-    const v = puesta[a.key] ?? '';
-    campos += `<div class="campo"><label>${t(a.label)}</label><select data-receta-campo="${a.key}">`
-      + (v ? '' : opcion('', t('receta.otra'), '')) // un valor a mano: "Otra" hasta que se elija una
-      + a.options.map(([val, clave]) => opcion(val, t(clave), v)).join('') + '</select></div>';
-  }
+  if (puesta) for (const a of r.ajustes(nodo)) campos += htmlCampo(a, puesta);
   const otra = puesta ? null : reemplaza(nodo, r);
   const aviso = otra ? `<p class="receta-aviso">${t('receta.sustituye', { nombre: t(`receta.${otra}.titulo`) })}</p>` : '';
   const botones = `<button type="button" data-receta-ver>${t(r.grupos.includes('hover') ? 'receta.probarAqui' : 'receta.verAqui')}</button>`
@@ -50,7 +60,9 @@ ${campos ? `<div class="anim-cuerpo">${campos}</div>` : ''}${aviso}<div class="r
 export function htmlRecetas(nodo) {
   const lista = recetasDe(nodo);
   if (!lista.length) return '';
-  return `<h4 class="cat">${t('receta.titulo')}</h4>${lista.map((r) => htmlReceta(nodo, r)).join('')}`;
+  // lo fino (curva, distancia, otros efectos de entrada…) está en Completo: un botón para ir ahí sin buscar el interruptor
+  return `<h4 class="cat">${t('receta.titulo')}</h4>${lista.map((r) => htmlReceta(nodo, r)).join('')}`
+    + `<p class="receta-todo"><button type="button" class="enlace" data-receta-completo>${t('receta.verTodo')}</button></p>`;
 }
 
 /** Ajustes con los que se vería/pondría ahora: los puestos, o los de por defecto. */
@@ -168,6 +180,7 @@ export function initRecetas(host, { idActual, forzarDibujo }) {
     mutate((page) => { const n = findNode(page, id); if (n) fn(n); });
   };
   host.addEventListener('click', (e) => {
+    if (e.target.closest('[data-receta-completo]')) return ponerModo('completo');
     const b = e.target.closest('[data-receta-ver],[data-receta-poner],[data-receta-quitar]');
     const tarjeta = b?.closest('[data-receta]');
     const r = tarjeta && receta(tarjeta.dataset.receta);
@@ -178,9 +191,18 @@ export function initRecetas(host, { idActual, forzarDibujo }) {
     cambiar((n) => quitarReceta(n, r));
   });
   host.addEventListener('change', (e) => {
-    const campo = e.target.dataset?.recetaCampo;
-    const r = campo && receta(e.target.closest('[data-receta]')?.dataset.receta);
-    if (!r) return;
+    const r = receta(e.target.closest('[data-receta]')?.dataset.receta);
+    const { recetaCampo: campo, recetaNum: num, recetaDe: de } = e.target.dataset ?? {};
+    if (!r || !(campo || num)) return;
+    if (num) { // los segundos de "Exacta": se escriben al teclear (Intro o salir del campo)
+      if (e.target.value === '' || Number.isNaN(Number(e.target.value))) return;
+      return cambiar((n) => r.poner(n, { ...ajustesDe(n, r), [de]: EXACTA, [num]: Number(e.target.value) }));
+    }
+    if (e.target.value === EXACTA) { // elegir "Exacta…" aún no cambia nada: solo enseña el campo con los segundos de ahora
+      const caja = e.target.parentElement.querySelector('.receta-seg');
+      if (caja) { caja.hidden = false; caja.querySelector('input').select(); }
+      return;
+    }
     cambiar((n) => r.poner(n, { ...ajustesDe(n, r), [campo]: e.target.value }));
   });
 }

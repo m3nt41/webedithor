@@ -23,9 +23,10 @@ const pagina = n('page', { name: 'Página', content: { title: 'Modo' } });
 const normal = n('button', { name: 'Normal', content: { text: 'Normal', href: '#' } });
 const usado = n('button', { name: 'Usado', content: { text: 'Usado', href: '#' } });
 usado.animation = { hover: { effect: 'grow' }, appear: { effect: 'up', duration: 1.4, ease: 'bezier' } };
+const foto = n('image', { name: 'Foto' }); // su hover no lo maneja ninguna receta: el desplegable suelto se ve en Esencial
 const caja = n('container', { name: 'Caja' });
 caja.animation = { variants: [{ id: 'e1', name: 'Encima', trigger: 'hover', duration: 0.3, delay: 0, ease: 'suave', props: { opacity: '0.5' } }] };
-pagina.children.push(n('section', { name: 'Sec', styles: { padding: '40px' }, children: [normal, usado, caja] }));
+pagina.children.push(n('section', { name: 'Sec', styles: { padding: '40px' }, children: [normal, usado, foto, caja] }));
 
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
 try {
@@ -72,10 +73,15 @@ try {
   v(await modo() === 'esencial', 'el botón Esencial cambia el modo');
   v(await d.executeScript("return document.querySelector('#modo-esencial').getAttribute('aria-pressed')") === 'true', 'el botón Esencial queda marcado (aria-pressed)');
   r = await leer();
-  v(!['grow', 'shrink', 'tilt', 'glow', 'bright', 'bgrow'].some((x) => r.hover.includes(x)), 'Esencial: hover sin Agrandar, Encoger, Inclinar, Resplandor, Aclarar ni Fondo que crece');
-  v(['lift', 'underline', 'tint', 'fill'].every((x) => r.hover.includes(x)), 'Esencial: hover con Elevar, Subrayado, Tinte y Relleno');
-  v(!['zoom', 'blur', 'flip', 'rotate'].some((x) => r.appear.includes(x)) && r.appear.includes('fade') && r.appear.includes('left'), 'Esencial: Al aparecer sin Zoom, Desenfoque, Voltear ni Rotar');
+  // botón limpio: aparecer, hover, presionar y foco los manejan las recetas (un solo mando por cosa, 2026-12-04)
+  v(!['appear', 'hover', 'press', 'focus'].some((g) => r.grupos.includes(g)), 'Esencial: un botón limpio no enseña los desplegables sueltos que cubren las recetas');
+  v(await d.executeScript("return [...document.querySelectorAll('#inspector .receta')].map(x=>x.dataset.receta).join()") === 'suave,lado,boton', 'Esencial: en su lugar, sus recetas');
   v(!r.grupos.includes('scrolllink') && !r.estados, 'Esencial: sin "Ligado al scroll" ni Estados');
+  await seleccionar('Foto');
+  r = await leer();
+  v(!['grow', 'shrink', 'tilt', 'glow', 'bright', 'bgrow'].some((x) => r.hover.includes(x)), 'Esencial: hover sin Agrandar, Encoger, Inclinar, Resplandor, Aclarar ni Fondo que crece');
+  v(['lift', 'tint'].every((x) => r.hover.includes(x)), 'Esencial: hover de la foto con Elevar y Tinte');
+  await seleccionar('Normal');
   v(!r.json, 'Esencial: el JSON del nodo no se ve');
   v(!(await d.executeScript("return document.querySelector('#btn-ia-copiar').getClientRects().length > 0 || getComputedStyle(document.querySelector('#btn-ia-copiar')).display !== 'none'")), 'Esencial: "Copiar guía para IA" escondido en Archivo');
   v(JSON.stringify(await guardada()) === antes, 'cambiar de modo no toca la página guardada');
@@ -84,6 +90,7 @@ try {
   await seleccionar('Usado');
   r = await leer();
   v(r.hover.includes('grow') && !r.hover.includes('bgrow'), 'Esencial: el hover Agrandar que ya usa se ve (y los otros escondidos no)');
+  v(!['zoom', 'blur', 'flip', 'rotate'].some((x) => r.appear.includes(x)) && r.appear.includes('fade') && r.appear.includes('up'), 'Esencial: su Al aparecer (hecho a mano) se ve, sin Zoom, Desenfoque, Voltear ni Rotar');
   v(r.ease.includes('bezier') && !r.ease.includes('springreal'), 'Esencial: su curva bezier se ve; Spring real no se ofrece');
   v(r.campos.includes('appear.duration') && r.campos.includes('appear.bx1'), 'Esencial: su duración propia y los números de la bezier se ven');
   v(!r.campos.includes('appear.delay') && !r.campos.includes('appear.distance'), 'Esencial: retraso y distancia (sin valor propio) no se ofrecen');

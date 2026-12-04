@@ -7,6 +7,11 @@
 //   - leer NUNCA escribe. Un valor que no es de los que ofrece la receta (una duración a mano…) se lee como '' ("Otra") y no se toca.
 //   - poner muta el nodo (llamar dentro de mutate) y conserva lo que el usuario ya tuviera en el grupo (disparo, retraso…).
 //   - quitar borra solo los grupos de la receta.
+//
+// Tiempos (m3nt41, 2026-12-04): la velocidad es de lo que más se toca, así que se afina en la propia receta: Lenta / Normal /
+// Rápida o "Exacta" (segundos a mano). Las entradas llevan además "Empieza después" (Enseguida / Un poco / Más / Exacta), para
+// las secuencias del hero (título, luego subtítulo, luego botón). Un tiempo que no es de la lista se lee como "Exacta" con sus
+// segundos: se ve y se cambia aquí mismo. Lo que casi nadie toca (curva, distancia, disparo) queda en Completo.
 
 import { sinCaja } from './base.js';
 import { efectosRecomendados } from './recomendados.js';
@@ -24,12 +29,37 @@ const VEL_TEXTO = { lenta: 1.1, normal: 0.7, rapida: 0.45 };
 // cada pieza en fundirse: la velocidad cambia las dos cosas (antes solo la duración y no se notaba: m3nt41, 2026-12-04).
 const PASO_TEXTO = { lineas: { lenta: 0.3, normal: 0.15, rapida: 0.07 }, palabras: { lenta: 0.12, normal: 0.06, rapida: 0.03 } };
 const SEPARACION = { poca: 0.08, media: 0.12, mucha: 0.2 };
+const RETRASOS = { nada: 0, poco: 0.2, mas: 0.4 }; // Empieza después
+export const EXACTA = 'exacta';
+const LIMITES = { segundos: [0.1, 5], retrasoSeg: [0, 5] };
+const limitar = (k, v) => Math.round(Math.min(LIMITES[k][1], Math.max(LIMITES[k][0], Number(v))) * 100) / 100;
+
+/** Lee un tiempo: { [clave]: nombre de la lista o 'exacta', [claveSeg]: los segundos de verdad }. Nunca escribe. */
+function leerTiempo(tabla, v, clave, claveSeg) {
+  if (typeof v !== 'number') return {};
+  return { [clave]: cual(tabla, v) || EXACTA, [claveSeg]: v };
+}
+/** Segundos a escribir: 'exacta' → los tecleados; un nombre → su valor; si no, lo que ya había (o `def`). */
+function segun(tabla, nombre, seg, prev, def, claveSeg) {
+  if (nombre === EXACTA && seg != null && seg !== '' && !Number.isNaN(Number(seg))) return limitar(claveSeg, seg);
+  return tabla[nombre] ?? prev ?? def;
+}
+const tiempoVel = (tabla, g) => leerTiempo(tabla, g.duration, 'velocidad', 'segundos');
+const tiempoRet = (g) => leerTiempo(RETRASOS, g.delay ?? 0, 'retraso', 'retrasoSeg');
+const durDe = (tabla, a, prev) => segun(tabla, a.velocidad, a.segundos, prev.duration, tabla.normal, 'segundos');
+/** Retraso a escribir: sin elegir (`retraso` undefined) se conserva el que hubiera. */
+function retDe(a, prev) {
+  const d = a.retraso === undefined ? prev.delay ?? 0 : segun(RETRASOS, a.retraso, a.retrasoSeg, prev.delay, 0, 'retrasoSeg');
+  return d > 0 ? { delay: d } : {};
+}
 
 /** Nombre de la opción cuyo valor es `v` ('' si no es ninguna: "Otra", no se toca). */
 const cual = (tabla, v) => Object.entries(tabla).find(([, x]) => x === v)?.[0] ?? '';
 /** Opciones de un ajuste: [[valor, clave i18n]] */
-const opciones = (tabla, prefijo) => Object.keys(tabla).map((k) => [k, `${prefijo}${k}`]);
-const velocidad = (tabla) => ({ key: 'velocidad', label: 'receta.velocidad', options: opciones(tabla, 'receta.vel_') });
+const opciones = (tabla, prefijo, conSeg = false) => Object.keys(tabla).map((k) => (conSeg ? [k, `${prefijo}${k}`, tabla[k]] : [k, `${prefijo}${k}`]));
+// `exacta` = la opción "Exacta…" despliega un campo de segundos (clave, mín, máx); el tercer valor de cada opción son sus segundos
+const velocidad = (tabla) => ({ key: 'velocidad', label: 'receta.velocidad', options: opciones(tabla, 'receta.vel_', true), exacta: { key: 'segundos', min: LIMITES.segundos[0], max: LIMITES.segundos[1] } });
+const retraso = { key: 'retraso', label: 'receta.retraso', options: opciones(RETRASOS, 'receta.ret_', true), exacta: { key: 'retrasoSeg', min: LIMITES.retrasoSeg[0], max: LIMITES.retrasoSeg[1] } };
 /** Quita de n.animation los grupos `ids` (null si no queda nada). */
 function quitarGrupos(n, ids) {
   const anim = { ...(n.animation ?? {}) };
@@ -38,7 +68,7 @@ function quitarGrupos(n, ids) {
 }
 const conGrupo = (n, id, g) => { n.animation = { ...(n.animation ?? {}), [id]: g }; };
 /** Lo que se conserva de un grupo de entrada al ponerle una receta encima. */
-const conserva = (prev) => ({ trigger: prev?.trigger ?? 'scroll', ...(prev?.delay ? { delay: prev.delay } : {}) });
+const conserva = (prev) => ({ trigger: prev?.trigger ?? 'scroll' });
 
 // ---- 1 · Entra desde el lado (Todo su ancho + Deslizar; ver base.js y tren.js) ----
 export const puedeSola = (n) => CAJAS.includes(n?.type);
@@ -54,16 +84,16 @@ const GRUPO_QUE = { tarjetas: 'stagger', caja: 'appear' };
 export function leerLado(n) {
   for (const que of ['tarjetas', 'caja']) {
     const g = n?.animation?.[GRUPO_QUE[que]];
-    if (g?.recorrido === 'ancho' && g.ease === 'deslizar' && LADOS.includes(g.effect)) return { que, lado: g.effect, velocidad: cual(VELOCIDADES, g.duration) };
+    if (g?.recorrido === 'ancho' && g.ease === 'deslizar' && LADOS.includes(g.effect)) return { que, lado: g.effect, ...tiempoVel(VELOCIDADES, g), ...tiempoRet(g) };
   }
   return null;
 }
-export function ponerLado(n, { que, lado = 'left', velocidad = 'normal' } = {}) {
+export function ponerLado(n, { que, lado = 'left', ...a } = {}) {
   que = que === 'caja' && puedeSola(n) ? 'caja' : puedeCascada(n) ? 'tarjetas' : 'caja';
   const antes = leerLado(n);
   const grupo = GRUPO_QUE[que];
   const prev = n.animation?.[grupo] ?? {};
-  const g = { effect: LADOS.includes(lado) ? lado : 'left', recorrido: 'ancho', ease: 'deslizar', duration: VELOCIDADES[velocidad] ?? prev.duration ?? VELOCIDADES.normal, ...conserva(prev) };
+  const g = { effect: LADOS.includes(lado) ? lado : 'left', recorrido: 'ancho', ease: 'deslizar', duration: durDe(VELOCIDADES, a, prev), ...conserva(prev), ...retDe(a, prev) };
   if (que === 'tarjetas') { g.step = prev.step ?? 0.12; if (prev.orden) g.orden = prev.orden; }
   conGrupo(n, grupo, g);
   if (antes && antes.que !== que) quitarGrupos(n, [GRUPO_QUE[antes.que]]);
@@ -74,23 +104,23 @@ export function quitarLado(n) { const r = leerLado(n); if (r) quitarGrupos(n, [G
 const admiteSuave = (n) => !!n && n.type !== 'page';
 function leerSuave(n) {
   const g = n?.animation?.appear;
-  return g?.effect === 'fade' ? { velocidad: cual(VEL_FUNDIDO, g.duration) } : null;
+  return g?.effect === 'fade' ? { ...tiempoVel(VEL_FUNDIDO, g), ...tiempoRet(g) } : null;
 }
-function ponerSuave(n, { velocidad = 'normal' } = {}) {
+function ponerSuave(n, a = {}) {
   const prev = n.animation?.appear ?? {};
-  conGrupo(n, 'appear', { effect: 'fade', duration: VEL_FUNDIDO[velocidad] ?? prev.duration ?? VEL_FUNDIDO.normal, ease: 'suave', ...conserva(prev) });
+  conGrupo(n, 'appear', { effect: 'fade', duration: durDe(VEL_FUNDIDO, a, prev), ease: 'suave', ...conserva(prev), ...retDe(a, prev) });
 }
 
 // ---- 3 · Uno tras otro (Cascada con fundido) ----
 function leerCascada(n) {
   const g = n?.animation?.stagger;
-  return g?.effect === 'fade' ? { velocidad: cual(VEL_CASCADA, g.duration), separacion: cual(SEPARACION, g.step) } : null;
+  return g?.effect === 'fade' ? { ...tiempoVel(VEL_CASCADA, g), separacion: cual(SEPARACION, g.step), ...tiempoRet(g) } : null;
 }
-function ponerCascada(n, { velocidad = 'normal', separacion = 'media' } = {}) {
+function ponerCascada(n, { separacion = 'media', ...a } = {}) {
   const prev = n.animation?.stagger ?? {};
   conGrupo(n, 'stagger', {
-    effect: 'fade', duration: VEL_CASCADA[velocidad] ?? prev.duration ?? VEL_CASCADA.normal, ease: 'suave',
-    step: SEPARACION[separacion] ?? prev.step ?? SEPARACION.media, ...conserva(prev),
+    effect: 'fade', duration: durDe(VEL_CASCADA, a, prev), ease: 'suave',
+    step: SEPARACION[separacion] ?? prev.step ?? SEPARACION.media, ...conserva(prev), ...retDe(a, prev),
   });
 }
 
@@ -100,14 +130,15 @@ function leerTexto(n) {
   const g = n?.animation?.text;
   if (!g || g.effect !== 'fade') return null;
   const partir = cual(PARTIR, g.mode);
-  return partir ? { partir, velocidad: cual(VEL_TEXTO, g.duration) } : null;
+  return partir ? { partir, ...tiempoVel(VEL_TEXTO, g), ...tiempoRet(g) } : null;
 }
-function ponerTexto(n, { partir = 'lineas', velocidad = 'normal' } = {}) {
+function ponerTexto(n, { partir = 'lineas', ...a } = {}) {
   const prev = n.animation?.text ?? {};
-  conGrupo(n, 'text', {
-    mode: PARTIR[partir] ?? 'linesm', effect: 'fade', duration: VEL_TEXTO[velocidad] ?? prev.duration ?? VEL_TEXTO.normal, ease: 'suave',
-    stagger: (PASO_TEXTO[partir] ?? PASO_TEXTO.lineas)[velocidad] ?? PASO_TEXTO.lineas.normal, ...conserva(prev),
-  });
+  const pasos = PASO_TEXTO[partir] ?? PASO_TEXTO.lineas;
+  const duration = durDe(VEL_TEXTO, a, prev);
+  // la ola va con la velocidad: la de la lista, o (Exacta) proporcional a los segundos elegidos
+  const stagger = pasos[a.velocidad] ?? Math.round(pasos.normal * (duration / VEL_TEXTO.normal) * 1000) / 1000;
+  conGrupo(n, 'text', { mode: PARTIR[partir] ?? 'linesm', effect: 'fade', duration, ease: 'suave', stagger, ...conserva(prev), ...retDe(a, prev) });
 }
 
 // ---- 5 · Botón con vida (al pasar, al presionar y foco de teclado: los "Recomendados") ----
@@ -140,12 +171,12 @@ export const RECETAS = [
   {
     id: 'suave', grupos: ['appear'], admite: admiteSuave, leer: leerSuave, poner: ponerSuave,
     porDefecto: () => ({ velocidad: 'normal' }),
-    ajustes: () => [velocidad(VEL_FUNDIDO)],
+    ajustes: () => [velocidad(VEL_FUNDIDO), retraso],
   },
   {
     id: 'cascada', grupos: ['stagger'], admite: puedeCascada, leer: leerCascada, poner: ponerCascada,
     porDefecto: () => ({ velocidad: 'normal', separacion: 'media' }),
-    ajustes: () => [velocidad(VEL_CASCADA), { key: 'separacion', label: 'receta.separacion', options: opciones(SEPARACION, 'receta.sep_') }],
+    ajustes: () => [velocidad(VEL_CASCADA), { key: 'separacion', label: 'receta.separacion', options: opciones(SEPARACION, 'receta.sep_') }, retraso],
   },
   {
     id: 'lado', grupos: ['appear', 'stagger'], admite: admiteLado, leer: leerLado, poner: ponerLado,
@@ -155,12 +186,13 @@ export const RECETAS = [
       { key: 'lado', label: 'receta.lado', options: [['left', 'receta.desdeIzquierda'], ['right', 'receta.desdeDerecha']] },
       velocidad(VELOCIDADES),
       ...(puedeSola(n) && puedeCascada(n) ? [{ key: 'que', label: 'receta.entra', options: [['caja', 'receta.entraCaja'], ['tarjetas', 'receta.entraTarjetas']] }] : []),
+      retraso,
     ],
   },
   {
     id: 'texto', grupos: ['text'], admite: (n) => TEXTOS.includes(n?.type), leer: leerTexto, poner: ponerTexto,
     porDefecto: () => ({ partir: 'lineas', velocidad: 'normal' }),
-    ajustes: () => [{ key: 'partir', label: 'receta.partir', options: [['lineas', 'receta.partir_lineas'], ['palabras', 'receta.partir_palabras']] }, velocidad(VEL_TEXTO)],
+    ajustes: () => [{ key: 'partir', label: 'receta.partir', options: [['lineas', 'receta.partir_lineas'], ['palabras', 'receta.partir_palabras']] }, velocidad(VEL_TEXTO), retraso],
   },
   {
     id: 'boton', grupos: ['hover', 'press', 'focus'], admite: (n) => n?.type === 'button', leer: leerBoton, poner: ponerBoton,
@@ -192,9 +224,22 @@ export function reemplaza(n, r) {
     if (otra.id === r.id) continue;
     const puesta = otra.leer(n);
     if (!puesta) continue;
-    const gruposOtra = otra.id === 'lado' ? [GRUPO_QUE[puesta.que]] : otra.grupos;
+    const gruposOtra = gruposPuestos(n, otra, puesta);
     const gruposR = r.id === 'lado' ? [GRUPO_QUE[r.porDefecto(n).que]] : r.grupos;
     if (gruposOtra.some((g) => gruposR.includes(g))) return otra.id;
   }
   return null;
+}
+
+/** Grupos que escribe una receta puesta (Entra desde el lado: solo el de lo que entra). */
+const gruposPuestos = (n, r, puesta) => (r.id === 'lado' ? [GRUPO_QUE[puesta.que]] : r.grupos);
+
+/** Modo Esencial: ¿se esconde el desplegable suelto del grupo `g` porque ya lo maneja una receta? (m3nt41, 2026-12-04: dos mandos
+ *  para lo mismo confunden). Se esconde si alguna receta ofrecida a `n` escribe ese grupo y el grupo está vacío o lo puso una
+ *  receta. Si el grupo tiene algo a mano que ninguna receta lee, se ve (regla de oro: nunca se esconde lo que está en uso). */
+export function grupoEnReceta(n, g) {
+  const ofrecidas = recetasDe(n).filter((r) => r.grupos.includes(g));
+  if (!ofrecidas.length) return false;
+  if (!n.animation?.[g]) return true;
+  return recetasDe(n).some((r) => { const p = r.leer(n); return p && gruposPuestos(n, r, p).includes(g); });
 }

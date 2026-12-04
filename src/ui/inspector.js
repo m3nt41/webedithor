@@ -35,6 +35,7 @@ import { htmlCelda, initCelda } from './celda.js';
 import { leerBordes, valoresBordes, LADOS_BORDE, CLAVES_CELDA } from '../core/celda.js';
 import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo, esEsencial } from '../core/modo.js';
 import { htmlRecetas, initRecetas } from './recetas.js';
+import { grupoEnReceta } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -581,6 +582,7 @@ export function initInspector(host) {
       // Modo Esencial: los grupos que no ofrece se saltan, salvo que el elemento ya los use (core/modo.js)
       const enUsoG = Array.isArray(nodo.animation?.[g.id]) ? nodo.animation[g.id].length > 0 : !!nodo.animation?.[g.id];
       if (grupoOculto(g.id, enUsoG)) continue;
+      if (esEsencial() && grupoEnReceta(nodo, g.id)) continue; // lo maneja una receta: un solo mando para cada cosa
       if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
       const datos = nodo.animation?.[g.id]; // undefined = grupo apagado
       let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta

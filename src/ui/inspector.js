@@ -10,7 +10,7 @@
 //   select altere qué campos se muestran: ahí se fuerza).
 
 import { t as tr } from '../i18n/index.js';
-import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, setAnimationVarios, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
+import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, setAnimationVarios, cambiarHistoria, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
 import { findNode, findParent, walk, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
 import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
 import { pasosEscena } from '../animations/scene.js';
@@ -864,7 +864,9 @@ export function initInspector(host) {
       const num = t.dataset.num !== undefined;
       const valor = num ? (t.value === '' ? '' : +t.value) : t.value;
       const enCada = t.closest('section.anim[data-reparto]')?.dataset.reparto; // "Dónde: cada uno" → en todos los hijos, un solo paso
-      if (enCada) setAnimationVarios(enCada.split(','), grupo, key, valor);
+      // con lo SELECCIONADO (la sección o la caja de la historia): decide también qué queda seleccionado después
+      if (grupo === 'historia' && key === 'effect' && cambiarHistoria(id, valor)) { /* cambió la forma del bloque entero (core/bloque.js) */ }
+      else if (enCada) setAnimationVarios(enCada.split(','), grupo, key, valor);
       else if (t.closest('[data-destino]')) setAnimation(t.closest('[data-destino]').dataset.destino, grupo, key, valor); // "Este bloque": en su caja
       else setAnimation(id, grupo, key, valor);
       if (grupo === 'scenestep' && key === 'step') { // el panel no se redibuja mientras se teclea: el aviso se pone al día aquí

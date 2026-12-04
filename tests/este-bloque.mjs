@@ -26,7 +26,7 @@ v(cajasDelBloque(cajasDelBloque(createBlock('faq'))[0].caja).length === 0, 'solo
 // ---- En el editor ----
 const pagina = normalizePage({ ...createPage(), children: [createBlock('navbar'), createBlock('scene', 'fija'), createBlock('faq')] });
 const [nav, hist, faq] = pagina.children;
-const caja = cajasDelBloque(hist)[0].caja;
+let caja = cajasDelBloque(hist)[0].caja;
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
 const guardada = async () => JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`));
 const nodoEn = (pg, id) => { let r = null; walk(pg, (n) => { if (n.id === id) r = n; }); return r; };
@@ -53,7 +53,9 @@ try {
   v(nodoEn(pg, caja.id).animation.historia.iman === 'no' && JSON.stringify(nodoEn(pg, hist.id).animation ?? {}) === antesSeccion, 'el imán se apaga en la caja «Historia» y la sección no cambia');
   await poner('#inspector .este-bloque [data-a="historia.effect"]', 'destapa'); await esperar(700);
   pg = await guardada();
-  v(nodoEn(pg, caja.id).animation.historia.effect === 'destapa', 'cambiar cómo se cuenta (Se destapa) desde la sección');
+  // desde F1 (core/bloque.js) cambiar cómo se cuenta cambia la forma del bloque entero: la caja es otra (se busca de nuevo)
+  caja = cajasDelBloque(nodoEn(pg, hist.id))[0].caja;
+  v(caja.animation.historia.effect === 'destapa' && caja.animation.historia.iman === 'no', 'cambiar cómo se cuenta (Se destapa) desde la sección; el imán apagado sigue apagado');
   v((await tarjeta())?.campos.includes('historia.effect=destapa'), 'la tarjeta se redibuja con lo nuevo');
 
   // añadir otro paso sin salir de la sección; un Ctrl+Z lo quita

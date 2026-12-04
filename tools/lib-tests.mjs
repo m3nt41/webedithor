@@ -78,6 +78,7 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['contexto', 'node tests/contexto.mjs', 60],
   ['reparto', 'node tests/reparto.mjs', 180],
   ['este-bloque', 'node tests/este-bloque.mjs', 180],
+  ['bloque', 'node tests/bloque.mjs', 240],
   ['entrada-lado', 'node tests/entrada-lado.mjs', 120],
   ['recetas', 'node tests/recetas.mjs', 180],
   ['validar', 'node tests/validar.mjs', 60],

@@ -4,13 +4,15 @@
 // guarda la versión anterior en el historial (undo/redo) y notifica.
 // El árbol se autoguarda en localStorage.
 
-import { createPage, createNode, findNode, findParent, cloneWithNewIds, normalizePage, canContain, anclasUnicas } from './tree.js';
+import { createPage, createNode, findNode, findParent, cloneWithNewIds, normalizePage, canContain, anclasUnicas, walk } from './tree.js';
 import { DEFAULTS, PRINCIPAL } from '../animations/index.js';
 import { crearEstado } from '../animations/variants.js';
 import { copiarAnimacion, efectosParaNodo } from '../animations/copiar.js';
 import { normalizarMarquesina } from './marquesina.js';
 import { verInicial } from '../animations/carrusel.js';
 import { efectosRecomendados } from '../animations/recomendados.js';
+import { bloqueDe, cambiarForma, formaDeHistoria } from './bloque.js';
+import { estiloDe } from '../blocks/tema.js';
 
 const CLAVE_LS = 'editor-landings:pagina';
 const CLAVE_DANADA = 'editor-landings:pagina-danada'; // copia de un guardado que no se pudo leer
@@ -486,6 +488,40 @@ export function removeNode(id) {
 }
 
 /** Duplica un nodo justo después del original y lo selecciona. */
+/**
+ * Cambia la FORMA del bloque de la sección `seccionId` conservando lo escrito y los retoques (core/bloque.js). Un solo paso
+ * de deshacer. `seleccionar`: 'seccion' (por defecto) o 'historia' (la caja de la historia nueva, si se editaba esa caja).
+ */
+export function cambiarFormaBloque(seccionId, forma, { seleccionar = 'seccion' } = {}) {
+  let nueva = null;
+  mutate((page) => {
+    const i = page.children.findIndex((n) => n.id === seccionId);
+    if (i < 0) return;
+    nueva = cambiarForma(page.children[i], forma, estiloDe(page));
+    page.children[i] = nueva;
+  });
+  if (!nueva) return;
+  let destino = nueva.id;
+  if (seleccionar === 'historia') walk(nueva, (n) => { if (destino === nueva.id && n.animation?.historia) destino = n.id; });
+  select(destino);
+}
+
+/**
+ * Elegir cómo se cuenta una historia ES elegir la forma de su bloque (m3nt41, 2026-12-04: al pasar de Foto fija a Se apilan,
+ * los pasos se quedaban con forma de foto fija y el texto no se veía). Si el nodo está en una sección que es el bloque
+ * Historia y el efecto tiene su forma, cambia la forma entera y devuelve true; si no (una historia puesta a mano en cajas
+ * libres), devuelve false y el que llama cambia solo el efecto, como antes.
+ */
+export function cambiarHistoria(nodoId, efecto) {
+  const forma = efecto ? formaDeHistoria(efecto) : null;
+  if (!forma) return false;
+  const page = state.page;
+  const seccion = page.children.find((s) => s.id === nodoId || findNode(s, nodoId));
+  if (!seccion || bloqueDe(seccion)?.id !== 'scene') return false;
+  cambiarFormaBloque(seccion.id, forma, { seleccionar: seccion.id === nodoId ? 'seccion' : 'historia' });
+  return true;
+}
+
 /** Duplica un nodo detrás de sí. `seleccionar: false` deja la selección donde está ("Este bloque" añade un paso sin salir de
  *  la sección); `nombre: false` no le pone "(copia)" (un paso más se llama como los otros). */
 export function duplicateNode(id, { seleccionar = true, nombre = true } = {}) {

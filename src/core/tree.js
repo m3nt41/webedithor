@@ -181,6 +181,29 @@ function limpiarProporciones(st) {
 /** Objeto plano o {} (evita que un string/array/null en el JSON rompa lo que lo lea). */
 const objeto = (v) => (v !== null && typeof v === 'object' && !Array.isArray(v) ? v : {});
 
+/** content.bloque de una sección: { id, forma, estilo?, sobra? } con nombres cortos y seguros. `sobra` = lo escrito que no cupo en
+ *  la forma actual (al cambiar de forma), para devolverlo si se vuelve: [{ tipo, text?, href?, src?, alt? }], con los mismos
+ *  filtros de seguridad que un botón o una foto. Lo que no cumple se quita (sin bloque, la sección se reconoce por su forma). */
+const NOMBRE_BLOQUE = /^[A-Za-z0-9_-]{1,40}$/;
+function normalizarBloque(b) {
+  b = objeto(b);
+  if (!NOMBRE_BLOQUE.test(b.id ?? '') || !NOMBRE_BLOQUE.test(b.forma ?? '')) return undefined;
+  const r = { id: b.id, forma: b.forma };
+  if (NOMBRE_BLOQUE.test(b.estilo ?? '') && Object.hasOwn(ESTILOS, b.estilo)) r.estilo = b.estilo;
+  if (Array.isArray(b.sobra)) {
+    const sobra = b.sobra.slice(0, 48).map(objeto).filter((x) => ['heading', 'text', 'button', 'image'].includes(x.tipo)).map((x) => {
+      const y = { tipo: x.tipo };
+      if (typeof x.text === 'string') y.text = x.text.slice(0, 2000);
+      if (typeof x.href === 'string' && urlPermitida(x.href)) y.href = x.href;
+      if (typeof x.src === 'string' && urlPermitida(x.src, { imagen: true })) y.src = x.src;
+      if (typeof x.alt === 'string') y.alt = x.alt.slice(0, 300);
+      return y;
+    });
+    if (sobra.length) r.sobra = sobra;
+  }
+  return r;
+}
+
 /** content del nodo; en la página, smoothScroll solo vale true o false (false = apagado aunque haya historias); lo demás se descarta. */
 function limpiarContenido(n) {
   const c = { ...objeto(n.content) };
@@ -190,6 +213,10 @@ function limpiarContenido(n) {
   if (n.type === 'page') limpiarSeoPagina(c); // idioma, meta description e imagen para compartir (core/seo.js)
   if (n.type === 'page') limpiarWaFlotante(c); else { delete c.waFlotante; delete c.waFlotanteDonde; } // botón flotante de WhatsApp (core/waflotante.js)
   if (c.menuMovil !== true || n.type !== 'section') delete c.menuMovil; // menú hamburguesa del Navbar: solo vale exactamente true y en secciones
+  if ('bloque' in c) { // de qué bloque y forma salió la sección (core/bloque.js): solo en secciones y con su forma validada
+    const b = n.type === 'section' ? normalizarBloque(c.bloque) : undefined;
+    if (b) c.bloque = b; else delete c.bloque;
+  }
   if ('reserva' in c) { // reserva rápida por WhatsApp: solo en contenedores (ver core/reserva.js)
     const r = n.type === 'container' ? normalizarReserva(c.reserva) : undefined;
     if (r) c.reserva = r; else delete c.reserva;

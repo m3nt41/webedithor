@@ -48,7 +48,7 @@ Cada nodo: `{ id, type, name, content, styles: { base, mobile }, animation, chil
 ### Tipos de nodo
 
 - `page`: la raíz (una sola). Hijos: solo secciones. content: title, lang (es, en, es-CR…), description (buscadores), ogImage (https://… para compartir), smoothScroll (true = scroll suave), estilo (editorial o calido: con qué estilo se crean los bloques), waFlotante (número de WhatsApp, solo dígitos: botón flotante) y waFlotanteDonde (siempre; sin él, solo en el teléfono).
-- `section`: una franja de la página. Hijos: cualquier cosa menos secciones. content: anchor (para enlaces #ancla), menuMovil (true en la barra de navegación = menú hamburguesa en el móvil).
+- `section`: una franja de la página. Hijos: cualquier cosa menos secciones. content: anchor (para enlaces #ancla), menuMovil (true en la barra de navegación = menú hamburguesa en el móvil), bloque { id, forma, estilo } (lo pone el editor al crear un bloque: de qué bloque y forma salió, para poder cambiar de forma conservando lo escrito; no hace falta escribirlo).
 - `container`: una caja para agrupar y colocar (flex o grid). Hijos: cualquier cosa menos secciones. content: anchor; marquesina (ver el bloque Marquesina del editor); reserva { numero, mensaje } = reserva rápida por WhatsApp: sus hijos "Campo" (texto etiqueta + texto con las opciones separadas por comas) se exportan como desplegables y su botón abre WhatsApp con lo elegido (ver hero "reserva").
 - `heading`: un título. content: text, level (1 a 6; un solo 1 por página), anchor.
 - `text`: un párrafo (los saltos de línea con \n se respetan). content: text, anchor.

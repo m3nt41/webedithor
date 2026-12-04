@@ -28,8 +28,12 @@ export const BLOCKS = [aviso, navbar, hero, manifiesto, services, carta, product
 export function createBlock(blockId, variant, estilo = estiloActivo()) {
   const bloque = BLOCKS.find((b) => b.id === blockId);
   if (!bloque) throw new Error(`Bloque desconocido: ${blockId}`);
-  const v = bloque.variants[variant] ?? Object.values(bloque.variants)[0];
+  const forma = Object.hasOwn(bloque.variants, variant ?? '') ? variant : Object.keys(bloque.variants)[0];
+  const v = bloque.variants[forma];
   const nodo = conEstilo(estilo, () => v.crear());
+  // De qué bloque y forma sale, y con qué estilo (ronda del modelo, F0, m3nt41 2026-12-04): con esto se puede cambiar de
+  // forma conservando lo escrito (core/bloque.js). No va al HTML exportado.
+  nodo.content.bloque = { id: blockId, forma, estilo };
   // Ancla por defecto del bloque (para que los enlaces #contacto, #precios... funcionen)
   if (bloque.ancla) nodo.content.anchor = bloque.ancla;
   // Marca para que addElement lo ponga arriba de todo (el navbar)

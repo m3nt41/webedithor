@@ -53,6 +53,16 @@ Estado al día y nada más. El **detalle de todo lo hecho** (etapas 1 a 7 y mini
 2. **Rehacer la demo del editor** (la página que ve quien entra a webedithor.m3nt41.com o la elige) con cosas reales de lo que hace hoy el editor. **Solo si la mejora de la IA (1) sale satisfactoria**: la demo podría salir de ella.
 3. **README de GitHub** al día con lo nuevo; quizá baste con cambiar las capturas (y el GIF). Se mira al final.
 
+**Para mañana (m3nt41, 2026-12-03): entrada desde el lado "como extremetechcr" (fila C)**
+Viene de analizar extremetechcr.com. Sus apariciones se sienten más fluidas porque recorren **todo el ancho del bloque** (`-100%`, unos 450 px) en 1,25 s con una curva pareja. Las nuestras recorren 40 px, el 90 % en 0,15 s, y la mitad de los fotogramas avanzan menos de ½ px (se "arrastran" al final, en escalera). Comparación lado a lado: `docs/comparar-aparecer.html` (A nuestro hoy · B como ellos · C propuesta). **A m3nt41 le gusta la C**: `translate` desde -100 %, movimiento de 1,1 s con `cubic-bezier(.25,.8,.25,1)` y fundido de 1,2 s `cubic-bezier(.33,1,.68,1)`. Plan propuesto (por confirmar mañana antes de tocar nada):
+1. **Recorrido "su ancho"**: en Aparecer (y en Cascada, `stagger.js`) el campo Distancia admite además "Todo su ancho" (`--ad:100%`). Los keyframes de `base.js` ya usan `var(--ad)` con `translate`, y el `%` de `translate` es el tamaño propio, así que sirven sin cambios. Dato nuevo en el JSON: `distance: "ancho"` (o `distanceMode`), validado en `animations/normalizar.js`.
+2. **Curva nueva "Deslizar"** en `EASES`/`CURVAS` (`cubic-bezier(.25,.8,.25,1)`), y que con ella el movimiento use ~0,9 de la duración en vez de `PARTE_MOVIMIENTO` (0,5), con el fundido terminando después (lo del suavizado de letras en Firefox).
+3. **Solo para cajas y fotos.** El texto suelto sigue solo con fundido (regla de `CLAUDE.md`): en títulos o párrafos sueltos, la opción no sale o cae a fundido.
+4. Que `overflow-x: clip` en la sección evite la barra de scroll horizontal mientras entra desde fuera (comprobar en el export y en el lienzo).
+5. ¿Hace falta un preset de un clic "Desde la izquierda · largo" que ponga todo de golpe? Preguntar. **Ojo: `FEATURES.md` no se toca sin preguntarle** (si se añade como efecto nuevo).
+6. Después: `gen:referencia`, mirar si la guía IA lo nombra (`gen:guia-ia`, tope 17 900), `node tools/gen-landing-candela.mjs` si cambia el motor, fotogramas a medio camino en Firefox, `test:cambios`, build y commit.
+- De paso, lección apuntada: **los movimientos lentos de pocos píxeles se ven a saltos** (el "respiro" de sus consolas: 7 px en 5,5 s, sin capa propia y con `drop-shadow`). Nada nuestro debería tener ese perfil; revisar el parallax suave.
+
 **Decisión abierta**
 - `!important` en los estados (variants): aplicar o no la alternativa (a) (estados cargar/entrar como transición con clase en vez de `@keyframes … forwards`; quitaría el `!important` y el "entra de golpe", pero cambia el export). Análisis en `docs/historial.md`, Etapa 6.
 

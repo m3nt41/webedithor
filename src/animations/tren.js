@@ -46,3 +46,37 @@ export function trenFila(k, n, total) {
   const enFila = Math.min(cols, total - fila * cols);
   return fila * cols + (enFila - 1 - (k % cols));
 }
+
+/** Turnos "en tren" mirando las filas REALES en pantalla (para cuando el CSS no las dice: auto-fit, flex que salta).
+ *  Devuelve los hijos de `c` en el orden en que salen: filas de arriba abajo y, en cada fila, de derecha a izquierda.
+ *  Sin dependencias: se exporta tal cual dentro del script (SCRIPT_TREN) y la usa también "Verlo aquí" del editor. */
+export function ordenTrenDom(c) {
+  const filas = [];
+  for (const e of c.children) {
+    const t = e.offsetTop;
+    let f = filas.find((x) => Math.abs(x.t - t) < 4);
+    if (!f) filas.push((f = { t, es: [] }));
+    f.es.push(e);
+  }
+  return filas.sort((a, b) => a.t - b.t).flatMap((f) => f.es.sort((a, b) => b.offsetLeft - a.offsetLeft));
+}
+
+/** ¿Esta cascada necesita que el script ponga los turnos? (en tren y sin columnas que se puedan leer del CSS) */
+export function trenDom(nodo) {
+  const s = nodo?.animation?.stagger;
+  if (!(s?.recorrido === 'ancho' && s.effect === 'left' && s.orden !== 'pagina')) return false;
+  const c = porColumnas(nodo);
+  return c.base === null || c.movil === null;
+}
+/** data-tren="retraso,paso,saltos": saltos = posiciones (0…) de los hijos con su propia entrada, que no entran en la cascada. */
+export const atributoTren = (nodo, propia = () => false) => {
+  if (!trenDom(nodo)) return '';
+  const s = nodo.animation.stagger;
+  const saltos = nodo.children.map((h, k) => (propia(h) ? k : -1)).filter((k) => k >= 0).join(' ');
+  return ` data-tren="${+(s.delay ?? 0)},${+(s.step ?? 0.12)},${saltos}"`;
+};
+
+/** Script: pone el retraso de cada hijo según su fila real (gana al del CSS, que queda de respaldo). Corre una vez al cargar. */
+export const SCRIPT_TREN = `const ordenTrenDom=${ordenTrenDom.toString()};
+document.querySelectorAll('[data-tren]').forEach((c)=>{const [de,paso,s]=c.dataset.tren.split(',');const salta=new Set(s.split(' ').filter(Boolean).map(Number));const hs=[...c.children];let i=0;
+ordenTrenDom(c).forEach((e)=>{if(salta.has(hs.indexOf(e)))return;const r=(+de+i++*+paso).toFixed(3)+'s';e.style.animationDelay=r+','+r})});`;

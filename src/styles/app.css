@@ -436,6 +436,19 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .anim-cuerpo { margin-top: 10px; padding: 10px 10px 4px; border-radius: 8px; background: var(--panel-2); }
 #inspector .anim-cuerpo .campo { grid-template-columns: minmax(0, 1fr) 150px; }
 #inspector .anim-cuerpo input[type=color] { justify-self: start; }
+/* Recetas de un clic (ui/recetas.js): tarjeta con miniatura animada; ▶ la mueve a la vez que el lienzo */
+#inspector .receta { margin: 6px 0 4px; padding: 12px; border: 1px solid var(--linea); border-radius: 10px; }
+#inspector .receta.on { border-color: var(--acento); }
+#inspector .receta.on h3 { color: var(--acento-claro); }
+#inspector .receta-cab { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; }
+#inspector .receta-mini { position: relative; height: 44px; border-radius: 6px; background: var(--panel-2); overflow: clip; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 10px 6px; }
+#inspector .receta-mini i { display: block; border-radius: 3px; background: var(--acento); opacity: .85; }
+#inspector .receta-mini.play i { animation: rc-lado-mov 1.08s cubic-bezier(.25,.8,.25,1) backwards, rc-lado-fun 1.2s cubic-bezier(.33,1,.68,1) backwards; }
+#inspector .receta-mini.play i:nth-child(2) { animation-delay: .12s; }
+#inspector .receta-mini.play i:nth-child(1) { animation-delay: .24s; } /* en tren: sale primero la de delante */
+@keyframes rc-lado-mov { from { translate: -100% 0; } }
+@keyframes rc-lado-fun { from { opacity: 0; } }
+#inspector .receta-botones { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 #inspector details.ayuda { margin: 2px 0 8px; font-size: 12px; color: #9a9aa8; }
 #inspector details.ayuda summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--borde-2); list-style: none; }
 #inspector details.ayuda summary::-webkit-details-marker { display: none; }

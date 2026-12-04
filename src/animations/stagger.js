@@ -12,7 +12,7 @@ import { EFECTOS, camposComunes, campoDisparo, campoRecorrido, CAPA_LISTA, animE
 
 // Incluye los estados "al cargar"/"al entrar" (variants): llevan su propio `animation` y la regla
 // `:nth-child` de la cascada (más específica) se lo pisaría.
-const tieneEntradaPropia = (n) => Boolean(n.animation?.appear?.effect || n.animation?.text?.mode || estadosEntrada(n).length);
+export const tieneEntradaPropia = (n) => Boolean(n.animation?.appear?.effect || n.animation?.text?.mode || estadosEntrada(n).length);
 
 export default {
   id: 'stagger',

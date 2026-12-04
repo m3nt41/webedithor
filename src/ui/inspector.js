@@ -33,7 +33,8 @@ import { usaCarrusel } from '../animations/carrusel.js';
 import { usaFiltro, categorias } from '../animations/filtro.js';
 import { htmlCelda, initCelda } from './celda.js';
 import { leerBordes, valoresBordes, LADOS_BORDE, CLAVES_CELDA } from '../core/celda.js';
-import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo } from '../core/modo.js';
+import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo, esEsencial } from '../core/modo.js';
+import { htmlRecetas, initRecetas } from './recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -618,6 +619,8 @@ export function initInspector(host) {
       if (g.id === 'scene' && datos) h += ayuda(tr('escena.nota'));
       tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}" data-grupo="${g.id}" data-kw="${esc(kw(g.id))}"><div class="anim-cab"><div><h3>${g.titulo}</h3><p class="anim-que">${tr(`que.${g.id}`)}</p></div>${sel}</div>${h ? `<div class="anim-cuerpo">${h}</div>` : ''}</section>`;
     }
+    // Recetas (animaciones de un clic): arriba de todo, solo en Esencial; en Completo se ven sus desplegables (ui/recetas.js)
+    if (esEsencial()) N.movimiento += htmlRecetas(nodo);
     for (const [cat, ids] of CATEGORIAS) {
       const dentro = ids.map((k) => tarjetas[k] ?? '').join('');
       if (dentro) N.movimiento += `<h4 class="cat">${tr(`cat.${cat}`)}</h4>${dentro}`;
@@ -848,6 +851,7 @@ export function initInspector(host) {
   });
 
   initMover(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
+  initRecetas(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
   initCelda(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
   initCruceta(host, { idActual: () => idDibujado, forzarDibujo: (si = true) => { forzar = si; } });
 

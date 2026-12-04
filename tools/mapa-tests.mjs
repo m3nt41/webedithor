@@ -58,7 +58,8 @@ export const MAPA = {
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   // Modo Esencial / Completo: qué se ofrece en el inspector y en Archivo
-  'src/core/modo.js': ['modo-esencial', 'inspector', 'inspector-inventario', 'sombra-reposo', 'celda', 'tareas-basicas'],
+  'src/ui/recetas.js': ['recetas', 'modo-esencial', 'inspector'],
+  'src/core/modo.js': ['recetas', 'modo-esencial', 'inspector', 'inspector-inventario', 'sombra-reposo', 'celda', 'tareas-basicas'],
   'tests/modo-esencial.mjs': ['modo-esencial'],
   'src/ui/efectos.js': ['copiar-efectos'],
   'src/animations/text.js': ['cascada-tope', 'texto-final-letras', 'texto-capas', 'export-igual-vista', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
@@ -122,8 +123,9 @@ export const MAPA = {
   'src/animations/arrastre.js': ['mazo', 'arrastrar', 'validar'],
   'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos', 'validar'],
   'src/animations/appear.js': ['entrada-lado', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/stagger.js': ['entrada-lado', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/tren.js': ['entrada-lado', 'validar'],
+  'src/animations/stagger.js': ['entrada-lado', 'recetas', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/tren.js': ['entrada-lado', 'recetas', 'validar'],
+  'src/animations/recetas.js': ['recetas'],
   'src/animations/press.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/': ['selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
 

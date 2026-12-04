@@ -15,6 +15,19 @@ export function placeholder(w = 800, h = 500, color = colorPh(0), texto = 'Image
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/** Fondo de relleno (imagen de fondo de una sección): SIN letras, con un patrón suave de iconitos de foto. Un texto en el centro
+ *  quedaba debajo de los títulos del hero y se mezclaba con ellos (m3nt41, 2026-12-04); en una esquina se recortaba en el
+ *  móvil (el fondo cubre: se pierden los lados). El patrón se entiende como "aquí va tu foto" a cualquier tamaño. */
+export function placeholderFondo(w = 1600, h = 1000, color = C.phOscuro) {
+  const t = 132; // lado de cada baldosa (a 1600 px de ancho, unos 12 iconos por fila: se ve como "aquí va una foto" sin cargar)
+  const icono = `<g fill="none" stroke="${C.phTexto}" stroke-width="2" stroke-linejoin="round" opacity=".3">`
+    + `<rect x="48" y="52" width="36" height="28" rx="3"/><circle cx="59" cy="61" r="3.5"/><path d="M50 77l11-10 8 7 6-5 9 8"/></g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`
+    + `<defs><pattern id="p" width="${t}" height="${t}" patternUnits="userSpaceOnUse">${icono}</pattern></defs>`
+    + `<rect width="100%" height="100%" fill="${color}"/><rect width="100%" height="100%" fill="url(#p)"/></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
 /** Título. level = 1..4. */
 export const titulo = (text, level = 2, styles = {}, mobile = {}, name = 'Título') =>
   n('heading', { name, content: { text, level }, styles: { margin: '0', ...styles }, mobile });

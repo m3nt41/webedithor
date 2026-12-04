@@ -4,7 +4,7 @@
 // Estilo: ver tema.js (claras: oscuro/claro alternables; botones Grande en el hero).
 
 import { t } from '../i18n/index.js';
-import { n, boton, imagen, placeholder, columna, seccion, tit, lead, etiqueta, texto, fondoModo } from './util.js';
+import { n, boton, imagen, placeholder, placeholderFondo, columna, seccion, tit, lead, etiqueta, texto, fondoModo } from './util.js';
 import { C, MODOS, FUENTE, TITULAR, PEQUENO, ETIQUETA, RADIO, botonTema, colorPh, AIRE, lado, ANCHO } from './tema.js';
 
 const CENTRADO = { alignItems: 'center', justifyContent: 'center', gap: '28px', minHeight: '80vh', textAlign: 'center' };
@@ -66,7 +66,7 @@ export default {
       return seccion('Hero', {
         alignItems: 'center', justifyContent: 'center', gap: '28px', textAlign: 'center',
         minHeight: '90vh', padding: `${AIRE.d} 32px`, ...fondoModo(m),
-        fondoImagen: placeholder(1600, 900, C.phOscuro, 'Tu imagen de fondo'), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 45,
+        fondoImagen: placeholderFondo(1600, 900, C.phOscuro), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 45,
       }, [
         tit(1, 'Un lugar que se queda en la memoria', { maxWidth: '18ch', fontSize: '68px' }, { fontSize: '40px' }),
         lead('Sube tu foto en el panel "Fondo e imagen" y ajusta la capa oscura para que el texto se lea.', MODOS.oscuro, { maxWidth: '46ch', color: C.textoClaro }),
@@ -83,7 +83,7 @@ export default {
       return seccion('Hero', {
         justifyContent: 'flex-end', alignItems: 'stretch', gap: '0', minHeight: '80vh',
         padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
-        fondoImagen: placeholder(1600, 1000, C.oscuro2, 'Tu foto a toda pantalla'), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
+        fondoImagen: placeholderFondo(1600, 1000, C.oscuro2), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
         texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
         tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),
@@ -114,7 +114,7 @@ export default {
       return seccion('Hero', {
         justifyContent: 'flex-end', alignItems: 'stretch', gap: '0', minHeight: '80vh',
         padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
-        fondoImagen: placeholder(1600, 1000, C.oscuro2, 'Tu foto a toda pantalla'), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
+        fondoImagen: placeholderFondo(1600, 1000, C.oscuro2), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
         texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
         tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),

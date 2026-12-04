@@ -7,18 +7,19 @@
 //     Fotogramas a medio camino en tests/out/historias-*.png para mirarlos.
 // Ejecutar: node tests/historias.mjs
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { Builder, Origin } from 'selenium-webdriver';
 import { createPage, normalizePage } from '../src/core/tree.js';
 import { createBlock } from '../src/blocks/index.js';
 import { exportHTML } from '../src/export/exporter.js';
-import { usaHistoria, paginaUsaHistoria } from '../src/animations/index.js';
+import { usaHistoria, paginaUsaHistoria, GRUPOS_ANIM } from '../src/animations/index.js';
 import { paginaUsaScrollSuave } from '../src/animations/scrollsuave.js';
 import { catalogoHuecos } from '../src/core/guiaia.js';
 import { construirPlan2, admiteEfecto } from '../src/core/plan2.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
+import { abrirEditor, seleccionarNodo } from '../tools/inventario-inspector.mjs';
 
 let ok = 0;
 const t = (nombre, fn) => { fn(); ok++; console.log('OK  ', nombre); };
@@ -55,6 +56,12 @@ t('guía de IA: las tres historias sí, las escenas viejas no; sin "efecto" enci
   const esc = catalogoHuecos().find((b) => b.bloque === 'scene');
   assert.deepEqual(esc.variantes.map((v) => v.clave), VARIANTES);
   for (const v of VARIANTES) assert.equal(admiteEfecto(createBlock('scene', v)), false, v);
+});
+
+t('panel: todos los grupos de animación tienen sitio en el inspector (la historia no salía en ninguna categoría)', () => {
+  const ins = readFileSync('src/ui/inspector.js', 'utf8');
+  const cats = ins.slice(ins.indexOf('const CATEGORIAS'), ins.indexOf('];', ins.indexOf('const CATEGORIAS')));
+  assert.deepEqual(GRUPOS_ANIM.map((g) => g.id).filter((id) => !cats.includes(`'${id}'`)), []);
 });
 
 t('plan 2: cinco pasos en "fija" (la lista crece) y "textos" ya no se acepta', () => {
@@ -175,5 +182,19 @@ try {
   assert.equal(r.pegado, 'static'); assert.equal(r.clip, 'none');
   ok++; console.log('OK   Reducir movimiento: el destape se ve entero, paso tras paso');
 } finally { await d2.quit(); }
+
+// En el editor (Esencial): al seleccionar la caja «Historia», la pestaña Animación enseña el grupo con su imán
+const d3 = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
+try {
+  const pe = normalizePage({ ...createPage(), children: [createBlock('scene', 'fija')] });
+  await abrirEditor(d3, pe);
+  await d3.executeScript(`localStorage.setItem('editor-landings:modo', 'esencial')`); await d3.navigate().refresh(); await new Promise((r) => setTimeout(r, 1000));
+  await seleccionarNodo(d3, pe, cajaDe(pe.children[0]));
+  await d3.executeScript(`document.querySelector('#inspector [data-tab="movimiento"]').click()`); await new Promise((r) => setTimeout(r, 200));
+  const r = await d3.executeScript(`const g = document.querySelector('#inspector section.anim[data-grupo="historia"]');
+    return g && { visible: g.getClientRects().length > 0, on: g.classList.contains('on'), iman: g.querySelector('[data-a="historia.iman"]')?.value, efecto: g.querySelector('[data-a="historia.effect"]')?.value }`);
+  assert.deepEqual(r, { visible: true, on: true, iman: 'si', efecto: 'fija' }, JSON.stringify(r));
+  ok++; console.log('OK   Editor (Esencial): la caja «Historia» enseña su grupo, con el efecto y el imán');
+} finally { await d3.quit(); }
 
 console.log(`\n${ok} comprobaciones OK`);

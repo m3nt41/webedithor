@@ -56,7 +56,7 @@ function leerPlegados() { try { const a = JSON.parse(leerLS(LS_GRUPOS, '[]')); r
 const CATEGORIAS = [
   ['entrada', ['appear', 'text', 'stagger']],
   ['raton', ['hover', 'press', 'focus', 'drag', 'carrusel', 'mazo', 'filtro', 'filtroitem', 'acordeon', 'pestanas', 'tresd']],
-  ['scroll', ['scenestep', 'scene', 'pegado', 'parallax', 'scrolllink']],
+  ['scroll', ['historia', 'scenestep', 'scene', 'pegado', 'parallax', 'scrolllink']],
   ['estados', ['variants']],
 ];
 const ICONO_GRUPO = { scene: SVG_ESCENA, scenestep: SVG_ESCENA, pegado: SVG_FIJO, fondoImagen: SVG_TIPO.image };

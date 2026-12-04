@@ -32,7 +32,7 @@ src/
   main.js              arranque
   styles/app.css       estilos del editor
   core/                tree.js (nodos, canContain, normalizePage), store.js (estado, mutate, undo/redo, autoguardado, acciones),
-                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer), reserva.js (reserva rápida por WhatsApp), curva.js (texto en círculo), waflotante.js (botón flotante de WhatsApp) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js (plan 1) + plan2.js (plan 2: listas y efectos) + molde.js (listas de un bloque) + guiaia.js + guiaia-ejemplos.js (IA de chat), validar.js (validador que explica: compara con normalizePage) + referencia.js (formato JSON, genera docs/referencia-json.md)
+                       icono.js, marquesina.js, menumovil.js, apilar.js (Superponer), reserva.js (reserva rápida por WhatsApp), curva.js (texto en círculo), waflotante.js (botón flotante de WhatsApp) (generadores compartidos), celda.js (celda de la cuadrícula y borde por lado), plan.js (plan 1) + plan2.js (plan 2: listas y efectos) + molde.js (listas de un bloque) + guiaia.js + guiaia-ejemplos.js (IA de chat), validar.js (validador que explica: compara con normalizePage) + referencia.js (formato JSON, genera docs/referencia-json.md), modo.js (interruptor Esencial / Completo: qué ofrece el inspector; los dos gratis, "Pro" = IA de pago)
   blocks/              un archivo por bloque + index.js (registro), tema.js (estilos: editorial, calido), util.js (atajos), elements.js (elementos sueltos), iconos-data.js
   i18n/                traducción de la interfaz: index.js (t(), idioma) + es.js (base y respaldo) + en.js
   render/renderer.js   árbol -> DOM del preview

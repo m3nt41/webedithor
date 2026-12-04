@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronda de diseño · panel derecho</title>
+<style>
+  :root { --tinta: #1d1b18; --suave: #6b665e; --papel: #faf8f4; --linea: #e4dfd6; --acento: #b4471f; --ok: #2f7a4b; --mal: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 24px; margin: 56px 0 12px; padding-top: 24px; border-top: 1px solid var(--linea); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 72ch; }
+  .sub { color: var(--suave); margin: 0 0 24px; }
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
+  .cifra { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 16px; }
+  .cifra b { display: block; font-size: 30px; line-height: 1.1; }
+  .cifra span { color: var(--suave); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; background: #fff; }
+  th, td { border: 1px solid var(--linea); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1ede6; font-weight: 600; }
+  .no { color: var(--mal); font-weight: 600; }
+  .si { color: var(--ok); font-weight: 600; }
+  .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 760px) { .lado { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .panel h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+  .panel ul { margin: 0; padding-left: 18px; }
+  .panel li { margin: 2px 0; }
+  .tachado { color: #a7a097; text-decoration: line-through; }
+  .nuevo { background: #fbeee6; border: 1px solid #f0c9b3; border-radius: 8px; padding: 8px 10px; margin: 0 0 8px; }
+  .pregunta { background: #fff; border-left: 4px solid var(--acento); padding: 12px 16px; margin: 16px 0; border-radius: 0 10px 10px 0; }
+  .pregunta b { color: var(--acento); }
+  code { background: #f1ede6; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ronda de diseño: el panel derecho</h1>
+  <p class="sub">Auditoría del 4 de diciembre de 2026. Se abrió el editor real en modo <b>Esencial</b> y se apuntó lo que enseña el panel al seleccionar 116 piezas: cada bloque (las 3 historias incluidas), sus cajas y un elemento de cada tipo. Esta página solo propone: no hay nada cambiado.</p>
+
+  <div class="cifras">
+    <div class="cifra"><b>~85</b><span>controles a la vista de media al seleccionar algo (entre 66 y 114)</span></div>
+    <div class="cifra"><b>49 / 49</b><span>cajas que ofrecen Carrusel, Mazo, Filtro, Acordeón y Pestañas…</span></div>
+    <div class="cifra"><b>18</b><span>…de esas 49 tienen de verdad una lista donde esos efectos sirven</span></div>
+    <div class="cifra"><b>115 / 116</b><span>piezas con «Fijo al hacer scroll» (títulos, fotos y tarjetas incluidos; solo se libra el icono)</span></div>
+  </div>
+
+  <h2>1. Qué está pasando</h2>
+  <p>El panel decide qué enseñar según el <b>tipo</b> de pieza (sección, caja, título, foto…) y no según <b>qué es</b> en la página (una barra, una tarjeta, una lista de fotos, una historia). Por eso pasan tres cosas:</p>
+
+  <h3>a) Ruido: opciones donde no pintan</h3>
+  <table>
+    <tr><th>Opción</th><th>Dónde sale hoy</th><th>Dónde tiene sentido</th></tr>
+    <tr><td>Fijo al hacer scroll</td><td>Todas las secciones, cajas, títulos, párrafos, botones y fotos</td><td>La barra de arriba (y, como mucho, alguna sección o caja lateral)</td></tr>
+    <tr><td>Carrusel, Mazo, Galería con filtro, Acordeón, Pestañas, Historia</td><td>Las 49 cajas, también una tarjeta suelta o la caja que ya es una historia</td><td>Las 18 cajas que tienen varias cosas parecidas dentro, y solo uno a la vez</td></tr>
+    <tr><td>Escena por scroll (la vieja)</td><td>Las 19 secciones</td><td>Ninguna nueva (ya no se ofrece en Añadir): solo si ya está puesta</td></tr>
+    <tr><td>Parallax</td><td>Todo: títulos, botones, la barra…</td><td>Fotos y secciones con imagen de fondo</td></tr>
+    <tr><td>Arrastrar y Al presionar</td><td>También en títulos y párrafos</td><td>Fotos, tarjetas, botones</td></tr>
+    <tr><td>Ancla e Imagen de fondo</td><td>Las 49 cajas</td><td>Ancla: secciones. Imagen de fondo: secciones y tarjetas</td></tr>
+  </table>
+  <p>Ejemplo, una tarjeta de Servicios: en Animación enseña 12 grupos y solo 3 o 4 tienen sentido en una tarjeta. Además, en 11 de las 116 piezas, Medidas y espacios repite campos («Ancho máximo», «Proporción»).</p>
+
+  <h3>b) Escondido: lo importante vive en otra caja</h3>
+  <p>Lo que define un bloque no siempre está en la sección que pinchas:</p>
+  <ul>
+    <li><b>Historias:</b> el efecto y el imán viven en la caja «Historia», no en la sección. Y la auditoría destapó que <b>ni siquiera salían en el panel</b> (ya arreglado).</li>
+    <li><b>Galería, carrusel, mazo:</b> viven en la caja que contiene las fotos o tarjetas.</li>
+    <li><b>Preguntas y pestañas:</b> en la caja de la lista.</li>
+    <li><b>La barra:</b> «Fijo» y «Menú en móvil» sí están en la sección, pero «Fijo» sale igual en todas, así que no destaca donde importa.</li>
+  </ul>
+
+  <h3>c) Mismo peso para todo</h3>
+  <p>Una opción que se usa en cada página (el color, el texto) y otra que se usa una vez en la vida (el ancla, el parallax de un botón) salen igual de grandes y en el mismo orden. Las recetas arriba ya ayudaron en Animación, pero Contenido y Estilo siguen siendo listas largas.</p>
+
+  <h2>2. Lo que hacen otros editores</h2>
+  <p>Patrón común en Framer, Webflow, Wix y Squarespace (sin copiar a ninguno):</p>
+  <ul>
+    <li><b>Ajustes por componente:</b> al pinchar una galería se ven los ajustes de galería, y al pinchar una barra los de barra. Lo genérico (medidas, bordes) queda abajo o plegado.</li>
+    <li><b>Editar la sección:</b> al pinchar una sección hay un panel corto con lo que define ese bloque (diseño, número de columnas, efecto), aunque técnicamente viva en piezas de dentro.</li>
+    <li><b>Una sola forma de hacer cada cosa.</b> Ya lo aplicamos en las recetas y funcionó.</li>
+  </ul>
+
+  <h2>3. Propuestas</h2>
+
+  <h3>P1 · Ofrecer según lo que es la pieza (reglas de contexto)</h3>
+  <p>Mismo principio que Esencial: <b>lo que ya está puesto se ve siempre</b> (para cambiarlo o quitarlo) y esconder no escribe nada. Completo puede seguir enseñándolo todo, o aplicar también estas reglas: lo decides tú.</p>
+  <table>
+    <tr><th>Regla</th><th>Antes</th><th>Después</th></tr>
+    <tr><td>«Fijo al hacer scroll» solo en la barra (y en Completo, en secciones y cajas)</td><td class="no">115 piezas</td><td class="si">1 en Esencial</td></tr>
+    <tr><td>Efectos de lista solo en cajas con varias cosas parecidas dentro; si ya hay uno, el resto se esconde</td><td class="no">49 cajas × 6</td><td class="si">18 cajas</td></tr>
+    <tr><td>«Escena por scroll» vieja: solo si ya está puesta</td><td class="no">19 secciones</td><td class="si">0</td></tr>
+    <tr><td>Parallax solo en fotos y fondos con imagen</td><td class="no">todo</td><td class="si">fotos y fondos</td></tr>
+    <tr><td>Arrastrar y Al presionar fuera de títulos y párrafos</td><td class="no">sí</td><td class="si">no</td></tr>
+    <tr><td>Ancla solo en secciones; Imagen de fondo en secciones y tarjetas</td><td class="no">49 cajas</td><td class="si">secciones y tarjetas</td></tr>
+    <tr><td>Quitar los campos repetidos de Medidas</td><td class="no">2 veces</td><td class="si">1</td></tr>
+  </table>
+
+  <div class="lado">
+    <div class="panel">
+      <h4>Tarjeta de Servicios · hoy (Animación)</h4>
+      <ul>
+        <li>Recetas: Aparece suave · Uno tras otro · Entra desde el lado · Tarjeta que se levanta</li>
+        <li>Fijo al hacer scroll</li>
+        <li>Al presionar · Arrastrar</li>
+        <li>Carrusel · Mazo de cartas · Galería con filtro · Acordeón · Pestañas · 3D</li>
+        <li>Historia al hacer scroll · Parallax</li>
+        <li>Copiar y pegar efectos</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>Tarjeta de Servicios · con P1</h4>
+      <ul>
+        <li>Recetas: Aparece suave · Entra desde el lado · Tarjeta que se levanta</li>
+        <li class="tachado">Fijo al hacer scroll</li>
+        <li>Al presionar · Arrastrar · 3D</li>
+        <li class="tachado">Carrusel · Mazo · Filtro · Acordeón · Pestañas · Historia (una tarjeta no es una lista)</li>
+        <li class="tachado">Parallax (no es una foto)</li>
+        <li>Copiar y pegar efectos</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>P2 · «Este bloque» arriba al pinchar una sección</h3>
+  <p>Al seleccionar la sección de un bloque, arriba del todo sale una tarjeta corta con los <b>mandos que definen ese bloque</b>, aunque vivan en una caja de dentro. Cambiarlos ahí escribe en la caja correcta (la misma que en el panel de esa caja, sin duplicar datos).</p>
+  <div class="lado">
+    <div class="panel">
+      <h4>Sección de Historia · con P2</h4>
+      <div class="nuevo"><b>Este bloque · Historia</b><br>Cómo se cuenta: Foto fija y pasos ▾<br>Se asienta en cada paso: Sí ▾<br>4 pasos · <u>+ Añadir paso</u></div>
+      <ul><li>Fondo, medidas… (lo de siempre, debajo)</li></ul>
+    </div>
+    <div class="panel">
+      <h4>Otros bloques · con P2</h4>
+      <div class="nuevo"><b>Barra:</b> Se queda arriba al bajar · Menú en el teléfono</div>
+      <div class="nuevo"><b>Galería:</b> Cómo se ven las fotos: Rejilla / Carrusel / Con filtro · Fotos: 6 · <u>+ Añadir foto</u></div>
+      <div class="nuevo"><b>Preguntas:</b> Se abren: una a la vez / varias</div>
+    </div>
+  </div>
+  <p>Esto resuelve «¿dónde está el imán?» y «¿dónde pongo la barra fija?» sin que tengas que saber qué caja de dentro manda.</p>
+
+  <h3>P3 · Lo frecuente arriba, lo raro plegado</h3>
+  <p>En Contenido y Estilo, abiertos solo los grupos de uso diario (texto, color, tamaño, espacio). Los demás (borde, opacidad, sombra, ancla, recortar) plegados, con el panel recordando lo que abriste. Es la parte menos urgente: P1 y P2 ya quitan la mayor parte del ruido.</p>
+
+  <h2>4. Qué decidir</h2>
+  <div class="pregunta"><b>1.</b> ¿Las reglas de P1 te cuadran tal cual? ¿Alguna opción que sí uses en un sitio donde propongo esconderla (por ejemplo, ¿alguna vez fijarías algo que no sea la barra?)</div>
+  <div class="pregunta"><b>2.</b> ¿Las reglas de contexto se aplican solo en Esencial, o también en Completo (que seguiría enseñando los ajustes finos, pero no lo que no pinta)?</div>
+  <div class="pregunta"><b>3.</b> ¿Te gusta la tarjeta «Este bloque» (P2)? Si sí, ¿en qué bloques la quieres primero? Propuesta: Historia, Barra, Galería, Preguntas y Pestañas.</div>
+  <div class="pregunta"><b>4.</b> ¿P3 (plegar lo raro) ahora o después de P1 y P2?</div>
+  <p class="sub">Orden de trabajo sugerido: P1 (rápido, mucho efecto) → P2 por bloques → P3. Cada paso con su test y sin tocar las páginas guardadas.</p>
+</main>
+</body>
+</html>

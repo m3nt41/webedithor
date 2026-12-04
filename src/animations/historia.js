@@ -54,13 +54,14 @@ function css(g, sel, node) {
       + k((i) => `${sel}>:nth-child(${i + 1}){--hs-k:${i}}`);
   }
   if (g.effect === 'fija') {
+    // Ritmo: una pantalla de scroll por paso (con 70 % los pasos pasaban volando; m3nt41 eligió la B de tests/out/comparar-ritmo-fija.html)
     // dos columnas: los textos a la izquierda (una fila cada uno) y todas las fotos en la derecha, en la misma celda, pegadas.
     // El paso no tiene caja propia (display:contents) para que su foto y su texto sean piezas de la cuadrícula.
     return `@media (min-width:${MOVIL + 1}px){`
       + `${sel}{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-rows:repeat(${n},auto)!important;column-gap:clamp(32px,5vw,72px)!important;row-gap:0!important;align-items:start!important;flex-direction:initial!important}`
       + `${sel}>*{display:contents!important}`
       + `${sel}>*>:first-child{grid-column:2!important;grid-row:1/-1!important;position:sticky!important;top:calc(var(--hs-arr,0px) + 12vh)!important;height:calc(76vh - var(--hs-arr,0px))!important;width:100%!important;max-width:none!important;margin:0!important;align-self:start!important;object-fit:cover;opacity:0;scale:1.06;transition:opacity .7s ease,scale 1.2s cubic-bezier(.22,1,.36,1)}`
-      + `${sel}>*>:nth-child(n+2){grid-column:1!important;min-height:70vh;display:flex!important;flex-direction:column!important;justify-content:center!important;opacity:.25;transition:opacity .5s ease}`
+      + `${sel}>*>:nth-child(n+2){grid-column:1!important;min-height:100vh;display:flex!important;flex-direction:column!important;justify-content:center!important;opacity:.25;transition:opacity .5s ease}`
       + k((i) => `${sel}>:nth-child(${i + 1})>:nth-child(n+2){grid-row:${i + 1}!important}`)
       + `${sel}>.on>:first-child,${sel}:not(.hs-js)>:first-child>:first-child{opacity:1;scale:1}`
       + `${sel}>.on>:nth-child(n+2),${sel}:not(.hs-js)>:first-child>:nth-child(n+2){opacity:1}`

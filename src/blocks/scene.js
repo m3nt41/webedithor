@@ -35,9 +35,9 @@ const fotoPaso = (i, styles = {}, mobile = {}) => {
   return f;
 };
 /** Contenedor de la historia (los pasos dentro). */
-const historiaCaja = (effect, styles, pasos, mobile = {}) => {
+const historiaCaja = (effect, styles, pasos, mobile = {}, iman = 'no') => {
   const c = n('container', { name: 'Historia', styles, mobile, children: pasos });
-  c.animation = { historia: { effect, iman: 'no' } };
+  c.animation = { historia: { effect, iman } };
   return c;
 };
 const cabeceraHistoria = (m, titulo) => columna('Cabecera', { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center', marginBottom: '56px' }, [
@@ -95,7 +95,7 @@ export default {
       ));
       return seccion('Historia', { ...fondoModo(m), padding: padSeccion() }, [
         cabeceraHistoria(m, 'Así llega el café a tu casa'),
-        historiaCaja('fija', { display: 'flex', flexDirection: 'column', gap: '64px', width: '100%' }, pasos),
+        historiaCaja('fija', { display: 'flex', flexDirection: 'column', gap: '64px', width: '100%' }, pasos, {}, 'si'), // imán encendido: el texto se asienta junto a su foto (m3nt41, 2026-12-04)
       ]);
     } },
 

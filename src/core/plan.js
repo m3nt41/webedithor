@@ -29,6 +29,8 @@ export function huecosDe(nodo) {
 
 // Los bloques con excluidoIA (marquesina) no se ofrecen a la IA: el plan los trata como inexistentes
 export const bloquesIA = () => BLOCKS.filter((b) => !b.excluidoIA);
+/** Variantes que se ofrecen a la IA (plan 2 y guía): una variante con excluidoIA (las escenas viejas) no entra. */
+export const variantesIA = (b) => Object.keys(b.variants).filter((k) => !b.variants[k].excluidoIA);
 export const bloqueDe = (id) => bloquesIA().find((b) => b.id === id);
 export const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const limpiar = (s) => (s.length > MAX_TEXTO ? s.slice(0, MAX_TEXTO) : s);

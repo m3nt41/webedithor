@@ -174,15 +174,10 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   3 LIST of «Local», each: [Foto (image), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, frente al parque,…», LIST of «Horario», each: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (button ≤24) «Cómo llegar» →www.google.com, Botón secundario (button ≤24) «Escribir» →wa.me]
 
 ### scene — Scene
-- variant "textos" (Three messages, background dark)
-  1 Paso (H2 ≤45) «Primero, una idea»
-  2 Paso (H2 ≤45) «Luego, el diseño»
-  3 Título (H2 ≤45) «Y al final, tu landing»
-  4 Botón (button ≤24) «Hablemos»
-- variant "imagenes" (Text + image, background light)
-  1 Texto inicial (≤50) «Mira cómo cambia mientras ba…»
-  2 Imagen paso (image)
-  3 Imagen paso (image)
+- variants "apiladas" (Stacking cards, background light) · "fija" (Pinned photo, background light) · "destapa" (Photo reveal, background dark)
+  1 Etiqueta (≤30) «Del grano a tu taza»
+  2 Título (H2 ≤45) «Así llega el café a tu casa»
+  3 LIST of «Paso», each: [Foto (image), Número (≤30) «01», Título (H3 ≤45) «Compramos el grano», Texto (≤100) «Directo a seis fincas de Tar…»]
 
 ### contact — WhatsApp contact (anchor #contacto)
 - variants "simple" (Centered, background light) · "oscuro" (background dark)

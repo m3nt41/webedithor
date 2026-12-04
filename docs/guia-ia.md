@@ -174,15 +174,10 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
   3 LISTA de «Local», cada uno: [Foto (imagen), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, frente al parque,…», LISTA de «Horario», cada uno: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (botón ≤24) «Cómo llegar» →www.google.com, Botón secundario (botón ≤24) «Escribir» →wa.me]
 
 ### scene — Escena
-- variante "textos" (Tres mensajes, fondo oscuro)
-  1 Paso (H2 ≤45) «Primero, una idea»
-  2 Paso (H2 ≤45) «Luego, el diseño»
-  3 Título (H2 ≤45) «Y al final, tu landing»
-  4 Botón (botón ≤24) «Hablemos»
-- variante "imagenes" (Texto + imagen, fondo claro)
-  1 Texto inicial (≤50) «Mira cómo cambia mientras ba…»
-  2 Imagen paso (imagen)
-  3 Imagen paso (imagen)
+- variantes "apiladas" (Tarjetas que se apilan, fondo claro) · "fija" (Foto fija y pasos, fondo claro) · "destapa" (Foto que se destapa, fondo oscuro)
+  1 Etiqueta (≤30) «Del grano a tu taza»
+  2 Título (H2 ≤45) «Así llega el café a tu casa»
+  3 LISTA de «Paso», cada uno: [Foto (imagen), Número (≤30) «01», Título (H3 ≤45) «Compramos el grano», Texto (≤100) «Directo a seis fincas de Tar…»]
 
 ### contact — Contacto WhatsApp (ancla #contacto)
 - variantes "simple" (Centrado, fondo claro) · "oscuro" (fondo oscuro)

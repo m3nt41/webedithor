@@ -79,7 +79,7 @@ try {
   for (const [caso, nodo] of fx.casos) {
     await seleccionarNodo(d, fx.pagina, nodo);
     const campos = await d.executeScript(`
-      return [...document.querySelectorAll('#inspector [data-s]:not([type=color]), #inspector [data-c]:not([data-bool]):not([data-num])')]
+      return [...document.querySelectorAll('#inspector [data-s]:not([type=color]), #inspector [data-c]:not([data-bool]):not([data-tri]):not([data-num])')]
         .filter((e) => !e.closest('details.json'))
         .map((e) => ({ clave: e.dataset.s ?? e.dataset.c, tipo: e.dataset.s !== undefined ? 's' : 'c', sel: e.tagName === 'SELECT' }));`);
     const unicos = [...new Map(campos.map((c) => [c.tipo + c.clave, c])).values()].filter((c) => c.clave !== 'position' && c.clave !== 'display' && c.clave !== 'overflow');

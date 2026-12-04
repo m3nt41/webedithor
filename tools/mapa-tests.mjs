@@ -80,14 +80,14 @@ export const MAPA = {
   'src/ui/vistaprevia.js': ['vistaprevia', 'xss-import'],
 
   // ---- IA: guía y plan ----
-  'src/core/plan.js': ['plan-ia', 'plan-ia-ui', 'validar'],
+  'src/core/plan.js': ['plan-ia', 'plan-ia-ui', 'validar', 'historias'],
   'src/core/validar.js': ['validar', 'plan-ia', 'plan-ia-ui'],
   'src/core/referencia.js': ['validar'],
   'tools/gen-referencia.mjs': ['validar'],
   'tools/gen-ejemplo-respira.mjs': ['validar'],
-  'src/core/guiaia.js': ['plan-ia', 'plan-ia-ui'],
+  'src/core/guiaia.js': ['plan-ia', 'plan-ia-ui', 'historias'],
   'src/core/molde.js': ['plan-ia', 'plan-ia-ui', 'validar'], // listas del plan 2 (fase C)
-  'src/core/plan2.js': ['plan-ia', 'plan-ia-ui', 'validar'],
+  'src/core/plan2.js': ['plan-ia', 'plan-ia-ui', 'validar', 'historias'],
   'src/core/guiaia-ejemplos.js': ['plan-ia', 'plan-ia-ui'],
   'src/ui/plania.js': ['plan-ia-ui'],
 
@@ -118,6 +118,11 @@ export const MAPA = {
   'src/animations/viaje.js': ['filtro', 'validar'],
   'src/animations/acordeon.js': ['acordeon', 'inspector-inventario', 'validar'],
   'src/animations/pestanas.js': ['pestanas', 'inspector-inventario', 'validar'],
+  // historias al hacer scroll (2026-12-04): se apilan, foto fija y se destapa
+  'src/animations/historia.js': ['historias', 'inspector-inventario', 'plan-ia', 'validar', 'xss-import'],
+  'src/animations/scrollsuave.js': ['historias', 'lienzo-vw', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
+  'src/blocks/scene.js': ['historias', 'escena-paso', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'ronda7', 'demo-inicial'],
+  'tests/historias.mjs': ['historias'],
   'src/animations/tresd.js': ['tresd', 'inspector-inventario', 'validar'],
   'src/animations/carrusel.js': ['mazo', 'carrusel', 'inspector-inventario', 'export-igual-vista', 'validar'],
   'src/animations/arrastre.js': ['mazo', 'arrastrar', 'validar'],

@@ -25,7 +25,7 @@ import { tieneEntradaPropia } from '../animations/stagger.js';
 const algunoTrenDom = (n) => { let si = false; walk(n, (x) => { if (trenDom(x)) si = true; }); return si; };
 const algunoEntraDeLado = (n) => { let si = false; walk(n, (x) => { if (entraDeLado(x)) si = true; }); return si; };
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
-import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON, usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT, paginaUsa3d, atributo3d, SCRIPT_3D, CSS_3D } from '../animations/index.js';
+import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON, usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT, paginaUsa3d, atributo3d, SCRIPT_3D, CSS_3D, paginaUsaHistoria, atributoHistoria, SCRIPT_HISTORIA } from '../animations/index.js';
 
 export const BREAKPOINT_MOVIL = 768;
 
@@ -97,7 +97,7 @@ export function exportHTML(page) {
     // data-rv: el script de scroll le pone .in · data-ld: corre sola al cargar (solo para reduced-motion)
     const idAttr = anchorValido(node.content?.anchor) ? ` id="${node.content.anchor}"` : '';
     const esc = usaEscena(node);
-    const rv = (esc ? ' data-es' : '') + (usaEscena0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node) + atributoCarrusel(node) + atributoMazo(node) + atributoFiltro(node) + atributoCategoria(node, padre) + atributoAcordeon(node) + atributoItemAcordeon(node, padre) + atributoPestanas(node) + atributoPanel(node, padre) + atributo3d(node) + atributoTren(node, tieneEntradaPropia);
+    const rv = (esc ? ' data-es' : '') + (usaNav0 && esNavPegado(node) ? ' data-nav' : '') + (usaScroll(node) ? ' data-rv' : '') + (usaCarga(node) ? ' data-ld' : '') + (esMedida(node.animation?.text?.mode) ? ' data-lm' : '') + (usaClic(node) ? ' data-vc' : '') + atributosScroll(node, padre) + atributoArrastre(node) + atributoCarrusel(node) + atributoMazo(node) + atributoFiltro(node) + atributoCategoria(node, padre) + atributoAcordeon(node) + atributoItemAcordeon(node, padre) + atributoPestanas(node) + atributoPanel(node, padre) + atributo3d(node) + atributoHistoria(node) + atributoTren(node, tieneEntradaPropia);
 
     const rol = rsv.get(node.id)?.rol;
     const tag = { form: 'form', campo: 'label', etiqueta: 'span' }[rol] ?? tagFor(node);
@@ -169,6 +169,8 @@ export function exportHTML(page) {
   }
 
   const usaEscena0 = paginaUsaEscena(page);
+  const usaHistoria0 = paginaUsaHistoria(page);
+  const usaNav0 = usaEscena0 || usaHistoria0; // escenas e historias dejan libre arriba el alto del navbar pegado (data-nav)
   const cuerpo = nodoAHtml(page, 2);
 
   // Si hay una SECCIÓN pegada arriba (navbar, position:sticky + top), las anclas dejan un margen para no quedar tapadas
@@ -212,7 +214,7 @@ export function exportHTML(page) {
   const noscript = usaRv ? '<noscript><style>[data-rv],[data-rv] .w,[data-rv] .tw,[data-rv]>*{animation:none!important}</style></noscript>\n' : '';
   // El script de medición solo viaja si algún texto usa "Por línea (medida)"
   // (y el de clic solo si algún estado "al hacer clic" lo necesita)
-  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', algunoTrenDom(page) ? SCRIPT_TREN : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaFiltro(page) ? SCRIPT_FILTRO : '', paginaUsaAcordeon(page) ? SCRIPT_ACORDEON : '', paginaUsaPestanas(page) ? SCRIPT_PESTANAS : '', paginaUsa3d(page) ? SCRIPT_3D : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : '', paginaUsaMazo(page) ? scriptMazo(page.content.lang) : '', rsv.size ? SCRIPT_RESERVA : ''].filter(Boolean).join('\n');
+  const scripts = [paginaUsaMedida(page) ? SCRIPT_LINEAS : '', algunoTrenDom(page) ? SCRIPT_TREN : '', usaRv ? SCRIPT_SCROLL : '', paginaUsaClic(page) ? SCRIPT_CLIC : '', paginaUsaArrastre(page) ? SCRIPT_ARRASTRE : '', paginaUsaCarrusel(page) ? scriptCarrusel(page.content.lang) : '', paginaUsaFiltro(page) ? SCRIPT_FILTRO : '', paginaUsaAcordeon(page) ? SCRIPT_ACORDEON : '', paginaUsaPestanas(page) ? SCRIPT_PESTANAS : '', paginaUsa3d(page) ? SCRIPT_3D : '', paginaUsaScrollLink(page) ? SCRIPT_SCROLLMOTOR : '', paginaUsaScrollSuave(page) ? SCRIPT_SCROLLSUAVE : '', usaHistoria0 ? SCRIPT_HISTORIA : '', paginaUsaMenuMovil(page) ? scriptMenu(menu) : '', paginaUsaMazo(page) ? scriptMazo(page.content.lang) : '', rsv.size ? SCRIPT_RESERVA : ''].filter(Boolean).join('\n');
   const script = scripts ? `<script>\n${scripts}\n</script>\n` : '';
 
   // Último filtro del CSS: un "<" jamás puede estar en el CSS de la página (no hay ninguno legítimo fuera de comillas; urlCss ya lo

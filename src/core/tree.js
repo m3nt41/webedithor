@@ -181,10 +181,10 @@ function limpiarProporciones(st) {
 /** Objeto plano o {} (evita que un string/array/null en el JSON rompa lo que lo lea). */
 const objeto = (v) => (v !== null && typeof v === 'object' && !Array.isArray(v) ? v : {});
 
-/** content del nodo; en la página, smoothScroll solo vale si es exactamente true (lo demás se descarta). */
+/** content del nodo; en la página, smoothScroll solo vale true o false (false = apagado aunque haya historias); lo demás se descarta. */
 function limpiarContenido(n) {
   const c = { ...objeto(n.content) };
-  if (n.type === 'page' && c.smoothScroll !== true) delete c.smoothScroll;
+  if (n.type === 'page' && c.smoothScroll !== true && c.smoothScroll !== false) delete c.smoothScroll;
   // estilo de los bloques (Editorial, Cálido… ver blocks/tema.js): solo en la página y solo uno que exista
   if ('estilo' in c && (n.type !== 'page' || !Object.hasOwn(ESTILOS, c.estilo))) delete c.estilo;
   if (n.type === 'page') limpiarSeoPagina(c); // idioma, meta description e imagen para compartir (core/seo.js)

@@ -83,7 +83,8 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 | Words or lines appear | `text` on headings and texts (`mode: "linesm"` = the lines as rendered, `effect: "fade"`) |
 | Hover / press effects | `hover`, `press` (`"tint"` is the safe hover for buttons), `focus` on buttons |
 | Parallax, scroll-linked, sticky | `parallax`, `scrolllink`, style `position: "sticky"` |
-| Multi-step scroll scene | `scene` on a section + `scenestep` on its children |
+| Scroll story (steps told as you scroll) | `historia` on a container whose children are the steps, each a container with the photo FIRST and a text box second: `effect: "apila"` (stacking cards, pure CSS), `"fija"` (pinned photo, texts scroll past; desktop only), `"destapa"` (each step revealed bottom-up). `iman: "si"` = settles on each step. Easiest: the `scene` block, variants `apiladas` / `fija` / `destapa`. A page with one gets smooth scroll unless `smoothScroll: false` |
+| Old multi-step scene | `scene` on a section + `scenestep` on its children |
 | Draggable things | `drag` |
 | Carousel / deck of cards | `carrusel` / `mazo` on a container |
 | Filter gallery | the `gallery` / `filtro` variant, or `filtro` on the grid + `filtroitem` (`cats: "Web, Logos"`) on each item |

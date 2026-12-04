@@ -17,12 +17,14 @@
 import { t as tr } from '../i18n/index.js';
 import { createBlock } from '../blocks/index.js';
 import { walk } from './tree.js';
-import { aplicarValor, bloqueDe, bloquesIA, esObjeto, limpiar, fondoValido, estiloDelPlan } from './plan.js';
+import { aplicarValor, bloqueDe, bloquesIA, variantesIA, esObjeto, limpiar, fondoValido, estiloDelPlan } from './plan.js';
 import { moldeDe, moldeItem, ajustarLista, listaPrincipal, MAX_ITEMS } from './molde.js';
 
 export const EFECTOS = ['carrusel', 'mazo', 'filtro', 'arrastrar', '3d'];
 export const APARECER = ['fundido', 'cascada', 'palabras'];
-const COLOCAN = ['carrusel', 'mazo', 'filtro', 'acordeon', 'pestanas']; // animaciones que ya colocan a los hijos
+// ¿la sección lleva una historia al hacer scroll? (escena apiladas/fija/destapa: ya se mueve con el scroll, como la escena)
+const walkHistoria = (nodo) => { let hay = false; walk(nodo, (n) => { if (n.animation?.historia) hay = true; }); return hay; };
+const COLOCAN = ['carrusel', 'mazo', 'filtro', 'acordeon', 'pestanas', 'historia']; // animaciones que ya colocan a los hijos
 
 const anim = (x, grupo) => { x.animation = { ...(x.animation || {}), ...grupo }; };
 const sinNombreNum = (s) => String(s ?? '').replace(/\s*\d+$/, '');
@@ -121,7 +123,7 @@ export function construirPlan2(plan, estiloBase = 'editorial') {
     if (!esObjeto(s)) { errores.push(tr('plan.noObjeto', { ctx: ctx0 })); return; }
     const b = bloqueDe(s.bloque);
     if (!b) { errores.push(tr('plan.bloqueNoExiste', { ctx: ctx0, bloque: s.bloque, lista: bloquesIA().map((x) => x.id).join(', ') })); return; }
-    const claves = Object.keys(b.variants);
+    const claves = variantesIA(b);
     const ctx = `${ctx0} (${b.id})`;
     if (s.variante != null && !claves.includes(s.variante)) { errores.push(tr('plan.varianteNoExiste', { ctx, variante: s.variante, lista: claves.join(', ') })); return; }
     if (s.valores != null && !Array.isArray(s.valores)) { errores.push(tr('plan2.valoresLista', { ctx })); return; }
@@ -152,7 +154,7 @@ export function construirPlan2(plan, estiloBase = 'editorial') {
 
     if (s.aparecer != null) {
       if (!APARECER.includes(s.aparecer)) avisos.push(tr('plan2.aparecerNoExiste', { ctx, valor: String(s.aparecer).slice(0, 30), lista: APARECER.join(', ') }));
-      else if (nodo.animation?.scene) avisos.push(tr('plan2.aparecerEscena', { ctx }));
+      else if (nodo.animation?.scene || walkHistoria(nodo)) avisos.push(tr('plan2.aparecerEscena', { ctx }));
       else aplicarAparecer(nodo, s.aparecer, efecto);
     }
     nodos.push(nodo);

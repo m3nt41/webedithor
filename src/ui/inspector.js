@@ -38,7 +38,7 @@ import { htmlRecetas, initRecetas } from './recetas.js';
 import { grupoEnReceta } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
-import { GRUPOS_ANIM } from '../animations/index.js';
+import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
 import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos, accionRecomendados } from './efectos.js';
 import { ancestrosConScroll } from '../animations/parallax.js';
 import { DISPAROS_VARIANT, CAMPOS_PROPS, CAMPOS_TIEMPO, DEF_TIEMPO } from '../animations/variants.js';
@@ -386,9 +386,11 @@ export function initInspector(host) {
     const c = nodo.content;
     let cont = '', contAv = '', anclaH = '';
     if (nodo.type === 'page') {
+      // con una historia al hacer scroll, el scroll suave va solo (Automático) salvo que se elija Sí o No (animations/scrollsuave.js)
+      const hayHistoria = paginaUsaHistoria(nodo);
       cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>`;
       // Scroll suave: en modo Esencial solo se ofrece si ya está encendido (core/modo.js)
-      contAv += grupo('pagina', tr('tipo.pagina'), `<div class="${claseCompleto(!!c.smoothScroll)}"><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
+      contAv += grupo('pagina', tr('tipo.pagina'), `<div class="${claseCompleto(c.smoothScroll !== undefined || hayHistoria)}"><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-tri>${hayHistoria ? `<option value="" ${c.smoothScroll === undefined ? 'selected' : ''}>${tr('pagina.scrollAuto')}</option>` : ''}<option value="no" ${c.smoothScroll === false || (!hayHistoria && !c.smoothScroll) ? 'selected' : ''}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll === true ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
         <p class="modo">${tr('pagina.notaScroll')}</p></div>
         <div class="campo"><label>${tr('pagina.estilo')}</label><select data-c="estilo">${NOMBRES_ESTILO.map((k) => `<option value="${k}" ${estiloDe(nodo) === k ? 'selected' : ''}>${tr(`estilo.${k}`)}</option>`).join('')}</select></div>
         <p class="modo">${tr('pagina.notaEstilo')}</p>
@@ -822,7 +824,7 @@ export function initInspector(host) {
     } else if (t.dataset.rsv) { // reserva: se guarda tal cual se teclea; al exportar, core/reserva.js limpia el número
       const n0 = findNode(getState().page, id);
       if (n0?.content?.reserva) setContent(id, 'reserva', { ...n0.content.reserva, [t.dataset.rsv]: t.value });
-    } else if (t.dataset.c) setContent(id, t.dataset.c, t.dataset.bool !== undefined ? (t.value === 'si' ? true : undefined) : t.dataset.num !== undefined ? +t.value : t.value);
+    } else if (t.dataset.c) setContent(id, t.dataset.c, t.dataset.tri !== undefined ? ({ si: true, no: false }[t.value]) : t.dataset.bool !== undefined ? (t.value === 'si' ? true : undefined) : t.dataset.num !== undefined ? +t.value : t.value);
     else if (t.dataset.pick) {
       // el selector de color rellena la caja de texto vecina
       t.nextElementSibling.value = t.value;

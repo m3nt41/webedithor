@@ -75,7 +75,7 @@ const lineasMolde = (nodo) => moldeDe(nodo).map((c, i) => `  ${i + 1} ${casilla(
 export function catalogoHuecos() {
   return BLOCKS.filter((b) => !b.excluidoIA).map((b) => ({
     bloque: b.id, etiqueta: b.label, ancla: b.ancla ?? null,
-    variantes: Object.entries(b.variants).map(([clave, v]) => {
+    variantes: Object.entries(b.variants).filter(([, v]) => !v.excluidoIA).map(([clave, v]) => {
       const nodo = createBlock(b.id, clave);
       return {
         clave, etiqueta: v.label, tono: tonoDe(nodo), fondo: !!nodo.styles?.base?.fondoImagen,

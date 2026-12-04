@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { BLOCKS, createBlock } from '../src/blocks/index.js';
-import { huecosDe, construirPlan, leerEntrada, extraerJSON, enlaceValido, srcValido, fondoValido, avisosEnlaces } from '../src/core/plan.js';
+import { huecosDe, construirPlan, variantesIA, leerEntrada, extraerJSON, enlaceValido, srcValido, fondoValido, avisosEnlaces } from '../src/core/plan.js';
 import { guiaIA, catalogoHuecos, limite, URL_GUIA, sinEjemplos } from '../src/core/guiaia.js';
 import { ejemplosPlan } from '../src/core/guiaia-ejemplos.js';
 import { moldeDe, listaPrincipal, MAX_ITEMS } from '../src/core/molde.js';
@@ -24,7 +24,7 @@ t('la guía lista todos los bloques y variantes, con una línea por casilla del 
   const g = guiaIA();
   for (const b of BLOCKS.filter((x) => !x.excluidoIA)) {
     assert.ok(g.includes(`### ${b.id} `), `falta el bloque ${b.id}`);
-    for (const k of Object.keys(b.variants)) {
+    for (const k of variantesIA(b)) { // las viejas con excluidoIA (escena textos/imagenes) no salen
       assert.ok(g.includes(`"${k}" (`), `falta ${b.id}/${k}`);
       const cat = catalogoHuecos().find((x) => x.bloque === b.id).variantes.find((x) => x.clave === k);
       assert.equal(cat.huecos.length, huecosDe(createBlock(b.id, k)).length, `${b.id}/${k}: huecos del catálogo`);
@@ -37,10 +37,12 @@ t('la guía lista todos los bloques y variantes, con una línea por casilla del 
   assert.ok(!g.includes('undefined') && !/\{\w+\}/.test(g.split('## Ejemplos')[0]), 'sin "undefined" ni {claves} sin rellenar');
 });
 
-t('las listas de la guía: tarjetas, fotos, enlaces, planes con sus ventajas, preguntas y pestañas (y no los pasos de una escena)', () => {
+t('las listas de la guía: tarjetas, fotos, enlaces, planes con sus ventajas, preguntas y pestañas (y los pasos de una historia, no los de la escena vieja)', () => {
   const g = guiaIA();
   for (const re of [/LISTA de «Tarjeta»/, /LISTA de «Foto», cada uno: Foto \(imagen\)/, /LISTA de «Enlace», cada uno: Enlace \(botón ≤24\)/, /LISTA de «Plan», cada uno: \[Nombre .*LISTA de «Ventaja», cada uno: Texto/, /LISTA de «Pregunta», cada uno: \[Pregunta \(H3/, /LISTA de «Pestaña»/]) assert.match(g, re);
-  assert.ok(!/LISTA de «Paso»/.test(g), 'los pasos de la escena van atados a sus pasos');
+  // las historias (escena apiladas/fija/destapa) sí son una lista de pasos de largo libre; la escena vieja, con sus pasos atados, ya no sale
+  assert.match(g, /LISTA de «Paso», cada uno: \[Foto \(imagen\)/, 'las historias: lista de pasos con la foto primero');
+  assert.ok(!/"textos" \(/.test(g), 'la escena vieja no está en la guía');
   assert.ok(!/LISTA de «Palabra»/.test(g), 'la marquesina no está en la guía');
   assert.match(g, new RegExp(`de 1 a ${MAX_ITEMS}`));
 });

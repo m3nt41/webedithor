@@ -10,6 +10,7 @@
 // ===== DÓNDE SE CAMBIAN LOS VALORES =====
 // Solo en el objeto SUAVE de aquí abajo. El exportador lo copia tal cual al .html.
 import { LENIS_MIN, LENIS_VERSION } from './lenis-min.js';
+import { paginaUsaHistoria } from './historia.js';
 export { LENIS_VERSION };
 
 export const SUAVE = {
@@ -43,6 +44,7 @@ export function scrollSuave(cfg) {
   addEventListener('hashchange', ceder);
   addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) ceder(); }, true);
   addEventListener('wheel', () => { if (lenis.isStopped) lenis.start(); }, { capture: true, passive: true });
+  window.__lenis = lenis; // el imán de las historias (historia.js) termina el recorrido con el mismo Lenis
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
@@ -50,5 +52,9 @@ export function scrollSuave(cfg) {
 /** Texto del <script> del export (solo viaja si la página tiene "Scroll suave" activado). */
 export const SCRIPT_SCROLLSUAVE = `${LENIS_MIN}\nconst scrollSuave=${scrollSuave.toString()};scrollSuave(${JSON.stringify(SUAVE)});`;
 
-/** ¿La página pidió scroll suave? (interruptor en "Ajustes de la página"; apagado por defecto) */
-export const paginaUsaScrollSuave = (page) => page?.content?.smoothScroll === true;
+/** ¿La página lleva scroll suave? Interruptor en "Ajustes de la página": true = sí, false = no. Sin decidir, se enciende solo
+ *  si hay una historia al hacer scroll (sin él van demasiado rápidas: m3nt41, 2026-12-04); si no, apagado. */
+export const paginaUsaScrollSuave = (page) => {
+  const v = page?.content?.smoothScroll;
+  return v === true || (v !== false && paginaUsaHistoria(page));
+};

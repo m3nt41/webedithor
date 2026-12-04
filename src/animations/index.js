@@ -11,6 +11,7 @@ import carruselGrupo from './carrusel.js';
 import filtroGrupo, { filtroItem } from './filtro.js';
 import acordeonGrupo from './acordeon.js';
 import pestanasGrupo from './pestanas.js';
+import historiaGrupo from './historia.js';
 import tresdGrupo from './tresd.js';
 import drag, { usaArrastre } from './drag.js';
 import text from './text.js';
@@ -22,6 +23,7 @@ import scenestep from './scenestep.js';
 import variants, { estadosEntrada, usaClic, SCRIPT_CLIC } from './variants.js';
 export { usaMazo, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO } from './mazo.js';
 export { efecto3d, paginaUsa3d, atributo3d, SCRIPT_3D, CSS_3D } from './tresd.js';
+export { usaHistoria, paginaUsaHistoria, atributoHistoria, efectoHistoria, SCRIPT_HISTORIA } from './historia.js';
 export { usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT } from './pestanas.js';
 export { usaAcordeon, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON } from './acordeon.js';
 export { usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, categorias, SCRIPT_FILTRO, CSS_FILTRO } from './filtro.js';
@@ -53,6 +55,7 @@ export const GRUPOS_ANIM = [
   { ...filtroGrupo, tipos: ['container'] },
   { ...acordeonGrupo, tipos: ['container'] },
   { ...pestanasGrupo, tipos: ['container'] },
+  { ...historiaGrupo, tipos: ['container'] }, // escenas nuevas: tarjetas que se apilan, foto fija, foto que se destapa
   // 3D: fotos e iconos, los cuatro efectos; contenedores, solo "con el ratón" (ver tresd.js)
   { ...tresdGrupo, tipos: ['container', 'image', 'icon'] },
   // solo se muestra en el inspector si el padre es una galería con filtro (ver `soloEnFiltro`)

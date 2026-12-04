@@ -248,6 +248,15 @@ Principal: `effect`. Por defecto: `{"effect":"linea","vel":"medio"}`.
 - Nota: Esto ya es una marquesina, un carrusel, un mazo, una galería con filtro, un acordeón o tiene lo de dentro superpuesto: no puede tener también pestañas.
 - Nota: Hacen falta al menos dos cajas (contenedores) dentro, cada una con su nombre primero (un título o un texto) y su contenido después.
 
+### `historia` — Historia al hacer scroll
+
+En: `container`.
+Principal: `effect`. Por defecto: `{"effect":"apila","iman":"no"}`.
+- `effect` (Cómo se cuenta): «vacío» = apagado · `apila` (Tarjetas que se apilan) · `fija` (Foto fija y pasos) · `destapa` (Foto que se destapa)
+- `iman` (Se asienta en cada paso): `no` (No) · `si` (Sí)
+- Nota: Esta caja ya coloca a sus hijos de otra forma (carrusel, mazo, filtro, acordeón, pestañas o superpuestos): la historia no se aplica.
+- Nota: Cada cosa de dentro es un paso: una caja con la foto primero y el texto después. Hacen falta al menos dos.
+
 ### `tresd` — 3D
 
 En: `container`, `image`, `icon`.
@@ -423,6 +432,9 @@ Con un script de Node: `createBlock(id, variante)` (`src/blocks/index.js`) devue
 - `oscuro`: 17 texto, 1 título, 2 foto, 4 botón → «Lista de locales» (2 dentro), «Datos» (4 dentro), «Horarios» (3 dentro), «Datos» (4 dentro), «Horarios» (3 dentro)
 
 ### `scene`
+- `apiladas`: 9 texto, 5 título, 4 foto → «Historia» (4 dentro)
+- `fija`: 9 texto, 5 título, 4 foto → «Historia» (4 dentro)
+- `destapa`: 9 texto, 5 título, 4 foto → «Historia» (4 dentro)
 - `textos`: 3 título, 1 botón
 - `imagenes`: 1 texto, 2 foto
 

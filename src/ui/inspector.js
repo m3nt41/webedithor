@@ -39,7 +39,7 @@ import { grupoEnReceta } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
-import { pareceBarra, ofreceAnim, ofreceEstilo, GRUPOS_REPARTO, hijosReparto, datosDeHijos } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
+import { pareceBarra, ofreceAnim, ofreceEstilo, GRUPOS_REPARTO, hijosReparto, datosDeHijos, cajasDelBloque } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
 import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos, accionRecomendados } from './efectos.js';
 import { ancestrosConScroll } from '../animations/parallax.js';
 import { DISPAROS_VARIANT, CAMPOS_PROPS, CAMPOS_TIEMPO, DEF_TIEMPO } from '../animations/variants.js';
@@ -323,6 +323,51 @@ function htmlGuia(page, viewMode) {
     <div class="guia-acciones"><button type="button" data-guia="anadir">${SVG_MAS}${tr('guia.anadir')}</button><button type="button" data-guia="pagina">${SVG_PAGINA}${tr('lateral.ajustesPagina')}</button><button type="button" data-guia="previa">${SVG_OJO}${tr('guia.previa')}</button></div>
     ${lista(tr('guia.fijos'), fijos, SVG_FIJO, 'pegado')}${lista(tr('guia.escenas'), escenas, SVG_ESCENA, 'scene')}${imagenes.length ? `<h3>${tr('guia.imagenes')}</h3><div class="guia-fotos">${imagenes.slice(0, 24).map(({ x, src, ir }) => `<button type="button" data-sel="${x.id}"${ir ? ` data-ir="${ir}"` : ''} title="${esc(x.name)}"><img src="${esc(srcSeguro(src))}" alt=""><span>${esc(ir ? tr('guia.fondoDe', { nombre: x.name }) : x.name)}</span></button>`).join('')}</div>` : ''}
   </div>`;
+}
+
+/** Campos de una tarjeta de animación (el selector principal va aparte, en `sel`, para la cabecera). Lo usan las tarjetas de
+ *  la pestaña Animación y la tarjeta "Este bloque" (P2), así los dos enseñan y escriben exactamente lo mismo. */
+function htmlCamposAnim(g, nodo, datos, page) {
+  let h = '', sel = '';
+  for (const f of g.campos) {
+    if (f.key !== g.principal && !datos) continue; // apagado: solo se ve el selector principal
+    if (f.cuando && !f.cuando(datos, datos?.effect, nodo)) continue;
+    if (f.key !== g.principal && campoOculto(g.id, f.key, datos, g.defaults)) continue; // modo Esencial: duración, curva a mano…
+    if (f.kind === 'nota') { h += `<p class="modo">${SVG_AVISO} ${esc(f.texto)}</p>`; continue; } // aviso corto del efecto elegido
+    const v = datos?.[f.key] ?? g.defaults[f.key] ?? '';
+    const a = `data-a="${g.id}.${f.key}"`;
+    if (f.kind === 'select') {
+      const vSel = f.key === g.principal ? (datos?.[f.key] ?? '') : v;
+      const opts = (f.opcionesNodo ? f.opcionesNodo(nodo) : f.options).filter(([val]) => !opcionOculta(g.id, f.key, val, vSel)).map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
+      if (f.key === g.principal) sel = `<select ${a} aria-label="${g.titulo}: ${f.label}">${opts}</select>`;
+      else h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
+    } else if (f.kind === 'color') {
+      h += `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
+    } else if (f.kind === 'text') { // texto libre (p. ej. las categorías de la galería con filtro)
+      h += `<div class="campo"><label>${f.label}</label><input type="text" ${a} value="${esc(v)}" placeholder="${esc(f.placeholder ?? '')}"></div>`;
+    } else {
+      h += `<div class="campo"><label>${f.label}</label><input type="number" ${a} data-num step="${f.step ?? 1}" min="${f.min ?? 0}"${f.max != null ? ` max="${f.max}"` : ''} value="${v}"></div>`;
+      if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); h += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }
+    }
+  }
+  return { h, sel };
+}
+
+/** Tarjeta "Este bloque" (P2): al pinchar una sección, los mandos que la definen aunque vivan en una caja de dentro (la
+ *  historia, las preguntas, las pestañas…). Son los mismos campos que la tarjeta de esa caja (htmlCamposAnim) y escriben en
+ *  ELLA (data-destino): no hay datos duplicados. Debajo: cuántos hay, añadir otro igual al último e ir a la caja. */
+function htmlEsteBloque(page, seccion) {
+  return cajasDelBloque(seccion).map(({ caja, grupo: gid }) => {
+    const g = GRUPOS_ANIM.find((x) => x.id === gid);
+    if (!g) return '';
+    const { h, sel } = htmlCamposAnim(g, caja, caja.animation[gid], page);
+    const hijos = caja.children ?? [];
+    const ultimo = hijos[hijos.length - 1];
+    const pie = `<div class="este-pie"><span>${tr('esteBloque.cuantos', { n: hijos.length })}</span>`
+      + (ultimo ? `<button type="button" data-anadir-igual="${ultimo.id}">${SVG_MAS}${tr('esteBloque.anadir')}</button>` : '')
+      + `<button type="button" data-sel="${caja.id}" data-ir="${gid}">${tr('esteBloque.irCaja')}</button></div>`;
+    return `<section class="este-bloque" data-destino="${caja.id}" data-grupo-bloque="${gid}"><p class="este-eti" title="${tr('esteBloque.que')}">${tr('esteBloque.titulo')}</p><div class="anim-cab"><div><h3>${g.titulo}</h3></div>${sel}</div><div class="anim-cuerpo">${h}${pie}</div></section>`;
+  }).join('');
 }
 
 const normal = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -618,27 +663,7 @@ export function initInspector(host) {
       if (g.id === 'parallax' && datos?.effect && ancestrosConScroll(page, nodo.id, viewMode).length) {
         h += `<p class="modo aviso-parallax">${SVG_AVISO} ${tr('insp.notaParallax')}</p>`;
       }
-      for (const f of g.campos) {
-        if (f.key !== g.principal && !datos) continue; // apagado: solo se ve el selector principal
-        if (f.cuando && !f.cuando(datos, datos?.effect, nodo)) continue;
-        if (f.key !== g.principal && campoOculto(g.id, f.key, datos, g.defaults)) continue; // modo Esencial: duración, curva a mano…
-        if (f.kind === 'nota') { h += `<p class="modo">${SVG_AVISO} ${esc(f.texto)}</p>`; continue; } // aviso corto del efecto elegido
-        const v = datos?.[f.key] ?? g.defaults[f.key] ?? '';
-        const a = `data-a="${g.id}.${f.key}"`;
-        if (f.kind === 'select') {
-          const vSel = f.key === g.principal ? (datos?.[f.key] ?? '') : v;
-          const opts = (f.opcionesNodo ? f.opcionesNodo(nodo) : f.options).filter(([val]) => !opcionOculta(g.id, f.key, val, vSel)).map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
-          if (f.key === g.principal) sel = `<select ${a} aria-label="${g.titulo}: ${f.label}">${opts}</select>`;
-          else h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
-        } else if (f.kind === 'color') {
-          h += `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
-        } else if (f.kind === 'text') { // texto libre (p. ej. las categorías de la galería con filtro)
-          h += `<div class="campo"><label>${f.label}</label><input type="text" ${a} value="${esc(v)}" placeholder="${esc(f.placeholder ?? '')}"></div>`;
-        } else {
-          h += `<div class="campo"><label>${f.label}</label><input type="number" ${a} data-num step="${f.step ?? 1}" min="${f.min ?? 0}"${f.max != null ? ` max="${f.max}"` : ''} value="${v}"></div>`;
-          if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); h += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }
-        }
-      }
+      const cf = htmlCamposAnim(g, nodo, datos, page); h += cf.h; sel = cf.sel;
       if (g.id === 'scene' && datos) h += ayuda(tr('escena.nota'));
       tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}" data-grupo="${g.id}"${reparto} data-kw="${esc(kw(g.id))}"><div class="anim-cab"><div><h3>${g.titulo}</h3><p class="anim-que">${tr(`que.${g.id}`)}</p></div>${sel}</div>${h ? `<div class="anim-cuerpo">${h}</div>` : ''}</section>`;
     }
@@ -665,6 +690,7 @@ export function initInspector(host) {
     let cuerpo = '', barra = '';
     if (planoPage) cuerpo = `<div class="nivel-plano" data-plano>${planoCab}${planoEstilos}${jsonNodo}</div>`;
     else {
+      if (nodo.type === 'section') cuerpo += htmlEsteBloque(page, nodo); // encima del contenido de las pestañas: se ve en cualquiera
       const hay = PESTANAS.filter(([k]) => N[k]);
       const nActivos = activos(nodo, estilos).filter((a) => a.grupo !== 'fondoImagen' && !(a.grupo === 'pegado' && nodo.type === 'section')).length;
       barra = `<div class="insp-tabs" role="tablist" aria-label="${tr('insp.pestanas')}">${[...hay, ['todo', tr('insp.todo')]].map(([k, txt]) => `<button type="button" role="tab" id="insp-tab-${k}" data-tab="${k}" aria-controls="insp-nivel-${k}">${txt}${k === 'movimiento' && nActivos ? `<b class="cuenta">${nActivos}</b>` : ''}</button>`).join('')}</div>`;
@@ -839,6 +865,7 @@ export function initInspector(host) {
       const valor = num ? (t.value === '' ? '' : +t.value) : t.value;
       const enCada = t.closest('section.anim[data-reparto]')?.dataset.reparto; // "Dónde: cada uno" → en todos los hijos, un solo paso
       if (enCada) setAnimationVarios(enCada.split(','), grupo, key, valor);
+      else if (t.closest('[data-destino]')) setAnimation(t.closest('[data-destino]').dataset.destino, grupo, key, valor); // "Este bloque": en su caja
       else setAnimation(id, grupo, key, valor);
       if (grupo === 'scenestep' && key === 'step') { // el panel no se redibuja mientras se teclea: el aviso se pone al día aquí
         const p = host.querySelector('[data-aviso-paso]');
@@ -961,6 +988,8 @@ export function initInspector(host) {
     if (tab) return elegirPestana(tab.dataset.tab);
     const x = e.target.closest('[data-quitar]');
     if (x && idDibujado) return quitarActivo(idDibujado, x.dataset.quitar);
+    const igual = e.target.closest('[data-anadir-igual]');
+    if (igual) { forzar = true; duplicateNode(igual.dataset.anadirIgual, { seleccionar: false, nombre: false }); return; } // "Este bloque": otro paso, pregunta…
     const ir = e.target.closest('[data-sel], [data-ir]');
     if (ir) {
       if (ir.dataset.sel) select(ir.dataset.sel);

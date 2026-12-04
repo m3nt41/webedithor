@@ -101,7 +101,7 @@ export const contenedoresDe = (d) => d.executeScript(`
     if (el.closest('details.json')) continue;
     for (const a of attrs) if (el.hasAttribute(a)) {
       const det = el.closest('.nivel');
-      salida[a + '=' + el.getAttribute(a)] = det ? det.dataset.nivel : el.closest('.nivel-plano') ? 'plano' : el.closest('.insp-cab') ? 'cabecera' : 'fuera';
+      salida[a + '=' + el.getAttribute(a)] = det ? det.dataset.nivel : el.closest('.este-bloque') ? 'este-bloque' : el.closest('.nivel-plano') ? 'plano' : el.closest('.insp-cab') ? 'cabecera' : 'fuera';
     }
   }
   return salida;`, ATRIBUTOS);

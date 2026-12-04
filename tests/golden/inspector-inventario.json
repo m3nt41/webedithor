@@ -578,6 +578,12 @@
  },
  "section-escena": {
   "data-a=appear.effect": 1,
+  "data-a=carrusel.asoma": 1,
+  "data-a=carrusel.effect": 1,
+  "data-a=carrusel.flechas": 1,
+  "data-a=carrusel.puntos": 1,
+  "data-a=carrusel.ver": 1,
+  "data-a=carrusel.verMovil": 1,
   "data-a=parallax.effect": 1,
   "data-a=scene.length": 1,
   "data-a=scene.steps": 1,

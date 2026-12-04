@@ -66,7 +66,10 @@ try {
     }
     for (const v of en('data-c=text')) assert.equal(v, 'contenido', `${caso}: el texto va en Contenido`);
     for (const v of en('data-c=href')) assert.equal(v, 'contenido', `${caso}: el enlace va en Contenido`);
-    for (const v of [...en('data-a='), ...en('data-efectos='), ...en('data-v='), ...en('data-vact='), ...en('data-mq')]) assert.equal(v, 'movimiento', `${caso}: movimiento`);
+    // las animaciones viven en Animación; las de "Este bloque" (P2: lo que define una sección aunque viva en una caja de dentro),
+    // encima de las pestañas, solo al seleccionar una sección
+    for (const v of en('data-a=')) assert.ok(v === 'movimiento' || (v === 'este-bloque' && nodo.type === 'section'), `${caso}: movimiento (${v})`);
+    for (const v of [...en('data-efectos='), ...en('data-v='), ...en('data-vact='), ...en('data-mq')]) assert.equal(v, 'movimiento', `${caso}: movimiento`);
     for (const v of [...en('data-anchor'), ...en('data-c=menuMovil'), ...en('data-icono='), ...en('data-c=src'), ...en('data-c=alt'), ...en('data-file'), ...en('data-fondo-url')]) assert.equal(v, 'contenido', `${caso}: contenido`);
     for (const v of [...en('data-s=fontSize'), ...en('data-s=color'), ...en('data-s=padding'), ...en('data-s=display'), ...en('data-est='), ...en('data-tam=')]) assert.equal(v, 'estilo', `${caso}: estilo`);
     for (const v of en('data-s=position')) assert.equal(v, nodo.type === 'section' ? 'contenido' : 'movimiento', `${caso}: dónde vive "Fijo al hacer scroll"`);

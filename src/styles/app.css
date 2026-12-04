@@ -436,6 +436,16 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .anim-cuerpo { margin-top: 10px; padding: 10px 10px 4px; border-radius: 8px; background: var(--panel-2); }
 #inspector .anim-cuerpo .campo { grid-template-columns: minmax(0, 1fr) 150px; }
 #inspector .anim-cuerpo input[type=color] { justify-self: start; }
+/* "Este bloque" (P2): tarjeta arriba de las pestañas al pinchar una sección; mismos campos que la tarjeta de su caja */
+#inspector .este-bloque { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--acento); border-radius: 10px; }
+#inspector .este-eti { margin: 0 0 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--acento-claro); }
+#inspector .este-bloque h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--acento-claro); }
+#inspector .este-bloque .anim-cab select { border-color: var(--acento); color: var(--acento-claro); }
+#inspector .este-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 6px; font-size: 12px; color: #9a9aa8; }
+#inspector .este-pie span { margin-right: auto; }
+#inspector .este-pie button { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; background: var(--boton); color: #d8d9e0; border: 1px solid var(--borde); border-radius: 7px; font: inherit; font-size: 12px; cursor: pointer; }
+#inspector .este-pie button:hover { background: var(--acento-suave); color: #fff; }
+#inspector .este-pie button svg { width: 13px; height: 13px; }
 /* Recetas de un clic (ui/recetas.js): tarjeta con miniatura animada; ▶ la mueve a la vez que el lienzo */
 #inspector .receta { margin: 6px 0 4px; padding: 12px; border: 1px solid var(--linea); border-radius: 10px; }
 #inspector .receta.on { border-color: var(--acento); }

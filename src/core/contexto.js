@@ -103,3 +103,21 @@ export function datosDeHijos(hijos, grupo) {
   const primero = hijos[0]?.animation?.[grupo];
   return { datos: primero || undefined, iguales: json.every((j) => j === json[0]) };
 }
+
+// ---- "Este bloque" (P2 de docs/ronda-panel-derecho.html, m3nt41 2026-12-04: "¿dónde está el imán?"): al pinchar una sección,
+// arriba sale una tarjeta con los mandos que DEFINEN ese bloque aunque vivan en una caja de dentro (la historia, las preguntas,
+// las pestañas, la galería con filtro…). Escribe en esa caja: no hay datos duplicados. ----
+/** Cajas de dentro de la sección que organizan una lista con un efecto puesto: [{ caja, grupo }] (en orden de la página). */
+export function cajasDelBloque(seccion) {
+  if (seccion?.type !== 'section') return [];
+  const r = [];
+  const mirar = (n) => {
+    for (const h of n.children ?? []) {
+      const grupo = h.type === 'container' && EFECTOS_LISTA.find((id) => puesto(h, id));
+      if (grupo) r.push({ caja: h, grupo });
+      else mirar(h); // la caja que organiza la lista ya define el bloque: no se baja dentro de ella
+    }
+  };
+  mirar(seccion);
+  return r;
+}

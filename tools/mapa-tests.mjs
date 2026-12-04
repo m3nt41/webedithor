@@ -54,14 +54,15 @@ export const MAPA = {
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
   'src/ui/fields.js': ['lienzo-quieto', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado'],
-  'src/ui/inspector.js': ['contexto', 'reparto', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'modo-esencial'],
+  'src/ui/inspector.js': ['contexto', 'reparto', 'este-bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'modo-esencial'],
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   // Modo Esencial / Completo: qué se ofrece en el inspector y en Archivo
   // Contexto del inspector (P1, 2026-12-04): qué grupos se ofrecen según lo que ES la pieza
-  'src/core/contexto.js': ['contexto', 'reparto', 'inspector-inventario', 'modo-esencial', 'inspector', 'tareas-basicas', 'menu-movil', 'historias'],
+  'src/core/contexto.js': ['contexto', 'reparto', 'este-bloque', 'inspector-inventario', 'modo-esencial', 'inspector', 'tareas-basicas', 'menu-movil', 'historias'],
   'tests/contexto.mjs': ['contexto'],
   'tests/reparto.mjs': ['reparto'],
+  'tests/este-bloque.mjs': ['este-bloque'],
   'src/ui/recetas.js': ['recetas', 'modo-esencial', 'inspector'],
   'src/core/modo.js': ['recetas', 'modo-esencial', 'inspector', 'inspector-inventario', 'sombra-reposo', 'celda', 'tareas-basicas'],
   'tests/modo-esencial.mjs': ['modo-esencial'],

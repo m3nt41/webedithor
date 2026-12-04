@@ -486,19 +486,21 @@ export function removeNode(id) {
 }
 
 /** Duplica un nodo justo después del original y lo selecciona. */
-export function duplicateNode(id) {
+/** Duplica un nodo detrás de sí. `seleccionar: false` deja la selección donde está ("Este bloque" añade un paso sin salir de
+ *  la sección); `nombre: false` no le pone "(copia)" (un paso más se llama como los otros). */
+export function duplicateNode(id, { seleccionar = true, nombre = true } = {}) {
   let nuevoId = null;
   mutate((page) => {
     const padre = findParent(page, id);
     if (!padre) return;
     const i = padre.children.findIndex((n) => n.id === id);
     const copia = cloneWithNewIds(padre.children[i]);
-    copia.name += ' (copia)';
+    if (nombre) copia.name += ' (copia)';
     anclasUnicas(page, copia);
     padre.children.splice(i + 1, 0, copia);
     nuevoId = copia.id;
   });
-  if (nuevoId) select(nuevoId);
+  if (nuevoId && seleccionar) select(nuevoId);
 }
 
 /** Mueve una sección de la posición `desde` a la posición `hasta` (índices de page.children). */

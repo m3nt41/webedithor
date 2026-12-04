@@ -443,11 +443,29 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .receta-cab { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; }
 #inspector .receta-mini { position: relative; height: 44px; border-radius: 6px; background: var(--panel-2); overflow: clip; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 10px 6px; }
 #inspector .receta-mini i { display: block; border-radius: 3px; background: var(--acento); opacity: .85; }
-#inspector .receta-mini.play i { animation: rc-lado-mov 1.08s cubic-bezier(.25,.8,.25,1) backwards, rc-lado-fun 1.2s cubic-bezier(.33,1,.68,1) backwards; }
-#inspector .receta-mini.play i:nth-child(2) { animation-delay: .12s; }
-#inspector .receta-mini.play i:nth-child(1) { animation-delay: .24s; } /* en tren: sale primero la de delante */
+/* Cada miniatura imita su receta; se mueve al pulsar ▶ (clase .play) */
+@keyframes rc-fun { from { opacity: 0; } }
 @keyframes rc-lado-mov { from { translate: -100% 0; } }
-@keyframes rc-lado-fun { from { opacity: 0; } }
+#inspector .m-lado.play i { animation: rc-lado-mov 1.08s cubic-bezier(.25,.8,.25,1) backwards, rc-fun 1.2s cubic-bezier(.33,1,.68,1) backwards; }
+#inspector .m-lado.play i:nth-child(2) { animation-delay: .12s; }
+#inspector .m-lado.play i:nth-child(1) { animation-delay: .24s; } /* en tren: sale primero la de delante */
+#inspector .m-suave { grid-template-columns: 1fr; padding: 10px 14px; }
+#inspector .m-suave.play i { animation: rc-fun .8s linear backwards; }
+#inspector .m-cascada.play i { animation: rc-fun .7s linear backwards; }
+#inspector .m-cascada.play i:nth-child(2) { animation-delay: .12s; }
+#inspector .m-cascada.play i:nth-child(3) { animation-delay: .24s; }
+#inspector .m-texto { grid-template-columns: 1fr; grid-auto-rows: 4px; gap: 5px; align-content: center; padding: 8px 10px; }
+#inspector .m-texto i:nth-child(3) { width: 60%; }
+#inspector .m-texto.play i { animation: rc-fun .7s linear backwards; }
+#inspector .m-texto.play i:nth-child(2) { animation-delay: .15s; }
+#inspector .m-texto.play i:nth-child(3) { animation-delay: .3s; }
+#inspector .m-boton { grid-template-columns: 1fr; padding: 13px 10px; }
+#inspector .m-boton i { border-radius: 999px; transition: filter .15s; }
+#inspector .m-boton.play i, #inspector .receta:hover .m-boton i { filter: brightness(1.25); }
+#inspector .m-tarjeta { grid-template-columns: 1fr; padding: 9px 14px; }
+#inspector .m-tarjeta i { transition: translate .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; }
+#inspector .m-tarjeta.play i, #inspector .receta:hover .m-tarjeta i { translate: 0 -3px; box-shadow: 0 5px 8px rgba(0,0,0,.45); }
+#inspector .receta-aviso { margin: 8px 0 0; font-size: 11.5px; color: #9a9aa8; }
 #inspector .receta-botones { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 #inspector details.ayuda { margin: 2px 0 8px; font-size: 12px; color: #9a9aa8; }
 #inspector details.ayuda summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--borde-2); list-style: none; }

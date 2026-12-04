@@ -11,7 +11,8 @@ import { resolve } from 'node:path';
 import { Builder, By } from 'selenium-webdriver';
 import { createNode as n, createPage, normalizePage, walk } from '../src/core/tree.js';
 import { exportHTML } from '../src/export/exporter.js';
-import { admiteLado, quePorDefecto, leerLado, ponerLado, quitarLado } from '../src/animations/recetas.js';
+import { admiteLado, quePorDefecto, leerLado, ponerLado, quitarLado, RECETAS, receta, recetasDe, quitarReceta, reemplaza } from '../src/animations/recetas.js';
+import { exportHTML as exportar } from '../src/export/exporter.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -58,6 +59,68 @@ t('leer nunca escribe: una duración a mano se lee como velocidad "" y cambiar e
   // lo que pone la receta pasa el validador sin perder nada
   const p = normalizePage({ ...createPage(), children: [n('section', { children: [c] })] });
   assert.deepEqual(p.children[0].children[0].animation, c.animation);
+});
+
+// ---- Tanda 1: Aparece suave, Uno tras otro, Texto por líneas, Botón con vida, Tarjeta que se levanta ----
+const ids = (nodo) => recetasDe(nodo).map((r) => r.id);
+t('tanda 1: qué recetas salen en cada tipo', () => {
+  assert.deepEqual(ids(n('heading')), ['suave', 'texto']);
+  assert.deepEqual(ids(n('text')), ['suave', 'texto']);
+  assert.deepEqual(ids(n('button', { styles: { background: '#000' } })), ['suave', 'lado', 'boton']);
+  assert.deepEqual(ids(n('container', { styles: { background: '#eee' } })), ['suave', 'lado', 'tarjeta'], 'tarjeta con fondo: se levanta');
+  assert.deepEqual(ids(n('container')), ['suave', 'lado'], 'caja sin fondo ni sombra: no hay nada que levantar');
+  assert.deepEqual(ids(tarjetas(3)), ['suave', 'cascada', 'lado']);
+  assert.deepEqual(ids(n('page')), []);
+});
+
+t('tanda 1: cada receta se pone, se lee, sobrevive al validador y se quita sin tocar lo demás', () => {
+  const casos = { suave: n('heading'), cascada: tarjetas(3), texto: n('text'), boton: n('button', { styles: { background: '#112233' } }), tarjeta: n('container', { styles: { background: '#eee' } }) };
+  for (const [id, nodo] of Object.entries(casos)) {
+    const r = receta(id);
+    nodo.animation = { press: id === 'boton' ? undefined : { effect: 'dim' } }; // otro grupo que no debe tocarse
+    if (id === 'boton') nodo.animation = null;
+    r.poner(nodo, r.porDefecto(nodo));
+    assert.deepEqual(r.leer(nodo), r.porDefecto(nodo), `${id}: se lee lo que se puso`);
+    const p = normalizePage({ ...createPage(), children: [n('section', { children: [nodo] })] });
+    assert.deepEqual(p.children[0].children[0].animation, JSON.parse(JSON.stringify(nodo.animation)), `${id}: el validador no quita nada`);
+    quitarReceta(nodo, r);
+    assert.equal(r.leer(nodo), null, `${id}: Quitar la borra`);
+    if (id !== 'boton') assert.deepEqual(nodo.animation, { press: { effect: 'dim' } }, `${id}: lo demás sigue`);
+  }
+});
+
+t('tanda 1: ajustes (velocidad, separación, por palabras, botón que se eleva) y "Otra" sin tocar', () => {
+  const c = tarjetas(3);
+  receta('cascada').poner(c, { velocidad: 'lenta', separacion: 'mucha' });
+  assert.equal(c.animation.stagger.duration, 1.1); assert.equal(c.animation.stagger.step, 0.2); assert.equal(c.animation.stagger.effect, 'fade');
+  const txt = n('heading');
+  receta('texto').poner(txt, { partir: 'palabras', velocidad: 'rapida' });
+  assert.deepEqual([txt.animation.text.mode, txt.animation.text.effect, txt.animation.text.duration], ['words', 'fade', 0.45]);
+  const b = n('button', { styles: { background: '#112233' } });
+  receta('boton').poner(b, { estilo: 'eleva' });
+  assert.equal(b.animation.hover.effect, 'lift'); assert.deepEqual(receta('boton').leer(b), { estilo: 'eleva' });
+  assert.equal(receta('boton').ajustes(n('button')).length, 0, 'un botón sin caja (enlace) no elige estilo: va con subrayado');
+  const s = n('image'); s.animation = { appear: { effect: 'fade', duration: 2.3 } };
+  assert.equal(receta('suave').leer(s).velocidad, '', 'duración a mano: "Otra"');
+  receta('suave').poner(s, { velocidad: '' });
+  assert.equal(s.animation.appear.duration, 2.3, 'y no se toca');
+});
+
+t('tanda 1: dos recetas en el mismo grupo se avisan ("Sustituye a…")', () => {
+  const c = n('container', { styles: { background: '#eee' } });
+  receta('suave').poner(c, {});
+  assert.equal(reemplaza(c, receta('lado')), 'suave');
+  assert.equal(reemplaza(c, receta('tarjeta')), null, 'el hover no pisa a la entrada');
+  receta('lado').poner(c, receta('lado').porDefecto(c));
+  assert.equal(receta('suave').leer(c), null, 'puesta "desde el lado", ya no es "suave"');
+});
+
+t('tanda 1: el export sale (texto por líneas lleva su medición, el botón sus estados)', () => {
+  const tit = n('heading', { content: { text: 'Hola mundo' } }); receta('texto').poner(tit, {});
+  const b = n('button', { content: { text: 'Ir', href: '#' }, styles: { background: '#112233' } }); receta('boton').poner(b, {});
+  const h = exportar(normalizePage({ ...createPage(), children: [n('section', { children: [tit, b] })] }));
+  assert.ok(h.includes('data-lm'), 'texto por líneas medidas');
+  assert.match(h, /:hover/); assert.match(h, /:focus-visible/);
 });
 
 // ---- (2) Export con columnas auto-fit ----
@@ -109,10 +172,10 @@ try {
 
   const id = await seleccionar('Tarjetas');
   assert.ok(await hayTarjeta(), 'en Esencial sale la tarjeta');
-  assert.equal(await d.executeScript("return document.querySelector('#inspector .receta').textContent.includes('Entra desde el lado')"), true);
+  assert.equal(await d.executeScript("return !!document.querySelector('#inspector [data-receta=lado]')"), true);
   // ▶ Verlo aquí: anima en el orden de las filas del lienzo y no guarda nada
   const antes = await guardada();
-  const ver = await d.executeScript(`document.querySelector('[data-receta-ver]').click();
+  const ver = await d.executeScript(`document.querySelector('[data-receta=lado] [data-receta-ver]').click();
     return [...document.querySelector('#preview [data-id="${id}"]').children].map(e=>({t:e.offsetTop,l:e.offsetLeft,r:e.getAnimations()[0]?.effect.getTiming().delay}))`);
   const fila1 = ver.filter((x) => x.t === ver[0].t).sort((a, b) => b.l - a.l).map((x) => x.r);
   assert.deepEqual(fila1, fila1.map((_, i) => i * 120), `la fila 1 sale de derecha a izquierda (${JSON.stringify(ver)})`);
@@ -122,22 +185,35 @@ try {
   ok++; console.log('OK   Editor: la tarjeta sale en Esencial y "Verlo aquí" anima el lienzo en el orden de las filas sin guardar');
 
   // Ponerla → cascada; velocidad lenta; Quitar
-  await d.findElement(By.css('[data-receta-poner]')).click(); await esperar(400);
+  await d.findElement(By.css('[data-receta=lado] [data-receta-poner]')).click(); await esperar(400);
   assert.deepEqual(await animDe('Tarjetas'), { stagger: { effect: 'left', recorrido: 'ancho', ease: 'deslizar', duration: 1.2, trigger: 'scroll', step: 0.12 } });
-  await d.executeScript("const s=document.querySelector('[data-receta-campo=velocidad]');s.value='lenta';s.dispatchEvent(new Event('change',{bubbles:true}))"); await esperar(400);
+  await d.executeScript("const s=document.querySelector('[data-receta=lado] [data-receta-campo=velocidad]');s.value='lenta';s.dispatchEvent(new Event('change',{bubbles:true}))"); await esperar(400);
   assert.equal((await animDe('Tarjetas')).stagger.duration, 1.6);
   mkdirSync('tests/out', { recursive: true });
-  writeFileSync('tests/out/recetas-panel.png', await d.findElement(By.css('#inspector .receta')).takeScreenshot(), 'base64');
-  await d.findElement(By.css('[data-receta-quitar]')).click(); await esperar(400);
+  await d.executeScript("document.querySelector('#inspector .insp-cuerpo').scrollTop=0"); await esperar(100);
+  writeFileSync('tests/out/recetas-panel.png', await d.findElement(By.css('#inspector')).takeScreenshot(), 'base64');
+  await d.findElement(By.css('[data-receta=lado] [data-receta-quitar]')).click(); await esperar(400);
   assert.ok(!(await animDe('Tarjetas')), 'Quitar la borra');
   ok++; console.log('OK   Editor: Ponerla, Velocidad y Quitar escriben lo esperado (captura en tests/out/recetas-panel.png)');
 
-  // Título suelto: sin receta. Completo: sin tarjeta.
+  // Título: solo Aparece suave y Texto por líneas (nunca "desde el lado")
   await seleccionar('Titulo');
-  assert.ok(!(await hayTarjeta()), 'un título no la ofrece');
+  assert.deepEqual(await d.executeScript("return [...document.querySelectorAll('#inspector .receta')].map(r=>r.dataset.receta)"), ['suave', 'texto']);
+  await d.executeScript("document.querySelector('[data-receta=texto] [data-receta-poner]').click()"); await esperar(400);
+  assert.equal((await animDe('Titulo')).text.mode, 'linesm');
+  // Uno tras otro en la caja: Probar y poner
+  await seleccionar('Tarjetas');
+  await d.executeScript("document.querySelector('[data-receta=cascada] [data-receta-poner]').click()"); await esperar(400);
+  assert.equal((await animDe('Tarjetas')).stagger.effect, 'fade');
+  // Tarjeta que se levanta: "Probarlo aquí" activa el hover REAL unos segundos, sin guardar
+  await seleccionar('T1');
+  const antes2 = await guardada();
+  const viva = await d.executeScript("document.querySelector('[data-receta=tarjeta] [data-receta-ver]').click();return document.getElementById('receta-viva')?.textContent||''");
+  assert.match(viva, /:hover/); assert.equal(await guardada(), antes2, 'probar no guarda');
+  ok++; console.log('OK   Editor: recetas del título, Uno tras otro y Probarlo aquí de la tarjeta');
   await seleccionar('Tarjetas');
   await d.executeScript("document.querySelector('button[aria-label^=\"Completo\"],button[title^=\"Completo\"]').click()"); await esperar(300);
   assert.ok(!(await hayTarjeta()), 'en Completo no sale (están los desplegables)');
-  ok++; console.log('OK   Editor: no sale en un título ni en Completo');
+  ok++; console.log('OK   Editor: en Completo no salen (están los desplegables)');
 } finally { await d.quit(); }
 console.log(`\n${ok} comprobaciones OK`);

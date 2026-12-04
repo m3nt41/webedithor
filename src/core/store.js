@@ -327,23 +327,31 @@ export function setContent(id, key, value, tipo = 'page') {
  *  Poner el campo principal en '' apaga el grupo; ponerlo con valor lo crea con
  *  los valores por defecto. Emite 'page' (NO 'play'): el preview sigue en modo edición (ya no hay modo reproducir). */
 export function setAnimation(id, grupo, key, value) {
+  setAnimationVarios([id], grupo, key, value, `a:${id}:${grupo}:${key}`);
+}
+
+/** Lo mismo en varios nodos a la vez, en UN paso de deshacer: "Dónde: cada enlace" del inspector (core/contexto.js,
+ *  hijosReparto) pone el efecto en todos los hijos de la lista con un solo cambio. */
+export function setAnimationVarios(ids, grupo, key, value, clave = `a:${ids.join(',')}:${grupo}:${key}`) {
   mutate((page) => {
-    const n = findNode(page, id);
-    if (!n) return;
-    const anim = n.animation ?? (n.animation = {});
-    if (key === PRINCIPAL[grupo] && !value) {
-      delete anim[grupo];
-    } else {
-      const nuevo = !anim[grupo];
-      const g = anim[grupo] ?? (anim[grupo] = { ...DEFAULTS[grupo] });
-      if (nuevo && grupo === 'hover' && key === 'effect' && (value === 'fill' || value === 'bgrow')) g.duration = 0.25; // Relleno y Fondo que crece: 0.25 s por defecto
-      if (nuevo && grupo === 'carrusel') g.ver = verInicial(n.children.length); // que siempre quede algo por pasar
-      if (nuevo && grupo === 'hover' && key === 'effect' && value === 'tint') g.duration = 0.15; // Tinte: rápido y discreto
-      if (value === '' || value == null) delete g[key];
-      else g[key] = value;
+    for (const id of ids) {
+      const n = findNode(page, id);
+      if (!n) continue;
+      const anim = n.animation ?? (n.animation = {});
+      if (key === PRINCIPAL[grupo] && !value) {
+        delete anim[grupo];
+      } else {
+        const nuevo = !anim[grupo];
+        const g = anim[grupo] ?? (anim[grupo] = { ...DEFAULTS[grupo] });
+        if (nuevo && grupo === 'hover' && key === 'effect' && (value === 'fill' || value === 'bgrow')) g.duration = 0.25; // Relleno y Fondo que crece: 0.25 s por defecto
+        if (nuevo && grupo === 'carrusel') g.ver = verInicial(n.children.length); // que siempre quede algo por pasar
+        if (nuevo && grupo === 'hover' && key === 'effect' && value === 'tint') g.duration = 0.15; // Tinte: rápido y discreto
+        if (value === '' || value == null) delete g[key];
+        else g[key] = value;
+      }
+      if (!Object.keys(anim).length) n.animation = null;
     }
-    if (!Object.keys(anim).length) n.animation = null;
-  }, 'page', `a:${id}:${grupo}:${key}`);
+  }, 'page', clave);
 }
 
 // ---- Copiar / pegar efectos ----

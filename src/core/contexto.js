@@ -78,3 +78,28 @@ export function ofreceEstilo(id, nodo, { padre = null, esencial = false, enUso =
   if (id === 'ancla') return nodo.type === 'section';
   return true;
 }
+
+// ---- "Dónde": la caja entera o cada uno de sus hijos (m3nt41, 2026-12-04: un Tinte en la caja de enlaces del navbar
+// pintaba la caja entera; lo que se quería era que cada enlace se tiñera solo) ----
+/** Grupos de ratón que se pueden poner "en cada uno" desde la caja madre. */
+export const GRUPOS_REPARTO = ['hover', 'press', 'tresd'];
+const TIPOS_REPARTO = ['button', 'image', 'icon', 'container'];
+
+/** Si la caja tiene una fila o lista de cosas iguales (2+ botones, fotos, iconos o cajas), devuelve { tipo, hijos } con los
+ *  de ese tipo (el más numeroso; con empate, en el orden de TIPOS_REPARTO). Si no, null. */
+export function hijosReparto(nodo) {
+  if (!nodo || !['container', 'section'].includes(nodo.type)) return null;
+  for (const tipo of TIPOS_REPARTO.slice().sort((a, b) => cuantos(nodo, b) - cuantos(nodo, a))) {
+    const hijos = (nodo.children ?? []).filter((h) => h.type === tipo);
+    if (hijos.length >= 2) return { tipo, hijos };
+  }
+  return null;
+}
+const cuantos = (nodo, tipo) => (nodo.children ?? []).filter((h) => h.type === tipo).length;
+
+/** Lo que tienen puesto los hijos en ese grupo: { datos, iguales } (datos = el del primero; iguales = todos lo mismo). */
+export function datosDeHijos(hijos, grupo) {
+  const json = hijos.map((h) => JSON.stringify(h.animation?.[grupo] ?? null));
+  const primero = hijos[0]?.animation?.[grupo];
+  return { datos: primero || undefined, iguales: json.every((j) => j === json[0]) };
+}

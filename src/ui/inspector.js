@@ -10,7 +10,7 @@
 //   select altere qué campos se muestran: ahí se fuerza).
 
 import { t as tr } from '../i18n/index.js';
-import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
+import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, setAnimationVarios, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
 import { findNode, findParent, walk, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
 import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
 import { pasosEscena } from '../animations/scene.js';
@@ -39,7 +39,7 @@ import { grupoEnReceta } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
-import { pareceBarra, ofreceAnim, ofreceEstilo } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
+import { pareceBarra, ofreceAnim, ofreceEstilo, GRUPOS_REPARTO, hijosReparto, datosDeHijos } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
 import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos, accionRecomendados } from './efectos.js';
 import { ancestrosConScroll } from '../animations/parallax.js';
 import { DISPAROS_VARIANT, CAMPOS_PROPS, CAMPOS_TIEMPO, DEF_TIEMPO } from '../animations/variants.js';
@@ -335,6 +335,7 @@ export function initInspector(host) {
   let idDibujado = null; // id del nodo para el que está construido el panel
   let huboGesto = false; // un arrastre de tirador actualizó el panel sin reconstruirlo
   let forzar = false; // un select pidió reconstruir el panel
+  const dondeElegido = new Map(); // "Dónde" de los efectos de ratón: `${id}:${grupo}` -> 'cada' | 'caja' (solo memoria: no se guarda)
   let claveSlider = null; // gesto de un slider (input range) en curso: de la primera `input` hasta `change` (soltar); todo el arrastre = 1 paso de Undo
   let contSliders = 0;
   const abiertos = new Set(); // grupos cuyo "Avanzado" el usuario abrió (se conservan al reconstruir el panel)
@@ -587,8 +588,25 @@ export function initInspector(host) {
       if (!enUsoG && !ofreceAnim(g.id, nodo, { padre: findParent(page, nodo.id), esencial: esEsencial() })) continue;
       if (esEsencial() && grupoEnReceta(nodo, g.id)) continue; // lo maneja una receta: un solo mando para cada cosa
       if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
-      const datos = nodo.animation?.[g.id]; // undefined = grupo apagado
+      let datos = nodo.animation?.[g.id]; // undefined = grupo apagado
       let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta
+      // "Dónde": en una caja con una fila o lista de cosas iguales (enlaces, fotos, iconos, tarjetas), los efectos de ratón se
+      // pueden poner en CADA uno (lo normal) o en la caja entera. Con "cada", la tarjeta lee y escribe los de los hijos.
+      let reparto = '';
+      const rep = GRUPOS_REPARTO.includes(g.id) ? hijosReparto(nodo) : null;
+      if (rep && GRUPOS_ANIM.find((x) => x.id === g.id).tipos.includes(rep.tipo)) {
+        const donde = dondeElegido.get(`${nodo.id}:${g.id}`) ?? (datos ? 'caja' : 'cada');
+        h += `<div class="campo"><label>${tr('reparto.donde')}</label><select data-donde="${g.id}">`
+          + `<option value="cada"${donde === 'cada' ? ' selected' : ''}>${tr(`reparto.cada_${rep.tipo}`, { n: rep.hijos.length })}</option>`
+          + `<option value="caja"${donde === 'caja' ? ' selected' : ''}>${tr('reparto.caja')}</option></select></div>`;
+        if (donde === 'cada') {
+          const dh = datosDeHijos(rep.hijos, g.id);
+          if (!dh.iguales) h += `<p class="modo">${SVG_AVISO} ${tr('reparto.distintos')}</p>`;
+          if (datos) h += `<p class="modo">${SVG_AVISO} ${tr('reparto.cajaTambien')}</p>`;
+          datos = dh.datos;
+          reparto = ` data-reparto="${rep.hijos.map((x) => x.id).join(',')}"`;
+        }
+      }
       if (g.id === 'scene' && datos) h += htmlPasosEscena(nodo);
       if (g.soloEnEscena && !findParent(page, nodo.id)?.animation?.scene?.steps) h += `<p class="modo">${SVG_AVISO}${tr('escena.sinEscena')}</p>`;
       if (g.soloEnFiltro) { // qué categorías hay ya en la galería, para no escribir "Logo" en una y "Logos" en otra
@@ -622,7 +640,7 @@ export function initInspector(host) {
         }
       }
       if (g.id === 'scene' && datos) h += ayuda(tr('escena.nota'));
-      tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}" data-grupo="${g.id}" data-kw="${esc(kw(g.id))}"><div class="anim-cab"><div><h3>${g.titulo}</h3><p class="anim-que">${tr(`que.${g.id}`)}</p></div>${sel}</div>${h ? `<div class="anim-cuerpo">${h}</div>` : ''}</section>`;
+      tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}" data-grupo="${g.id}"${reparto} data-kw="${esc(kw(g.id))}"><div class="anim-cab"><div><h3>${g.titulo}</h3><p class="anim-que">${tr(`que.${g.id}`)}</p></div>${sel}</div>${h ? `<div class="anim-cuerpo">${h}</div>` : ''}</section>`;
     }
     // Recetas (animaciones de un clic): arriba de todo, solo en Esencial; en Completo se ven sus desplegables (ui/recetas.js)
     if (esEsencial()) N.movimiento += htmlRecetas(nodo);
@@ -812,10 +830,16 @@ export function initInspector(host) {
       return;
     }
     if (t.dataset.name !== undefined) setName(id, t.value);
-    else if (t.dataset.a) {
+    else if (t.dataset.donde) { // "Dónde" (la caja o cada uno): solo cambia lo que enseña la tarjeta; no escribe nada
+      dondeElegido.set(`${id}:${t.dataset.donde}`, t.value);
+      dibujar();
+    } else if (t.dataset.a) {
       const [grupo, key] = t.dataset.a.split('.');
       const num = t.dataset.num !== undefined;
-      setAnimation(id, grupo, key, num ? (t.value === '' ? '' : +t.value) : t.value);
+      const valor = num ? (t.value === '' ? '' : +t.value) : t.value;
+      const enCada = t.closest('section.anim[data-reparto]')?.dataset.reparto; // "Dónde: cada uno" → en todos los hijos, un solo paso
+      if (enCada) setAnimationVarios(enCada.split(','), grupo, key, valor);
+      else setAnimation(id, grupo, key, valor);
       if (grupo === 'scenestep' && key === 'step') { // el panel no se redibuja mientras se teclea: el aviso se pone al día aquí
         const p = host.querySelector('[data-aviso-paso]');
         const { page } = getState();

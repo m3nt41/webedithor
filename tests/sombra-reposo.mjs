@@ -1,7 +1,7 @@
 // SOMBRA EN REPOSO (clave propia `sombra`): técnica según el elemento, presets, hover que la REEMPLAZA y vuelve, móvil, editor = export = vista previa,
 // seguridad y "copiar efectos no copia la sombra". Selenium en Firefox, con medición por PÍXELES (capturas de pantalla leídas con tools/png.mjs).
 // Ejecutar: npm run build && node tests/sombra-reposo.mjs      (debe FALLAR sin la función y pasar con ella)
-// Genera además docs/capturas-inspector/sombra-presets.png y sombra-inspector.png (con SOMBRA_CAPTURAS=1, o siempre que pase).
+// Genera además tests/out/sombra-presets.png y tests/out/sombra-inspector.png para mirarlas (no en docs/: así git no las ve cambiar en cada pasada).
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -207,7 +207,7 @@ try {
   writeFileSync('tests/out/sombra-presets.html', exportHTML(muestra));
   await d.manage().window().setRect({ width: 1100, height: 520 });
   await d.get(pathToFileURL(resolve('tests/out/sombra-presets.html')).href); await esperar(500);
-  writeFileSync('docs/capturas-inspector/sombra-presets.png', await d.takeScreenshot(), 'base64');
+  writeFileSync('tests/out/sombra-presets.png', await d.takeScreenshot(), 'base64');
   await d.manage().window().setRect({ width: 1200, height: 900 });
 
   // ================= Parte 3: el editor (lienzo, inspector, Vista previa) =================
@@ -286,6 +286,6 @@ try {
   await ver('caja-sin');
   await js('document.querySelector(arguments[0]).click()', btn(P.elevada)); await esperar(450);
   await js('document.querySelector(\'#inspector [data-sh="x"]\')?.scrollIntoView({block:"center"})'); await esperar(200);
-  writeFileSync('docs/capturas-inspector/sombra-inspector.png', await (await d.findElement(By.css('#inspector'))).takeScreenshot(), 'base64');
+  writeFileSync('tests/out/sombra-inspector.png', await (await d.findElement(By.css('#inspector'))).takeScreenshot(), 'base64');
 } finally { await d.quit(); }
 console.log(`\n${ok} comprobaciones OK`);

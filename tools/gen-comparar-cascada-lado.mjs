@@ -110,15 +110,22 @@ header button{background:#b4471f;color:#fff;border:0;border-radius:999px;padding
 .foto{aspect-ratio:4/3}.tx{padding:18px 20px 20px}.tx h3{margin:0 0 6px;font-size:19px}.tx p{margin:0 0 16px;font-size:15px;color:#6b5d4f}
 .pie{display:flex;justify-content:space-between;align-items:center}.pie a{background:#1f1a14;color:#fff;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:14px}
 .g{aspect-ratio:3/4;border-radius:16px}
+.capas .fila>*{will-change:translate,opacity}
 @media (max-width:768px){.carta,.galeria{grid-template-columns:1fr 1fr}}
 ${KEYFRAMES}
 ${css}</style></head><body>
 <header><p>Las mismas tarjetas, con el mismo movimiento (Todo su ancho + Deslizar, 1,2 s, cascada de 0,12 s). Solo cambia el ORDEN en que salen. (Desde la derecha, la de hoy ya sale en tren: el solape solo pasa desde la izquierda.) Cada zona arranca al verla; "▶ otra vez" la repite.</p>
-<button id="todas">▶ Repetir todas</button><label><input type="checkbox" id="lento"> Lento (×3)</label></header>
+<button id="todas">▶ Repetir todas</button><label><input type="checkbox" id="lento"> Lento (×3)</label>
+<label title="Recarga la página: así también se prueba la primera entrada"><input type="checkbox" id="capas"> Capas preparadas (will-change)</label></header>
 ${cuerpo}
 <div style="height:40vh"></div>
 <script>
 const lento=document.getElementById('lento');
+// Prueba "Capas preparadas": con #capas en la dirección, cada tarjeta tiene su capa lista desde que carga la página
+// (will-change), en vez de que el navegador la dibuje justo cuando arranca a moverse (el "tirón" del principio).
+const capas=document.getElementById('capas');
+capas.checked=location.hash==='#capas';document.body.classList.toggle('capas',capas.checked);
+capas.onchange=()=>{location.hash=capas.checked?'capas':'';location.reload()};
 function play(z){z.classList.remove('play');void z.offsetWidth;z.classList.add('play');if(lento.checked)z.getAnimations({subtree:true}).forEach(a=>a.playbackRate=1/3)}
 document.querySelectorAll('.cab button').forEach(b=>b.onclick=()=>play(document.getElementById(b.dataset.z)));
 document.getElementById('todas').onclick=()=>document.querySelectorAll('.fila').forEach(play);

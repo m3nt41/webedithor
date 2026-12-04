@@ -2,23 +2,25 @@
 // Cada tarjeta enseña qué hace (miniatura), lo deja ver en el propio lienzo sin guardar nada (▶ Verlo aquí) y lo pone con un clic.
 // Puesta, debajo salen solo sus ajustes sencillos y "Quitar". Leer nunca escribe: un valor a mano se marca "Otra" y no se toca.
 //
-// "Verlo aquí" respeta el lienzo quieto: nada se queda puesto.
-//   - Entradas (suave, cascada, lado, texto): se animan UNA vez con Web Animations, con los tiempos de la receta.
-//   - Hovers (botón, tarjeta): durante unos segundos se activa el CSS REAL del export para ese elemento (cssNodo) y se pide
-//     pasar el ratón por encima. Así se ve exactamente lo que saldrá en la página.
+// "Verlo aquí" usa SIEMPRE el CSS REAL del export (cssNodo + KEYFRAMES) sobre una copia del nodo con la receta puesta, así que se
+// ve igual que en la Vista previa (antes se imitaba con Web Animations y no coincidía: m3nt41, 2026-12-04). Y respeta el lienzo
+// quieto: al terminar se quita todo.
+//   - Entradas (suave, cascada, lado): ese CSS va al elemento del lienzo y se le pone .in (como hace el script al hacer scroll).
+//   - Texto: en el lienzo el texto no está troceado; se pone ENCIMA una copia troceada como en el export (textoPartidoHtml),
+//     se miden sus líneas con la misma función (medirLineas) y se anima esa copia.
+//   - Hovers (botón, tarjeta): el CSS queda activo unos segundos y se pide pasar el ratón por encima.
 
 import { t } from '../i18n/index.js';
 import { getState, mutate } from '../core/store.js';
 import { findNode } from '../core/tree.js';
-import { receta, recetasDe, quitarReceta, reemplaza, VELOCIDADES } from '../animations/recetas.js';
-import { esTextoSuelto, PARTE_DESLIZAR, FUNDIDO_DESLIZAR } from '../animations/base.js';
-import { ordenTrenDom } from '../animations/tren.js';
+import { receta, recetasDe, quitarReceta, reemplaza } from '../animations/recetas.js';
+import { ordenTrenDom, trenDom } from '../animations/tren.js';
+import { cssNodo, KEYFRAMES, saltosCascada, usaContenedor } from '../animations/index.js';
+import { medirLineas } from '../animations/text.js';
 import { tieneEntradaPropia } from '../animations/stagger.js';
-import { cssNodo } from '../animations/index.js';
+import { textoPartidoHtml } from '../export/exporter.js';
 import { toast } from './plania.js';
 
-const CURVA_DESLIZAR = 'cubic-bezier(.25,.8,.25,1)'; // "deslizar" en base.js
-const CURVA_SUAVE = 'cubic-bezier(.22,1,.36,1)'; // "suave" en base.js
 const SEG_HOVER = 8; // segundos que el hover queda activo en el lienzo tras "Probarlo aquí"
 const MINI = { suave: 1, cascada: 3, lado: 3, texto: 3, boton: 1, tarjeta: 1 }; // piezas de cada miniatura
 
@@ -57,78 +59,96 @@ const ajustesDe = (nodo, r) => r.leer(nodo) ?? r.porDefecto(nodo);
 // ---- ▶ Verlo aquí ----
 const enLienzo = (id) => document.querySelector(`.stage [data-id="${id}"]`);
 
-/** Fundido (y, si se pide, viaje desde el lado) de un elemento del lienzo, una vez. Devuelve la animación del fundido. */
-function entrar(e, { d, retraso = 0, desde = 0, curva = CURVA_SUAVE, fundido = 'linear', parte = 1 }) {
-  if (desde) e.animate([{ translate: `${desde * 100}% 0` }, { translate: '0 0' }], { duration: d * parte, delay: retraso, easing: curva, fill: 'backwards' });
-  return e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: d, delay: retraso, easing: fundido, fill: 'backwards' });
-}
-
-/** Mientras algo entra desde fuera, la sección recorta en horizontal (como en el export); al terminar, como estaba. */
-function recortarMientras(el, animaciones) {
-  const sec = el.closest('[data-type="section"]') ?? el;
-  const antes = sec.style.overflowX;
-  sec.style.overflowX = 'clip';
-  const fin = animaciones.reduce((a, b) => (b.effect.getComputedTiming().endTime > a.effect.getComputedTiming().endTime ? b : a));
-  const volver = () => { sec.style.overflowX = antes; };
-  fin.finished.then(volver, volver);
-}
-
-/** Los hijos que entran en la cascada, en orden (en tren: por filas reales, como el script del export). */
-function hijosEnOrden(nodo, el, tren) {
-  const porId = new Map(nodo.children.map((h) => [h.id, h]));
-  return (tren ? ordenTrenDom(el) : [...el.children]).map((e) => [e, porId.get(e.dataset.id)]).filter(([, h]) => h && !tieneEntradaPropia(h));
-}
-
-const VER = {
-  suave(nodo, el, a) {
-    entrar(el, { d: ({ lenta: 1.2, normal: 0.8, rapida: 0.5 }[a.velocidad] ?? 0.8) * 1000 });
-  },
-  cascada(nodo, el, a) {
-    const d = ({ lenta: 1.1, normal: 0.7, rapida: 0.45 }[a.velocidad] ?? 0.7) * 1000;
-    const paso = ({ poca: 0.08, media: 0.12, mucha: 0.2 }[a.separacion] ?? 0.12) * 1000;
-    hijosEnOrden(nodo, el, false).forEach(([e], i) => entrar(e, { d, retraso: i * paso }));
-  },
-  lado(nodo, el, a) {
-    const d = (VELOCIDADES[a.velocidad] ?? 1.2) * 1000;
-    const desde = a.lado === 'right' ? 1 : -1;
-    const opts = { d, curva: CURVA_DESLIZAR, fundido: FUNDIDO_DESLIZAR, parte: PARTE_DESLIZAR };
-    const anims = [];
-    if (a.que === 'caja') anims.push(entrar(el, { ...opts, desde }));
-    else {
-      const tren = a.lado === 'left' && nodo.animation?.stagger?.orden !== 'pagina';
-      const paso = (nodo.animation?.stagger?.step ?? 0.12) * 1000;
-      hijosEnOrden(nodo, el, tren).forEach(([e, h], i) => anims.push(entrar(e, { ...opts, retraso: i * paso, desde: esTextoSuelto(h) ? 0 : desde })));
-    }
-    if (anims.length) recortarMientras(el, anims);
-  },
-  texto(nodo, el, a) {
-    // En el lienzo el texto no está partido en piezas: una máscara lo destapa en el mismo sentido (el texto no se mueve ni escala)
-    const d = ({ lenta: 1.1, normal: 0.7, rapida: 0.45 }[a.velocidad] ?? 0.7) * 1000;
-    const vertical = a.partir !== 'palabras';
-    const prev = [el.style.maskImage, el.style.maskSize, el.style.maskRepeat];
-    el.style.maskImage = `linear-gradient(${vertical ? 'to bottom' : 'to right'},#000 40%,transparent 60%)`;
-    el.style.maskSize = vertical ? '100% 300%' : '300% 100%';
-    el.style.maskRepeat = 'no-repeat';
-    const an = el.animate([{ maskPosition: vertical ? '0 100%' : '100% 0' }, { maskPosition: '0 0' }], { duration: d * 2.5, easing: 'linear', fill: 'backwards' });
-    const volver = () => { [el.style.maskImage, el.style.maskSize, el.style.maskRepeat] = prev; };
-    an.finished.then(volver, volver);
-  },
-  boton: hoverVivo,
-  tarjeta: hoverVivo,
-};
-
-/** Hover de verdad durante SEG_HOVER segundos: el CSS del export para este elemento, con la receta puesta (en una copia). */
-function hoverVivo(nodo, el, a, r) {
+/** Copia del nodo con la receta puesta (el nodo de verdad no se toca). */
+function conReceta(nodo, r, a) {
   const copia = structuredClone(nodo);
   r.poner(copia, a);
+  return copia;
+}
+
+/** Mete un <style> con el CSS real de `copia` para el selector `sel`. Devuelve la función que lo quita. */
+function cssVivo(copia, sel) {
   document.getElementById('receta-viva')?.remove();
   const st = document.createElement('style');
   st.id = 'receta-viva';
-  st.textContent = cssNodo(copia, `.stage [data-id="${nodo.id}"]`, { scroll: true, viewMode: getState().viewMode });
+  st.textContent = `${KEYFRAMES}
+${cssNodo(copia, sel, { scroll: true, viewMode: getState().viewMode })}`;
   document.head.append(st);
-  toast(t('receta.pasaRaton', { s: SEG_HOVER }), false, 3500);
-  setTimeout(() => { if (st.isConnected) st.remove(); }, SEG_HOVER * 1000);
+  return () => st.remove();
 }
+
+/** Arranca (.in) y, cuando terminan todas sus animaciones, deja todo como estaba con `limpiar`. */
+function arrancar(el, limpiar) {
+  requestAnimationFrame(() => {
+    el.classList.add('in');
+    requestAnimationFrame(() => {
+      const anims = el.getAnimations({ subtree: true });
+      const fin = () => { el.classList.remove('in'); limpiar(); };
+      if (!anims.length) return fin();
+      Promise.allSettled(anims.map((x) => x.finished)).then(fin);
+    });
+  });
+}
+
+/** Entradas (Aparece suave, Uno tras otro, Entra desde el lado): el CSS del export en el propio elemento del lienzo. */
+function entradaReal(nodo, el, a, r) {
+  const copia = conReceta(nodo, r, a);
+  const quitarCss = cssVivo(copia, `.stage [data-id="${nodo.id}"]`);
+  const deshacer = [quitarCss];
+  // como el export: la sección recorta en horizontal mientras algo entra desde fuera…
+  if (r.id === 'lado') {
+    const sec = el.closest('[data-type="section"]') ?? el;
+    const antes = sec.style.overflowX;
+    sec.style.overflowX = 'clip';
+    deshacer.push(() => { sec.style.overflowX = antes; });
+  }
+  // …y, si la cascada va en tren sin columnas fijas, el turno de cada hijo sale de sus filas reales (lo mismo que SCRIPT_TREN)
+  if (trenDom(copia)) {
+    const s = copia.animation.stagger;
+    const salta = new Set(copia.children.filter(tieneEntradaPropia).map((h) => h.id)); // como el script: los de entrada propia no
+    let i = 0;
+    for (const e of ordenTrenDom(el)) {
+      if (salta.has(e.dataset.id)) continue;
+      const r0 = `${((s.delay ?? 0) + i++ * (s.step ?? 0.12)).toFixed(3)}s`;
+      const antes = e.style.animationDelay;
+      e.style.animationDelay = `${r0},${r0}`;
+      deshacer.push(() => { e.style.animationDelay = antes; });
+    }
+  }
+  arrancar(el, () => deshacer.forEach((f) => f()));
+}
+
+/** Texto por líneas o palabras: una copia troceada como en el export, encima del original, con su CSS y sus líneas medidas. */
+function textoReal(nodo, el, a, r) {
+  const copia = conReceta(nodo, r, a);
+  const tx = copia.animation.text;
+  const clon = el.cloneNode(false);
+  clon.removeAttribute('data-id');
+  clon.removeAttribute('contenteditable');
+  clon.classList.remove('sel', 'hov');
+  clon.setAttribute('data-receta-clon', '');
+  if (tx.mode === 'linesm') clon.setAttribute('data-lm', '');
+  else clon.style.setProperty('--g', saltosCascada(copia.content.text, tx.mode));
+  const partido = textoPartidoHtml(copia.content.text, tx.mode);
+  clon.innerHTML = usaContenedor(tx) ? `<span class="tw">${partido}</span>` : partido;
+  // encima del original, con su mismo sitio y ancho (fuera del flujo: no mueve nada)
+  Object.assign(clon.style, { position: 'absolute', left: `${el.offsetLeft}px`, top: `${el.offsetTop}px`, width: `${el.offsetWidth}px`, margin: '0', pointerEvents: 'none' });
+  el.after(clon);
+  const vis = el.style.visibility;
+  el.style.visibility = 'hidden';
+  medirLineas(el.parentElement);
+  const quitarCss = cssVivo(copia, '[data-receta-clon]');
+  arrancar(clon, () => { clon.remove(); el.style.visibility = vis; quitarCss(); });
+}
+
+/** Hover de verdad durante SEG_HOVER segundos (el CSS del export, con la receta puesta en una copia). */
+function hoverVivo(nodo, el, a, r) {
+  const quitar = cssVivo(conReceta(nodo, r, a), `.stage [data-id="${nodo.id}"]`);
+  toast(t('receta.pasaRaton', { s: SEG_HOVER }), false, 3500);
+  setTimeout(quitar, SEG_HOVER * 1000);
+}
+
+const VER = { suave: entradaReal, cascada: entradaReal, lado: entradaReal, texto: textoReal, boton: hoverVivo, tarjeta: hoverVivo };
 
 function verAqui(nodo, r, tarjeta) {
   const el = enLienzo(nodo.id);

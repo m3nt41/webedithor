@@ -201,6 +201,15 @@ try {
   assert.deepEqual(await d.executeScript("return [...document.querySelectorAll('#inspector .receta')].map(r=>r.dataset.receta)"), ['suave', 'texto']);
   await d.executeScript("document.querySelector('[data-receta=texto] [data-receta-poner]').click()"); await esperar(400);
   assert.equal((await animDe('Titulo')).text.mode, 'linesm');
+  // "Verlo aquí" del texto = el export: copia troceada encima (mismo sitio), líneas medidas, el CSS real; al terminar no queda nada
+  const vt = await d.executeScript(`document.querySelector('[data-receta=texto] [data-receta-ver]').click();
+    return new Promise((r)=>setTimeout(()=>{const c=document.querySelector('[data-receta-clon]');const o=document.querySelector('#preview [data-type=heading]');
+      const a=c.getBoundingClientRect(),b=o.getBoundingClientRect();
+      r({lm:c.hasAttribute('data-lm'),piezas:c.querySelectorAll('.w').length,css:/\[data-receta-clon\] \.w\{/.test(document.getElementById('receta-viva').textContent),
+        dx:Math.round(a.left-b.left),dy:Math.round(a.top-b.top),oculto:o.style.visibility})},150))`);
+  assert.deepEqual(vt, { lm: true, piezas: 1, css: true, dx: 0, dy: 0, oculto: 'hidden' }, JSON.stringify(vt));
+  await esperar(2500);
+  assert.deepEqual(await d.executeScript("return [!!document.querySelector('[data-receta-clon]'),!!document.getElementById('receta-viva'),document.querySelector('#preview [data-type=heading]').style.visibility]"), [false, false, '']);
   // Uno tras otro en la caja: Probar y poner
   await seleccionar('Tarjetas');
   await d.executeScript("document.querySelector('[data-receta=cascada] [data-receta-poner]').click()"); await esperar(400);

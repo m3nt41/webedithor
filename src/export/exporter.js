@@ -37,8 +37,8 @@ const declaraciones = (obj) => Object.entries(obj).filter(([k, v]) => !CLAVES_PR
 // Declaraciones GENERADAS por el editor (fondo con url("…") escapada con urlCss: lleva barras invertidas legítimas): sin filtro de valor.
 const declaracionesGeneradas = (obj) => Object.entries(obj).map(([k, v]) => `${kebab(k)}:${v}`).join(';');
 
-/** Texto con animación -> HTML con <span class="w" style="--i:N"> por palabra/letra. */
-function textoPartidoHtml(texto, modo) {
+/** Texto con animación -> HTML con <span class="w" style="--i:N"> por palabra/letra. (También lo usa "Verlo aquí" de las recetas.) */
+export function textoPartidoHtml(texto, modo) {
   return splitText(texto, modo).map((p) => {
     if (p.t === 'br') return '<br>';
     if (p.t === 'sp') return ' ';

@@ -39,6 +39,7 @@ import { grupoEnReceta } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
+import { pareceBarra, ofreceAnim, ofreceEstilo } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
 import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos, accionRecomendados } from './efectos.js';
 import { ancestrosConScroll } from '../animations/parallax.js';
 import { DISPAROS_VARIANT, CAMPOS_PROPS, CAMPOS_TIEMPO, DEF_TIEMPO } from '../animations/variants.js';
@@ -245,14 +246,6 @@ function avisoAncla(page, nodo, valor) {
 }
 
 /** ¿Esta sección parece una barra de navegación? Por el nombre, o por su forma: hijos en fila y ningún título dentro. */
-function pareceBarra(nodo) {
-  if (/nav|men[uú]|cabecera|header|barra|\bbar\b/i.test(nodo.name)) return true;
-  const b = nodo.styles.base;
-  if (b.display !== 'flex' || b.flexDirection === 'column' || nodo.children.length < 2) return false;
-  let titulo = false;
-  walk(nodo, (x) => { if (x.type === 'heading') titulo = true; });
-  return !titulo;
-}
 
 /** Todo lo que está encendido en este elemento: [{ grupo, texto, svg, quitar }] (quitar = false si no tiene un "apagar" simple). */
 function activos(nodo, estilos) {
@@ -424,7 +417,8 @@ export function initInspector(host) {
         <div class="campo v"><label>${tr('insp.alt')}</label><input data-c="alt" value="${esc(c.alt)}"></div>`;
     }
     if (nodo.type === 'section' && nodo.animation?.scene?.steps) cima += `<button type="button" class="ir-escena" data-ir="scene">${SVG_ESCENA}${tr('escena.editar', { n: pasosEscena(nodo) })}</button>`;
-    if (nodo.type === 'section' || nodo.type === 'container') {
+    // Ancla: en Esencial solo en secciones (o si ya tiene una); en Completo también en cajas (core/contexto.js)
+    if ((nodo.type === 'section' || nodo.type === 'container') && ofreceEstilo('ancla', nodo, { esencial: esEsencial(), enUso: !!c.anchor })) {
       anclaH = grupo('ancla', tr('ancla.titulo'), `<div class="campo"><label>${tr('ancla.id')}</label><input data-anchor value="${esc(c.anchor)}" placeholder="${tr('ancla.ejemplo')}"></div>
         <p class="modo" data-aviso-ancla>${avisoAncla(page, nodo, c.anchor ?? '')}</p>`);
     }
@@ -457,6 +451,10 @@ export function initInspector(host) {
     const enRejilla = padreNodo && !enApilado && estPadre.display === 'grid' && !usaCarrusel(padreNodo) && !usaMarquesina(padreNodo) && !padreNodo.animation?.scene?.steps;
     for (const g of GRUPOS) {
       if (!g.tipos.includes(nodo.type)) continue;
+      // Contexto (core/contexto.js): "Fijo" solo en la barra (Esencial) o en secciones y cajas (Completo); imagen de fondo en
+      // secciones y tarjetas (Esencial). Lo que ya está puesto se ve siempre.
+      const enUsoE = g.campos.some((f) => f.key && (f.key in nodo.styles.base || f.key in nodo.styles.mobile));
+      if (!ofreceEstilo(g.id, nodo, { padre: padreNodo, esencial: esEsencial(), enUso: enUsoE, arriba: page.children.indexOf(nodo) >= 0 && page.children.indexOf(nodo) < 2 })) continue;
       const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
       const acordeon = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo'; // el grupo entero vive en UNA pestaña
       let G = ''; // HTML de este grupo
@@ -584,6 +582,9 @@ export function initInspector(host) {
       // Modo Esencial: los grupos que no ofrece se saltan, salvo que el elemento ya los use (core/modo.js)
       const enUsoG = Array.isArray(nodo.animation?.[g.id]) ? nodo.animation[g.id].length > 0 : !!nodo.animation?.[g.id];
       if (grupoOculto(g.id, enUsoG)) continue;
+      // Contexto (core/contexto.js): efectos de lista solo en cajas con una lista (y uno a la vez), la escena vieja solo si está
+      // puesta, y en Esencial nada de parallax en textos ni arrastrar un título. Lo puesto se ve siempre.
+      if (!enUsoG && !ofreceAnim(g.id, nodo, { padre: findParent(page, nodo.id), esencial: esEsencial() })) continue;
       if (esEsencial() && grupoEnReceta(nodo, g.id)) continue; // lo maneja una receta: un solo mando para cada cosa
       if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
       const datos = nodo.animation?.[g.id]; // undefined = grupo apagado

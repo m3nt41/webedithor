@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escenas de scroll: tres caminos</title>
+<!--
+  Comparador para decidir cómo rehacer la escena (m3nt41, 2026-12-04). Hecho a mano, sin el editor:
+  fotos de mentira (degradados) y las reglas de siempre: el TEXTO solo se funde (nunca escala ni se mueve con animación);
+  las FOTOS pueden destaparse (clip-path) o acercarse un poco.
+    A · Historia con foto fija   (como "Feature Story Scroll" / "Scroll Story Pro" de Framer)
+    B · Foto que se destapa      (como "Scroll Stacks" de Framer y las páginas de producto de Apple)
+    C · Tarjetas que se apilan   (patrón "stacking cards": solo CSS, position: sticky)
+-->
+<style>
+  :root { --tinta: #1b1a17; --papel: #f4efe6; --acento: #c8643b; --gris: #8a8478; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--tinta); background: var(--papel); }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; margin: 0; }
+  .intro { min-height: 70vh; display: grid; place-content: center; text-align: center; padding: 40px 24px; gap: 14px; }
+  .intro h1 { font-size: clamp(36px, 6vw, 72px); }
+  .intro p { max-width: 560px; margin: 0 auto; color: var(--gris); }
+  .indice { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .indice a { padding: 10px 18px; border: 1px solid var(--tinta); border-radius: 999px; color: inherit; text-decoration: none; }
+  .rotulo { padding: 90px 24px 30px; max-width: 1100px; margin: 0 auto; }
+  .rotulo b { color: var(--acento); letter-spacing: .08em; font-size: 13px; }
+  .rotulo h2 { font-size: clamp(30px, 4vw, 48px); margin: 6px 0 10px; }
+  .rotulo p { margin: 0; color: var(--gris); max-width: 680px; }
+  .separa { height: 30vh; }
+
+  /* Fotos de mentira */
+  .foto { border-radius: 18px; overflow: hidden; position: relative; }
+  .foto::after { content: attr(data-nombre); position: absolute; left: 18px; bottom: 14px; color: #fff8; font: 13px system-ui; letter-spacing: .08em; }
+  .f1 { background: radial-gradient(circle at 30% 30%, #f2b880, transparent 55%), linear-gradient(135deg, #7a3b22, #2b1a12); }
+  .f2 { background: radial-gradient(circle at 70% 40%, #9fd3c7, transparent 50%), linear-gradient(135deg, #1f4d4a, #0e1f1e); }
+  .f3 { background: radial-gradient(circle at 40% 70%, #f4d35e, transparent 50%), linear-gradient(135deg, #5b4a8a, #1a1530); }
+  .f4 { background: radial-gradient(circle at 60% 30%, #ff9b85, transparent 55%), linear-gradient(135deg, #8a2f3c, #22090f); }
+
+  /* ---------- A · Historia con foto fija ---------- */
+  .a { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .a-pasos { padding: 10vh 0 30vh; }
+  .a-paso { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 10px; opacity: .25; transition: opacity .5s ease; }
+  .a-paso.activo { opacity: 1; }
+  .a-paso small { color: var(--acento); font-weight: 600; letter-spacing: .1em; }
+  .a-paso h3 { font-size: 34px; }
+  .a-paso p { margin: 0; color: #4a463f; }
+  .a-marco { position: sticky; top: 12vh; height: 76vh; display: grid; grid-template-rows: 1fr auto; gap: 14px; }
+  .a-fotos { display: grid; } /* las fotos en una sola celda (como "Superponer" del editor) */
+  .a-fotos .foto { grid-area: 1 / 1; opacity: 0; scale: 1.06; transition: opacity .7s ease, scale 1.2s cubic-bezier(.22,1,.36,1); }
+  .a-fotos .foto.activo { opacity: 1; scale: 1; }
+  .a-puntos { display: flex; gap: 8px; justify-content: center; }
+  .a-puntos i { width: 28px; height: 4px; border-radius: 4px; background: #0002; transition: background .4s; }
+  .a-puntos i.activo { background: var(--acento); }
+
+  /* ---------- B · Foto que se destapa ---------- */
+  .b { height: 400vh; position: relative; }
+  .b-marco { position: sticky; top: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 24px; gap: 18px; background: var(--tinta); color: var(--papel); }
+  .b-pastillas { display: flex; gap: 10px; justify-content: center; }
+  .b-pastillas span { position: relative; padding: 6px 16px; border-radius: 999px; border: 1px solid #fff3; font-size: 14px; overflow: hidden; color: #fff9; transition: color .4s; }
+  .b-pastillas span.activo { color: #fff; border-color: #fff8; }
+  .b-pastillas span i { position: absolute; inset: auto 0 0 0; height: 2px; background: var(--acento); transform-origin: left; scale: 0 1; }
+  .b-fotos { display: grid; min-height: 0; }
+  .b-fotos .foto { grid-area: 1 / 1; }
+  .b-fotos .foto + .foto { clip-path: inset(100% 0 0 0 round 18px); } /* la siguiente se destapa de abajo arriba */
+  .b-textos { display: grid; text-align: center; min-height: 90px; }
+  .b-textos div { grid-area: 1 / 1; opacity: 0; transition: opacity .5s ease; }
+  .b-textos div.activo { opacity: 1; }
+  .b-textos h3 { font-size: clamp(26px, 3vw, 38px); }
+  .b-textos p { margin: 6px 0 0; color: #fffa; }
+
+  /* ---------- C · Tarjetas que se apilan (solo CSS) ---------- */
+  .c { max-width: 1000px; margin: 0 auto; padding: 0 24px 20vh; }
+  .c-tarjeta { position: sticky; height: 72vh; margin-bottom: 14vh; border-radius: 22px; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: #fffdf8; box-shadow: 0 -10px 40px #0002; }
+  .c-tarjeta:nth-child(1) { top: 10vh; }
+  .c-tarjeta:nth-child(2) { top: calc(10vh + 22px); }
+  .c-tarjeta:nth-child(3) { top: calc(10vh + 44px); }
+  .c-tarjeta:nth-child(4) { top: calc(10vh + 66px); }
+  .c-tarjeta .texto { padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+  .c-tarjeta small { color: var(--acento); font-weight: 600; letter-spacing: .1em; }
+  .c-tarjeta h3 { font-size: 36px; margin-top: 8px; }
+  .c-tarjeta p { margin: 0; color: #4a463f; }
+  .c-tarjeta .foto { border-radius: 0; }
+
+  .fin { min-height: 60vh; display: grid; place-content: center; text-align: center; gap: 10px; padding: 40px 24px; }
+  .fin p { color: var(--gris); margin: 0; }
+
+  @media (max-width: 800px) {
+    .a { grid-template-columns: 1fr; }
+    .a-marco { top: 8vh; height: 40vh; order: -1; z-index: 1; }
+    .a-paso { min-height: 55vh; }
+    .c-tarjeta { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .c-tarjeta .texto { padding: 26px; }
+  }
+  /* Interruptores fijos abajo a la derecha */
+  .mandos { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: grid; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #1b1a17ee; color: #f4efe6; font-size: 14px; box-shadow: 0 8px 30px #0004; }
+  .mandos b { font-size: 12px; letter-spacing: .08em; color: #f4efe6aa; font-weight: 600; }
+  .mandos label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+  .mandos input { width: 18px; height: 18px; accent-color: var(--acento); }
+  .mandos small { color: #f4efe680; max-width: 230px; }
+  @media (prefers-reduced-motion: reduce) {
+    .a-fotos .foto, .a-paso, .b-textos div { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <h1>Escenas de scroll: tres caminos</h1>
+  <p>Fotos de mentira. El texto solo se funde; las fotos se destapan o se acercan un poco. Baja despacio con la rueda y compara.</p>
+  <nav class="indice"><a href="#a">A · Foto fija</a><a href="#b">B · Se destapa</a><a href="#c">C · Se apilan</a></nav>
+</header>
+
+<!-- A -->
+<div class="rotulo" id="a"><b>A · HISTORIA CON FOTO FIJA</b><h2>Los pasos pasan, la foto se queda</h2>
+  <p>Como "Feature Story Scroll" de Framer. El texto sube con el scroll normal (no se anima); el paso del centro se enciende y la foto de al lado cambia con un fundido. En el móvil la foto va arriba y los pasos debajo.</p></div>
+<section class="a">
+  <div class="a-pasos">
+    <article class="a-paso" data-paso="0"><small>01</small><h3>Diagnóstico</h3><p>Revisamos tu operación y vemos qué tareas te quitan tiempo cada semana.</p></article>
+    <article class="a-paso" data-paso="1"><small>02</small><h3>Propuesta</h3><p>Recibes funciones, plazo y precio antes de escribir una línea de código.</p></article>
+    <article class="a-paso" data-paso="2"><small>03</small><h3>Desarrollo</h3><p>Avanzamos por etapas y pruebas cada avance en tu propio celular.</p></article>
+    <article class="a-paso" data-paso="3"><small>04</small><h3>Entrega</h3><p>Publicamos, te enseñamos a usarlo y quedamos para el mantenimiento.</p></article>
+  </div>
+  <div class="a-marco">
+    <div class="a-fotos">
+      <div class="foto f1" data-nombre="FOTO 1"></div><div class="foto f2" data-nombre="FOTO 2"></div>
+      <div class="foto f3" data-nombre="FOTO 3"></div><div class="foto f4" data-nombre="FOTO 4"></div>
+    </div>
+    <div class="a-puntos"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="separa"></div>
+
+<!-- B -->
+<div class="rotulo" id="b"><b>B · FOTO QUE SE DESTAPA</b><h2>La pantalla se queda y la foto cambia al ritmo del dedo</h2>
+  <p>Como "Scroll Stacks" de Framer o las páginas de producto de Apple. La sección se pega a pantalla completa; cada foto nueva se destapa de abajo arriba siguiendo el scroll (si paras, se para). Pastillas arriba con lo que falta.</p></div>
+<section class="b">
+  <div class="b-marco">
+    <div class="b-pastillas"><span>01 Diagnóstico<i></i></span><span>02 Propuesta<i></i></span><span>03 Desarrollo<i></i></span><span>04 Entrega<i></i></span></div>
+    <div class="b-fotos">
+      <div class="foto f1" data-nombre="FOTO 1"></div><div class="foto f2" data-nombre="FOTO 2"></div>
+      <div class="foto f3" data-nombre="FOTO 3"></div><div class="foto f4" data-nombre="FOTO 4"></div>
+    </div>
+    <div class="b-textos">
+      <div><h3>Revisamos tu operación</h3><p>Vemos qué tareas te quitan tiempo cada semana.</p></div>
+      <div><h3>Defines el alcance</h3><p>Funciones, plazo y precio antes de empezar.</p></div>
+      <div><h3>Avanzamos por etapas</h3><p>Pruebas cada avance en tu propio celular.</p></div>
+      <div><h3>Publicamos y te enseñamos</h3><p>Y quedamos para el mantenimiento.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="separa"></div>
+
+<!-- C -->
+<div class="rotulo" id="c"><b>C · TARJETAS QUE SE APILAN</b><h2>Cada tarjeta se queda arriba y la siguiente la tapa</h2>
+  <p>Patrón "stacking cards". Solo CSS (position: sticky), sin JavaScript: no puede ir a tirones. Las tarjetas se mueven con el scroll normal, nada se anima.</p></div>
+<section class="c">
+  <article class="c-tarjeta"><div class="texto"><div><small>01</small><h3>Diagnóstico</h3></div><p>Revisamos tu operación y vemos qué tareas te quitan tiempo cada semana.</p></div><div class="foto f1" data-nombre="FOTO 1"></div></article>
+  <article class="c-tarjeta"><div class="texto"><div><small>02</small><h3>Propuesta</h3></div><p>Recibes funciones, plazo y precio antes de escribir una línea de código.</p></div><div class="foto f2" data-nombre="FOTO 2"></div></article>
+  <article class="c-tarjeta"><div class="texto"><div><small>03</small><h3>Desarrollo</h3></div><p>Avanzamos por etapas y pruebas cada avance en tu propio celular.</p></div><div class="foto f3" data-nombre="FOTO 3"></div></article>
+  <article class="c-tarjeta"><div class="texto"><div><small>04</small><h3>Entrega</h3></div><p>Publicamos, te enseñamos a usarlo y quedamos para el mantenimiento.</p></div><div class="foto f4" data-nombre="FOTO 4"></div></article>
+</section>
+
+<aside class="mandos">
+  <b>CÓMO SE SIENTE EL SCROLL</b>
+  <label><input type="checkbox" id="suave"> Scroll suave</label>
+  <label><input type="checkbox" id="iman"> Se asienta en cada paso</label>
+  <small id="mandos-nota">Prueba cada escena con los dos apagados y luego encendidos.</small>
+</aside>
+
+<footer class="fin"><h2>¿Cuál te gusta más?</h2><p>Se pueden mezclar: por ejemplo, C para los servicios y A o B para "cómo trabajamos".</p></footer>
+
+<script>
+  // A: se enciende el paso que cruza el centro de la pantalla, y su foto y su punto
+  const pasosA = [...document.querySelectorAll('.a-paso')];
+  const fotosA = [...document.querySelectorAll('.a-fotos .foto')];
+  const puntosA = [...document.querySelectorAll('.a-puntos i')];
+  const activarA = (i) => [pasosA, fotosA, puntosA].forEach((l) => l.forEach((e, k) => e.classList.toggle('activo', k === i)));
+  activarA(0);
+  const obsA = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && activarA(+e.target.dataset.paso)), { rootMargin: '-50% 0px -50% 0px' });
+  pasosA.forEach((p) => obsA.observe(p));
+
+  // B: progreso del scroll dentro de la sección (0 → nº de fotos - 1). Cada foto nueva se destapa con clip-path.
+  const secB = document.querySelector('.b');
+  const fotosB = [...document.querySelectorAll('.b-fotos .foto')];
+  const textosB = [...document.querySelectorAll('.b-textos div')];
+  const pastillas = [...document.querySelectorAll('.b-pastillas span')];
+  let pendiente = false;
+  function pintarB() {
+    pendiente = false;
+    const r = secB.getBoundingClientRect();
+    const recorrido = secB.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / recorrido)) * (fotosB.length - 1); // 0 … 3
+    fotosB.forEach((f, i) => {
+      if (i === 0) return;
+      const t = Math.min(1, Math.max(0, p - (i - 1))); // cuánto se ha destapado la foto i
+      f.style.clipPath = `inset(${(1 - t) * 100}% 0 0 0 round 18px)`;
+    });
+    const actual = Math.min(fotosB.length - 1, Math.round(p));
+    textosB.forEach((d, i) => d.classList.toggle('activo', i === actual));
+    pastillas.forEach((s, i) => {
+      s.classList.toggle('activo', i === actual);
+      s.querySelector('i').style.scale = `${Math.min(1, Math.max(0, p - i + 0.5))} 1`;
+    });
+  }
+  addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(pintarB); } }, { passive: true });
+  pintarB();
+</script>
+<!-- Lenis (MIT), el mismo scroll suave que ya usa el editor; se toma de node_modules (este archivo es solo para probar en local) -->
+<script src="../node_modules/lenis/dist/lenis.min.js"></script>
+<script>
+  // ---- Interruptores: "Scroll suave" (Lenis) y "Se asienta en cada paso" (imán propio) ----
+  // Se recuerdan en localStorage para poder recargar sin perderlos.
+  const chkSuave = document.getElementById('suave');
+  const chkIman = document.getElementById('iman');
+  const CLAVE = 'comparar-escenas:mandos';
+  let lenis = null;
+
+  function ponerSuave(si) {
+    if (si && !lenis) {
+      if (!window.Lenis) { chkSuave.checked = false; document.getElementById('mandos-nota').textContent = 'No encuentro Lenis (falta npm install).'; return; }
+      document.documentElement.style.scrollBehavior = 'auto'; // Lenis y el scroll suave del navegador se pelean
+      lenis = new Lenis({ autoRaf: true, lerp: 0.09 });
+      lenis.on('scroll', alMoverse);
+    } else if (!si && lenis) {
+      lenis.destroy(); lenis = null;
+      document.documentElement.style.scrollBehavior = '';
+    }
+  }
+
+  // Puntos donde "se asienta" (posición de scroll de cada paso de las tres escenas)
+  const topDoc = (e) => e.getBoundingClientRect().top + scrollY;
+  function puntos() {
+    const p = [];
+    // A: el paso, centrado en la pantalla
+    pasosA.forEach((e) => p.push(topDoc(e) + e.offsetHeight / 2 - innerHeight / 2));
+    // B: cada foto entera (el recorrido de la sección repartido entre las fotos)
+    const recB = secB.offsetHeight - innerHeight, n = fotosB.length;
+    for (let i = 0; i < n; i++) p.push(topDoc(secB) + (recB * i) / (n - 1));
+    // C: cada tarjeta justo cuando llega a su sitio de arriba (posición sin pegar − su "top")
+    const cs = [...document.querySelectorAll('.c-tarjeta')];
+    const c0 = topDoc(document.querySelector('.c'));
+    cs.forEach((t, i) => {
+      const st = getComputedStyle(t);
+      p.push(c0 + i * (t.offsetHeight + parseFloat(st.marginBottom)) - parseFloat(st.top));
+    });
+    return p;
+  }
+
+  // Imán: cuando el scroll se para un momento, si hay un paso cerca (menos de un tercio de pantalla), termina de llevarte a él
+  let espera = null, asentando = false;
+  function alMoverse() {
+    if (!chkIman.checked || asentando) return;
+    clearTimeout(espera);
+    espera = setTimeout(asentar, lenis ? 90 : 160);
+  }
+  function asentar() {
+    if (lenis && lenis.isScrolling === 'smooth' && Math.abs(lenis.velocity) > 0.5) return alMoverse(); // aún se desliza
+    const y = scrollY, cerca = innerHeight / 3;
+    let mejor = null;
+    for (const q of puntos()) if (Math.abs(q - y) < cerca && (mejor === null || Math.abs(q - y) < Math.abs(mejor - y))) mejor = q;
+    if (mejor === null || Math.abs(mejor - y) < 2) return;
+    asentando = true;
+    const listo = () => { asentando = false; };
+    if (lenis) lenis.scrollTo(mejor, { duration: 0.8, easing: (t) => 1 - Math.pow(1 - t, 3), onComplete: listo });
+    else { scrollTo({ top: mejor, behavior: 'smooth' }); setTimeout(listo, 700); }
+  }
+  addEventListener('scroll', () => { if (!lenis) alMoverse(); }, { passive: true });
+
+  // Recordar y aplicar
+  try { const g = JSON.parse(localStorage.getItem(CLAVE) || '{}'); chkSuave.checked = !!g.suave; chkIman.checked = !!g.iman; } catch {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ suave: chkSuave.checked, iman: chkIman.checked })); } catch {} };
+  chkSuave.addEventListener('change', () => { ponerSuave(chkSuave.checked); guardar(); });
+  chkIman.addEventListener('change', guardar);
+  ponerSuave(chkSuave.checked);
+</script>
+</body>
+</html>

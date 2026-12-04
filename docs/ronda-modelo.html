@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronda de diseño · el modelo del editor (menos parches)</title>
+<style>
+  :root { --tinta: #1d1b18; --suave: #6b665e; --papel: #faf8f4; --linea: #e4dfd6; --acento: #b4471f; --ok: #2f7a4b; --mal: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 24px; margin: 56px 0 12px; padding-top: 24px; border-top: 1px solid var(--linea); }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 72ch; }
+  .sub { color: var(--suave); margin: 0 0 24px; }
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 20px 0; }
+  .cifra { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 16px; }
+  .cifra b { display: block; font-size: 30px; line-height: 1.1; }
+  .cifra span { color: var(--suave); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; background: #fff; }
+  th, td { border: 1px solid var(--linea); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1ede6; font-weight: 600; }
+  .no { color: var(--mal); font-weight: 600; }
+  .si { color: var(--ok); font-weight: 600; }
+  .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 760px) { .lado { grid-template-columns: 1fr; } }
+  .panel { background: #1c1c22; color: #e6e6ea; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; }
+  .panel h4 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #9a9aa8; }
+  .panel .fila { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #2c2c35; }
+  .panel .fila:last-child { border-bottom: 0; }
+  .panel .sel { border: 1px solid #555; border-radius: 6px; padding: 1px 8px; color: #f0c36a; white-space: nowrap; }
+  .panel .tit { color: #f0c36a; font-weight: 600; margin: 12px 0 6px; font-size: 13px; }
+  .panel .minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 8px; }
+  .panel .mini { border: 1px solid #3a3a44; border-radius: 6px; padding: 18px 4px 6px; text-align: center; font-size: 11px; color: #b8b8c4; background: linear-gradient(#2a2a33 0 40%, transparent 40%); }
+  .panel .mini.on { border-color: #f0c36a; color: #f0c36a; }
+  .panel .item { display: flex; justify-content: space-between; padding: 4px 8px; margin: 3px 0; background: #26262e; border-radius: 6px; }
+  .panel .item i { color: #777; font-style: normal; }
+  .panel .boton { display: inline-block; border: 1px solid #555; border-radius: 6px; padding: 2px 8px; margin-top: 6px; color: #ddd; }
+  .panel .gris { color: #77778a; }
+  .viejo { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; font-size: 14px; }
+  .viejo h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+  .aviso { background: #fff4f0; border: 1px solid #f2cbbd; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 13px; color: #7a3216; }
+  .pregunta { background: #fff; border-left: 4px solid var(--acento); padding: 12px 16px; margin: 16px 0; border-radius: 0 10px 10px 0; }
+  .pregunta b { color: var(--acento); }
+  .capas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  @media (max-width: 760px) { .capas { grid-template-columns: 1fr; } }
+  .capa { background: #fff; border: 1px solid var(--linea); border-top: 4px solid var(--acento); border-radius: 10px; padding: 12px 14px; font-size: 14.5px; }
+  .capa b { display: block; font-size: 16px; margin-bottom: 4px; }
+  code { background: #f1ede6; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ronda de diseño: el modelo del editor</h1>
+<p class="sub">Propuesta, 2026-12-04. Nada de esto está construido. Sale de lo que dijo m3nt41: «estamos metiendo parches que luego quedan mal… si metemos una explicación enorme es que es confuso o no está bien pensado».</p>
+
+<h2>1. El síntoma que lo destapó</h2>
+<p>Pusiste «Foto fija y pasos» y la cambiaste a «Tarjetas que se apilan». Primero los textos de todos los pasos salían encima unos de otros. Lo arreglé (cada paso toma el fondo de su sección), y entonces apareció lo siguiente: la foto de cada paso es más alta que la pantalla y el texto nunca llega a verse. El siguiente parche habría sido «que los pasos tomen la forma del nuevo efecto». Y después habría salido otra cosa.</p>
+<p>El problema no era el fondo ni el alto. <b>Elegir el efecto de la historia y elegir la forma de sus pasos son la misma decisión</b>, y el editor las trata como si fueran dos.</p>
+
+<h2>2. Lo que dicen las cifras</h2>
+<p>Medido en el código, no a ojo:</p>
+<div class="cifras">
+  <div class="cifra"><b>17</b><span>avisos metidos dentro de las tarjetas de efectos («esto choca con…», «faltan…»)</span></div>
+  <div class="cifra"><b>15</b><span>textos de ayuda de más de 140 caracteres (el de la escena tiene 478)</span></div>
+  <div class="cifra"><b>27 de 62</b><span>variantes de bloque solo cambian claro u oscuro</span></div>
+  <div class="cifra"><b>0</b><span>secciones que recuerdan de qué bloque y variante salieron</span></div>
+  <div class="cifra"><b>20</b><span>grupos de animación en una sola lista, para piezas de cualquier tipo</span></div>
+  <div class="cifra"><b>7 de 17</b><span>bloques tienen el mismo contenido en todas sus variantes; en los otros cambia poco (más o menos fotos, un título opcional)</span></div>
+</div>
+
+<h3>Los 17 avisos, por familia</h3>
+<table>
+  <tr><th>Familia</th><th>Cuántos</th><th>Ejemplos</th><th>De dónde sale</th></tr>
+  <tr><td><b>Choca con otro efecto</b></td><td>8</td><td>«Esto ya es una marquesina, un carrusel, un mazo, una galería con filtro, un acordeón o tiene lo de dentro superpuesto: no puede tener también pestañas»</td><td>Seis efectos que <b>organizan</b> una lista (carrusel, mazo, filtro, acordeón, pestañas, historia) se ofrecen como animaciones sueltas que se pueden apilar en la misma caja. Solo puede haber uno.</td></tr>
+  <tr><td><b>Faltan piezas</b></td><td>6</td><td>«Falta ponerle categoría a lo de dentro: selecciona cada cosa y, en Animación, escribe su categoría»; «sin pasos»; «pocas pestañas»</td><td>Cada efecto de lista espera que los hijos tengan una forma concreta, pero nada la garantiza: el editor deja poner el efecto en cualquier caja y luego avisa.</td></tr>
+  <tr><td>Técnico del navegador</td><td>3</td><td>«En Firefox el texto cambia de grosor mientras escala»; «necesita fondo o borde»</td><td>Límites reales de CSS. Estos sí son avisos legítimos (y se pueden acortar).</td></tr>
+</table>
+<p><b>14 de los 17 avisos salen del mismo sitio</b>: efectos que dependen de la forma de lo de dentro, puestos como si fueran animaciones sueltas.</p>
+
+<h3>Las ayudas largas, por qué existen</h3>
+<table>
+  <tr><th>Ayuda</th><th>Lo que explica</th><th>Qué la haría innecesaria</th></tr>
+  <tr><td>Escena (478)</td><td>Cómo se apilan los hijos, qué se respeta y qué no…</td><td>Ya está retirada de Añadir: sobra en lo nuevo.</td></tr>
+  <tr><td>Historia (234)</td><td>«Los pasos de dentro (cada uno: foto y texto) se cuentan al bajar…»</td><td>Elegir la forma con miniatura y ver la lista de pasos.</td></tr>
+  <tr><td>Reserva (230)</td><td>«Cada «Campo» es un desplegable: su primer texto es la etiqueta y el segundo, las opciones…»</td><td>Un editor de campos de verdad: etiqueta y opciones como casillas.</td></tr>
+  <tr><td>Menú móvil (245), marquesina (214, 278)</td><td>Qué queda fuera de la hamburguesa, cuántas copias de la tira…</td><td>Decidirlo el bloque (o una miniatura), no el usuario.</td></tr>
+  <tr><td>Filtro sin categorías (143)</td><td>Ir pieza por pieza escribiendo la categoría</td><td>Lista de fotos del bloque con su categoría al lado.</td></tr>
+</table>
+<p>El patrón se repite: <b>la estructura de dentro de un bloque es invisible</b> («el primer texto es la etiqueta», «cada paso es foto y texto») y lo explicamos con prosa en vez de enseñarla.</p>
+
+<h2>3. El diagnóstico: cuatro causas</h2>
+<ol>
+  <li><b>Una sección no sabe qué es.</b> Al añadir «Foto fija y pasos» queda un árbol de cajas sin la etiqueta «soy una historia, forma Foto fija». Por eso el panel adivina (<code>contexto.js</code>: «¿parece una barra?», «¿parece una lista?»), y por eso no se puede ofrecer «cambiar de forma conservando lo escrito».</li>
+  <li><b>Forma y movimiento van sueltos.</b> En una historia, una galería con filtro o unas preguntas, el efecto y la forma de los hijos son una sola cosa, pero el panel deja cambiar uno sin el otro.</li>
+  <li><b>Dos ejes mezclados en las variantes.</b> «FAQ claro» y «FAQ oscuro» son dos variantes, igual que «Rejilla» y «Con filtro». Pasar de claro a oscuro obliga a rehacer el bloque.</li>
+  <li><b>El panel solo conoce cajas.</b> Todo se edita pieza por pieza, así que para manejar un bloque hay que saber qué caja de dentro manda («¿dónde está el imán?»). «Este bloque» y «Dónde» fueron atajos para eso: buenos, pero atajos.</li>
+</ol>
+
+<h2>4. El modelo propuesto</h2>
+<p>Un bloque deja de ser «un árbol de cajas que salió de una plantilla» y pasa a ser <b>tres cosas que se eligen por separado</b>:</p>
+<div class="capas">
+  <div class="capa"><b>Contenido</b>Lo que escribiste: títulos, textos, botones, fotos y las <b>listas</b> (pasos, preguntas, fotos, planes) con sus elementos. Es lo que la IA rellena hoy con el plan 2.</div>
+  <div class="capa"><b>Forma</b>Cómo se compone y se mueve: Foto fija, Se apilan, Se destapa. Rejilla, Carrusel, Con filtro. Trae su animación de lista dentro.</div>
+  <div class="capa"><b>Tono</b>Claro, oscuro (o lo que dé el estilo de la página). Ya no es otra variante: es un selector.</div>
+</div>
+<p>La sección guarda de dónde salió: <code>content.bloque = { id: 'scene', forma: 'fija', tono: 'claro' }</code>.</p>
+
+<h3>Las reglas</h3>
+<ol>
+  <li><b>Cambiar la forma conserva el contenido.</b> Se crea la forma nueva y se le pasa lo escrito <b>por papeles</b> (el título con el título, la lista de pasos con la lista de pasos, y dentro de cada paso foto con foto y texto con texto), no por posición. Lo que no cabe en la forma nueva no se tira: queda guardado en el bloque y vuelve si regresas a la forma anterior. Un solo Ctrl+Z.</li>
+  <li><b>Organizar una lista es parte de la forma, no una animación.</b> «Cómo se ven: Rejilla / Carrusel / Con filtro» es <b>una sola elección</b>, así que no puede haber choques. Solo se ofrecen las formas que ese bloque tiene. Los 8 avisos de «choca» dejan de existir.</li>
+  <li><b>La forma garantiza las piezas.</b> Si eliges «Con filtro», la lista de fotos ya trae su categoría. Si eliges «Pestañas», cada elemento ya tiene título y panel. Los 6 avisos de «faltan» dejan de existir.</li>
+  <li><b>Lo de dentro se retoca, no se rompe.</b> Dentro de un bloque, una pieza ofrece su texto, foto, enlace, colores y tamaños, y efectos de pieza (al aparecer, al pasar el ratón, 3D en fotos). En Esencial no se toca la colocación interna del bloque: eso es la forma.</li>
+  <li><b>Escape para quien quiera libertad (Completo): «Soltar el bloque».</b> Convierte el bloque en cajas libres, como hoy, con un aviso claro de que ya no podrá cambiar de forma. Las cajas libres (sección vacía, contenedores puestos a mano) siguen como ahora, con todos los efectos y las reglas de <code>contexto.js</code>.</li>
+  <li><b>Regla para lo nuevo:</b> si una opción necesita más de una línea para entenderse, lleva miniatura o se replantea.</li>
+</ol>
+
+<h2>5. Cómo se vería el panel</h2>
+<div class="lado">
+  <div class="viejo">
+    <h4>Hoy · sección de una historia</h4>
+    <p style="margin:0 0 6px">La sección «Historia» enseña fondo y medidas. La historia vive en una caja de dentro. En su tarjeta:</p>
+    <p style="margin:0">Historia al hacer scroll: <b>[Tarjetas que se apilan ▾]</b></p>
+    <div class="aviso">Los pasos de dentro (cada uno: foto y texto) se cuentan al bajar: se apilan, se queda la foto o se destapan. Se ve en la Vista previa…</div>
+    <p style="margin:6px 0 0">Cambias el efecto, los pasos no cambian y el resultado queda cortado. Para añadir un paso: buscar un «Paso» en Capas y duplicarlo.</p>
+  </div>
+  <div class="panel">
+    <h4>Con el modelo · sección de una historia</h4>
+    <div class="tit">Forma</div>
+    <div class="minis"><div class="mini">Se apilan</div><div class="mini on">Foto fija</div><div class="mini">Se destapa</div></div>
+    <div class="fila"><span>Tono</span><span class="sel">Claro ▾</span></div>
+    <div class="fila"><span>Se asienta en cada paso</span><span class="sel">Sí ▾</span></div>
+    <div class="tit">Contenido</div>
+    <div class="fila"><span>Título</span><span class="gris">Así llega el café a tu casa</span></div>
+    <div class="tit">Pasos (4)</div>
+    <div class="item"><span>01 · Compramos el grano</span><i>⋮⋮ ✕</i></div>
+    <div class="item"><span>02 · Tostamos los martes</span><i>⋮⋮ ✕</i></div>
+    <div class="item"><span>03 · Molemos al pedirlo</span><i>⋮⋮ ✕</i></div>
+    <div class="item"><span>04 · Te llega a casa</span><i>⋮⋮ ✕</i></div>
+    <span class="boton">+ Añadir paso</span>
+  </div>
+</div>
+<div class="lado">
+  <div class="panel">
+    <h4>Con el modelo · galería</h4>
+    <div class="tit">Forma</div>
+    <div class="minis"><div class="mini on">Rejilla</div><div class="mini">Destacada</div><div class="mini">Fila</div><div class="mini">Carrusel</div><div class="mini">Con filtro</div><div class="mini">Mazo</div></div>
+    <div class="fila"><span>Tono</span><span class="sel">Oscuro ▾</span></div>
+    <div class="tit">Fotos (6)</div>
+    <div class="item"><span>▣ Taller</span><i>⋮⋮ ✕</i></div>
+    <div class="item"><span>▣ Detalle</span><i>⋮⋮ ✕</i></div>
+    <div class="item gris"><span>… 4 más</span><i></i></div>
+    <span class="boton">+ Añadir foto</span>
+    <p class="gris" style="margin:8px 0 0">Con «Con filtro», cada foto de la lista enseña su categoría al lado.</p>
+  </div>
+  <div class="panel">
+    <h4>Con el modelo · un paso, al pincharlo</h4>
+    <div class="fila"><span>Foto</span><span class="sel">Cambiar ▾</span></div>
+    <div class="fila"><span>Número</span><span class="gris">01</span></div>
+    <div class="fila"><span>Título</span><span class="gris">Compramos el grano</span></div>
+    <div class="fila"><span>Texto</span><span class="gris">Directo a seis fincas…</span></div>
+    <div class="tit">Retoques</div>
+    <div class="fila"><span>Color del título</span><span class="sel">Del estilo ▾</span></div>
+    <div class="fila"><span>Al pasar el ratón (foto)</span><span class="sel">Ninguno ▾</span></div>
+    <p class="gris" style="margin:8px 0 0">Nada de «Fijo al hacer scroll», ni carrusel, ni medidas que rompan la forma (en Esencial).</p>
+  </div>
+</div>
+
+<h2>6. Qué pasa con lo que ya existe</h2>
+<table>
+  <tr><th>Pieza</th><th>Qué le pasa</th></tr>
+  <tr><td>Páginas guardadas</td><td><b>Siguen igual.</b> Al abrir una, el editor intenta reconocer cada sección (por su forma y nombres, como ya hace el molde de la IA). Si la reconoce, pasa a ser un bloque. Si no, queda como cajas libres, exactamente como hoy. No se reescribe nada sin que se toque.</td></tr>
+  <tr><td>El export</td><td>No cambia: sigue saliendo del árbol. El HTML de las páginas no se entera.</td></tr>
+  <tr><td>IA (plan 2)</td><td>Encaja: ya trabaja con bloque + variante + listas. El plan pasaría a decir también forma y tono, y la guía se acorta (menos variantes que contar).</td></tr>
+  <tr><td><code>contexto.js</code> (P1)</td><td>Se queda para las cajas libres.</td></tr>
+  <tr><td>«Este bloque» y «Dónde» (P2)</td><td>«Este bloque» se convierte en el panel del bloque. «Dónde» sigue sirviendo dentro de una caja libre.</td></tr>
+  <tr><td>Esencial / Completo</td><td>Se quedan. Esencial = bloques con forma, contenido y retoques. Completo = además «Soltar el bloque» y todas las animaciones en cajas libres.</td></tr>
+  <tr><td>FEATURES.md (la lista oficial)</td><td>Ninguna animación se quita. Algunas cambian de sitio: de «animación de una caja» a «forma de un bloque». Eso hay que reflejarlo en la lista con tu OK.</td></tr>
+</table>
+
+<h2>7. Por fases (cada una se puede usar sola)</h2>
+<table>
+  <tr><th>Fase</th><th>Qué</th><th>Qué arregla ya</th></tr>
+  <tr><td><b>F0</b></td><td>El bloque sabe qué es: guardar <code>content.bloque</code> al crearlo (Añadir e IA) y reconocer las secciones viejas.</td><td>Nada visible todavía; es la base.</td></tr>
+  <tr><td><b>F1</b></td><td>Cambiar de forma conservando el contenido (por papeles, con lo que sobra guardado). Empezando por la historia.</td><td>El fallo de las capturas: cambiar de Foto fija a Se apilan queda bien.</td></tr>
+  <tr><td><b>F2</b></td><td>El panel del bloque: Forma (miniaturas), Tono, Contenido y listas (añadir, quitar, ordenar).</td><td>«¿Dónde está el imán?», añadir pasos, fotos o preguntas sin ir a Capas.</td></tr>
+  <tr><td><b>F3</b></td><td>Tono separado: las variantes claro/oscuro se juntan (62 → unas 35).</td><td>Pasar de claro a oscuro sin rehacer; menos que elegir en Añadir.</td></tr>
+  <tr><td><b>F4</b></td><td>Organizar listas como forma (Rejilla / Carrusel / Con filtro…) en los bloques con listas; las piezas garantizadas (categoría, título de pestaña).</td><td>Desaparecen 14 de los 17 avisos.</td></tr>
+  <tr><td><b>F5</b></td><td>Retoques acotados en Esencial y «Soltar el bloque» en Completo. Limpiar las ayudas largas que queden.</td><td>Lo de «unas opciones salen y otras no»: cada nivel ofrece lo suyo.</td></tr>
+</table>
+<p>Es trabajo grande: varias sesiones. Pero cada fase deja algo que funciona, con sus tests, y ninguna rompe las páginas guardadas.</p>
+
+<h2>8. Lo que tienes que decidir</h2>
+<div class="pregunta"><b>1.</b> ¿Te cuadra la idea de bloque = <b>contenido + forma + tono</b>, con «cambiar la forma conserva lo escrito»?</div>
+<div class="pregunta"><b>2.</b> ¿Separamos el <b>tono</b> (claro/oscuro) de las variantes? Reduce mucho la lista de Añadir, pero cambia cómo se ve esa lista.</div>
+<div class="pregunta"><b>3.</b> En <b>Esencial</b>, ¿bloqueamos la colocación interna de un bloque (solo retoques), o prefieres poder seguir moviendo cosas dentro?</div>
+<div class="pregunta"><b>4.</b> ¿Te gusta «<b>Soltar el bloque</b>» en Completo como salida para quien quiera libertad total?</div>
+<div class="pregunta"><b>5.</b> ¿Empezamos por <b>F0 + F1 con la historia</b> (lo que te falló), o prefieres antes el panel del bloque (F2)?</div>
+<p class="sub">Mientras tanto no hay más arreglos sueltos. Lo hecho en P1 y P2 funciona y encaja en el modelo.</p>
+</main>
+</body>
+</html>

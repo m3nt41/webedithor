@@ -9,17 +9,22 @@
    para marcar con calma qué va al modo Pro, qué se esconde y qué se rehace.
    Lo marcado se guarda solo en este navegador (localStorage). */
 *{box-sizing:border-box}
-:root{--fondo:#f6f6f7;--tarjeta:#fff;--texto:#18181b;--suave:#71717a;--linea:#e4e4e7;
-  --pro:#15803d;--esc:#52525b;--re:#b45309}
+/* Colores: oscuro por defecto; el botón ☀/🌙 cambia a claro (se recuerda) */
+:root{--fondo:#141416;--tarjeta:#1f1f23;--texto:#ececef;--suave:#a1a1aa;--linea:#34343a;
+  --intro:#c4c4cc;--que:#b4b4bc;--control:#27272c;--borde:#45454d;
+  --pro:#22a355;--esc:#71717a;--re:#d97706;--aviso:#f59e0b;color-scheme:dark}
+:root[data-tema="claro"]{--fondo:#f6f6f7;--tarjeta:#fff;--texto:#18181b;--suave:#71717a;--linea:#e4e4e7;
+  --intro:#3f3f46;--que:#52525b;--control:#fff;--borde:#d4d4d8;
+  --pro:#15803d;--esc:#52525b;--re:#b45309;--aviso:#b45309;color-scheme:light}
 body{margin:0;font-family:system-ui,sans-serif;color:var(--texto);background:var(--fondo)}
 main{max-width:980px;margin:0 auto;padding:24px 16px 120px}
 h1{margin:0 0 6px;font-size:24px}
-.intro{margin:0 0 16px;line-height:1.55;color:#3f3f46;max-width:760px}
+.intro{margin:0 0 16px;line-height:1.55;color:var(--intro);max-width:760px}
 .leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:12px}
 .barra{position:sticky;top:0;z-index:5;background:var(--fondo);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--linea)}
-.barra button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;cursor:pointer}
+.barra button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid var(--borde);background:var(--control);color:var(--texto);cursor:pointer}
 .barra .cuenta{font-size:14px;color:var(--suave);margin-left:auto}
-.barra select{font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;border:1px solid #d4d4d8;background:#fff}
+.barra select{font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;border:1px solid var(--borde);background:var(--control);color:var(--texto)}
 
 section.grupo{margin-top:28px}
 section.grupo h2{font-size:18px;margin:0 0 4px}
@@ -27,15 +32,15 @@ section.grupo p.nota{margin:0 0 10px;font-size:14px;color:var(--suave)}
 .item{background:var(--tarjeta);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;margin-top:8px;
   display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
 .item .nom{font-weight:600}
-.item .que{font-size:14px;color:#52525b;line-height:1.45;margin-top:2px}
+.item .que{font-size:14px;color:var(--que);line-height:1.45;margin-top:2px}
 .item .sug{font-size:12px;color:var(--suave);margin-top:4px}
 .item .sug b{font-weight:600}
 .botones{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.botones button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #d4d4d8;background:#fff;cursor:pointer;white-space:nowrap}
+.botones button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--borde);background:var(--control);color:var(--texto);cursor:pointer;white-space:nowrap}
 .botones button[data-v="pro"].on{background:var(--pro);border-color:var(--pro);color:#fff}
 .botones button[data-v="esc"].on{background:var(--esc);border-color:var(--esc);color:#fff}
 .botones button[data-v="re"].on{background:var(--re);border-color:var(--re);color:#fff}
-.item textarea{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--linea);border-radius:8px;resize:vertical;min-height:34px;display:none}
+.item textarea{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--borde);border-radius:8px;resize:vertical;min-height:34px;display:none;background:var(--control);color:var(--texto)}
 .item.con-nota textarea{display:block}
 .item .mas{font-size:12px;color:var(--suave);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;justify-self:start}
 .item.marcado{border-left:4px solid var(--linea)}
@@ -43,7 +48,7 @@ section.grupo p.nota{margin:0 0 10px;font-size:14px;color:var(--suave)}
 .item.v-esc{border-left-color:var(--esc)}
 .item.v-re{border-left-color:var(--re)}
 .oculto{display:none!important}
-.aviso{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#18181b;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.aviso{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--texto);color:var(--fondo);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso.ver{opacity:1}
 @media (max-width:640px){.item{grid-template-columns:1fr}.botones{justify-content:flex-start}}
 </style>
@@ -70,6 +75,7 @@ section.grupo p.nota{margin:0 0 10px;font-size:14px;color:var(--suave)}
       <option value="re">Solo ↻ Rehacer</option>
     </select>
     <button id="borrar">Empezar de cero</button>
+    <button id="tema" aria-label="Cambiar entre oscuro y claro">☀ Claro</button>
     <span class="cuenta" id="cuenta"></span>
   </div>
 
@@ -228,7 +234,7 @@ catch {
   // sin guardado: avisar para no perder lo marcado al cerrar
   const p = document.createElement('p');
   p.className = 'intro';
-  p.style.color = '#b45309';
+  p.style.color = 'var(--aviso)';
   p.textContent = 'Ojo: aquí el navegador no deja guardar. Usa "Copiar resultado" antes de cerrar la página.';
   document.querySelector('.leyenda').after(p);
 }
@@ -318,6 +324,22 @@ function filtrar() {
 }
 filtro.onchange = filtrar;
 contar();
+
+// ---- tema oscuro / claro (oscuro por defecto; se recuerda si se puede) ----
+const btnTema = document.getElementById('tema');
+function ponerTema(t) {
+  if (t === 'claro') document.documentElement.dataset.tema = 'claro';
+  else delete document.documentElement.dataset.tema;
+  btnTema.textContent = t === 'claro' ? '🌙 Oscuro' : '☀ Claro';
+}
+let tema = 'oscuro';
+try { tema = localStorage.getItem(CLAVE + '-tema') || 'oscuro'; } catch {}
+ponerTema(tema);
+btnTema.onclick = () => {
+  tema = tema === 'claro' ? 'oscuro' : 'claro';
+  ponerTema(tema);
+  try { localStorage.setItem(CLAVE + '-tema', tema); } catch {}
+};
 
 // ---- botones de la barra ----
 const aviso = document.getElementById('aviso');

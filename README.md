@@ -56,7 +56,10 @@ Most visual builders host your site, own your data and hand you markup you can't
 |---|---|
 | **Blocks** | 17 blocks and 60 variants: notice bar, navbar, hero, manifesto, services, menu, product, gallery, testimonials, pricing, tabs, FAQ, locations and hours, scroll scene, marquee, contact, footer. Two visual styles (Editorial and Warm). |
 | **Edit visually** | Click to select, double-click to edit text, drag spacing handles right on the canvas, undo/redo, layers tree, desktop and mobile views (mobile only stores what changes). |
-| **Animate** | Appear (fade, slide, zoom, blur, rotate), per-letter / word / line text reveals, stagger, hover / press / focus, named states with transitions, spring and cubic-bezier curves. |
+| **Two modes** | **Essentials** shows what matters most, with **one-click recipes** (fades in, one after another, text line by line, slides in from the side, lively button, card that lifts) whose speed and start delay you tune right there. **Full** shows every option. Both are free and edit the same page. |
+| **Animate** | Appear (fade, slide, zoom, blur, rotate, slide in from the full side), per-letter / word / line text reveals, stagger (row by row on grids), hover / press / focus, named states with transitions, spring and cubic-bezier curves. Text is never scaled or rotated, so it never looks blurry while it moves. |
+| **Advanced motion** | Drag (with snap back), carousel, deck of cards, filter gallery with layout animation, accordion, tabs and 3D tilt. Small built-in engines, no animation library. |
+| **Real-business pieces** | Booking bar that sends day, time and people to WhatsApp, floating WhatsApp button, text on a circle. |
 | **Scroll** | Native-CSS parallax, scroll-linked effects, sticky, multi-step scroll scenes, optional smooth scroll ([Lenis](https://github.com/darkroomengineering/lenis)). |
 | **Preview exactly** | The 👁 preview is an iframe with the *real exported HTML*, so what you see is what you ship. |
 | **SEO and sharing** | Page language (`<html lang>`), meta description, and Open Graph / Twitter card with a share image, all set in the page settings. Nothing is added to the export unless you fill them in. |
@@ -98,12 +101,13 @@ A small companion that **complements** the editor: scaffold a project, audit the
 npx webedithor create my-site --template landing
 cd my-site
 npx webedithor dev                                  # opens the visual editor
+npx webedithor check page.json                      # what the editor would drop, and why
 npx webedithor audit page.json                      # a11y, links, heavy assets, basic SEO
 npx webedithor export page.json -o dist/index.html
 npx webedithor publish page.json --to static        # prepares a folder; uploads nothing
 ```
 
-It is on npm as [`webedithor`](https://www.npmjs.com/package/webedithor) (v0.1.0, early). See [`cli/README.md`](cli/README.md) for every command, what `audit` checks, and how the editor and the project folder talk to each other (via JSON files, for now).
+It is on npm as [`webedithor`](https://www.npmjs.com/package/webedithor) (v0.7.0, early). See [`cli/README.md`](cli/README.md) for every command, what `audit` checks, and how the editor and the project folder talk to each other (via JSON files, for now).
 
 ## 🔧 How it works
 
@@ -144,16 +148,17 @@ WebEdiThor started as a personal tool for building heavily animated landing page
 | Structure, tree, inspector, export, mobile, JSON, undo/redo | ✅ Done |
 | Animations: appear, text, hover/press/focus, states, transitions | ✅ Done |
 | Scroll: parallax, scroll-linked, sticky, scenes, smooth scroll | ✅ Done |
-| Advanced motion (drag, inertia, layout animations, 3D) | 🔜 Planned |
+| Advanced motion (drag, carousel, deck, layout animations, 3D) | ✅ Done |
 | Custom cursor, page transitions | 🔜 Planned |
-| Companion CLI (`create`, `audit`, `export`, `dev`, `publish`) | 🧪 Early (v0.1.0), on npm: `npx webedithor` ([details](cli/README.md)) |
+| Essentials mode with one-click recipes | 🧪 First batch done, more recipes coming |
+| Companion CLI (`create`, `check`, `audit`, `export`, `dev`, `publish`) | 🧪 Early (v0.7.0), on npm: `npx webedithor` ([details](cli/README.md)) |
 
 Things you should know before you try it:
 
 - 🌐 **The editor interface is available in English and Spanish** (it follows your browser language; switch it in the top bar). Template sample texts, the demo landing page and element names are in Spanish.
 - 🖼️ Uploaded images are embedded as data URLs, which can make the `.html` and the JSON heavy. Prefer image URLs for big assets.
-- 🔤 Only system fonts are used, so exports never depend on the internet.
-- 🧪 Requires a modern browser (2023+): individual `translate` / `scale` and `linear()` easing. Developed and tested mostly in **Firefox**; Chrome works too.
+- 🔤 System fonts, plus [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) (OFL) for the Warm style, embedded in the export only when the page uses it. Exports never depend on the internet.
+- 🧪 Requires a modern browser (2023+): individual `translate` / `scale` and `linear()` easing. Tested in **Firefox and Chrome** (automated tests run in Firefox); motion smoothness is tuned in Chrome, where some effects look smoother than in Firefox.
 - 🧪 `audit` contrast checks are approximate (plain colors only).
 - 📚 Internal notes (`PROGRESS.md`, `docs/historial.md`, audits) are written in Spanish.
 
@@ -161,7 +166,7 @@ The full list of known limitations is in [`PROGRESS.md`](PROGRESS.md).
 
 ## 🧭 Roadmap
 
-Short version: advanced motion → extras → grow the companion CLI (saving into a project folder, real templates) → polish (tutorial, translations, public demo). Details, ideas and what is *not* planned are in [ROADMAP.md](ROADMAP.md).
+Short version: more one-click recipes → extras (custom cursor, page transitions) → grow the companion CLI (saving into a project folder, real templates) → polish (tutorial, translations, public demo). Details, ideas and what is *not* planned are in [ROADMAP.md](ROADMAP.md).
 
 ## 🤝 Contributing
 
@@ -172,7 +177,8 @@ Bug reports, ideas, new block variants and new animations are welcome. Start wit
 - [Vite](https://vite.dev) and [`vite-plugin-singlefile`](https://github.com/richardtallent/vite-plugin-singlefile): dev server and single-file build.
 - [Lenis](https://github.com/darkroomengineering/lenis) (MIT): optional smooth scroll, inlined in an export only when enabled.
 - [Lucide](https://lucide.dev) icons (ISC): the 41 built-in line icons.
-- [Motion](https://motion.dev) (MIT) is installed for the upcoming advanced-motion stage and not used yet.
+- [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) (SIL OFL): the Warm style's title font, embedded only when used.
+- [Motion](https://motion.dev) (MIT) is installed but not used yet: advanced motion ended up needing only small built-in engines.
 
 ## 📄 License
 

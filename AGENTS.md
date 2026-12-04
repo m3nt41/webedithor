@@ -68,7 +68,7 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 - **Layout only with flex or grid.** No absolute positioning to place things; to put text over a photo use `apilar: "si"` on the parent.
 - **One `id` per node**, unique in the page. **One level-1 heading** per page.
 - **Desktop and mobile:** `styles.base` is desktop; `styles.mobile` holds only what changes on phones (≤ 768 px). Check that nothing overflows at 360 px wide.
-- **Text never scales or rotates** in an animation (it renders blurry and "re-settles" in Firefox and Chrome). Text appears with a fade or a short move; scale/rotate only photos, icons and backgrounds. The one approved exception: 3D `"raton"` (tilt towards the mouse) on cards.
+- **Text never scales or rotates** in an animation (it renders blurry and "re-settles" in Firefox and Chrome). Loose text (headings, paragraphs) only fades in, it does not move; whole cards and boxes may move. Scale/rotate only photos, icons and backgrounds. The one approved exception: 3D `"raton"` (tilt towards the mouse) on cards.
 - **Navigation must work:** every `#anchor` link points to a section whose `content.anchor` exists (`audit` reports broken ones).
 - **No invented facts.** Real phone numbers, prices, addresses or clients only if the user gave them. Photos: real `https://` URLs from the user, or leave the block's placeholder.
 - Use the theme colors and sizes from the reference so the page looks consistent; do not invent a new palette unless asked.
@@ -79,7 +79,8 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 | Want | Use |
 |---|---|
 | Things appear on scroll / in sequence | `appear` on elements · `stagger` on a section or container (children one after another) |
-| Words or letters appear | `text` on headings and texts |
+| Slide in from the side, from fully outside | `appear` (one box) or `stagger` (its children) with `effect: "left"` or `"right"`, `recorrido: "ancho"`, `ease: "deslizar"`. Boxes, images and buttons only, never loose text. A stagger from the left goes row by row, front card first; `orden: "pagina"` uses page order instead |
+| Words or lines appear | `text` on headings and texts (`mode: "linesm"` = the lines as rendered, `effect: "fade"`) |
 | Hover / press effects | `hover`, `press` (`"tint"` is the safe hover for buttons), `focus` on buttons |
 | Parallax, scroll-linked, sticky | `parallax`, `scrolllink`, style `position: "sticky"` |
 | Multi-step scroll scene | `scene` on a section + `scenestep` on its children |

@@ -117,6 +117,20 @@ try {
   writeFileSync('tests/out/historias-escritorio-destapa.png', await d.takeScreenshot(), 'base64');
   ok++; console.log('OK   Firefox 1280: se apilan, foto fija con el paso del centro y destape al ritmo del scroll');
 
+  // Dentro de un iframe aislado como la Vista previa (sandbox="allow-scripts", srcdoc): manda el paso del CENTRO, no el que
+  // asoma por abajo (con IntersectionObserver + rootMargin fallaba: el navegador ignora el rootMargin ahí; m3nt41, 2026-12-04)
+  const b64 = Buffer.from(html).toString('base64');
+  writeFileSync('tests/out/historias-marco.html', `<!doctype html><body style="margin:0"><iframe sandbox="allow-scripts" style="border:0;width:100vw;height:100vh"></iframe><script>document.querySelector('iframe').srcdoc=new TextDecoder().decode(Uint8Array.from(atob("${b64}"),(c)=>c.charCodeAt(0)))</script>`);
+  await d.get(pathToFileURL(resolve('tests/out/historias-marco.html')).href); await new Promise((r) => setTimeout(r, 900));
+  await d.switchTo().frame(0);
+  const enMarco = await d.executeAsyncScript(`const listo = arguments[arguments.length - 1];
+    const fi = document.querySelectorAll('[data-hs]')[1]; const pasos = [...fi.children]; const res = [];
+    (async () => { for (const k of [1, 2]) { pasos[k].children[1].scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 400));
+      res.push(pasos.findIndex((p) => p.classList.contains('on'))); } listo(res); })();`);
+  await d.switchTo().defaultContent();
+  assert.deepEqual(enMarco, [1, 2], `en el iframe de la Vista previa se enciende el paso del centro: ${enMarco}`);
+  ok++; console.log('OK   Vista previa (iframe aislado): la foto fija sigue al paso del centro');
+
   // Teléfono
   await d.manage().window().setRect({ width: 390, height: 844 });
   await d.get(url); await new Promise((r) => setTimeout(r, 600));

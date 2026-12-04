@@ -111,10 +111,25 @@ export function historia() {
   cajas.filter((c) => tipo(c) === 'fija').forEach((c) => {
     const pasos = [...c.children];
     const encender = (i) => pasos.forEach((p, k) => p.classList.toggle('on', k === i));
-    encender(0);
+    // Se mide con el scroll (no con IntersectionObserver + rootMargin): dentro de un iframe aislado, como la Vista previa,
+    // el navegador ignora el rootMargin y se encendía el paso que apenas asomaba por abajo (m3nt41, 2026-12-04).
+    let actual = -1;
+    const elegir = () => {
+      const centro = innerHeight / 2;
+      let mejor = 0, dist = Infinity;
+      pasos.forEach((p, k) => {
+        const tx = p.children[1]; if (!tx) return;
+        const r = tx.getBoundingClientRect();
+        const d = r.top <= centro && r.bottom >= centro ? 0 : Math.min(Math.abs(r.top - centro), Math.abs(r.bottom - centro));
+        if (d < dist) { dist = d; mejor = k; }
+      });
+      if (mejor !== actual) { actual = mejor; encender(mejor); }
+    };
+    let pend = false;
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; elegir(); }); } }, { passive: true });
+    addEventListener('resize', elegir);
+    elegir();
     c.classList.add('hs-js');
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) encender(pasos.indexOf(e.target.parentElement)); }), { rootMargin: '-50% 0px -50% 0px' });
-    pasos.forEach((p) => { if (p.children[1]) io.observe(p.children[1]); });
   });
 
   // Foto que se destapa: progreso dentro del contenedor (0 … nº de pasos − 1); el paso i se destapa en el tramo i

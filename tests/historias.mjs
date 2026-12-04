@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Builder } from 'selenium-webdriver';
+import { Builder, Origin } from 'selenium-webdriver';
 import { createPage, normalizePage } from '../src/core/tree.js';
 import { createBlock } from '../src/blocks/index.js';
 import { exportHTML } from '../src/export/exporter.js';
@@ -130,6 +130,25 @@ try {
   await d.switchTo().defaultContent();
   assert.deepEqual(enMarco, [1, 2], `en el iframe de la Vista previa se enciende el paso del centro: ${enMarco}`);
   ok++; console.log('OK   Vista previa (iframe aislado): la foto fija sigue al paso del centro');
+
+  // Imán (la foto fija nace con él): a medio camino entre dos pasos se asienta; si la rueda corta un asentamiento, sigue vivo;
+  // fuera de la historia no tira de la página (m3nt41, 2026-12-04: "en Firefox el imán a veces no funciona")
+  await d.get(url); await new Promise((r) => setTimeout(r, 700));
+  const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+  const rueda = (dy) => d.actions().scroll(300, 400, 0, dy, Origin.VIEWPORT).perform();
+  const centroDe = (k) => d.executeScript(`const tx = document.querySelectorAll('[data-hs]')[1].children[${k}].children[1]; return tx.getBoundingClientRect().top + scrollY + tx.offsetHeight / 2 - innerHeight / 2`);
+  const [q1, q2, q3] = [await centroDe(1), await centroDe(2), await centroDe(3)];
+  await d.executeScript(`scrollTo(0, ${q1 + (q2 - q1) * 0.45})`); await esperar(300); await rueda(30); await esperar(2500);
+  const y1 = await d.executeScript('return scrollY');
+  assert.ok(Math.abs(y1 - q1) < 3, `a medio camino se asienta en el paso más cercano: ${y1} (pasos ${q1}, ${q2})`);
+  await d.executeScript(`scrollTo(0, ${q2 - 150})`); await esperar(250); await rueda(20); await esperar(330); await rueda(60); await esperar(2500);
+  await d.executeScript(`scrollTo(0, ${q3 - 120})`); await esperar(200); await rueda(20); await esperar(2500);
+  const y2 = await d.executeScript('return scrollY');
+  assert.ok(Math.abs(y2 - q3) < 3, `tras cortar un asentamiento con la rueda, el imán sigue vivo: ${y2} (paso ${q3})`);
+  await d.executeScript('scrollTo(0, 200)'); await esperar(200); await rueda(20); await esperar(1500);
+  const y3 = await d.executeScript('return scrollY');
+  assert.ok(y3 < 400, `lejos de la historia no tira de la página: ${y3}`);
+  ok++; console.log('OK   Imán: se asienta a medio camino, sobrevive a la rueda y no secuestra el resto de la página');
 
   // Teléfono
   await d.manage().window().setRect({ width: 390, height: 844 });

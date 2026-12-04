@@ -155,7 +155,8 @@ export function historia() {
     pintar();
   }
 
-  // Imán: al parar de bajar cerca de un paso (menos de un tercio de pantalla), termina de llevarte a él. Solo con ratón.
+  // Imán: al parar entre dos pasos, termina de llevarte al más cercano (fuera de la historia, solo a menos de un tercio de
+  // pantalla del primero o del último). Solo con ratón.
   const imanes = cajas.filter(conIman);
   if (!imanes.length || reducir || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const arriba = (e) => e.getBoundingClientRect().top + scrollY;
@@ -181,14 +182,27 @@ export function historia() {
     const l = window.__lenis;
     if (l && l.isScrolling === 'smooth' && Math.abs(l.velocity) > 0.5) { espera = setTimeout(asentar, 90); return; } // aún se desliza
     const y = scrollY;
+    // Dentro de una historia (entre su primer y su último paso) siempre va al paso más cercano: con una pantalla por paso, el
+    // "menos de un tercio de pantalla" dejaba sin imán el tramo del medio (m3nt41, 2026-12-04: "a veces no funciona").
+    // Fuera (antes del primero o después del último) solo si está a menos de un tercio de pantalla, para no secuestrar la página.
     let mejor = null;
-    for (const q of puntos()) if (Math.abs(q - y) < innerHeight / 3 && (mejor === null || Math.abs(q - y) < Math.abs(mejor - y))) mejor = q;
-    if (mejor === null || Math.abs(mejor - y) < 2) return;
+    const pts = puntos().sort((a, b) => a - b);
+    for (const q of pts) if (mejor === null || Math.abs(q - y) < Math.abs(mejor - y)) mejor = q;
+    if (mejor === null) return;
+    // entre dos pasos seguidos de la misma historia (no más de pantalla y media entre ellos)
+    const dentro = pts.some((q, i) => i && pts[i - 1] <= y && y <= q && q - pts[i - 1] < innerHeight * 1.6);
+    if (!dentro && Math.abs(mejor - y) >= innerHeight / 3) return;
+    if (Math.abs(mejor - y) < 2) return;
     asentando = true;
-    const listo = () => { asentando = false; };
+    clearTimeout(seguro); seguro = setTimeout(listo, 1200); // por si el recorrido se corta y nadie avisa
     if (l && !l.isStopped) l.scrollTo(mejor, { duration: 0.8, easing: (x) => 1 - Math.pow(1 - x, 3), onComplete: listo });
-    else { scrollTo({ top: mejor, behavior: 'smooth' }); setTimeout(listo, 700); }
+    else { scrollTo({ top: mejor, behavior: 'smooth' }); }
   };
+  let seguro = null;
+  const listo = () => { asentando = false; clearTimeout(seguro); };
+  // Si la rueda interrumpe el recorrido del imán, Lenis lo cancela sin avisar (no llama a onComplete): sin esto el imán
+  // se quedaba "asentando" para siempre y ya no volvía a funcionar en toda la página.
+  addEventListener('wheel', () => { if (asentando) listo(); }, { passive: true, capture: true });
   addEventListener('scroll', () => { if (asentando) return; clearTimeout(espera); espera = setTimeout(asentar, 150); }, { passive: true });
 }
 

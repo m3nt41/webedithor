@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referencias de editores</title>
+<style>
+/* Estudio de referencias (2026-12-04): cómo ordenan la interfaz 6 editores de pago y qué
+   le proponemos a WebEdiThor. Solo la ARQUITECTURA (qué va dónde); nada de su aspecto.
+   Abajo, un boceto interactivo del modo Pro / Completo. Oscuro por defecto. */
+*{box-sizing:border-box}
+:root{--fondo:#141416;--tarjeta:#1f1f23;--texto:#ececef;--suave:#a1a1aa;--linea:#34343a;--control:#27272c;--borde:#45454d;
+  --acento:#d6a84f;--ok:#22a355;--no:#e5484d;--medio:#d97706;--caja:#2a2a30;--caja2:#323239;color-scheme:dark}
+:root[data-tema="claro"]{--fondo:#f6f6f7;--tarjeta:#fff;--texto:#18181b;--suave:#71717a;--linea:#e4e4e7;--control:#fff;--borde:#d4d4d8;
+  --acento:#a06d12;--ok:#15803d;--no:#c0262d;--medio:#b45309;--caja:#ececef;--caja2:#e0e0e4;color-scheme:light}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.55}
+main{max-width:1060px;margin:0 auto;padding:24px 16px 100px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 8px;padding-top:8px;border-top:1px solid var(--linea)}
+h3{font-size:16px;margin:22px 0 6px}
+p,li{max-width:800px}
+.suave{color:var(--suave)}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:7px 12px;border-radius:8px;border:1px solid var(--borde);background:var(--control);color:var(--texto);cursor:pointer}
+button.on{background:var(--acento);border-color:var(--acento);color:#111}
+.caja{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:14px 16px;margin:12px 0}
+.desliza{overflow-x:auto;border:1px solid var(--linea);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--linea)}
+th{background:var(--tarjeta);position:sticky;top:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.si{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}.medio{color:var(--medio);font-weight:700}
+ol.props>li{margin-bottom:14px}
+ol.props b.t{display:block}
+.etq{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--borde);color:var(--suave);margin-left:6px;vertical-align:1px}
+
+/* ---- boceto ---- */
+.mandos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mandos span{font-size:14px;color:var(--suave);margin-right:2px}
+.boceto{min-width:900px;height:560px;display:grid;grid-template-rows:44px 1fr;background:var(--fondo);font-size:12px}
+.b-barra{display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--linea);background:var(--tarjeta)}
+.b-barra .esp{flex:1}
+.b-chip{padding:4px 8px;border:1px solid var(--borde);border-radius:6px;background:var(--control);white-space:nowrap}
+.b-chip.acento{background:var(--acento);color:#111;border-color:var(--acento)}
+.b-seg{display:flex;border:1px solid var(--borde);border-radius:6px;overflow:hidden}
+.b-seg i{font-style:normal;padding:4px 8px}
+.b-seg i.on{background:var(--caja2)}
+.b-cuerpo{display:grid;grid-template-columns:200px 1fr 270px;min-height:0}
+.b-izq,.b-der{background:var(--tarjeta);border-right:1px solid var(--linea);padding:8px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.b-der{border-right:0;border-left:1px solid var(--linea)}
+.b-tabs{display:flex;gap:4px}
+.b-tabs i{font-style:normal;flex:1;text-align:center;padding:4px;border-radius:6px;border:1px solid var(--borde)}
+.b-tabs i.on{background:var(--caja2);border-color:var(--caja2)}
+.b-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.b-mini div{background:var(--caja);border-radius:6px;height:46px;display:grid;place-items:end start;padding:4px;color:var(--suave);font-size:11px}
+.b-lista div{background:var(--caja);border-radius:5px;padding:5px 6px;margin-bottom:4px;color:var(--suave)}
+.b-lienzo{padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.b-lienzo .barra-lienzo{display:flex;gap:6px;align-items:center;color:var(--suave)}
+.b-sec{background:var(--caja);border-radius:8px;display:grid;place-items:center;color:var(--suave)}
+.b-sec.sel{outline:2px solid var(--acento);outline-offset:2px}
+.b-campo{background:var(--caja);border-radius:6px;padding:6px 8px;color:var(--suave)}
+.b-receta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.b-receta div{background:var(--caja);border-radius:6px;height:54px;display:grid;place-items:end start;padding:4px;font-size:11px;color:var(--suave);position:relative;overflow:hidden}
+.b-receta div.on{outline:2px solid var(--acento)}
+.b-receta div::before{content:"";position:absolute;left:8px;top:10px;width:22px;height:14px;border-radius:3px;background:var(--caja2)}
+.b-chat{flex:1;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.b-msg{background:var(--caja);border-radius:8px;padding:6px 8px;max-width:90%}
+.b-msg.yo{align-self:flex-end;background:var(--caja2)}
+.b-ambito{font-size:11px;color:var(--acento)}
+.b-escribir{border:1px solid var(--borde);border-radius:8px;padding:8px;color:var(--suave)}
+.solo-completo,.solo-ia{display:none!important}
+.boceto.completo .solo-completo{display:revert!important}
+.boceto.completo .solo-completo.col{display:flex!important;flex-direction:column}
+.boceto.completo .solo-pro{display:none!important}
+.boceto.ia .solo-ia{display:flex!important}
+.boceto.ia .solo-props{display:none!important}
+.nota-boceto{font-size:14px;color:var(--suave)}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div>
+    <h1>Referencias de editores</h1>
+    <p class="suave" style="margin:0">Cómo ordenan la interfaz Framer, Webflow, Wix Studio, Squarespace, Carrd y Relume, y qué le propongo a WebEdiThor. Solo la estructura (qué va dónde y por qué), nada de su aspecto. 2026-12-04.</p>
+  </div>
+  <button id="tema" type="button">☀ Claro</button>
+</div>
+
+<h2>La buena noticia primero</h2>
+<p><b>La estructura de WebEdiThor ya es la estándar.</b> Los seis colocan lo mismo en el mismo sitio, y nosotros también:</p>
+<div class="caja">
+  <b>Izquierda</b> = añadir y capas (y páginas) · <b>centro</b> = el lienzo · <b>derecha</b> = las propiedades de lo que tienes seleccionado, que cambian según lo que eliges · <b>arriba</b> = deshacer, escritorio/móvil en el centro, vista previa y publicar/exportar a la derecha.
+</div>
+<p>Así que no hace falta un rediseño desde cero. <b>Lo que cambia es lo de dentro de los paneles</b>: cómo se eligen las animaciones, cómo se ve lo que añades, dónde vive la IA y cómo se esconde lo avanzado.</p>
+
+<h2>Cómo lo hace cada uno</h2>
+<div class="desliza">
+<table>
+  <thead><tr><th>Editor</th><th>Izquierda</th><th>Arriba</th><th>Derecha</th><th>IA</th><th>Cómo esconde lo avanzado</th></tr></thead>
+  <tbody>
+    <tr><td>Framer</td><td>Pestañas Páginas / Capas / Recursos (componentes, estilos)</td><td>Insertar (elementos, secciones, recursos), nombre del proyecto, vista previa, publicar</td><td>Propiedades que cambian con la selección</td><td><b>Pestaña "Agent" en la barra derecha.</b> Seleccionas una sección y el cambio se limita a ella</td><td>Recursos y componentes aparte; buscador de acciones con Ctrl/Cmd+K</td></tr>
+    <tr><td>Webflow</td><td>Barra de iconos: Añadir, Páginas, Navegador (capas), Componentes, Variables, Estilos, Recursos, Auditoría, ayuda y tutoriales</td><td>Pestañas Diseño / CMS / Analítica, vista previa, compartir, publicar. Encima del lienzo: deshacer, migas de pan, tamaños de pantalla</td><td>Estilo / Ajustes / Interacciones (animaciones)</td><td>Icono de IA arriba a la derecha del panel derecho; genera o edita secciones con el diseño del sitio</td><td><b>Las herramientas cambian según el papel</b> (diseñador, editor de contenido…): "accede a lo que necesitas y olvídate del resto"</td></tr>
+    <tr><td>Wix Studio</td><td>Añadir, Capas, Páginas, Secciones globales, <b>Estilos del sitio</b>, Apps, CMS, Código</td><td>Menú, páginas, tamaños de pantalla y zoom en el centro, deshacer, vista previa, publicar</td><td>"Inspector": tamaño, posición, diseño y <b>animaciones</b> del elemento</td><td>Chat (Aria) en un panel aparte que conoce el sitio; en el editor más simple (Vibe), el chat va a la izquierda</td><td><b>Dos productos:</b> el editor normal para todos y Studio para profesionales. Abajo a la izquierda: revisión de móvil y accesibilidad, comentarios, ayuda</td></tr>
+    <tr><td>Squarespace</td><td>Páginas; se edita sobre la página</td><td>Editar / Guardar</td><td>Ajustes del bloque al hacer clic</td><td>—</td><td>Muy pocas opciones por bloque; el diseño global vive en "Estilos del sitio"</td></tr>
+    <tr><td>Carrd</td><td>— (todo sale de un menú)</td><td>Añadir, deshacer, <b>ver animaciones</b>, móvil, vista de secciones, publicar</td><td>Un panel por elemento con pestañas <b>Principal / Aspecto / Animación / Ajustes</b>; se puede pasar a la izquierda o cerrar</td><td>—</td><td>La pestaña "Ajustes" (lo avanzado) <b>solo en el plan de pago</b></td></tr>
+    <tr><td>Relume</td><td colspan="3">No es un editor de lienzo: va por pasos. Descripción → mapa del sitio → bocetos con su biblioteca de secciones → guía de estilo</td><td>Es el centro: genera la base y luego se edita sección por sección</td><td>Te lleva por pasos, uno detrás de otro</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Lo que se repite (= lo que la gente espera) y cómo estamos</h2>
+<div class="desliza">
+<table>
+  <thead><tr><th>Patrón</th><th>Quién lo hace</th><th>WebEdiThor hoy</th></tr></thead>
+  <tbody>
+    <tr><td>Izquierda Añadir + Capas</td><td>Todos los de lienzo</td><td class="si">✔ Sí</td></tr>
+    <tr><td>Derecha según la selección, con pestañas por tarea</td><td>Framer, Webflow, Wix, Carrd</td><td class="si">✔ Sí (Contenido / Estilo / Animación / Todo; muy parecido a Carrd)</td></tr>
+    <tr><td>Migas de pan para subir al padre</td><td>Webflow, Wix</td><td class="si">✔ Sí (arriba del inspector)</td></tr>
+    <tr><td>Escritorio / móvil en el centro de la barra</td><td>Todos</td><td class="si">✔ Sí</td></tr>
+    <tr><td>Vista previa y publicar/exportar arriba a la derecha</td><td>Todos</td><td class="si">✔ Sí</td></tr>
+    <tr><td>Añadir secciones <b>viendo cómo son</b> (miniaturas)</td><td>Framer, Webflow, Wix, Relume</td><td class="no">✖ Hoy es una lista de nombres que se despliega</td></tr>
+    <tr><td>Animaciones elegidas <b>viéndolas</b> (galería o presets), no con desplegables</td><td>Wix (galería), Framer (presets), Carrd (pestaña propia + botón "ver")</td><td class="medio">~ Hay pestaña propia, pero son muchos desplegables "Ninguna" y hay que ir a Vista previa para verlas</td></tr>
+    <tr><td><b>Estilos globales</b> en un panel propio</td><td>Wix, Webflow, Framer, Squarespace</td><td class="medio">~ El estilo de la página está escondido en "Ajustes de la página"</td></tr>
+    <tr><td><b>IA dentro, a la derecha, sobre lo seleccionado</b></td><td>Framer, Webflow (Wix en panel aparte)</td><td class="no">✖ Solo copiar y pegar desde el menú Archivo</td></tr>
+    <tr><td>Buscador de acciones (Ctrl+K)</td><td>Framer, Webflow</td><td class="medio">~ Hay buscador dentro del inspector y de Añadir, pero no uno general</td></tr>
+    <tr><td>Revisión de la página (móvil, accesibilidad, SEO)</td><td>Webflow (Auditoría), Wix (Site Checker)</td><td class="medio">~ Existe en la CLI (<code>audit</code>), no en el editor</td></tr>
+    <tr><td>Esconder lo avanzado según quién eres</td><td>Webflow (papel), Wix (dos productos), Carrd (plan)</td><td class="no">✖ Todo visible siempre → el modo Pro / Completo lo resuelve</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Propuesta para WebEdiThor</h2>
+<p>Por orden de impacto. Todas valen para los dos modos salvo donde se dice.</p>
+<ol class="props">
+  <li><b class="t">1 · Interruptor Pro / Completo</b>
+    Arriba a la izquierda, junto al logo. Es la versión "a lo Webflow" de esconder según quién eres, pero sin cuentas: lo eliges tú. <b>Pro</b> enseña las recetas, el panel de IA y los controles esenciales; <b>Completo</b> enseña todo lo de hoy (con lo que marques en el inventario). La página y el JSON son los mismos.
+    <br><span class="suave">Tu pregunta pendiente, "¿abre en Pro?": Wix, Squarespace y Carrd arrancan por lo simple y dejan lo avanzado para quien lo busca. Yo abriría en Pro la primera vez y luego recordaría tu última elección.</span></li>
+  <li><b class="t">2 · La IA como pestaña del panel derecho <span class="etq">Pro</span></b>
+    Como Framer y Webflow: arriba del panel derecho, <b>Propiedades | IA</b>. El alcance es <b>lo que tengas seleccionado</b> ("aquí" = la sección o elemento elegido); sin selección, toda la página. Debajo del cuadro de escribir se ve "Cambiará: Portada", para que sepas qué va a tocar. Antes de aplicar, la IA explica en una línea qué hará, y todo se deshace con Ctrl+Z.
+    <br><span class="suave">Tu otra pregunta, "¿pestaña o panel aparte?": pestaña. Dos de los tres grandes lo hacen así, no le quita sitio al lienzo y el "aquí" sale solo de la selección.</span></li>
+  <li><b class="t">3 · Animaciones: galería de recetas con vista previa <span class="etq">Pro</span></b>
+    La pestaña Animación del Pro deja de ser una columna de desplegables: son <b>tarjetas</b> ("Entra desde el lado", "Sube al pasar", "Foto con profundidad"…) con una miniatura que se mueve al pasar el ratón, más un botón ▶ "verlo aquí" que la reproduce sobre el propio elemento. Solo salen las recetas que sirven para ese tipo de elemento. Las de un texto no lo escalan ni lo giran, ya filtradas por tu regla. En Completo siguen los desplegables de hoy.</li>
+  <li><b class="t">4 · Añadir con miniaturas</b>
+    Cada sección ya hecha con un dibujito de su forma (no captura: un esquema de cajas, generado del propio bloque) y sus variantes como miniaturas al desplegar. Es lo que más se repite en Framer, Webflow, Wix y Relume. También arregla que hoy "Contenedor" y "Marquesina" se parten en dos líneas.</li>
+  <li><b class="t">5 · Panel "Estilo de la página" a la izquierda</b>
+    Una tercera pestaña junto a Añadir y Capas: estilo (editorial, cálido…), colores, letras y, en Pro, <b>la duración y curva de la casa</b> de las animaciones. Hoy eso está escondido en Ajustes de la página. Wix y Webflow lo ponen a la vista.</li>
+  <li><b class="t">6 · Buscador general con Ctrl+K</b>
+    "añadir galería", "modo móvil", "exportar", "parallax"… Une los buscadores que ya hay. Framer y Webflow lo tienen y es lo que usa la gente que repite mucho.</li>
+  <li><b class="t">7 · Revisar la página</b>
+    El <code>audit</code> de la CLI dentro del editor: un botón "Revisar" con los avisos (enlaces rotos, textos que se salen en móvil, imágenes sin descripción). Webflow y Wix lo tienen; nosotros ya tenemos el motor.</li>
+  <li><b class="t">8 · Barra del lienzo</b>
+    Lo que es del lienzo (tiradores, zoom, ver animaciones) en una barrita encima del lienzo, como Webflow, y no mezclado con Archivo y Exportar. La barra de arriba queda para: logo y modo · deshacer · escritorio/móvil · vista previa y exportar.</li>
+</ol>
+
+<h2>Boceto</h2>
+<p class="nota-boceto">Cajas grises a propósito: es la <b>distribución</b>, no el aspecto. Cambia el modo y el panel derecho para ver qué se mueve. Es un dibujo, no funciona.</p>
+<div class="mandos">
+  <span>Modo:</span><button type="button" data-modo="pro" class="on">Pro</button><button type="button" data-modo="completo">Completo</button>
+  <span style="margin-left:12px">Panel derecho:</span><button type="button" data-der="props" class="on">Propiedades</button><button type="button" data-der="ia">IA</button>
+</div>
+<div class="desliza">
+  <div class="boceto" id="boceto">
+    <div class="b-barra">
+      <span class="b-chip"><b>WebEdiThor</b></span>
+      <span class="b-seg"><i class="solo-pro on">Pro</i><i class="solo-pro">Completo</i><i class="solo-completo">Pro</i><i class="solo-completo on">Completo</i></span>
+      <span class="b-chip">Archivo ▾</span>
+      <span class="b-chip">↶ ↷</span>
+      <span class="esp"></span>
+      <span class="b-seg"><i class="on">Escritorio</i><i>Móvil</i></span>
+      <span class="esp"></span>
+      <span class="b-chip">⌘K Buscar</span>
+      <span class="b-chip">Revisar</span>
+      <span class="b-chip">👁 Vista previa</span>
+      <span class="b-chip acento">Exportar</span>
+    </div>
+    <div class="b-cuerpo">
+      <div class="b-izq">
+        <div class="b-tabs"><i class="on">Añadir</i><i>Capas</i><i>Estilo</i></div>
+        <div class="b-campo">Buscar sección…</div>
+        <div style="color:var(--suave)">Secciones</div>
+        <div class="b-mini"><div>Portada</div><div>Servicios</div><div>Galería</div><div>Precios</div><div>Preguntas</div><div>Contacto</div></div>
+        <div style="color:var(--suave)">Elementos</div>
+        <div class="b-mini"><div>Título</div><div>Texto</div><div>Botón</div><div>Imagen</div></div>
+      </div>
+      <div class="b-lienzo">
+        <div class="barra-lienzo"><span class="b-chip">Tiradores</span><span class="b-chip">100 %</span><span class="b-chip">▶ Ver animaciones</span><span style="margin-left:auto">Página › Portada</span></div>
+        <div class="b-sec" style="height:34px">Navbar</div>
+        <div class="b-sec sel" style="height:170px">Portada (seleccionada)</div>
+        <div class="b-sec" style="height:120px">Servicios</div>
+        <div class="b-sec" style="height:90px">Contacto</div>
+      </div>
+      <div class="b-der">
+        <div class="b-tabs"><i class="solo-props on">Propiedades</i><i class="solo-props">IA ✦</i><i class="solo-ia">Propiedades</i><i class="solo-ia on">IA ✦</i></div>
+        <!-- propiedades -->
+        <div class="solo-props" style="display:flex;flex-direction:column;gap:6px">
+          <div style="color:var(--suave)">Página › <b style="color:var(--texto)">Portada</b></div>
+          <div class="b-tabs"><i>Contenido</i><i>Estilo</i><i class="on">Animación</i><i class="solo-completo">Todo</i></div>
+          <div class="solo-pro" style="color:var(--suave)">Recetas para esta sección</div>
+          <div class="b-receta solo-pro"><div class="on">Entra de lado</div><div>Fundido</div><div>Cascada</div><div>Profundidad</div><div>Se pega</div><div>Escena</div></div>
+          <div class="solo-pro b-campo">▶ Verlo aquí</div>
+          <div class="solo-completo col" style="gap:6px">
+            <div class="b-campo">Al aparecer: Ninguna ▾</div>
+            <div class="b-campo">Duración · Retraso · Curva · Distancia</div>
+            <div class="b-campo">Animación de texto: Ninguna ▾</div>
+            <div class="b-campo">Al pasar el mouse: Ninguna ▾</div>
+            <div class="b-campo">Parallax · Ligado al scroll · Estados…</div>
+          </div>
+        </div>
+        <!-- IA -->
+        <div class="b-chat solo-ia">
+          <div class="b-msg yo">que entre más bonita y cambia el subtítulo a algo sobre envíos</div>
+          <div class="b-msg">Haré 2 cambios en Portada: receta "Entra de lado" y subtítulo nuevo. ¿Aplico?</div>
+          <div class="b-msg" style="display:flex;gap:6px;background:none;padding:0"><span class="b-chip acento">Aplicar</span><span class="b-chip">No</span></div>
+          <div style="flex:1"></div>
+          <div class="b-ambito">Cambiará: Portada (lo seleccionado)</div>
+          <div class="b-escribir">Pídele algo…</div>
+          <div style="color:var(--suave);font-size:11px">12 créditos · Ctrl+Z deshace</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>Lo que NO copiaríamos</h2>
+<ul>
+  <li><b>CMS, analítica, equipos, ramas, localización:</b> son de sitios grandes y con servidor. WebEdiThor hace landings de un solo archivo y es su fuerza.</li>
+  <li><b>Barra de iconos sin texto</b> a lo Webflow: es rápida para expertos y un jeroglífico para el resto. Mejor pestañas con nombre.</li>
+  <li><b>Que al seleccionar algo el panel salte de pestaña solo:</b> una crítica a Framer señala justo eso como molesto. Si estás en IA, te quedas en IA.</li>
+</ul>
+
+<h2>Siguientes pasos</h2>
+<ol>
+  <li>Tú: el inventario (<code>docs/inventario-2.0.html</code>) y mirar este boceto con calma.</li>
+  <li>Decidir qué propuestas entran y en qué orden. Mi orden: 1 → 3 → 2 → 4 → 5 → 8 → 6 → 7. El interruptor primero porque todo lo demás cuelga de él; la galería de recetas antes que la IA porque no necesita servidor.</li>
+  <li>Revisión heurística (las reglas de usabilidad de Nielsen) con capturas, cuando el diseño esté casi final.</li>
+</ol>
+
+<h2>Fuentes</h2>
+<ul class="suave" style="font-size:14px">
+  <li><a href="https://www.framer.com/academy/lessons/framer-interface">Framer Academy · Learn the Framer interface</a> · <a href="https://www.framer.com/help/articles/how-to-use-agents/">Framer · How to use Agents</a> · <a href="https://www.framer.com/dictionary/insert-panel">Framer · Insert Panel</a></li>
+  <li><a href="https://help.webflow.com/hc/en-us/articles/33961260162323">Webflow · Intro to Webflow</a> · <a href="https://help.webflow.com/hc/articles/34205154436243">Webflow · AI Assistant</a></li>
+  <li><a href="https://support.wix.com/en/article/studio-editor-a-guided-tour">Wix · Studio Editor: A Guided Tour</a> · <a href="https://support.wix.com/en/article/studio-two-editor-working-with-aria">Wix · Working with Aria</a> · <a href="https://support.wix.com/en/article/wix-vibe-about-the-wix-vibe-editor">Wix · Vibe Editor</a></li>
+  <li><a href="https://support.squarespace.com/hc/articles/6421525446541">Squarespace · Editor dinámico</a></li>
+  <li><a href="https://carrd.co/docs/building/overview">Carrd · Building overview</a></li>
+  <li><a href="https://relume.io/resources/docs/how-to-create-and-edit-wireframes-in-the-relume-site-builder">Relume · Wireframes</a> · <a href="https://www.relume.io/resources/docs/building-a-sitemap-with-ai">Relume · Sitemap with AI</a></li>
+  <li><a href="https://ixd.prattsi.org/2026/09/design-critique-framers-ai-agent-mac-ios/">Crítica de diseño del Agent de Framer (Pratt)</a></li>
+</ul>
+</main>
+<script>
+// tema oscuro / claro (se recuerda si el navegador deja)
+const btn = document.getElementById('tema');
+const CL = 'webedithor-referencias-tema';
+function ponerTema(t){ if(t==='claro') document.documentElement.dataset.tema='claro'; else delete document.documentElement.dataset.tema; btn.textContent = t==='claro' ? '🌙 Oscuro' : '☀ Claro'; }
+let tema='oscuro'; try{ tema = localStorage.getItem(CL) || 'oscuro'; }catch{}
+ponerTema(tema);
+btn.onclick = () => { tema = tema==='claro' ? 'oscuro' : 'claro'; ponerTema(tema); try{ localStorage.setItem(CL, tema); }catch{} };
+
+// boceto: modo y panel derecho
+const boceto = document.getElementById('boceto');
+document.querySelectorAll('[data-modo]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-modo]').forEach(x => x.classList.toggle('on', x===b));
+  boceto.classList.toggle('completo', b.dataset.modo==='completo');
+});
+document.querySelectorAll('[data-der]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-der]').forEach(x => x.classList.toggle('on', x===b));
+  boceto.classList.toggle('ia', b.dataset.der==='ia');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar: cómo aparecen las tarjetas desde el lado</title>
+<style>
+/* Página de prueba (no es parte del editor). Tres maneras de que unas tarjetas
+   entren desde la izquierda. Botón "Repetir" para verlo otra vez y
+   "Cámara lenta" (x4) para ver bien el final de cada movimiento. */
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#111;background:#f4f4f5}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:34px}
+h1{margin:0;font-size:22px}
+p{margin:0;line-height:1.5;max-width:760px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;position:sticky;top:0;padding:10px 0;background:#f4f4f5;z-index:5}
+button{font:inherit;font-size:15px;padding:9px 16px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;cursor:pointer}
+button.on{background:#111;color:#fff;border-color:#111}
+
+.fila{display:flex;flex-direction:column;gap:12px}
+.fila h2{margin:0;font-size:17px}
+.fila .dato{font-size:14px;color:#52525b;font-family:ui-monospace,Consolas,monospace}
+/* clip: lo que entra desde fuera no crea barra de scroll horizontal */
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;overflow-x:clip}
+
+.tarjeta{background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
+.foto{aspect-ratio:4/3}
+.t1 .foto{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+.t2 .foto{background:linear-gradient(135deg,#16a34a,#14532d)}
+.t3 .foto{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.info{padding:14px 16px 18px;display:flex;flex-direction:column;gap:4px}
+.info b{font-size:17px}
+.info span{font-size:15px;color:#52525b}
+
+/* --x = multiplicador de cámara lenta (1 normal, 4 lento) */
+:root{--x:1}
+.tarjeta:nth-child(2){--i:1}
+.tarjeta:nth-child(3){--i:2}
+
+/* A · NUESTRO HOY: igual que src/animations/base.js con "Desde la izquierda" por defecto
+   (40 px, duración 0.8 s → movimiento 0.4 s con curva "suave" + fundido 0.8 s lineal) */
+@keyframes a-left{from{translate:-40px 0}}
+@keyframes a-fade{from{opacity:0}}
+.play .A .tarjeta{animation:
+  a-left calc(.4s*var(--x)) cubic-bezier(.22,1,.36,1) calc(var(--i,0)*.12s*var(--x)) backwards,
+  a-fade calc(.8s*var(--x)) linear calc(var(--i,0)*.12s*var(--x)) backwards}
+
+/* B · COMO EXTREMETECH: el fadeInLeft de Elementor (todo su ancho, 1.25 s, "ease") */
+@keyframes fadeInLeft{0%{opacity:0;transform:translate3d(-100%,0,0)}100%{opacity:1;transform:none}}
+.play .B .tarjeta{animation:fadeInLeft calc(1.25s*var(--x)) ease calc(var(--i,0)*.12s*var(--x)) backwards}
+
+/* C · PROPUESTA para el editor: mismo recorrido largo que B, pero con nuestras piezas
+   (propiedad translate, movimiento y fundido separados, el fundido termina un poco después
+   para tapar el cambio de suavizado de las letras en Firefox) */
+@keyframes c-left{from{translate:-100% 0}}
+.play .C .tarjeta{animation:
+  c-left calc(1.1s*var(--x)) cubic-bezier(.25,.8,.25,1) calc(var(--i,0)*.12s*var(--x)) backwards,
+  a-fade calc(1.2s*var(--x)) cubic-bezier(.33,1,.68,1) calc(var(--i,0)*.12s*var(--x)) backwards}
+
+@media (max-width:700px){.tarjetas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="todo" class="play">
+  <h1>¿Cómo entran las tarjetas desde la izquierda?</h1>
+  <p>Las tres filas arrancan a la vez. Mira sobre todo el <b>final</b> de cada movimiento: si sigue deslizándose o si "se arrastra" los últimos píxeles. Con "Cámara lenta" se ve mejor.</p>
+
+  <div class="botones">
+    <button id="repetir">↻ Repetir</button>
+    <button id="lento">Cámara lenta ×4</button>
+  </div>
+
+  <section class="fila A">
+    <h2>A · Lo nuestro hoy</h2>
+    <div class="dato">40 px · movimiento 0.4 s cubic-bezier(.22,1,.36,1) · fundido 0.8 s</div>
+    <div class="tarjetas">
+      <div class="tarjeta t1"><div class="foto"></div><div class="info"><b>Consola portátil</b><span>₡349 900</span></div></div>
+      <div class="tarjeta t2"><div class="foto"></div><div class="info"><b>Consola de sobremesa</b><span>₡429 900</span></div></div>
+      <div class="tarjeta t3"><div class="foto"></div><div class="info"><b>Mando inalámbrico</b><span>₡44 900</span></div></div>
+    </div>
+  </section>
+
+  <section class="fila B">
+    <h2>B · Como extremetechcr.com</h2>
+    <div class="dato">todo su ancho (-100%) · 1.25 s ease · fundido junto</div>
+    <div class="tarjetas">
+      <div class="tarjeta t1"><div class="foto"></div><div class="info"><b>Consola portátil</b><span>₡349 900</span></div></div>
+      <div class="tarjeta t2"><div class="foto"></div><div class="info"><b>Consola de sobremesa</b><span>₡429 900</span></div></div>
+      <div class="tarjeta t3"><div class="foto"></div><div class="info"><b>Mando inalámbrico</b><span>₡44 900</span></div></div>
+    </div>
+  </section>
+
+  <section class="fila C">
+    <h2>C · Propuesta para el editor</h2>
+    <div class="dato">todo su ancho (-100%) · movimiento 1.1 s cubic-bezier(.25,.8,.25,1) · fundido 1.2 s</div>
+    <div class="tarjetas">
+      <div class="tarjeta t1"><div class="foto"></div><div class="info"><b>Consola portátil</b><span>₡349 900</span></div></div>
+      <div class="tarjeta t2"><div class="foto"></div><div class="info"><b>Consola de sobremesa</b><span>₡429 900</span></div></div>
+      <div class="tarjeta t3"><div class="foto"></div><div class="info"><b>Mando inalámbrico</b><span>₡44 900</span></div></div>
+    </div>
+  </section>
+</main>
+<script>
+// Repetir: quitar la clase, forzar un reflow y volver a ponerla
+const todo = document.getElementById('todo');
+function repetir() { todo.classList.remove('play'); void todo.offsetWidth; todo.classList.add('play'); }
+document.getElementById('repetir').onclick = repetir;
+// Cámara lenta: multiplica todas las duraciones y retrasos por 4
+const lento = document.getElementById('lento');
+lento.onclick = () => {
+  const on = lento.classList.toggle('on');
+  document.documentElement.style.setProperty('--x', on ? 4 : 1);
+  repetir();
+};
+</script>
+</body>
+</html>

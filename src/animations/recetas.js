@@ -20,6 +20,9 @@ export const VELOCIDADES = { lenta: 1.6, normal: 1.2, rapida: 0.8 }; // Entra de
 const VEL_FUNDIDO = { lenta: 1.2, normal: 0.8, rapida: 0.5 };
 const VEL_CASCADA = { lenta: 1.1, normal: 0.7, rapida: 0.45 };
 const VEL_TEXTO = { lenta: 1.1, normal: 0.7, rapida: 0.45 };
+// Lo que se VE como velocidad del texto es la ola (el paso entre una línea/palabra y la siguiente), no solo lo que tarda
+// cada pieza en fundirse: la velocidad cambia las dos cosas (antes solo la duración y no se notaba: m3nt41, 2026-12-04).
+const PASO_TEXTO = { lineas: { lenta: 0.3, normal: 0.15, rapida: 0.07 }, palabras: { lenta: 0.12, normal: 0.06, rapida: 0.03 } };
 const SEPARACION = { poca: 0.08, media: 0.12, mucha: 0.2 };
 
 /** Nombre de la opción cuyo valor es `v` ('' si no es ninguna: "Otra", no se toca). */
@@ -103,7 +106,7 @@ function ponerTexto(n, { partir = 'lineas', velocidad = 'normal' } = {}) {
   const prev = n.animation?.text ?? {};
   conGrupo(n, 'text', {
     mode: PARTIR[partir] ?? 'linesm', effect: 'fade', duration: VEL_TEXTO[velocidad] ?? prev.duration ?? VEL_TEXTO.normal, ease: 'suave',
-    stagger: partir === 'palabras' ? 0.06 : 0.15, ...conserva(prev),
+    stagger: (PASO_TEXTO[partir] ?? PASO_TEXTO.lineas)[velocidad] ?? PASO_TEXTO.lineas.normal, ...conserva(prev),
   });
 }
 

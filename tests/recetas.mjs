@@ -95,7 +95,9 @@ t('tanda 1: ajustes (velocidad, separación, por palabras, botón que se eleva) 
   assert.equal(c.animation.stagger.duration, 1.1); assert.equal(c.animation.stagger.step, 0.2); assert.equal(c.animation.stagger.effect, 'fade');
   const txt = n('heading');
   receta('texto').poner(txt, { partir: 'palabras', velocidad: 'rapida' });
-  assert.deepEqual([txt.animation.text.mode, txt.animation.text.effect, txt.animation.text.duration], ['words', 'fade', 0.45]);
+  assert.deepEqual([txt.animation.text.mode, txt.animation.text.effect, txt.animation.text.duration, txt.animation.text.stagger], ['words', 'fade', 0.45, 0.03]);
+  receta('texto').poner(txt, { partir: 'lineas', velocidad: 'lenta' }); // la velocidad cambia la ola, no solo el fundido
+  assert.deepEqual([txt.animation.text.duration, txt.animation.text.stagger], [1.1, 0.3]);
   const b = n('button', { styles: { background: '#112233' } });
   receta('boton').poner(b, { estilo: 'eleva' });
   assert.equal(b.animation.hover.effect, 'lift'); assert.deepEqual(receta('boton').leer(b), { estilo: 'eleva' });

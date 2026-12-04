@@ -33,8 +33,11 @@ Marcado por m3nt41 el 2026-12-04 en `docs/inventario-2.0.html`. Coincide al 100 
 - **IA:** ia-guia (Copiar guía para IA)
 - **Por hacer (Etapa 9):** pe-cursor (Cursor personalizado) · pe-transiciones (Transiciones entre páginas)
 
-## Por confirmar con m3nt41
-- **Mazo en Pro:** en Abanico viste "algo raro" con las flechas. ¿Entra al Pro tal cual, o solo los modos "por abajo" y "por un lado"?
-- **Arrastrar escondido:** la demo Candela lo usa ("Arma tu taco"). Las páginas que ya lo usan siguen funcionando; solo deja de ofrecerse en Pro.
-- **Texto en círculo escondido:** es de la etapa C (sacado de webs reales, como los sellos de "desde 1998"). ¿Seguro que no lo quieres a mano en Pro?
-- **Cubic-bezier y spring escondidos:** en Pro las curvas vendrán ya afinadas dentro de cada receta.
+## Decisiones sobre las 4 dudas (m3nt41, 2026-12-04)
+Las propuso Claude y m3nt41 las aprobó. Se revisarán a ojo cuando exista el interruptor Pro: se le enseñan mazo, imán y texto en círculo en una página, y lo que no le convenza se esconde.
+- **Mazo:** en Pro **sin el modo Abanico** ("algo raro" con las flechas). "Por abajo" y "por un lado" sí entran.
+- **Arrastrar:** en Pro **solo el modo Imán** (vuelve a su sitio con rebote, como en Candela). El modo Libre queda escondido.
+- **Texto en círculo:** **pasa al Pro** (es decorativo, no se mueve y no choca con la regla del texto).
+- **Curvas editables (cubic-bezier y spring):** **escondidas**; en Pro cada receta trae su curva afinada.
+
+Cuentas finales: 73 en Pro (72 + texto en círculo; mazo sin Abanico y arrastrar solo Imán), 3 a rehacer y 27 escondidas (arrastrar Libre, Abanico y el resto). Todo es reversible: esconder o mostrar es cambiar una lista.

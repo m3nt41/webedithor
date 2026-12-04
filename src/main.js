@@ -14,9 +14,12 @@ import { descargar } from './export/exporter.js';
 import { toast } from './ui/plania.js';
 import { avisoQuitados } from './core/seguridad.js';
 import { instalarFuentesEditor } from './fuentes/index.js';
+import { pintarModo } from './core/modo.js';
 
 // Letras propias (Instrument Serif del estilo Cálido): el editor las tiene siempre; el export, solo si la página las usa
 instalarFuentesEditor();
+// Modo Esencial / Completo: <body data-modo> (el CSS esconde los .solo-completo en Esencial)
+pintarModo();
 
 // Atajos del elemento seleccionado: Esc deselecciona, Supr borra, Ctrl+D duplica, Alt+↑/↓ mueve, Ctrl+Alt+C/V copia/pega efectos.
 // No actúan mientras se escribe en un campo o en un texto editable (ahí manda el navegador).

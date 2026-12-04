@@ -60,6 +60,7 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['inspector-page-espaciado', 'node tests/inspector-page-espaciado.mjs', 180],
   ['tiradores', 'node tests/tiradores.mjs', 240],
   ['tiradores-interruptor', 'node tests/tiradores-interruptor.mjs', 240],
+  ['modo-esencial', 'node tests/modo-esencial.mjs', 240],
   ['rebote-inspector', 'node tests/rebote-inspector.mjs', 120],
   ['sliders-arrastre', 'node tests/sliders-arrastre.mjs', 240],
   ['undo-sliders', 'node tests/undo-sliders.mjs', 240],

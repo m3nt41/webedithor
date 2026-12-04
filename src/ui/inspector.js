@@ -32,7 +32,8 @@ import { apila, admiteApilar } from '../core/apilar.js';
 import { usaCarrusel } from '../animations/carrusel.js';
 import { usaFiltro, categorias } from '../animations/filtro.js';
 import { htmlCelda, initCelda } from './celda.js';
-import { leerBordes, valoresBordes, LADOS_BORDE } from '../core/celda.js';
+import { leerBordes, valoresBordes, LADOS_BORDE, CLAVES_CELDA } from '../core/celda.js';
+import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo } from '../core/modo.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM } from '../animations/index.js';
@@ -151,7 +152,8 @@ function htmlSombra(f, v, modo, ov, tieneValor, nodo) {
     const on = p.k === 'ninguna' ? l.tipo === 'ninguna' && (!movil || ov || v !== '') : l.tipo === 'preset' && l.k === p.k;
     return `<button type="button" data-ctl="sombra" data-val="${esc(val)}" class="${on ? 'on' : ''}" title="${esc(p.ayuda)}">${p.txt}</button>`;
   }).join('');
-  const custom = `<button type="button" data-sh-custom class="${l.tipo === 'custom' ? 'on' : ''}" title="${tr('insp.sombraPersAyuda')}">${tr('insp.personalizada')}</button>`;
+  // Modo Esencial: "Personalizada" y sus números solo se ofrecen si ya la usa (core/modo.js)
+  const custom = `<button type="button" data-sh-custom class="${l.tipo === 'custom' ? 'on' : claseCompleto()}" title="${tr('insp.sombraPersAyuda')}">${tr('insp.personalizada')}</button>`;
   const quitar = tieneValor ? `<button type="button" class="quitar" data-ctl="sombra" data-val="">${movil ? tr('insp.igualDesk') : tr('insp.quitar')}</button>` : '';
   let h = `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${movil && !ov ? ' heredado' : ''}">${botones}${custom}${quitar}</div></div>`;
   if (l.tipo === 'otro') return h + `<p class="modo">${tr('insp.sombraRara')}</p>`;
@@ -160,7 +162,7 @@ function htmlSombra(f, v, modo, ov, tieneValor, nodo) {
   const px = (t) => Math.round(parseFloat(t) || 0);
   const anillo = px(c.x) === 0 && px(c.y) === 0 && px(c.blur) === 0;
   const campoNum = (k, txt, val, min, max) => `<label class="sh-n">${txt}<input type="number" data-sh="${k}" min="${min}" max="${max}" step="1" value="${val}"></label>`;
-  h += `<div class="sombra-ed" data-sombra-ed>` +
+  h += `<div class="sombra-ed ${claseCompleto(l.tipo === 'custom')}" data-sombra-ed>` +
     `<div class="fila" style="--n:${tecnica === false || anillo ? 4 : 3}">${campoNum('x', tr('insp.horizontal'), px(c.x), -200, 200)}${campoNum('y', tr('insp.vertical'), px(c.y), -200, 200)}${campoNum('blur', tr('insp.desenfoqueSombra'), px(c.blur), 0, 200)}${tecnica === false || anillo ? campoNum('spread', anillo && tecnica ? tr('campo.grosorBorde') : tr('insp.expansion'), px(c.spread), -100, 100) : ''}</div>` +
     `<div class="campo"><label>${tr('comun.color')}</label><span class="color"><input type="color" data-sh="hex" value="${col.hex}" aria-label="${tr('insp.colorSombra')}"></span></div>` +
     `<div class="campo rango"><label>${tr('comun.opacidad')}</label><span class="rango-fila"><input type="range" min="0" max="100" step="1" data-sh="alfa" value="${Math.round(col.alfa * 100)}"><output data-sh-out>${Math.round(col.alfa * 100)}%</output></span></div>` +
@@ -383,8 +385,9 @@ export function initInspector(host) {
     let cont = '', contAv = '', anclaH = '';
     if (nodo.type === 'page') {
       cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>`;
-      contAv += grupo('pagina', tr('tipo.pagina'), `<div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
-        <p class="modo">${tr('pagina.notaScroll')}</p>
+      // Scroll suave: en modo Esencial solo se ofrece si ya está encendido (core/modo.js)
+      contAv += grupo('pagina', tr('tipo.pagina'), `<div class="${claseCompleto(!!c.smoothScroll)}"><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-bool><option value="no" ${c.smoothScroll ? '' : 'selected'}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
+        <p class="modo">${tr('pagina.notaScroll')}</p></div>
         <div class="campo"><label>${tr('pagina.estilo')}</label><select data-c="estilo">${NOMBRES_ESTILO.map((k) => `<option value="${k}" ${estiloDe(nodo) === k ? 'selected' : ''}>${tr(`estilo.${k}`)}</option>`).join('')}</select></div>
         <p class="modo">${tr('pagina.notaEstilo')}</p>
         <div class="campo"><label>${tr('pagina.waFlotante')}</label><input data-c="waFlotante" inputmode="tel" maxlength="22" value="${esc(c.waFlotante ?? '')}" placeholder="50600000000"></div>
@@ -424,7 +427,7 @@ export function initInspector(host) {
     let iaPage = '';
     if (nodo.type === 'page') {
       iaPage = grupo('ia', tr('ia.titulo'), `<p class="modo">${tr('ia.ayuda')}</p>
-        <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="enlace">${SVG_ENLACE} ${tr('ia.copiarEnlace')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
+        <div class="ia-botones"><button type="button" data-ia="copiar" class="${claseCompleto()}">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="enlace">${SVG_ENLACE} ${tr('ia.copiarEnlace')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
     }
     // Menú hamburguesa en móvil: en cualquier sección que parezca una barra (por su forma o su nombre) o que ya lo tenga
     if (nodo.type === 'section' && (c.menuMovil === true || pareceBarra(nodo))) {
@@ -503,13 +506,15 @@ export function initInspector(host) {
           h = htmlControl(f, vC, viewMode, ovC, tieneValor);
           conControl.push({ f, v, ov: ovC, personalizado: modeloControl(f, vC, viewMode).personalizado, estilos });
         } else if (f.kind === 'mover') {
-          h = enApilado ? htmlPuntos(estilos) : enRejilla ? htmlPuntos(estilos, true) + htmlCelda(nodo, estilos, padreNodo, viewMode === 'mobile') : nodo.type === 'container' ? '' : htmlMover();
+          // Celda de la cuadrícula: en modo Esencial solo si ya tiene una celda propia (core/modo.js)
+          const celdaPropia = CLAVES_CELDA.some((k) => k in (viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base));
+          h = enApilado ? htmlPuntos(estilos) : enRejilla ? htmlPuntos(estilos, true) + `<div class="${claseCompleto(celdaPropia)}">${htmlCelda(nodo, estilos, padreNodo, viewMode === 'mobile')}</div>` : nodo.type === 'container' ? '' : htmlMover();
         } else if (f.kind === 'bordes') {
           const { valor, lados } = leerBordes(estilos);
           const ovB = viewMode === 'mobile' && ['border', ...LADOS_BORDE].some((k) => k in nodo.styles.mobile);
           const nombres = ['comun.arriba', 'comun.derecha', 'comun.abajo', 'comun.izquierda'];
           h = htmlTexto(f.key, valor, f.placeholder, f.label, ovB)
-            + `<div class="campo campo-lados"><label>${tr('campo.bordeLados')}</label><div class="botones" data-bordes="${lados.map(Number).join('')}">`
+            + `<div class="campo campo-lados ${claseCompleto(lados.some((x) => !x))}"><label>${tr('campo.bordeLados')}</label><div class="botones" data-bordes="${lados.map(Number).join('')}">`
             + lados.map((on, i) => `<button type="button" data-borde-lado="${i}" class="lado l${i}${on ? ' on' : ''}" aria-pressed="${on}" title="${tr(nombres[i])}" aria-label="${tr('campo.borde')}: ${tr(nombres[i])}"><i></i></button>`).join('') + '</div></div>';
         } else if (f.kind === 'cruceta') {
           const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
@@ -553,7 +558,8 @@ export function initInspector(host) {
         const crudosDe = (c) => (c.f.crudos ?? [{ key: c.f.key, label: c.f.crudo ?? c.f.label, placeholder: c.f.placeholder }])
           .map((r) => ({ ...r, v: c.estilos[r.key] ?? '', ov: viewMode === 'mobile' && r.key in nodo.styles.mobile }));
         const abrir = abiertos.has(g.titulo) || conControl.some((c) => c.personalizado || crudosDe(c).some((r) => avisoCss(r.key, r.v)));
-        G += `<details class="avanzado" data-g="${esc(g.titulo)}"${abrir ? ' open' : ''}><summary>${tr('insp.aMano')}</summary>` +
+        // "Escribir el valor a mano": en modo Esencial solo si ya hay un valor a mano o algo raro (core/modo.js)
+        G += `<details class="avanzado ${claseCompleto(abrir)}" data-g="${esc(g.titulo)}"${abrir ? ' open' : ''}><summary>${tr('insp.aMano')}</summary>` +
           // botones: la cruceta vive aquí (arriba ya tienen Chico / Mediano / Grande)
           conControl.map((c) => (c.cruz ?? '') + (c.f.kind === 'tamanoBoton' ? `<div class="campo v campo-cruceta">${etiqueta(tr('campo.padding'), c.ov)}${htmlCruceta('padding', c.estilos, viewMode === 'mobile' && !c.ov)}</div>` : '') + crudosDe(c).map((r) => htmlTexto(r.key, r.v, r.placeholder, r.label, r.ov)).join('')).join('') + '</details>';
       }
@@ -571,6 +577,9 @@ export function initInspector(host) {
       if (g.soloEnEscena && !nodo.animation?.[g.id] && !findParent(page, nodo.id)?.animation?.scene?.steps) continue;
       // "Categoría del filtro" solo dentro de una galería con filtro (o si ya la tiene puesta)
       if (g.soloEnFiltro && !nodo.animation?.[g.id] && !usaFiltro(findParent(page, nodo.id))) continue;
+      // Modo Esencial: los grupos que no ofrece se saltan, salvo que el elemento ya los use (core/modo.js)
+      const enUsoG = Array.isArray(nodo.animation?.[g.id]) ? nodo.animation[g.id].length > 0 : !!nodo.animation?.[g.id];
+      if (grupoOculto(g.id, enUsoG)) continue;
       if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
       const datos = nodo.animation?.[g.id]; // undefined = grupo apagado
       let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta
@@ -588,12 +597,13 @@ export function initInspector(host) {
       for (const f of g.campos) {
         if (f.key !== g.principal && !datos) continue; // apagado: solo se ve el selector principal
         if (f.cuando && !f.cuando(datos, datos?.effect, nodo)) continue;
+        if (f.key !== g.principal && campoOculto(g.id, f.key, datos, g.defaults)) continue; // modo Esencial: duración, curva a mano…
         if (f.kind === 'nota') { h += `<p class="modo">${SVG_AVISO} ${esc(f.texto)}</p>`; continue; } // aviso corto del efecto elegido
         const v = datos?.[f.key] ?? g.defaults[f.key] ?? '';
         const a = `data-a="${g.id}.${f.key}"`;
         if (f.kind === 'select') {
           const vSel = f.key === g.principal ? (datos?.[f.key] ?? '') : v;
-          const opts = (f.opcionesNodo ? f.opcionesNodo(nodo) : f.options).map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
+          const opts = (f.opcionesNodo ? f.opcionesNodo(nodo) : f.options).filter(([val]) => !opcionOculta(g.id, f.key, val, vSel)).map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
           if (f.key === g.principal) sel = `<select ${a} aria-label="${g.titulo}: ${f.label}">${opts}</select>`;
           else h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
         } else if (f.kind === 'color') {
@@ -622,7 +632,7 @@ export function initInspector(host) {
 
     // JSON del nodo, plegado (útil para depurar); fuera de las pestañas, al final
     const { children, ...resto } = nodo;
-    const jsonNodo = `<details class="json"><summary>${tr('insp.json')}</summary><pre>${esc(JSON.stringify(resto, null, 2))}</pre></details>`;
+    const jsonNodo = `<details class="json ${claseCompleto()}"><summary>${tr('insp.json')}</summary><pre>${esc(JSON.stringify(resto, null, 2))}</pre></details>`;
 
     // ---- Montaje: buscador + pestañas (fijos) y una <section> por pestaña ----
     const buscador = `<label class="buscar">${SVG_LUPA}<input type="search" data-buscar placeholder="${tr('insp.buscar')}" aria-label="${tr('insp.buscar')}" value="${esc(buscando)}"></label>`;
@@ -1038,6 +1048,8 @@ export function initInspector(host) {
       }).catch((err) => { msg(err.message, true); t.value = ''; }); // value '' = se puede volver a elegir el mismo archivo
     }
   });
+
+  alCambiarModo(() => dibujar()); // Pro / Completo: cambia lo que se ofrece
 
   subscribe((state, cambio) => {
     if (cambio === 'selection' || cambio === 'view' || cambio === 'verestado' || cambio === 'efectos') return dibujar();

@@ -11,6 +11,7 @@ import { avisoQuitados } from '../core/seguridad.js';
 import { PAGINA_DEMO } from '../core/demo.js';
 
 import { tiradoresEncendidos, alternarTiradores, alCambiarTiradores } from './tiradores-pref.js';
+import { esEsencial, ponerModo, alCambiarModo } from '../core/modo.js';
 import { SVG_TIRADORES, SVG_OJO, SVG_DESHACER, SVG_REHACER, SVG_PAGINA, SVG_FLECHA } from './iconos.js'; // iconos compartidos con la Vista previa
 
 // La T del nombre en forma de rayo: se dibuja ENCIMA de la letra "T", que queda transparente (el texto sigue diciendo WebEdiThor).
@@ -25,6 +26,10 @@ export function initToolbar(host) {
   // Lo que no es de uso constante (nuevo, abrir, guardar, IA, idioma) vive en el menú Archivo, con su nombre completo.
   host.innerHTML = `
     <strong class="marca">WebEdi<span class="rayo-t">T${SVG_RAYO_T}</span>hor</strong>
+    <span class="grupo modo-editor" role="group" aria-label="${tr('barra.modoEditor')}">
+      <button id="modo-esencial" class="vista" title="${tr('barra.modoEsencialTitulo')}" aria-pressed="false">${tr('barra.modoEsencial')}</button>
+      <button id="modo-completo" class="vista" title="${tr('barra.modoCompletoTitulo')}" aria-pressed="false">${tr('barra.modoCompleto')}</button>
+    </span>
     <details class="menu" id="menu-archivo">
       <summary>${tr('barra.archivo')} ${SVG_FLECHA}</summary>
       <div class="menu-caja">
@@ -34,7 +39,7 @@ export function initToolbar(host) {
         ${PAGINA_DEMO ? `<button id="btn-demo">${tr('barra.verDemo')}</button>` : ''}
         <hr>
         <span class="menu-titulo">${tr('ia.titulo')}</span>
-        <button id="btn-ia-copiar">${tr('ia.copiar')}</button>
+        <button id="btn-ia-copiar" class="solo-completo">${tr('ia.copiar')}</button>
         <button id="btn-ia-enlace">${tr('ia.copiarEnlace')}</button>
         <button id="btn-ia-pegar">${tr('ia.pegar')}</button>
         <hr>
@@ -113,6 +118,19 @@ export function initToolbar(host) {
   $('#btn-exportar').addEventListener('click', () => {
     descargar(`${nombreArchivo(getState().page)}.html`, exportHTML(getState().page));
   });
+
+  // Interruptor Pro / Completo (core/modo.js): solo cambia lo que se ofrece; la página no cambia
+  $('#modo-esencial').addEventListener('click', () => ponerModo('esencial'));
+  $('#modo-completo').addEventListener('click', () => ponerModo('completo'));
+  function pintarModoBarra() {
+    const pro = esEsencial();
+    $('#modo-esencial').classList.toggle('activo', pro);
+    $('#modo-completo').classList.toggle('activo', !pro);
+    $('#modo-esencial').setAttribute('aria-pressed', String(pro));
+    $('#modo-completo').setAttribute('aria-pressed', String(!pro));
+  }
+  alCambiarModo(pintarModoBarra);
+  pintarModoBarra();
 
   // Estado visible del interruptor de tiradores (botón morado = encendido; apagado = botón normal con la rayita)
   function pintarTiradores() {

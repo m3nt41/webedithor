@@ -291,6 +291,7 @@ En: `section`, `container`.
 Principal: `effect`. Por defecto: `{"effect":"up","trigger":"scroll","duration":0.7,"delay":0,"step":0.12,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"distance":40,"angle":-90}`.
 - `effect` (Efecto): «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
 - `recorrido` (Recorrido): «vacío» = apagado · `ancho` (Todo su ancho)
+- `orden` (Orden): «vacío» = apagado · `pagina` (En el orden de la página)
 - `trigger` (Se dispara): `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
 - `step` (Cascada entre hijos (s)): número ≥ 0 (de 0.01 en 0.01)
 - `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)

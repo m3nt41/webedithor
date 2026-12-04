@@ -68,6 +68,7 @@ const OPCIONES_FUERA = {
 const CAMPOS_FUERA = {
   '*': ['duration', 'delay', 'distance', 'angle', 'bx1', 'by1', 'bx2', 'by2', 'stiffness', 'damping', 'mass'], // cu-tiempos, curvas a mano
   hover: ['textoFijo'], // ho-textofijo
+  stagger: ['orden'], // cascada desde el lado: en Esencial siempre "en tren"
 };
 
 /** ¿Se esconde este grupo? (`enUso` = el nodo ya lo tiene puesto: entonces nunca) */

@@ -12,6 +12,8 @@ import { exportHTML } from '../src/export/exporter.js';
 import { GRUPOS_ANIM } from '../src/animations/index.js';
 import { duraMovimiento, curvaFundido, entraDeLado } from '../src/animations/base.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
+import { columnas, trenFila, MOVIL_MAX } from '../src/animations/tren.js';
+import { BREAKPOINT_MOVIL } from '../src/export/exporter.js';
 
 let ok = 0;
 const t = (nombre, fn) => { fn(); ok++; console.log('OK  ', nombre); };
@@ -61,6 +63,35 @@ t('campos: Recorrido solo desde un lado y nunca en un título o párrafo; con "T
   assert.ok(!GRUPOS_ANIM.find((g) => g.id === 'text').campos.some((f) => f.key === 'recorrido'), 'la animación de texto no lo tiene');
 });
 
+t('en tren: columnas de la caja, turno fila por fila y el corte de móvil igual al del exportador', () => {
+  assert.equal(MOVIL_MAX, BREAKPOINT_MOVIL);
+  assert.equal(columnas({ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)' }), 3);
+  assert.equal(columnas({ display: 'grid', gridTemplateColumns: '1fr minmax(0, 2fr) 200px' }), 3);
+  assert.equal(columnas({ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }), null);
+  assert.equal(columnas({ display: 'flex' }), Infinity);
+  assert.equal(columnas({ display: 'flex', flexDirection: 'column' }), 1);
+  assert.equal(columnas({}), 1);
+  // 3 columnas, 5 hijos: fila 1 = 2,1,0 · fila 2 = 4,3
+  assert.deepEqual([0, 1, 2, 3, 4].map((k) => trenFila(k, 3, 5)), [2, 1, 0, 4, 3]);
+  assert.deepEqual([0, 1, 2].map((k) => trenFila(k, Infinity, 3)), [2, 1, 0]);
+  assert.deepEqual([0, 1, 2].map((k) => trenFila(k, null, 3)), [2, 1, 0], 'sin saber las columnas: una sola fila');
+});
+
+t('cascada desde la izquierda: en tren por defecto, "pagina" lo deja como antes, la derecha no cambia y en el teléfono con sus columnas', () => {
+  const fila = (anim, mobile = {}) => {
+    const f = createNode('container', { styles: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)' }, mobile, children: [1, 2, 3].map(() => createNode('container')) });
+    f.animation = { stagger: { effect: 'left', recorrido: 'ancho', ...anim } };
+    return exportHTML(normalizePage({ ...createPage(), children: [createNode('section', { children: [f] })] }));
+  };
+  const retrasos = (h) => [...h.matchAll(/:nth-child\((\d)\)\{--ad[^}]*?calc\(0s \+ (\d)\*0\.12s\)/g)].map((m) => +m[2]);
+  assert.deepEqual(retrasos(fila({})), [2, 1, 0], 'en tren: sale primero la de la derecha');
+  assert.deepEqual(retrasos(fila({ orden: 'pagina' })), [0, 1, 2]);
+  assert.deepEqual(retrasos(fila({ effect: 'right' })), [0, 1, 2], 'desde la derecha el orden de la página ya es en tren');
+  assert.ok(!fila({}).includes('max-width:768px){.'), 'sin cambio de columnas en móvil, sin reglas de móvil');
+  const m = fila({}, { gridTemplateColumns: '1fr' });
+  assert.match(m, /@media \(max-width:768px\)\{[^}]*:nth-child\(1\)\{animation-delay:calc\(0s \+ 0\*0\.12s\),calc\(0s \+ 0\*0\.12s\)\}/, 'en el teléfono (1 columna): de arriba abajo');
+});
+
 const html = exportHTML(paginaPrueba());
 t('export: 100 %, el que espera solo con fundido, texto sin movimiento y la sección recorta en horizontal', () => {
   assert.match(html, /--ad:100%;will-change:translate,opacity;animation:a-fade 1\.2s cubic-bezier\(\.33,1,\.68,1\) 0s backwards paused\}/);
@@ -98,7 +129,8 @@ try {
   for (const [nombre, ms] of [['a', 150], ['b', 400], ['c', 700], ['d', 1500]]) {
     const r = await d.executeScript(`document.getAnimations().forEach(a=>{a.pause();a.currentTime=${ms}});
       const s=document.querySelectorAll('section')[1]; const c=s.children[0], tt=s.children[2], f=s.children[3];
-      return {cajaX:Math.round(c.getBoundingClientRect().left), tituloT:getComputedStyle(tt).translate, hijoX:Math.round(f.children[0].getBoundingClientRect().left), textoT:getComputedStyle(f.children[3]).translate,
+      return {cajaX:Math.round(c.getBoundingClientRect().left), tituloT:getComputedStyle(tt).translate, hijoX:Math.round(f.children[0].getBoundingClientRect().left),
+        pisan:Math.max(...[0,1].map(i=>Math.round(f.children[i].getBoundingClientRect().right-f.children[i+1].getBoundingClientRect().left))), textoT:getComputedStyle(f.children[3]).translate,
         sinBarra:document.documentElement.scrollWidth<=document.documentElement.clientWidth,
         raros:document.getAnimations().flatMap(a=>a.effect.getKeyframes()).filter(k=>'scale' in k||'rotate' in k||'transform' in k).length}`);
     console.log(`     ${ms} ms:`, JSON.stringify(r));
@@ -106,6 +138,7 @@ try {
     assert.ok(r.sinBarra, 'sin barra de scroll horizontal'); assert.equal(r.raros, 0, 'nada escala ni gira');
     if (ms === 150) assert.ok(r.cajaX < 24 - 100, 'a 150 ms la caja aún viene de lejos');
     if (ms === 1500) assert.equal(r.cajaX, 24, 'al final, en su sitio');
+    assert.ok(r.pisan <= 0, `en tren, las tarjetas de la fila no se pisan (${r.pisan} px)`);
     writeFileSync(`tests/out/entrada-lado-${nombre}-${ms}ms.png`, await d.takeScreenshot(), 'base64');
   }
   ok++; console.log('OK   Firefox: fotogramas a medio camino (tests/out/entrada-lado-*.png)');

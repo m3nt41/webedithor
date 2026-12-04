@@ -123,6 +123,7 @@ export const MAPA = {
   'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos', 'validar'],
   'src/animations/appear.js': ['entrada-lado', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/stagger.js': ['entrada-lado', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/tren.js': ['entrada-lado', 'validar'],
   'src/animations/press.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/': ['selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
 

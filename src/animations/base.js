@@ -34,16 +34,45 @@ export const cargaInmediata = (a) => a?.trigger === 'load';
  *  suavizado cuando deja de moverse: así ese cambio cae bajo el fundido, que termina sin salto (docs/diagnostico-nitidez-firefox.md).
  *  Con rebote el movimiento usa toda la duración (cortarlo quitaría el rebote). */
 export const PARTE_MOVIMIENTO = 0.5;
+/** Con la curva "Deslizar" el movimiento ocupa casi toda la duración (recorrido largo y parejo, sin "arrastrarse" al final)
+ *  y el fundido, con su propia curva, termina un poco después (docs/comparar-aparecer.html, opción C). */
+export const PARTE_DESLIZAR = 0.9;
+export const FUNDIDO_DESLIZAR = 'cubic-bezier(.33,1,.68,1)';
 /** Segundos que dura el movimiento de una entrada que dura `d`. */
-export const duraMovimiento = (d, a) => (a?.ease === 'spring' || a?.ease === 'springreal' ? d : Math.round(d * PARTE_MOVIMIENTO * 1000) / 1000);
+export const duraMovimiento = (d, a) => {
+  if (a?.ease === 'spring' || a?.ease === 'springreal') return d;
+  return Math.round(d * (a?.ease === 'deslizar' ? PARTE_DESLIZAR : PARTE_MOVIMIENTO) * 1000) / 1000;
+};
+/** Curva del fundido que acompaña al movimiento. */
+export const curvaFundido = (a) => (a?.ease === 'deslizar' ? FUNDIDO_DESLIZAR : 'linear');
 export const animEntrada = (efecto, d, curva, retraso, a) => {
   const fin = `${retraso} backwards${cargaInmediata(a) ? '' : ' paused'}`;
-  if (efecto === 'fade') return `a-fade ${d}s ${curva} ${fin}`;
-  return `a-${efecto} ${duraMovimiento(d, a)}s ${curva} ${fin},a-fade ${d}s linear ${fin}`;
+  if (efecto === 'fade') return `a-fade ${d}s ${a?.ease === 'deslizar' ? FUNDIDO_DESLIZAR : curva} ${fin}`; // con Deslizar, el fundido usa su curva propia
+  return `a-${efecto} ${duraMovimiento(d, a)}s ${curva} ${fin},a-fade ${d}s ${curvaFundido(a)} ${fin}`;
 };
+
+// ---- Recorrido "Todo su ancho" (Aparecer y Cascada, solo desde un lado) ----
+// El elemento entra desde su propio ancho (translate -100 % / 100 %): un recorrido largo se ve fluido; 40 px lentos se ven a saltos.
+export const RECORRIDOS = [
+  ['', tr('anim.recorrido_corto')],
+  ['ancho', tr('anim.recorrido_ancho')],
+];
+const DE_LADO = ['left', 'right'];
+/** Texto suelto (título o párrafo): por la regla de CLAUDE.md no se mueve en lo nuevo, solo se funde. */
+export const esTextoSuelto = (n) => n?.type === 'heading' || n?.type === 'text';
+/** ¿El grupo `g` (appear o stagger) pide entrar desde todo su ancho? */
+export const pideAncho = (g) => g?.recorrido === 'ancho' && DE_LADO.includes(g?.effect);
+/** Campo "Recorrido": solo con Desde la izquierda / derecha, y nunca en un título o párrafo suelto. */
+export const campoRecorrido = {
+  key: 'recorrido', label: tr('anim.recorrido'), kind: 'select', options: RECORRIDOS,
+  cuando: (g, efecto, nodo) => DE_LADO.includes(efecto) && !esTextoSuelto(nodo),
+};
+/** ¿Algún elemento de este nodo entra desde su ancho? (la sección que lo contiene recorta en horizontal: sin barra de scroll) */
+export const entraDeLado = (n) => (pideAncho(n?.animation?.appear) && !esTextoSuelto(n)) || pideAncho(n?.animation?.stagger);
 
 export const EASES = [
   ['suave', tr('anim.suave')],
+  ['deslizar', tr('anim.deslizar')],
   ['spring', tr('anim.rebote_fijo')],
   ['springreal', tr('anim.spring_rigidez_amortiguacion_masa')],
   ['bezier', tr('anim.cubic_bezier_editable')],
@@ -54,6 +83,7 @@ export const EASES = [
 // "spring" = curva con rebote hecha con linear() (CSS puro, sin JS).
 const CURVAS = {
   suave: 'cubic-bezier(.22,1,.36,1)',
+  deslizar: 'cubic-bezier(.25,.8,.25,1)',
   rapido: 'cubic-bezier(.16,1,.3,1)',
   lineal: 'linear',
   spring:
@@ -198,7 +228,7 @@ export const camposComunes = [
   { key: 'delay', label: tr('anim.retraso_s'), kind: 'num', step: 0.1, min: 0 },
   { key: 'ease', label: tr('anim.curva'), kind: 'select', options: EASES },
   ...camposCurva,
-  { key: 'distance', label: tr('anim.distancia_px'), kind: 'num', step: 5, min: 0, cuando: (g, efecto) => ['up', 'down', 'left', 'right'].includes(efecto) },
+  { key: 'distance', label: tr('anim.distancia_px'), kind: 'num', step: 5, min: 0, cuando: (g, efecto) => ['up', 'down', 'left', 'right'].includes(efecto) && !pideAncho({ ...g, effect: efecto }) },
   { key: 'angle', label: tr('anim.angulo'), kind: 'num', step: 5, min: -720, cuando: (g, efecto) => efecto === 'rotate' },
 ];
 export const campoDisparo = { key: 'trigger', label: tr('anim.se_dispara'), kind: 'select', options: DISPAROS };

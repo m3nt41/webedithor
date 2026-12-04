@@ -108,7 +108,7 @@ export const MAPA = {
   'src/animations/parallax.js': ['parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7', 'validar'],
   'src/animations/scrollmotor.js': ['parallax-nativo', 'selenium', 'ronda7', 'validar'],
   'src/animations/index.js': ['arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos', 'validar'],
-  'src/animations/base.js': ['hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/base.js': ['entrada-lado', 'cascada-tope', 'inspector-inventario', 'modo-esencial', 'hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/scene.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'], // el inspector usa pasosEscena
   'src/animations/scenestep.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial', 'validar'],
   'src/animations/variants.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
@@ -121,6 +121,8 @@ export const MAPA = {
   'src/animations/carrusel.js': ['mazo', 'carrusel', 'inspector-inventario', 'export-igual-vista', 'validar'],
   'src/animations/arrastre.js': ['mazo', 'arrastrar', 'validar'],
   'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos', 'validar'],
+  'src/animations/appear.js': ['entrada-lado', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/stagger.js': ['entrada-lado', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/press.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/': ['selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
 

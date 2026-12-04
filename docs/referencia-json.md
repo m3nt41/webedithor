@@ -107,10 +107,11 @@ Claves propias del editor (no son CSS directo):
 En: `section`, `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"up","trigger":"scroll","duration":0.8,"delay":0,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"distance":40,"angle":-90}`.
 - `effect` (Efecto): «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
+- `recorrido` (Recorrido): «vacío» = apagado · `ancho` (Todo su ancho)
 - `trigger` (Se dispara): `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
 - `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)
 - `delay` (Retraso (s)): número ≥ 0 (de 0.1 en 0.1)
-- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `ease` (Curva): `suave` (Suave) · `deslizar` (Deslizar (largo y parejo)) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
 - `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
 - `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
 - `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
@@ -137,7 +138,7 @@ Principal: `effect`. Por defecto: `{"effect":"lift","duration":0.2,"ease":"suave
 - `textoColor` (Color del texto): color (#rrggbb, rgb(), …)
 - `textoFijo` (Texto fijo): «vacío» = apagado · `si` (Sí) · `sigue` (No, que escale con el botón)
 - `duration` (Duración (s)): número ≥ 0.05 (de 0.05 en 0.05)
-- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `ease` (Curva): `suave` (Suave) · `deslizar` (Deslizar (largo y parejo)) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
 - `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
 - `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
 - `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
@@ -156,7 +157,7 @@ En: `container`, `heading`, `text`, `button`, `image`, `icon`.
 Principal: `effect`. Por defecto: `{"effect":"shrink","duration":0.12,"ease":"suave"}`.
 - `effect` (Efecto): «vacío» = apagado · `shrink` (Encoger) · `sink` (Hundir) · `grow` (Agrandar) · `dim` (Oscurecer) · `bright` (Aclarar)
 - `duration` (Duración (s)): número ≥ 0.05 (de 0.05 en 0.05)
-- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `ease` (Curva): `suave` (Suave) · `deslizar` (Deslizar (largo y parejo)) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
 - `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
 - `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
 - `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
@@ -171,7 +172,7 @@ En: `button`.
 Principal: `effect`. Por defecto: `{"effect":"ring","duration":0.2,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"color":"#7c5cff"}`.
 - `effect` (Efecto): «vacío» = apagado · `ring` (Anillo) · `glow` (Resplandor) · `grow` (Agrandar) · `bright` (Aclarar)
 - `duration` (Duración (s)): número ≥ 0.05 (de 0.05 en 0.05)
-- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `ease` (Curva): `suave` (Suave) · `deslizar` (Deslizar (largo y parejo)) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
 - `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
 - `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
 - `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
@@ -273,7 +274,7 @@ Principal: `mode`. Por defecto: `{"mode":"words","effect":"up","trigger":"scroll
 - `stagger` (Cascada (s)): número ≥ 0 (de 0.01 en 0.01)
 - `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)
 - `delay` (Retraso (s)): número ≥ 0 (de 0.1 en 0.1)
-- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `ease` (Curva): `suave` (Suave) · `deslizar` (Deslizar (largo y parejo)) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
 - `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
 - `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
 - `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)
@@ -289,11 +290,12 @@ Principal: `mode`. Por defecto: `{"mode":"words","effect":"up","trigger":"scroll
 En: `section`, `container`.
 Principal: `effect`. Por defecto: `{"effect":"up","trigger":"scroll","duration":0.7,"delay":0,"step":0.12,"ease":"suave","bx1":0.22,"by1":1,"bx2":0.36,"by2":1,"stiffness":170,"damping":26,"mass":1,"distance":40,"angle":-90}`.
 - `effect` (Efecto): «vacío» = apagado · `fade` (Aparecer (fade)) · `up` (Subir) · `down` (Bajar) · `left` (Desde la izquierda) · `right` (Desde la derecha) · `zoom` (Zoom) · `blur` (Desenfoque) · `flip` (Voltear) · `rotate` (Rotar)
+- `recorrido` (Recorrido): «vacío» = apagado · `ancho` (Todo su ancho)
 - `trigger` (Se dispara): `scroll` (Al entrar en pantalla) · `load` (Al cargar la página)
 - `step` (Cascada entre hijos (s)): número ≥ 0 (de 0.01 en 0.01)
 - `duration` (Duración (s)): número ≥ 0.1 (de 0.1 en 0.1)
 - `delay` (Retraso (s)): número ≥ 0 (de 0.1 en 0.1)
-- `ease` (Curva): `suave` (Suave) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
+- `ease` (Curva): `suave` (Suave) · `deslizar` (Deslizar (largo y parejo)) · `spring` (Rebote (fijo)) · `springreal` (Spring (rigidez/amortiguación/masa)) · `bezier` (Cubic-bezier (editable)) · `rapido` (Rápido al inicio) · `lineal` (Lineal)
 - `bx1` (Bezier x1 (0–1)): número ≥ 0 (de 0.05 en 0.05)
 - `by1` (Bezier y1): número ≥ -3 (de 0.05 en 0.05)
 - `bx2` (Bezier x2 (0–1)): número ≥ 0 (de 0.05 en 0.05)

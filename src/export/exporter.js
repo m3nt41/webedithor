@@ -16,7 +16,10 @@ import { langDePagina, metaSeoHtml } from '../core/seo.js';
 import { cssFuentes } from '../fuentes/index.js';
 import { htmlWaFlotante, cssWaFlotante } from '../core/waflotante.js';
 import { rolesReserva, opcionesDe, CSS_RESERVA, SCRIPT_RESERVA } from '../core/reserva.js';
-import { declaracionesSombra } from '../animations/base.js';
+import { declaracionesSombra, entraDeLado } from '../animations/base.js';
+
+/** ¿Algo dentro de este nodo (o él mismo) entra desde todo su ancho? */
+const algunoEntraDeLado = (n) => { let si = false; walk(n, (x) => { if (entraDeLado(x)) si = true; }); return si; };
 import { tieneParallaxNativoDentro } from '../animations/parallax.js';
 import { usaEscena, varsEscena, esNavPegado, paginaUsaEscena, CSS_ESCENA, atributosScroll, paginaUsaScrollLink, SCRIPT_SCROLLMOTOR, SCRIPT_SCROLLSUAVE, paginaUsaScrollSuave, cssNodo, usaScroll, usaCarga, usaClic, paginaUsaScroll, paginaUsaEntrada, paginaUsaMedida, paginaUsaClic, esMedida, splitText, saltosCascada, usaContenedor, KEYFRAMES, SCRIPT_SCROLL, SCRIPT_LINEAS, SCRIPT_CLIC, SCRIPT_ARRASTRE, paginaUsaArrastre, atributoArrastre, usaCarrusel, paginaUsaCarrusel, atributoCarrusel, htmlCarrusel, scriptCarrusel, CSS_CARRUSEL, paginaUsaMazo, atributoMazo, scriptMazo, CSS_MAZO, usaFiltro, paginaUsaFiltro, atributoFiltro, atributoCategoria, barraFiltro, SCRIPT_FILTRO, CSS_FILTRO, paginaUsaAcordeon, atributoAcordeon, atributoItemAcordeon, SCRIPT_ACORDEON, CSS_ACORDEON, usaPestanas, paginaUsaPestanas, atributoPestanas, atributoPanel, barraPestanas, SCRIPT_PESTANAS, CSS_PESTANAS, CSS_PESTANAS_EXPORT, paginaUsa3d, atributo3d, SCRIPT_3D, CSS_3D } from '../animations/index.js';
 
@@ -76,6 +79,9 @@ export function exportHTML(page) {
       if (String(node.styles.base.overflow ?? '').trim() === 'hidden') css.push(clip);
       if (String(node.styles.mobile.overflow ?? '').trim() === 'hidden') cssMovil.push(clip);
     }
+    // "Todo su ancho" (Aparecer/Cascada): lo que entra desde fuera no debe abrir una barra de scroll horizontal.
+    // overflow-x:clip recorta sin volverse scroller (sticky y parallax siguen funcionando). Si la sección ya trae su overflow, manda el suyo.
+    if (node.type === 'section' && !node.styles.base.overflow && !node.styles.base.overflowX && algunoEntraDeLado(node)) css.push(`.${clase}{overflow-x:clip}`);
     // "Proporción de los hijos" (contenedor grid): CSS puro para las imágenes hijas directas. :where() deja la
     // especificidad en 0, así que la foto que tenga su propia proporción o ajuste (clase .nN) siempre gana.
     const asp = (st) => (node.type !== 'image' && aspectoValido(st.hijosAspectRatio) ? `:where(.${clase}>${usaCarrusel(node) ? '.cr-p>' : ''}img){aspect-ratio:${st.hijosAspectRatio.trim()};object-fit:cover}` : '');

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventario para el modo Pro (2.0)</title>
+<style>
+/* Página de trabajo (no es parte del editor): todo lo que tiene WebEdiThor,
+   para marcar con calma qué va al modo Pro, qué se esconde y qué se rehace.
+   Lo marcado se guarda solo en este navegador (localStorage). */
+*{box-sizing:border-box}
+:root{--fondo:#f6f6f7;--tarjeta:#fff;--texto:#18181b;--suave:#71717a;--linea:#e4e4e7;
+  --pro:#15803d;--esc:#52525b;--re:#b45309}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--texto);background:var(--fondo)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 120px}
+h1{margin:0 0 6px;font-size:24px}
+.intro{margin:0 0 16px;line-height:1.55;color:#3f3f46;max-width:760px}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin-bottom:12px}
+.barra{position:sticky;top:0;z-index:5;background:var(--fondo);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--linea)}
+.barra button{font:inherit;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #d4d4d8;background:#fff;cursor:pointer}
+.barra .cuenta{font-size:14px;color:var(--suave);margin-left:auto}
+.barra select{font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;border:1px solid #d4d4d8;background:#fff}
+
+section.grupo{margin-top:28px}
+section.grupo h2{font-size:18px;margin:0 0 4px}
+section.grupo p.nota{margin:0 0 10px;font-size:14px;color:var(--suave)}
+.item{background:var(--tarjeta);border:1px solid var(--linea);border-radius:10px;padding:12px 14px;margin-top:8px;
+  display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+.item .nom{font-weight:600}
+.item .que{font-size:14px;color:#52525b;line-height:1.45;margin-top:2px}
+.item .sug{font-size:12px;color:var(--suave);margin-top:4px}
+.item .sug b{font-weight:600}
+.botones{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.botones button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #d4d4d8;background:#fff;cursor:pointer;white-space:nowrap}
+.botones button[data-v="pro"].on{background:var(--pro);border-color:var(--pro);color:#fff}
+.botones button[data-v="esc"].on{background:var(--esc);border-color:var(--esc);color:#fff}
+.botones button[data-v="re"].on{background:var(--re);border-color:var(--re);color:#fff}
+.item textarea{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--linea);border-radius:8px;resize:vertical;min-height:34px;display:none}
+.item.con-nota textarea{display:block}
+.item .mas{font-size:12px;color:var(--suave);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;justify-self:start}
+.item.marcado{border-left:4px solid var(--linea)}
+.item.v-pro{border-left-color:var(--pro)}
+.item.v-esc{border-left-color:var(--esc)}
+.item.v-re{border-left-color:var(--re)}
+.oculto{display:none!important}
+.aviso{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:#18181b;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.aviso.ver{opacity:1}
+@media (max-width:640px){.item{grid-template-columns:1fr}.botones{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Inventario para el modo Pro (2.0)</h1>
+  <p class="intro">Todo lo que tiene hoy el editor, agrupado. Marca cada cosa cuando te apetezca; se guarda sola en este navegador, así que puedes cerrar y seguir otro día. No hace falta acabarlo de una sentada. Al final, <b>“Copiar resultado”</b> y me lo pegas.<br>
+  Nada se borra: lo “escondido” sigue en el modo Completo.</p>
+  <div class="leyenda">
+    <span><b style="color:var(--pro)">✔ Pro</b> = visible en el modo Pro</span>
+    <span><b style="color:var(--esc)">👁 Escondida</b> = solo en el modo Completo</span>
+    <span><b style="color:var(--re)">↻ Rehacer</b> = la quiero, pero mejor hecha</span>
+  </div>
+
+  <div class="barra">
+    <button id="aceptar">Aceptar mis sugerencias en lo que no marcaste</button>
+    <button id="copiar">Copiar resultado</button>
+    <select id="filtro" aria-label="Qué mostrar">
+      <option value="todo">Ver todo</option>
+      <option value="sin">Solo sin marcar</option>
+      <option value="pro">Solo ✔ Pro</option>
+      <option value="esc">Solo 👁 Escondida</option>
+      <option value="re">Solo ↻ Rehacer</option>
+    </select>
+    <button id="borrar">Empezar de cero</button>
+    <span class="cuenta" id="cuenta"></span>
+  </div>
+
+  <div id="lista"></div>
+</main>
+<div class="aviso" id="aviso"></div>
+
+<script>
+// ---- DATOS: [id, nombre, qué es (en cristiano), sugerencia: pro | esc | re, por qué (opcional)] ----
+const GRUPOS = [
+  { titulo: 'Al aparecer (entradas)', nota: 'Cómo entra un elemento cuando se ve en pantalla o al cargar.', items: [
+    ['ap-fade', 'Fundido', 'Aparece de transparente a visible.', 'pro'],
+    ['ap-slide', 'Subir / bajar / izquierda / derecha', 'Entra desplazándose 40 px.', 're', 'es la que se "arrastra" al final; la fila C de comparar-aparecer.html'],
+    ['ap-zoom', 'Zoom', 'Entra creciendo desde .8.', 'esc', 'escala: con texto choca con tu regla'],
+    ['ap-blur', 'Desenfoque', 'Entra borroso y se enfoca.', 'esc'],
+    ['ap-flip', 'Voltear', 'Entra girando en 3D sobre el eje X.', 'esc', 'gira texto'],
+    ['ap-rotate', 'Rotar', 'Entra girando con un ángulo.', 'esc', 'gira texto'],
+    ['ap-load', 'Disparo "al cargar la página"', 'Que la entrada corra al abrir la página en vez de al hacer scroll.', 'pro'],
+  ]},
+  { titulo: 'Curvas y tiempos', nota: 'Cómo acelera y frena un movimiento.', items: [
+    ['cu-presets', 'Curvas con nombre (suave, rápido, rebote, lineal)', 'Elegir la curva de una lista.', 'pro'],
+    ['cu-bezier', 'Cubic-bezier editable', 'Cuatro números para dibujar tu curva.', 'esc'],
+    ['cu-spring', 'Spring real (rigidez, amortiguación, masa)', 'Rebote calculado con física.', 'esc'],
+    ['cu-tiempos', 'Duración, retraso y distancia a mano', 'Los campos numéricos de cada animación.', 'esc', 'en Pro, recetas ya afinadas'],
+  ]},
+  { titulo: 'Texto animado', nota: 'Títulos y párrafos que se revelan por piezas.', items: [
+    ['tx-palabras', 'Por palabras', 'El título aparece palabra a palabra.', 'pro'],
+    ['tx-letras', 'Por letras', 'Aparece letra a letra.', 'esc'],
+    ['tx-lineas', 'Por líneas (tus saltos o medidas)', 'Aparece línea a línea.', 'pro'],
+    ['tx-efectos', 'Efectos por pieza (subir, zoom, voltear, rotar…)', 'Cada palabra o letra entra con un efecto.', 'esc', 'en Pro, solo fundido (tu regla del texto)'],
+  ]},
+  { titulo: 'Cascada', items: [
+    ['ca-hijos', 'Cascada de hijos', 'Las tarjetas de un contenedor entran una tras otra.', 'pro'],
+  ]},
+  { titulo: 'Al pasar el ratón (hover)', items: [
+    ['ho-lift', 'Elevar', 'Sube un poco y crece la sombra.', 'pro'],
+    ['ho-grow', 'Agrandar', 'Crece al pasar.', 'esc', 'escala; aviso en Firefox'],
+    ['ho-shrink', 'Encoger', 'Se hace pequeño al pasar.', 'esc'],
+    ['ho-tilt', 'Inclinar', 'Gira un poco al pasar.', 'esc'],
+    ['ho-glow', 'Resplandor', 'Brillo de color alrededor.', 'esc'],
+    ['ho-bright', 'Aclarar', 'Se ilumina un poco.', 'esc'],
+    ['ho-underline', 'Subrayado', 'Una raya que se dibuja bajo el texto.', 'pro'],
+    ['ho-color', 'Color', 'Cambia el color del texto.', 'pro'],
+    ['ho-soft', 'Fondo suave', 'Aparece un fondo tenue.', 'pro'],
+    ['ho-fill', 'Relleno (fundido o barrido)', 'El botón se rellena de color, de golpe o barriendo.', 'pro'],
+    ['ho-bgrow', 'Fondo que crece', 'Un fondo crece detrás del texto.', 'esc'],
+    ['ho-tint', 'Tinte', 'Capa del color del texto bajo el botón.', 'pro'],
+    ['ho-textofijo', 'Opción "Texto fijo"', 'Que en Agrandar/Encoger/Inclinar el texto no se transforme.', 'esc'],
+    ['ho-recom', 'Botón "Recomendados"', 'Pone hover + presionar + foco discretos de un clic.', 'pro'],
+  ]},
+  { titulo: 'Presionar, foco y estados', items: [
+    ['pr-press', 'Al presionar', 'Efecto al mantener el clic o tocar.', 'pro', 'llega con Recomendados'],
+    ['pr-focus', 'Al enfocar con teclado', 'Anillo o brillo al navegar con Tab.', 'pro', 'accesibilidad'],
+    ['pr-variants', 'Estados (variants)', 'Estados con nombre que cambian opacidad, posición, color… con disparadores.', 'esc'],
+  ]},
+  { titulo: 'Scroll', items: [
+    ['sc-parallax', 'Parallax', 'Se mueve a otra velocidad que el scroll.', 're', 'el "feo"'],
+    ['sc-ligado', 'Ligado al scroll', 'Opacidad, escala o giro según cuánto has bajado.', 'esc'],
+    ['sc-sticky', 'Se queda pegado (sticky)', 'Un elemento que se pega arriba o abajo al bajar.', 'pro'],
+    ['sc-escena', 'Escenas por scroll', 'La sección se pega y cambia por pasos al bajar.', 'pro'],
+    ['sc-suave', 'Scroll suave', 'La rueda del ratón con inercia.', 'esc', 'a ti y a la demo de Lenis os parece raro'],
+  ]},
+  { titulo: 'Movimiento avanzado', items: [
+    ['mv-carrusel', 'Carrusel', 'Tarjetas que pasan de lado, con flechas y puntos.', 'pro'],
+    ['mv-mazo', 'Mazo de cartas', 'Cartas apiladas que se lanzan.', 'pro'],
+    ['mv-filtro', 'Galería con filtro', 'Botones por categoría que reordenan.', 'pro'],
+    ['mv-acordeon', 'Acordeón (preguntas)', 'Respuestas que se abren y cierran.', 'pro'],
+    ['mv-pestanas', 'Pestañas', 'Contenido que cambia por pestañas.', 'pro'],
+    ['mv-arrastrar', 'Arrastrar (libre o imán)', 'Elementos que se arrastran y rebotan.', 'esc'],
+    ['mv-3draton', '3D: se inclina hacia el ratón', 'Tarjeta o foto que sigue al ratón.', 'pro'],
+    ['mv-3dotros', '3D: inclinada fija, con el scroll, entra girando', 'Los otros tres modos 3D (fotos e iconos).', 'esc'],
+    ['mv-marquesina', 'Marquesina', 'Cinta de texto o logos que pasa sola.', 'pro'],
+  ]},
+  { titulo: 'Bloques', nota: 'Las secciones listas para añadir. Las variantes van entre paréntesis.', items: [
+    ['bl-aviso', 'Aviso', 'Franja de aviso arriba (oscuro, claro).', 'pro'],
+    ['bl-navbar', 'Navbar', 'Menú (claro, oscuro, centrado, con botón).', 'pro'],
+    ['bl-hero', 'Hero', 'Portada (oscuro, claro, dividido, con fondo, foto, reserva, degradado).', 'pro'],
+    ['bl-manifiesto', 'Manifiesto', 'Frase grande de la marca (claro, oscuro).', 'pro'],
+    ['bl-services', 'Servicios', 'Tarjetas de servicios (tarjetas, iconos, oscuro, lista).', 'pro'],
+    ['bl-carta', 'Carta (menú)', 'Platos con precios (claro, oscuro).', 'pro'],
+    ['bl-producto', 'Producto', 'Un producto destacado con detalles (claro, oscuro).', 'pro'],
+    ['bl-gallery', 'Galería', 'Fotos (cuadrícula, destacada, fila, filtro, oscura).', 'pro'],
+    ['bl-testimonials', 'Testimonios', 'Opiniones (tarjetas, cita, avatares, nota, oscuro).', 'pro'],
+    ['bl-pricing', 'Precios', 'Planes (tres, dos, oscuro, lista).', 'pro'],
+    ['bl-tabs', 'Pestañas', 'Contenido por pestañas (rayita, con foto).', 'pro'],
+    ['bl-faq', 'Preguntas', 'Acordeón de preguntas (claro, oscuro).', 'pro'],
+    ['bl-locales', 'Locales y horario', 'Sucursales con dirección y horas (claro, oscuro).', 'pro'],
+    ['bl-scene', 'Escena', 'Sección que cambia con el scroll (textos, imágenes).', 'pro'],
+    ['bl-marquesina', 'Marquesina', 'Cinta (contorno, cinta, logos; claro y oscuro).', 'pro'],
+    ['bl-contact', 'Contacto WhatsApp', 'Llamada a escribir (simple, tarjeta, dividido, franja, oscuro).', 'pro'],
+    ['bl-footer', 'Footer', 'Pie (simple, columnas, centrado, gigante, mínimo).', 'pro'],
+  ]},
+  { titulo: 'Elementos sueltos', items: [
+    ['el-seccion', 'Sección vacía', 'Para armar una sección desde cero.', 'pro'],
+    ['el-contenedor', 'Contenedor', 'Caja para agrupar.', 'pro'],
+    ['el-titulo', 'Título', '', 'pro'],
+    ['el-texto', 'Texto', '', 'pro'],
+    ['el-boton', 'Botón', '', 'pro'],
+    ['el-imagen', 'Imagen', '', 'pro'],
+    ['el-icono', 'Icono', '41 iconos de línea.', 'pro'],
+  ]},
+  { titulo: 'Funciones especiales', items: [
+    ['fx-superponer', 'Superponer', 'Poner un elemento encima de otro.', 'pro'],
+    ['fx-reserva', 'Reserva rápida por WhatsApp', 'Mini formulario que arma el mensaje de WhatsApp.', 'pro'],
+    ['fx-waflotante', 'Botón flotante de WhatsApp', 'El botón redondo fijo en la esquina.', 'pro'],
+    ['fx-curva', 'Texto en círculo', 'Texto que sigue una circunferencia.', 'esc'],
+    ['fx-menumovil', 'Menú hamburguesa en móvil', 'El navbar se pliega en el teléfono.', 'pro'],
+  ]},
+  { titulo: 'Estilo en el inspector', items: [
+    ['es-boton', 'Estilo, forma y tamaño de botón', 'Relleno / contorno / suave, recto a pastilla, pequeño a grande.', 'pro'],
+    ['es-sombra', 'Sombra con presets', 'Ninguna, suave, media, elevada, contorno.', 'pro'],
+    ['es-sombra-pers', 'Sombra personalizada', 'X, Y, desenfoque, expansión, color.', 'esc'],
+    ['es-fondo', 'Imagen de fondo', 'Foto de fondo con capa oscura.', 'pro'],
+    ['es-proporcion', 'Proporción de imágenes', 'Que las fotos tengan la misma forma.', 'pro'],
+    ['es-celda', 'Cuadrícula y bordes por lado', 'Celdas de la cuadrícula y borde solo arriba, abajo…', 'esc'],
+    ['es-mover', 'Mover (flechas y 9 puntos)', 'Alinear dentro de la caja con un clic.', 'pro'],
+    ['es-css', 'Campos de CSS detallados', 'Los campos finos (letra, espaciado, tamaños…).', 'esc', 'en Pro, los esenciales'],
+  ]},
+  { titulo: 'Herramientas del editor', items: [
+    ['he-tiradores', 'Tiradores de espaciado en el lienzo', 'Arrastrar el padding o el margen con el ratón.', 'pro'],
+    ['he-copiar', 'Copiar y pegar efectos', 'Llevar las animaciones de un elemento a otro.', 'pro'],
+    ['he-capas', 'Capas', 'El árbol de la página a la izquierda.', 'pro'],
+    ['he-buscador', 'Buscador de Añadir', 'Buscar bloques y elementos por nombre.', 'pro'],
+    ['he-movil', 'Vista móvil / escritorio', 'Editar cada versión.', 'pro'],
+    ['he-vista', 'Vista previa (👁)', 'Ver el export de verdad con animaciones.', 'pro'],
+    ['he-undo', 'Deshacer / rehacer', '', 'pro'],
+    ['he-json', 'Guardar y abrir JSON', 'Llevar la página a otro sitio.', 'pro'],
+    ['he-export', 'Exportar HTML', 'El .html final.', 'pro'],
+    ['he-idioma', 'Idioma (es / en)', '', 'pro'],
+  ]},
+  { titulo: 'Página', items: [
+    ['pa-estilo', 'Estilo de página (editorial, cálido)', 'Colores, letras y formas de los bloques nuevos.', 'pro'],
+    ['pa-letras', 'Letras propias', 'Instrument Serif dentro del export.', 'pro'],
+    ['pa-seo', 'SEO de la página', 'Título, descripción y datos para buscadores.', 'pro'],
+  ]},
+  { titulo: 'IA', items: [
+    ['ia-guia', 'Copiar guía para IA', 'La guía larga para pegar en un chat.', 'esc', 'la de enlace la sustituye'],
+    ['ia-enlace', 'Copiar instrucción con enlace', 'Instrucción corta con el enlace a la guía de GitHub.', 'pro'],
+    ['ia-pegar', 'Pegar plan o JSON', 'Cargar lo que devuelve la IA (reemplazar o añadir).', 'pro'],
+    ['ia-panel', 'Panel de IA a la derecha', 'Escribirle a la IA dentro del editor (aún no existe).', 're', 'el plan de la IA que conversa'],
+  ]},
+  { titulo: 'Por hacer (FEATURES, Etapa 9)', nota: 'Aún no existen; marca si las quieres en el Pro.', items: [
+    ['pe-cursor', 'Cursor personalizado', '', 'esc'],
+    ['pe-transiciones', 'Transiciones entre páginas', '', 'esc'],
+  ]},
+];
+
+const NOMBRE = { pro: '✔ Pro', esc: '👁 Escondida', re: '↻ Rehacer' };
+const CLAVE = 'webedithor-inventario-2.0';
+
+// ---- guardado (solo en este navegador; si falla, la página funciona igual) ----
+let estado = {};
+try { estado = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; }
+catch {
+  estado = {};
+  // sin guardado: avisar para no perder lo marcado al cerrar
+  const p = document.createElement('p');
+  p.className = 'intro';
+  p.style.color = '#b45309';
+  p.textContent = 'Ojo: aquí el navegador no deja guardar. Usa "Copiar resultado" antes de cerrar la página.';
+  document.querySelector('.leyenda').after(p);
+}
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} }
+
+// ---- pintar la lista ----
+const lista = document.getElementById('lista');
+for (const g of GRUPOS) {
+  const sec = document.createElement('section');
+  sec.className = 'grupo';
+  sec.innerHTML = `<h2>${g.titulo}</h2>${g.nota ? `<p class="nota">${g.nota}</p>` : ''}`;
+  for (const [id, nom, que, sug, porque] of g.items) {
+    const it = document.createElement('div');
+    it.className = 'item';
+    it.dataset.id = id;
+    it.innerHTML = `
+      <div>
+        <div class="nom">${nom}</div>
+        ${que ? `<div class="que">${que}</div>` : ''}
+        <div class="sug">Mi sugerencia: <b>${NOMBRE[sug]}</b>${porque ? ` · ${porque}` : ''}</div>
+      </div>
+      <div class="botones">
+        <button type="button" data-v="pro">✔ Pro</button>
+        <button type="button" data-v="esc">👁 Escondida</button>
+        <button type="button" data-v="re">↻ Rehacer</button>
+      </div>
+      <button type="button" class="mas">+ nota</button>
+      <textarea placeholder="Nota (opcional)"></textarea>`;
+    it.dataset.sug = sug;
+    sec.append(it);
+  }
+  lista.append(sec);
+}
+
+function pintar(it) {
+  const e = estado[it.dataset.id] || {};
+  it.querySelectorAll('.botones button').forEach((b) => b.classList.toggle('on', b.dataset.v === e.v));
+  it.classList.remove('v-pro', 'v-esc', 're', 'v-re');
+  it.classList.toggle('marcado', !!e.v);
+  if (e.v) it.classList.add('v-' + e.v);
+  const ta = it.querySelector('textarea');
+  if (document.activeElement !== ta) ta.value = e.nota || '';
+  it.classList.toggle('con-nota', !!e.nota || it.dataset.abierta === '1');
+}
+const items = [...document.querySelectorAll('.item')];
+items.forEach(pintar);
+
+lista.addEventListener('click', (ev) => {
+  const it = ev.target.closest('.item');
+  if (!it) return;
+  const b = ev.target.closest('.botones button');
+  if (b) {
+    const e = estado[it.dataset.id] || {};
+    e.v = e.v === b.dataset.v ? undefined : b.dataset.v; // pulsar otra vez = desmarcar
+    estado[it.dataset.id] = e;
+    guardar(); pintar(it); contar(); filtrar();
+  }
+  if (ev.target.classList.contains('mas')) {
+    it.dataset.abierta = '1'; pintar(it); it.querySelector('textarea').focus();
+  }
+});
+lista.addEventListener('input', (ev) => {
+  if (ev.target.tagName !== 'TEXTAREA') return;
+  const it = ev.target.closest('.item');
+  const e = estado[it.dataset.id] || {};
+  e.nota = ev.target.value;
+  estado[it.dataset.id] = e;
+  guardar();
+});
+
+// ---- contador y filtro ----
+const cuenta = document.getElementById('cuenta');
+function contar() {
+  const n = items.filter((it) => estado[it.dataset.id]?.v).length;
+  cuenta.textContent = `${n} de ${items.length} marcadas`;
+}
+const filtro = document.getElementById('filtro');
+function filtrar() {
+  const f = filtro.value;
+  for (const it of items) {
+    const v = estado[it.dataset.id]?.v;
+    const ver = f === 'todo' || (f === 'sin' ? !v : v === f);
+    it.classList.toggle('oculto', !ver);
+  }
+  document.querySelectorAll('section.grupo').forEach((s) =>
+    s.classList.toggle('oculto', !s.querySelector('.item:not(.oculto)')));
+}
+filtro.onchange = filtrar;
+contar();
+
+// ---- botones de la barra ----
+const aviso = document.getElementById('aviso');
+function avisar(t) { aviso.textContent = t; aviso.classList.add('ver'); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove('ver'), 1800); }
+
+document.getElementById('aceptar').onclick = () => {
+  let n = 0;
+  for (const it of items) {
+    const e = estado[it.dataset.id] || {};
+    if (!e.v) { e.v = it.dataset.sug; estado[it.dataset.id] = e; n++; }
+    pintar(it);
+  }
+  guardar(); contar(); filtrar();
+  avisar(n ? `Puse mi sugerencia en ${n}` : 'Ya estaba todo marcado');
+};
+
+document.getElementById('borrar').onclick = () => {
+  if (!confirm('¿Borrar todas las marcas y notas?')) return;
+  estado = {}; guardar(); items.forEach(pintar); contar(); filtrar();
+};
+
+document.getElementById('copiar').onclick = async () => {
+  const lineas = ['Inventario modo Pro (2.0):', ''];
+  for (const v of ['pro', 're', 'esc']) {
+    const sel = items.filter((it) => estado[it.dataset.id]?.v === v);
+    if (!sel.length) continue;
+    lineas.push(`## ${NOMBRE[v]} (${sel.length})`);
+    for (const it of sel) {
+      const nota = estado[it.dataset.id].nota;
+      lineas.push(`- ${it.dataset.id} · ${it.querySelector('.nom').textContent}${nota ? ` — ${nota}` : ''}`);
+    }
+    lineas.push('');
+  }
+  const sin = items.filter((it) => !estado[it.dataset.id]?.v);
+  if (sin.length) lineas.push(`Sin marcar (${sin.length}): ${sin.map((it) => it.dataset.id).join(', ')}`);
+  const texto = lineas.join('\n');
+  try { await navigator.clipboard.writeText(texto); avisar('Copiado'); }
+  catch {
+    // por si el navegador no deja copiar desde un archivo local
+    const ta = document.createElement('textarea'); ta.value = texto; document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); avisar('Copiado'); } catch { avisar('No pude copiar'); }
+    ta.remove();
+  }
+};
+</script>
+</body>
+</html>

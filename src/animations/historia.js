@@ -50,7 +50,11 @@ function css(g, sel, node) {
   const k = (fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
   if (g.effect === 'apila') {
     // cada tarjeta se pega un poco más abajo que la anterior (se ve el borde de las de detrás)
-    return `${sel}>*{position:sticky;top:calc(var(--hs-arr,0px) + 8vh + var(--hs-k,0) * 22px)}`
+    // Fondo: una tarjeta tapa a la de detrás, así que tiene que ser opaca. Si el paso no trae fondo propio (los de "Foto fija" no
+    // lo traen y al cambiar a "Se apilan" los textos se veían todos a la vez; m3nt41, 2026-12-04), toma el de su sección
+    // (--hs-fondo lo mide el script; sin script, el del navegador). :where = especificidad 0: el fondo propio del paso manda.
+    return `:where(${sel}>*){background-color:var(--hs-fondo,Canvas)}`
+      + `${sel}>*{position:sticky;top:calc(var(--hs-arr,0px) + 8vh + var(--hs-k,0) * 22px)}`
       + k((i) => `${sel}>:nth-child(${i + 1}){--hs-k:${i}}`);
   }
   if (g.effect === 'fija') {
@@ -73,6 +77,7 @@ function css(g, sel, node) {
     + `${sel}{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;gap:0!important;height:calc(${n} * 100svh)!important;flex-direction:initial!important}`
     + `${sel}>*{grid-area:1/1!important;position:sticky!important;top:var(--hs-arr,0px)!important;height:calc(100svh - var(--hs-arr,0px))!important;min-height:0!important;align-self:start!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box}`
     + `${sel}>:not(:first-child){clip-path:inset(100% 0 0 0)}`
+    + `:where(${sel}>*){background-color:var(--hs-fondo,Canvas)}` // el paso que se destapa tapa al de debajo: opaco (como en apila)
     + '}';
 }
 
@@ -107,6 +112,18 @@ export function historia() {
   };
   medir();
   addEventListener('resize', medir);
+
+  // Fondo de los pasos que se tapan unos a otros (apila, destapa): el primer fondo opaco de sus antepasados (la sección, la
+  // página…). Solo se usa si el paso no trae fondo propio (el CSS lo pone con especificidad 0).
+  cajas.filter((c) => tipo(c) !== 'fija').forEach((c) => {
+    let e = c.parentElement, bg = '';
+    while (e && !bg) {
+      const b = getComputedStyle(e).backgroundColor;
+      if (b && b !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(b)) bg = b;
+      e = e.parentElement;
+    }
+    c.style.setProperty('--hs-fondo', bg || '#fff');
+  });
 
   // Foto fija: se enciende el paso cuyo texto cruza el centro de la pantalla (y con él, su foto)
   cajas.filter((c) => tipo(c) === 'fija').forEach((c) => {

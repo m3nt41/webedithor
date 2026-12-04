@@ -2,7 +2,7 @@
 // pasos (cada uno: foto + caja de texto) que se cuenta de tres formas: tarjetas que se apilan, foto fija y pasos, foto que se
 // destapa. El mismo contenido vale para las tres (se cambia en el inspector, "Historia al hacer scroll"). La IA le da tantos
 // pasos como quiera (es una LISTA: core/molde.js).
-// Las 2 últimas (textos, imagenes) son la escena de antes: sección fijada con 3 pasos que cambian al hacer scroll.
+// Las 2 últimas (textos, imagenes) son la escena de antes: sección fijada con 3 pasos que cambian al hacer scroll. Retiradas: no salen en Añadir ni en la IA.
 // La sección lleva animation.scene (3 pasos, 3 pantallas de scroll) y cada hijo directo lleva
 // animation.scenestep (en qué paso aparece / se va). Los hijos se apilan en el mismo lugar (grid);
 // por eso la alineación (centro) va en la sección y los hijos no necesitan posición.
@@ -116,8 +116,9 @@ export default {
       ], { padding: `${AIRE.m} 0 0` });
     } },
 
-    // excluidoIA: las escenas viejas siguen en el editor, pero la guía de la IA ofrece las historias (m3nt41, 2026-12-04)
-    textos: { label: t('bloque.tres_mensajes'), excluidoIA: true, crear: () => {
+    // Escenas viejas (m3nt41, 2026-12-04: "las más flojas"): retirada = no salen en Añadir; excluidoIA = la IA tampoco las ofrece.
+    // Siguen aquí para que las páginas guardadas con ellas (y createBlock) funcionen igual.
+    textos: { label: t('bloque.tres_mensajes'), excluidoIA: true, retirada: true, crear: () => {
       const m = MODOS.oscuro;
       return escena('Escena', fondoModo(m), [
         paso(t56('Primero, una idea', 'Paso 1'), 'out', 2),
@@ -129,7 +130,7 @@ export default {
       ]);
     } },
 
-    imagenes: { label: t('bloque.texto_imagen'), excluidoIA: true, crear: () => {
+    imagenes: { label: t('bloque.texto_imagen'), excluidoIA: true, retirada: true, crear: () => {
       const m = MODOS.claro2;
       return escena('Escena', fondoModo(m), [
         paso(texto('Mira cómo cambia mientras bajas', { ...CITA.d, maxWidth: '18ch' }, CITA.m, 'Texto inicial'), 'out', 2),

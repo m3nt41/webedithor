@@ -171,7 +171,8 @@ export function initSidebar(host) {
     const vars = document.createElement('div');
     vars.className = 'variantes';
     const pendientes = [];
-    Object.entries(b.variants).forEach(([clave, v]) => {
+    // retirada: variante vieja que ya no se ofrece (las escenas viejas, 2026-12-04); lo guardado con ella sigue funcionando
+    Object.entries(b.variants).filter(([, v]) => !v.retirada).forEach(([clave, v]) => {
       const vb = document.createElement('button');
       vb.type = 'button';
       const nombre = document.createElement('span');

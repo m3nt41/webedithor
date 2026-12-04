@@ -99,6 +99,11 @@ try {
   await d.actions().move({ origin: conMarca }).perform(); await esperar(150);
   v(Math.abs((await conMarca.getRect()).x - x0) < 1, 'el distintivo no se mueve al pasar el ratón por su fila');
 
+  // 5b. Escena: Añadir ofrece solo las historias; las escenas viejas (retirada) ya no salen (m3nt41, 2026-12-04)
+  const escena = await d.executeScript(`const b = [...document.querySelectorAll('#botones-bloques .bloque')].find((x) => x.querySelector('.bloque-titulo').textContent.trim() === 'Escena');
+    return b ? [...b.querySelectorAll('.variantes button')].map((x) => x.textContent.trim()) : null`);
+  v(escena && escena.length === 3 && !escena.some((x) => /Tres mensajes|Texto más imagen/.test(x)), `Añadir › Escena: solo las 3 historias (${escena})`);
+
   // 6. El panel no se pliega entero
   v((await $$('#btn-plegar, #btn-desplegar, .sb-tira')).length === 0, 'no existen los botones de plegar/desplegar');
 

@@ -160,8 +160,10 @@ export const MAPA = {
   'tools/banco-texto.html': NINGUNO,      // banco de comparación a ojo, no lo usa el editor ni ningún test
   'tools/gen-demo-parallax.mjs': NINGUNO,
   'tools/gen-demo-estilo.mjs': ['tema'],
-  'tools/gen-demo-estrella.mjs': ['demo-inicial'],   // genera docs/demo-estrella.json (la landing que carga la demo web)
+  'tools/gen-demo-estrella.mjs': ['demo-inicial'],   // genera docs/demo-estrella.json (la landing vieja «Órbita»: hoy página de prueba de varios tests)
   'docs/demo-estrella.json': ['demo-inicial'],
+  'tools/gen-demo-cafe.mjs': ['demo-inicial', 'validar'],   // genera docs/demo-cafe.json (la landing que carga la demo web)
+  'docs/demo-cafe.json': ['demo-inicial', 'validar'],
   'src/core/demo.js': ['demo-inicial', 'editor-file'],
   'tools/gen-lenis.mjs': ['selenium'],
   'tools/gen-fuentes.mjs': ['tema'],

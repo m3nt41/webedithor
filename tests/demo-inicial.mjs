@@ -14,7 +14,8 @@ const r = spawnSync('npx vite build --mode demo --outDir tmp-logs/demo-build --e
 assert.equal(r.status, 0, 'falló el build de la demo: ' + r.stderr);
 const DEMO = resolve('tmp-logs/demo-build/index.html');
 const NORMAL = resolve('dist/editor.html');
-const TITULO = JSON.parse(readFileSync('docs/demo-estrella.json', 'utf8')).page.content.title;
+const LANDING = JSON.parse(readFileSync('docs/demo-cafe.json', 'utf8')).page;
+const TITULO = LANDING.content.title;
 assert.ok(readFileSync(DEMO, 'utf8').includes(TITULO), 'el build de la demo no lleva la landing');
 assert.ok(!readFileSync(NORMAL, 'utf8').includes(TITULO), 'el build normal NO debe llevar la landing');
 
@@ -27,7 +28,7 @@ try {
   const guardado = () => d.executeScript(`return localStorage.getItem('${CLAVE}')`);
   const secciones = () => d.executeScript(`return document.querySelectorAll('#preview section').length`);
   const texto = () => d.executeScript(`return document.querySelector('#preview').textContent`);
-  const hayDemo = async () => (await texto()).includes('¿La hacemos girar?');
+  const hayDemo = async () => (await texto()).includes('Así trabajamos el café');
   // arranca la página `ruta` con el localStorage en el estado pedido (null = vacío)
   const arrancar = async (ruta, valor = null) => {
     await d.get(pathToFileURL(ruta).href);
@@ -41,7 +42,7 @@ try {
   // 1. Primera visita
   await arrancar(DEMO);
   comprueba(await hayDemo(), 'sin nada guardado sale la landing de muestra');
-  comprueba(await secciones() === 12, 'salen sus 12 secciones');
+  comprueba(await secciones() === LANDING.children.length, `salen sus ${LANDING.children.length} secciones`);
   comprueba((await d.findElement(By.css('#toast-ia')).getText()).includes('Vista previa') || (await d.findElement(By.css('#toast-ia')).getText()).includes('ojo'), 'el aviso explica cómo ver las animaciones');
   comprueba(await guardado() === null, 'solo mirar no guarda nada');
   comprueba(await d.findElement(By.css('#btn-undo')).getAttribute('disabled') !== null, 'la demo no cuenta como un cambio que deshacer');

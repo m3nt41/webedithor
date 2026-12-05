@@ -43,8 +43,11 @@
     .barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--papel) 92%, transparent);
       backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
     .barra .envoltura { display: flex; align-items: center; gap: 20px; height: 64px; }
-    .marca { font-weight: 700; font-size: 19px; letter-spacing: -.01em; text-decoration: none; margin-right: auto; }
-    .marca b { color: var(--ocre); }
+    .marca { font-weight: 700; font-size: 19px; line-height: normal; letter-spacing: -.01em; text-decoration: none; margin-right: auto; }
+    /* la T en forma de rayo, igual que en la barra del editor (src/ui/toolbar.js y app.css), en em para que escale */
+    .rayo-t { position: relative; margin: 0 .14em; color: transparent; }
+    .rayo-t svg { position: absolute; left: calc(50% + .04em); top: .25em; width: .783em; height: 1.088em; transform: translateX(-50%); overflow: visible; pointer-events: none; fill: #f8d148; }
+    .rayo-t path { fill: none; stroke: #fdf0b4; stroke-width: 3.5; }
     .idioma { background: none; border: 1px solid var(--linea); border-radius: 8px; padding: 6px 10px; font: 600 13px var(--sans);
       color: var(--gris); cursor: pointer; }
     .idioma:hover { color: var(--tinta); border-color: var(--tinta); }
@@ -145,7 +148,7 @@
 <body>
   <header class="barra">
     <div class="envoltura">
-      <a class="marca" href="/">WebEdi<b>T</b>hor</a>
+      <a class="marca" href="/">WebEdi<span class="rayo-t">T<svg viewBox="0 0 126.4 175.6" aria-hidden="true"><polygon points="16,0 126.4,0 111,28 83.6,28 62.8,71.6 93,71.6 24.6,175.6 44.6,99.2 15.2,99.2 49,28 0,28"/><path d="M0 28 16 0H126.4L111 28"/></svg></span>hor</a>
       <button class="idioma" type="button" id="idioma" aria-label="Español / English"><span lang="en">ES</span><span lang="es">EN</span></button>
       <a class="boton chico" href="/editor"><span lang="en">Open the editor</span><span lang="es">Abrir el editor</span></a>
     </div>

@@ -16,6 +16,7 @@ import { writeFileSync } from 'node:fs';
 import { createPage, normalizePage, walk } from '../src/core/tree.js';
 import { leerEntrada } from '../src/core/plan.js';
 import { createBlock } from '../src/blocks/index.js';
+import { ESTILOS } from '../src/blocks/tema.js';
 
 // Foto de Unsplash por su id, al ancho pedido
 const foto = (id, w, alt) => ({ src: `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`, alt });
@@ -90,7 +91,7 @@ const plan = {
       [['Origen', 'Barva, Heredia'], ['Altura', '1 450 m'], ['Notas', 'Chocolate, panela, naranja'], ['Tueste', 'Medio, cada martes']],
       { texto: 'Pedir por WhatsApp', enlace: WA },
     ] },
-    { bloque: 'tabs', variante: 'foto', aparecer: 'fundido', valores: [
+    { bloque: 'tabs', variante: 'foto', aparecer: 'palabras', valores: [
       'Cómo lo preparamos',
       [
         ['Espresso', '18 g de café, 36 ml en taza', 'Molido fino, 27 segundos. La base del flat white y del capuchino.',
@@ -134,7 +135,7 @@ const plan = {
           [['Lunes a viernes', '7:30 – 18:00'], ['Sábado', '8:00 – 18:00'], ['Domingo', 'Cerrado']], 'Cómo llegar', { texto: 'Escribir', enlace: WA }],
       ],
     ] },
-    { bloque: 'faq', variante: 'oscuro', aparecer: 'fundido', valores: [
+    { bloque: 'faq', variante: 'oscuro', aparecer: 'palabras', valores: [
       'Antes de venir',
       [
         ['¿Hace falta reservar?', 'Entre semana no. Sábados y domingos de 8:00 a 12:00, sí: se llena.'],
@@ -178,11 +179,9 @@ buscar(porBloque('hero'), (n) => n.content?.reserva).content.reserva.mensaje = '
 // La historia lleva ancla para el enlace "El tueste" del navbar
 porBloque('scene').content.anchor = 'proceso';
 
-// Producto: frase en círculo alrededor de la foto y la foto que se inclina hacia el ratón (3D solo en fotos)
-const prod = porBloque('producto');
-buscar(prod, (n) => n.name === 'Círculo').styles.base.textoCurvo = 'TOSTADO EN ESCALANTE · CADA MARTES';
-const fotoProd = buscar(prod, (n) => n.type === 'image');
-fotoProd.animation = { ...(fotoProd.animation ?? {}), tresd: { effect: 'raton', fuerza: 'media' } };
+// Producto: frase en círculo alrededor de la foto. (Sin 3D en la foto: se inclinaba y el aro con la frase no, y la foto
+// quedaba torcida dentro del círculo: m3nt41, 2026-12-05.)
+buscar(porBloque('producto'), (n) => n.name === 'Círculo').styles.base.textoCurvo = 'TOSTADO EN ESCALANTE · CADA MARTES';
 
 // Efectos al pasar el ratón (pestaña Animación → «Al pasar el mouse»): los enlaces del menú se subrayan, los botones
 // se tiñen y las fotos de la galería y de los locales se aclaran
@@ -211,6 +210,9 @@ page.content.title = r.titulo;
 page.content.lang = 'es';
 page.content.estilo = r.estilo;
 page.content.waFlotante = '50600000000'; // botón flotante de WhatsApp (solo en el teléfono)
+// Fondo de la página = el crema del estilo (Ajustes de la página → Fondo): mientras una sección aparece con fundido se ve
+// lo de detrás, y con el blanco de una página nueva salía una franja blanca entre secciones
+page.styles.base.background = ESTILOS.calido.MODOS.claro.bg;
 page.children = secciones;
 const informe = {};
 const limpia = normalizePage(page, informe);

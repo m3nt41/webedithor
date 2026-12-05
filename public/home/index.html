@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebEdiThor: landing pages with real motion, in one HTML file</title>
+  <meta name="description" content="A visual editor that runs in your browser. Choose blocks, change the texts and photos, export one HTML file. Free." />
+  <link rel="canonical" href="https://webedithor.m3nt41.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://webedithor.m3nt41.com/" />
+  <meta property="og:title" content="WebEdiThor: landing pages with real motion, in one HTML file" />
+  <meta property="og:description" content="A visual editor that runs in your browser. Choose blocks, change the texts and photos, export. Free." />
+  <meta property="og:image" content="https://webedithor.m3nt41.com/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://webedithor.m3nt41.com/og.jpg" />
+  <link rel="preload" href="/home/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Página de inicio de WebEdiThor (2026-12-05). HTML y CSS a mano; el JS del final solo cambia el idioma y pausa
+       los vídeos que no se ven. Los vídeos y capturas los generan tools/gen-home-media.mjs y tools/gen-home-capturas.mjs.
+       Cada texto va en los dos idiomas (lang="en" / lang="es"); el CSS esconde el que no toca. -->
+  <style>
+    @font-face { font-family: "Instrument Serif"; src: url(/home/instrument-serif.woff2) format("woff2"); font-display: swap; }
+    :root {
+      --papel: #f3efe7; --papel2: #ebe5d9; --tinta: #16130f; --gris: #625c52; --linea: #d8d0c2;
+      --ocre: #a8781f; --oscuro: #141416;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --ancho: 1180px;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--papel); color: var(--tinta); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    img, video { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    /* idioma: se ve solo el del <html> */
+    html[lang="en"] body [lang="es"], html[lang="es"] body [lang="en"] { display: none !important; }
+
+    .envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 28px; }
+
+    /* ---- barra de arriba ---- */
+    .barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--papel) 92%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid transparent; }
+    .barra .envoltura { display: flex; align-items: center; gap: 20px; height: 64px; }
+    .marca { font-weight: 700; font-size: 19px; letter-spacing: -.01em; text-decoration: none; margin-right: auto; }
+    .marca b { color: var(--ocre); }
+    .idioma { background: none; border: 1px solid var(--linea); border-radius: 8px; padding: 6px 10px; font: 600 13px var(--sans);
+      color: var(--gris); cursor: pointer; }
+    .idioma:hover { color: var(--tinta); border-color: var(--tinta); }
+    .boton { display: inline-flex; align-items: center; gap: 8px; background: var(--tinta); color: var(--papel); text-decoration: none;
+      font: 600 15px var(--sans); padding: 12px 20px; border-radius: 10px; transition: background .2s; }
+    .boton:hover { background: #3a332a; }
+    .boton.chico { padding: 9px 15px; font-size: 14px; }
+    .enlace { font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--linea); padding-bottom: 2px; transition: border-color .2s; }
+    .enlace:hover { border-color: var(--tinta); }
+
+    /* ---- títulos y textos ---- */
+    h1, h2, .cifra { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+    h1 { font-size: clamp(42px, 4.6vw, 66px); line-height: 1.02; }
+    h2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1.08; }
+    h3 { font-size: 18px; line-height: 1.3; }
+    .bajada { font-size: 19px; color: var(--gris); max-width: 34em; }
+    p + p { margin-top: 12px; }
+
+    /* ---- portada ---- */
+    .portada .envoltura { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 72px; }
+    .portada .texto { display: flex; flex-direction: column; gap: 22px; }
+    .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 6px; }
+    .nota { font-size: 14px; color: var(--gris); }
+
+    /* marco de navegador alrededor de cada vídeo */
+    .marco { background: var(--oscuro); border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,.14);
+      box-shadow: 0 24px 60px -24px rgba(40, 30, 15, .35); }
+    .marco .tira { height: 30px; display: flex; align-items: center; justify-content: center; font: 500 12px var(--sans); color: #8f8a82;
+      border-bottom: 1px solid #26262a; }
+    .marco video, .marco img { width: 100%; height: auto; background: var(--oscuro); }
+    .pie-foto { margin-top: 12px; font-size: 14px; color: var(--gris); }
+
+    /* ---- cifras ---- */
+    .cifras { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+    .cifras .envoltura { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .cifras div { padding: 28px 0 26px; }
+    .cifras div + div { padding-left: 28px; border-left: 1px solid var(--linea); }
+    .cifra { display: block; font-size: 56px; line-height: 1; }
+    .cifras span:last-child { font-size: 15px; color: var(--gris); }
+
+    /* ---- funciones: vídeo a un lado, texto al otro ---- */
+    .funcion .envoltura { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; padding-top: 96px; padding-bottom: 0; }
+    .funcion.al-reves .envoltura { grid-template-columns: 5fr 7fr; }
+    .funcion.al-reves .medio { order: 2; }
+    .funcion .texto { display: flex; flex-direction: column; gap: 16px; }
+    .funcion .texto p { color: var(--gris); max-width: 30em; }
+
+    /* el teléfono */
+    .telefono { width: min(280px, 72%); margin: 0 auto; border-radius: 40px; padding: 10px; background: var(--oscuro);
+      box-shadow: 0 24px 60px -24px rgba(40, 30, 15, .4); }
+    .telefono video, .telefono img { border-radius: 30px; width: 100%; height: auto; }
+    .recorte { border-radius: 14px; overflow: hidden; border: 1px solid rgba(0,0,0,.1); }
+
+    /* ---- cómo funciona ---- */
+    .como { margin-top: 112px; background: var(--papel2); padding: 88px 0; }
+    .como .envoltura { display: grid; grid-template-columns: 8fr 4fr; gap: 56px; align-items: center; }
+    .pasos { display: flex; flex-direction: column; gap: 26px; }
+    .pasos h2 { margin-bottom: 4px; }
+    .pasos p { color: var(--gris); margin-top: 4px; }
+
+    /* ---- IA ---- */
+    .ia .envoltura { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; padding-top: 96px; }
+    .ia .texto { display: flex; flex-direction: column; gap: 16px; }
+    .ia .texto p { color: var(--gris); }
+
+    /* ---- final ---- */
+    .final { text-align: center; padding: 120px 0 104px; }
+    .final h2 { font-size: clamp(38px, 4.4vw, 62px); }
+    .final p { color: var(--gris); margin: 16px auto 30px; max-width: 30em; }
+    footer { border-top: 1px solid var(--linea); }
+    footer .envoltura { display: flex; gap: 24px; align-items: center; height: 72px; font-size: 14px; color: var(--gris); }
+    footer .envoltura span { margin-right: auto; }
+    footer a { text-decoration: none; } footer a:hover { color: var(--tinta); }
+
+    /* ---- teléfono y tableta ---- */
+    @media (max-width: 960px) {
+      .portada .envoltura, .funcion .envoltura, .funcion.al-reves .envoltura, .como .envoltura, .ia .envoltura { grid-template-columns: 1fr; gap: 32px; }
+      .funcion.al-reves .medio { order: 0; }
+      .portada .envoltura { padding-top: 24px; }
+      .funcion .envoltura, .ia .envoltura { padding-top: 72px; }
+      .cifras .envoltura { grid-template-columns: repeat(2, 1fr); }
+      .cifras div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .cifras div:nth-child(n+3) { border-top: 1px solid var(--linea); }
+      .como { margin-top: 80px; padding: 64px 0; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .envoltura { padding: 0 20px; }
+      .bajada { font-size: 17px; }
+      .barra .boton { display: none; }
+      .cifra { font-size: 44px; }
+      .cifras div + div { padding-left: 18px; }
+      footer .envoltura { flex-wrap: wrap; height: auto; padding: 20px; gap: 12px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <div class="envoltura">
+      <a class="marca" href="/">WebEdi<b>T</b>hor</a>
+      <button class="idioma" type="button" id="idioma" aria-label="Español / English"><span lang="en">ES</span><span lang="es">EN</span></button>
+      <a class="boton chico" href="/editor"><span lang="en">Open the editor</span><span lang="es">Abrir el editor</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="envoltura">
+        <div class="texto">
+          <h1><span lang="en">Landing pages with real motion, in one HTML file.</span><span lang="es">Landings con movimiento de verdad, en un solo archivo HTML.</span></h1>
+          <p class="bajada"><span lang="en">A visual editor that runs in your browser. Choose blocks, change the texts and photos, export. No code, no hosting to rent, nothing to install.</span><span lang="es">Un editor visual que corre en tu navegador. Eliges bloques, cambias textos y fotos, exportas. Sin código, sin alquilar hosting, sin instalar nada.</span></p>
+          <div class="acciones">
+            <a class="boton" href="/editor"><span lang="en">Open the editor</span><span lang="es">Abrir el editor</span></a>
+            <a class="enlace" href="/home/barva.html" target="_blank" rel="noopener"><span lang="en">See the café page ↗</span><span lang="es">Ver la página del café ↗</span></a>
+          </div>
+          <p class="nota"><span lang="en">Free. Your page is yours: an .html file and a .json you keep.</span><span lang="es">Gratis. Tu página es tuya: un .html y un .json que te quedas.</span></p>
+        </div>
+        <figure>
+          <div class="marco">
+            <div class="tira">barva.html</div>
+            <video src="/home/recorrido.mp4" poster="/home/recorrido.jpg" muted loop playsinline preload="metadata" width="1600" height="1000"
+              aria-label="A café landing page scrolling: booking form, menu, photos uncovering, product and giant footer"></video>
+          </div>
+          <figcaption class="pie-foto"><span lang="en">This café page is made only with the editor's blocks.</span><span lang="es">Esta página de cafetería está hecha solo con los bloques del editor.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cifras" aria-label="WebEdiThor in numbers">
+      <div class="envoltura">
+        <div><span class="cifra">17</span><span lang="en">ready-made blocks</span><span lang="es">bloques ya hechos</span></div>
+        <div><span class="cifra">60</span><span lang="en">variants to choose from</span><span lang="es">variantes para elegir</span></div>
+        <div><span class="cifra">1</span><span lang="en">.html file when you export</span><span lang="es">archivo .html al exportar</span></div>
+        <div><span class="cifra">0</span><span lang="en">servers to pay for</span><span lang="es">servidores que pagar</span></div>
+      </div>
+    </section>
+
+    <section class="funcion">
+      <div class="envoltura">
+        <div class="medio marco">
+          <div class="tira">barva.html</div>
+          <video src="/home/historia.mp4" poster="/home/historia.jpg" muted loop playsinline preload="none" width="1600" height="1000"
+            aria-label="A section that stays in place while four photos uncover one by one"></video>
+        </div>
+        <div class="texto">
+          <h2><span lang="en">Stories that unfold as you scroll</span><span lang="es">Historias que se destapan al bajar</span></h2>
+          <p><span lang="en">The section stays in place and the photos uncover one by one. It's a ready-made block: you only change the photos and the four texts.</span><span lang="es">La sección se queda quieta y las fotos se van destapando una a una. Es un bloque ya hecho: solo cambias las fotos y los cuatro textos.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="funcion al-reves">
+      <div class="envoltura">
+        <div class="medio marco">
+          <div class="tira">barva.html</div>
+          <video src="/home/pestanas.mp4" poster="/home/pestanas.jpg" muted loop playsinline preload="none" width="1600" height="1000"
+            aria-label="Tabs switching between espresso, V60 and cold brew"></video>
+        </div>
+        <div class="texto">
+          <h2><span lang="en">Tabs, carousels and questions that open</span><span lang="es">Pestañas, carruseles y preguntas que se abren</span></h2>
+          <p><span lang="en">They work with the keyboard and with screen readers, and if JavaScript is off everything is still there.</span><span lang="es">Funcionan con teclado y con lector de pantalla, y si JavaScript está apagado se sigue viendo todo.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="funcion">
+      <div class="envoltura">
+        <div class="medio">
+          <div class="telefono">
+            <video src="/home/movil.mp4" poster="/home/movil.jpg" muted loop playsinline preload="none" width="780" height="1316"
+              aria-label="The café page on a phone"></video>
+          </div>
+        </div>
+        <div class="texto">
+          <h2><span lang="en">Looks right on a phone</span><span lang="es">Se ve bien en el teléfono</span></h2>
+          <p><span lang="en">Switch to Mobile and adjust only what changes: everything else follows the desktop version. The menu turns into a hamburger on its own.</span><span lang="es">Pasas a Móvil y ajustas solo lo que cambia: lo demás sigue al escritorio. El menú se vuelve hamburguesa solo.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="funcion al-reves">
+      <div class="envoltura">
+        <div class="medio recorte">
+          <img src="/home/reserva.jpg" width="1400" height="316" loading="lazy" alt="Booking form: day, time, people and a 'Book via WhatsApp' button" />
+        </div>
+        <div class="texto">
+          <h2><span lang="en">Bookings through WhatsApp</span><span lang="es">Reservas por WhatsApp</span></h2>
+          <p><span lang="en">Day, time and number of people. The button opens WhatsApp with the message already written, straight to your number.</span><span lang="es">Día, hora y personas. El botón abre WhatsApp con el mensaje ya escrito, directo a tu número.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="como">
+      <div class="envoltura">
+        <div class="marco">
+          <img lang="en" src="/home/editor-en.jpg" width="1600" height="956" loading="lazy" alt="The editor: layers on the left, the page in the middle, a simple panel on the right" />
+          <img lang="es" src="/home/editor-es.jpg" width="1600" height="956" loading="lazy" alt="El editor: capas a la izquierda, la página en el centro y un panel sencillo a la derecha" />
+        </div>
+        <div class="pasos">
+          <h2><span lang="en">How it works</span><span lang="es">Cómo funciona</span></h2>
+          <div><h3><span lang="en">Add blocks</span><span lang="es">Añade bloques</span></h3>
+            <p><span lang="en">Navbar, hero, menu with prices, gallery, locations and hours, questions… 17 in total.</span><span lang="es">Navbar, portada, carta con precios, galería, locales y horarios, preguntas… 17 en total.</span></p></div>
+          <div><h3><span lang="en">Click and write</span><span lang="es">Toca y escribe</span></h3>
+            <p><span lang="en">Double-click any text to change it. The panel on the right shows only what matters.</span><span lang="es">Doble clic en cualquier texto para cambiarlo. El panel de la derecha enseña solo lo importante.</span></p></div>
+          <div><h3><span lang="en">Export one file</span><span lang="es">Exporta un archivo</span></h3>
+            <p><span lang="en">One .html with everything inside. Upload it to any hosting, or open it from your computer.</span><span lang="es">Un .html con todo dentro. Lo subes a cualquier hosting o lo abres desde tu computadora.</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ia">
+      <div class="envoltura">
+        <div class="texto">
+          <h2><span lang="en">Or let an AI write the first draft</span><span lang="es">O deja que una IA haga el primer borrador</span></h2>
+          <p><span lang="en">Copy the instruction from the editor, tell ChatGPT or Claude about your business and paste back what it answers. The editor builds the whole page, and you keep editing it by hand.</span><span lang="es">Copias la instrucción del editor, le cuentas tu negocio a ChatGPT o Claude y pegas lo que te responda. El editor arma la página entera, y luego la sigues editando a mano.</span></p>
+        </div>
+        <div class="marco">
+          <img lang="en" src="/home/ia-en.jpg" width="1600" height="956" loading="lazy" alt="Pasting an AI plan into the editor" />
+          <img lang="es" src="/home/ia-es.jpg" width="1600" height="956" loading="lazy" alt="Pegando un plan de IA en el editor" />
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="envoltura">
+        <h2><span lang="en">Open it and touch anything.</span><span lang="es">Ábrelo y toca cualquier cosa.</span></h2>
+        <p><span lang="en">It opens with the café page loaded, so there's something to play with.</span><span lang="es">Abre con la página del café cargada, para que tengas algo con qué jugar.</span></p>
+        <a class="boton" href="/editor"><span lang="en">Open the editor</span><span lang="es">Abrir el editor</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="envoltura">
+      <span>WebEdiThor · <span lang="en">by</span><span lang="es">por</span> m3nt41</span>
+      <a href="/editor"><span lang="en">Editor</span><span lang="es">Editor</span></a>
+      <a href="/home/barva.html" target="_blank" rel="noopener"><span lang="en">Café page</span><span lang="es">Página del café</span></a>
+    </div>
+  </footer>
+
+  <script>
+    // Idioma: el que se eligió antes, o el del navegador (español si empieza por "es"; si no, inglés).
+    (function () {
+      var raiz = document.documentElement;
+      var guardado = null; try { guardado = localStorage.getItem('webedithor:idioma-home'); } catch (e) {}
+      var poner = function (l) {
+        raiz.lang = l;
+        document.title = l === 'es' ? 'WebEdiThor: landings con movimiento de verdad, en un solo archivo HTML' : 'WebEdiThor: landing pages with real motion, in one HTML file';
+      };
+      poner(guardado || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
+      document.getElementById('idioma').addEventListener('click', function () {
+        var l = raiz.lang === 'es' ? 'en' : 'es'; poner(l);
+        try { localStorage.setItem('webedithor:idioma-home', l); } catch (e) {}
+      });
+    })();
+    // Vídeos: solo se reproducen mientras se ven (ahorra batería y datos). Con "reducir movimiento" no arrancan solos:
+    // se queda la imagen fija y salen los controles para darle al play si se quiere.
+    (function () {
+      var videos = [].slice.call(document.querySelectorAll('video'));
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { videos.forEach(function (v) { v.controls = true; }); return; }
+      var ver = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.preload = 'auto'; var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+          else e.target.pause();
+        });
+      }, { threshold: 0.25 });
+      videos.forEach(function (v) { ver.observe(v); });
+    })();
+  </script>
+</body>
+</html>

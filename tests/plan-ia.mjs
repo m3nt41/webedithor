@@ -239,8 +239,8 @@ t('plan 2: "aparecer" nunca escala ni mueve texto suelto (fundido, cascada de ca
 });
 
 t('instrucción con enlace: apunta a la guía del repo en texto plano, en los dos idiomas, y esos archivos existen', () => {
-  assert.equal(URL_GUIA.es, 'https://raw.githubusercontent.com/m3nt41/webedithor/main/docs/guia-ia.md');
-  assert.equal(URL_GUIA.en, 'https://raw.githubusercontent.com/m3nt41/webedithor/main/docs/guia-ia.en.md');
+  assert.equal(URL_GUIA.es, 'https://webedithor.m3nt41.com/guia-ia.md');
+  assert.equal(URL_GUIA.en, 'https://webedithor.m3nt41.com/guia-ia.en.md');
   assert.ok(existsSync('docs/guia-ia.md') && existsSync('docs/guia-ia.en.md'));
   const en = readFileSync('docs/guia-ia.en.md', 'utf8');
   assert.ok(en.startsWith('# Guide to building') && en.length <= 17900 && en.includes('"plan": 2'));

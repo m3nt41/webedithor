@@ -157,6 +157,8 @@ export const MAPA = {
   'tools/capturas-rediseno.mjs': NINGUNO, // capturas del editor para comparar la interfaz (docs/rediseno-interfaz/)
   'tools/capturas-readme.mjs': NINGUNO,   // genera docs/assets/*.jpg para el README (necesita npm run build)
   'tools/gen-gif-readme.mjs': NINGUNO,   // genera docs/assets/demo.gif (el GIF del README; necesita ffmpeg)
+  'tools/gen-home-media.mjs': NINGUNO,   // vídeos de la home (public/home/*.mp4) y la página del café exportada (public/home/barva.html)
+  'tools/gen-home-capturas.mjs': NINGUNO, // capturas del editor para la home (public/home/*.jpg; necesita el build de la demo)
   'tools/gen-og.mjs': NINGUNO,           // genera public/og.jpg (vista previa al compartir la demo; necesita el build de la demo)
   'public/': NINGUNO,                    // archivos que Vite copia tal cual a dist/ (hoy solo og.jpg)
   'tools/banco-texto.html': NINGUNO,      // banco de comparación a ojo, no lo usa el editor ni ningún test

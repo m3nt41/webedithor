@@ -13,9 +13,10 @@ import { moldeDe, moldeItem, MAX_ITEMS } from './molde.js';
 import { admiteEfecto, traeFiltro } from './plan2.js';
 import { ejemplosPlan } from './guiaia-ejemplos.js';
 
-/** La guía publicada en el repo (texto plano, sin la página de GitHub alrededor: las IAs la leen mejor). La genera
- *  tools/gen-guia-ia.mjs en los dos idiomas; el botón "Copiar instrucción con enlace" apunta a la del idioma del editor. */
-const RAW = 'https://raw.githubusercontent.com/m3nt41/webedithor/main/docs/';
+/** La guía publicada (texto plano: las IAs la leen mejor). La genera tools/gen-guia-ia.mjs en docs/, en los dos idiomas,
+ *  y tools/renombrar-build.mjs la copia a dist/, así que la sirve el propio dominio de la demo (no depende de que el
+ *  repo sea público). El botón "Copiar instrucción con enlace" apunta a la del idioma del editor. */
+const RAW = 'https://webedithor.m3nt41.com/';
 export const URL_GUIA = { es: `${RAW}guia-ia.md`, en: `${RAW}guia-ia.en.md` };
 
 /** Longitud máxima sugerida: algo más que el ejemplo, con mínimos razonables por tipo. */

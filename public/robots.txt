@@ -1,0 +1,6 @@
+# WebEdiThor: todo se puede rastrear. La página del café de ejemplo (/home/barva.html) lleva "noindex" por cabecera
+# (vercel.json) para que nadie la confunda con una cafetería real en Google.
+User-agent: *
+Allow: /
+
+Sitemap: https://webedithor.m3nt41.com/sitemap.xml

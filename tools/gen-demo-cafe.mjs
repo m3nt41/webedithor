@@ -195,7 +195,7 @@ for (const id of ['gallery', 'locales']) walk(porBloque(id), (n) => { if (n.type
 
 // Pie: el nombre gigante viene medido para 8 letras ("Almendro"); "Barva" tiene 5 → más grande para llenar el ancho
 // (en el editor: seleccionar «Nombre gigante» → Tamaño)
-buscar(porBloque('footer'), (n) => n.name === 'Nombre gigante').styles.base.fontSize = '50vw';
+buscar(porBloque('footer'), (n) => n.name === 'Nombre gigante').styles.base.fontSize = '44vw';
 
 // Marquesina (cinta) justo debajo de la portada: precios y horarios que pasan
 const cinta = createBlock('marquesina', 'cintaOscuro', 'calido');

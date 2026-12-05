@@ -79,6 +79,15 @@ if (danado) {
   av.querySelector('#danado-cerrar').addEventListener('click', () => av.remove());
 }
 
+// Demo pública (webedithor.m3nt41.com): cuenta visitas con Vercel Web Analytics (sin cookies ni datos personales; se activa
+// en el panel de Vercel → Analytics). Solo en el build de la demo y servida por https: el editor de doble clic no lo lleva.
+if (PAGINA_DEMO && location.protocol === 'https:') {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  const s = document.createElement('script');
+  s.defer = true; s.src = '/_vercel/insights/script.js';
+  document.head.appendChild(s);
+}
+
 // Demo web: quien entra sin NADA guardado ve la landing de muestra (una página vacía guardada se respeta).
 if (PAGINA_DEMO && nadaGuardado()) {
   iniciarCon(PAGINA_DEMO);

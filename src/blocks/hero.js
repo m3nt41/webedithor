@@ -24,7 +24,7 @@ export default {
     oscuro: { label: t('bloque.oscuro'), crear: () => {
       const m = MODOS.oscuro;
       return seccion('Hero', { ...CENTRADO, ...fondoModo(m) }, [
-        tit(1, 'Tu idea, en una landing inolvidable', { maxWidth: '16ch', fontSize: '72px' }, { fontSize: '42px' }),
+        tit(1, 'Tu idea, en una landing inolvidable', { maxWidth: '16ch', fontSize: '60px' }, { fontSize: '40px' }),
         lead('Diseño a medida, animaciones suaves y cero complicaciones.', m, { maxWidth: '48ch' }),
         boton('Hablemos', '#contacto', botonTema(m, 'l')),
       ], MOVIL);
@@ -51,7 +51,7 @@ export default {
         mobile: { gridTemplateColumns: '1fr', padding: '56px 20px', gap: '32px' },
         children: [
           columna('Textos', { gap: '24px', alignItems: 'flex-start' }, [
-            tit(1, 'Todo lo que tu negocio necesita', { fontSize: '56px' }, { fontSize: '38px' }),
+            tit(1, 'Todo lo que tu negocio necesita', { fontSize: '50px' }, { fontSize: '36px' }),
             lead('Un hero en dos columnas: mensaje a la izquierda, imagen a la derecha.', m),
             boton('Cotizar', '#contacto', botonTema(m, 'l')),
           ]),
@@ -68,7 +68,7 @@ export default {
         minHeight: '90vh', padding: `${AIRE.d} 32px`, ...fondoModo(m),
         fondoImagen: placeholderFondo(1600, 900, C.phOscuro), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 45,
       }, [
-        tit(1, 'Un lugar que se queda en la memoria', { maxWidth: '18ch', fontSize: '68px' }, { fontSize: '40px' }),
+        tit(1, 'Un lugar que se queda en la memoria', { maxWidth: '18ch', fontSize: '58px' }, { fontSize: '38px' }),
         lead('Sube tu foto en el panel "Fondo e imagen" y ajusta la capa oscura para que el texto se lea.', MODOS.oscuro, { maxWidth: '46ch', color: C.textoClaro }),
         boton('Reservar', '#contacto', botonTema(m, 'l')),
       ], { ...MOVIL, minHeight: '80vh' });
@@ -86,8 +86,8 @@ export default {
         fondoImagen: placeholderFondo(1600, 1000, C.oscuro2), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
         texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
-        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),
-        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(50px, 8.2vw, 124px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '46px' }, 'Segunda línea'),
+        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(44px, 6vw, 92px)' }, { fontSize: '42px' }, 'Título'),
+        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(46px, 6vw, 92px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '44px' }, 'Segunda línea'),
         n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
           lead('Tostamos en el barrio cada semana. Ven por un espresso, quédate a desayunar o llévate tu bolsa a casa.', m, { maxWidth: '30em', color: C.textoClaro }),
           n('container', { name: 'Botones', styles: { display: 'flex', gap: '12px', flexWrap: 'wrap' }, children: [
@@ -117,8 +117,8 @@ export default {
         fondoImagen: placeholderFondo(1600, 1000, C.oscuro2), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
         texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
-        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(48px, 8.2vw, 124px)' }, { fontSize: '44px' }, 'Título'),
-        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(50px, 8.2vw, 124px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '46px' }, 'Segunda línea'),
+        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(44px, 6vw, 92px)' }, { fontSize: '42px' }, 'Título'),
+        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(46px, 6vw, 92px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '44px' }, 'Segunda línea'),
         n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
           lead('Tostamos en el barrio cada semana. Ven por un espresso o quédate a desayunar.', m, { maxWidth: '26em', color: C.textoClaro }),
           n('container', {
@@ -144,7 +144,7 @@ export default {
         ...CENTRADO, alignItems: 'flex-start', textAlign: 'left', ...fondoModo(m),
         borderTop: `1px solid ${C.acento}`,
       }, [
-        tit(1, 'Hazlo con estilo', { fontSize: '72px', maxWidth: '12ch' }, { fontSize: '44px' }),
+        tit(1, 'Hazlo con estilo', { fontSize: '60px', maxWidth: '12ch' }, { fontSize: '40px' }),
         lead('Un mensaje directo, con espacio para respirar.', m, { maxWidth: '44ch' }),
         boton('Quiero la mía', '#contacto', botonTema(m, 'l')),
       ], MOVIL);

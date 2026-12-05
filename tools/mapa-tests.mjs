@@ -157,6 +157,9 @@ export const MAPA = {
   'tools/capturas-rediseno.mjs': NINGUNO, // capturas del editor para comparar la interfaz (docs/rediseno-interfaz/)
   'tools/capturas-readme.mjs': NINGUNO,   // genera docs/assets/*.png para el README (necesita npm run build)
   'tools/gen-gif-readme.mjs': NINGUNO,   // genera docs/assets/demo.gif (el GIF del README; necesita ffmpeg)
+  'tools/gen-og.mjs': NINGUNO,           // genera public/og.jpg (vista previa al compartir la demo; necesita el build de la demo)
+  'public/': NINGUNO,                    // archivos que Vite copia tal cual a dist/ (hoy solo og.jpg)
+  'docs/lanzamiento.md': NINGUNO,        // hoja de lanzamiento para m3nt41 (textos para redes)
   'tools/banco-texto.html': NINGUNO,      // banco de comparación a ojo, no lo usa el editor ni ningún test
   'tools/gen-demo-parallax.mjs': NINGUNO,
   'tools/gen-demo-estilo.mjs': ['tema'],

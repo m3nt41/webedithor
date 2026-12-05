@@ -63,7 +63,7 @@ const escena = (name, styles, hijos) => {
   return s;
 };
 
-const t56 = (text, name) => tit(2, text, { fontSize: '56px', maxWidth: '16ch' }, { fontSize: '34px' }, name);
+const t56 = (text, name) => tit(2, text, { fontSize: '44px', maxWidth: '16ch' }, { fontSize: '32px' }, name);
 
 export default {
   id: 'scene',
@@ -124,7 +124,7 @@ export default {
         paso(t56('Primero, una idea', 'Paso 1'), 'out', 2),
         paso(t56('Luego, el diseño', 'Paso 2'), 'inout', 2),
         paso(n('container', { name: 'Paso 3', styles: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px' }, children: [
-          tit(2, 'Y al final, tu landing', { fontSize: '56px', maxWidth: '16ch' }, { fontSize: '34px' }),
+          tit(2, 'Y al final, tu landing', { fontSize: '44px', maxWidth: '16ch' }, { fontSize: '32px' }),
           boton('Hablemos', '#contacto', botonTema(m, 'l')),
         ] }), 'in', 3),
       ]);

@@ -85,7 +85,7 @@ Claves propias del editor (no son CSS directo):
 - `acento`: fondo `#a68a56`, texto `#0c0c0e`, secundario `#0c0c0e`, línea `#0c0c0e`, tarjeta `#a68a56`, botón `#111111`/`#f7f5f0`, acento `#0c0c0e`
 - Títulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
 - Esquinas: botón `0`, tarjeta `0`, foto `0`.
-- Tamaños de título (escritorio → móvil): H1 64px → 40px, H2 44px → 32px, H3 24px → 21px.
+- Tamaños de título (escritorio → móvil): H1 56px → 38px, H2 38px → 30px, H3 22px → 20px.
 
 **`calido`**
 
@@ -96,7 +96,7 @@ Claves propias del editor (no son CSS directo):
 - `acento`: fondo `#b4471f`, texto `#faf6ef`, secundario `#faf6ef`, línea `#faf6ef`, tarjeta `#b4471f`, botón `#1f1a14`/`#f3ece1`, acento `#faf6ef`
 - Títulos: "Instrument Serif", Georgia, serif. Cuerpo: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif.
 - Esquinas: botón `999px`, tarjeta `24px`, foto `20px`.
-- Tamaños de título (escritorio → móvil): H1 76px → 44px, H2 52px → 36px, H3 28px → 23px.
+- Tamaños de título (escritorio → móvil): H1 62px → 40px, H2 44px → 32px, H3 25px → 21px.
 
 ## Animaciones
 
@@ -532,13 +532,13 @@ Hero oscuro con entrada en cascada y un acordeón de preguntas. Ejemplos grandes
               "base": {
                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                 "fontWeight": "500",
-                "fontSize": "64px",
+                "fontSize": "56px",
                 "lineHeight": "1.08",
                 "letterSpacing": "-0.02em",
                 "margin": "0"
               },
               "mobile": {
-                "fontSize": "40px"
+                "fontSize": "38px"
               }
             },
             "animation": null,
@@ -628,14 +628,14 @@ Hero oscuro con entrada en cascada y un acordeón de preguntas. Ejemplos grandes
               "base": {
                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                 "fontWeight": "500",
-                "fontSize": "44px",
+                "fontSize": "38px",
                 "lineHeight": "1.15",
                 "letterSpacing": "-0.015em",
                 "margin": "0",
                 "textAlign": "center"
               },
               "mobile": {
-                "fontSize": "32px"
+                "fontSize": "30px"
               }
             },
             "animation": {
@@ -698,13 +698,13 @@ Hero oscuro con entrada en cascada y un acordeón de preguntas. Ejemplos grandes
                       "base": {
                         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                         "fontWeight": "500",
-                        "fontSize": "24px",
+                        "fontSize": "22px",
                         "lineHeight": "1.25",
                         "letterSpacing": "-0.005em",
                         "margin": "0"
                       },
                       "mobile": {
-                        "fontSize": "21px"
+                        "fontSize": "20px"
                       }
                     },
                     "animation": null,
@@ -758,13 +758,13 @@ Hero oscuro con entrada en cascada y un acordeón de preguntas. Ejemplos grandes
                       "base": {
                         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                         "fontWeight": "500",
-                        "fontSize": "24px",
+                        "fontSize": "22px",
                         "lineHeight": "1.25",
                         "letterSpacing": "-0.005em",
                         "margin": "0"
                       },
                       "mobile": {
-                        "fontSize": "21px"
+                        "fontSize": "20px"
                       }
                     },
                     "animation": null,

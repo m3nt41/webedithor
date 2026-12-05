@@ -41,8 +41,8 @@ export const boton = (text, href = '#', styles = {}, name = 'Botón') =>
   n('button', { name, content: { text, href }, styles: { ...botonTema(MODOS.claro, 'm'), ...styles } });
 
 /** Imagen. */
-export const imagen = (src, alt = '', styles = {}, name = 'Imagen') =>
-  n('image', { name, content: { src, alt }, styles: { width: '100%', borderRadius: RECTO, ...styles } });
+export const imagen = (src, alt = '', styles = {}, name = 'Imagen', mobile = {}) =>
+  n('image', { name, content: { src, alt }, styles: { width: '100%', borderRadius: RECTO, ...styles }, mobile });
 
 /** Contenedor flex en columna (el más usado). */
 export const columna = (name, styles, children, mobile = {}) =>

@@ -59,13 +59,13 @@
               "base": {
                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                 "fontWeight": "500",
-                "fontSize": "64px",
+                "fontSize": "56px",
                 "lineHeight": "1.08",
                 "letterSpacing": "-0.02em",
                 "margin": "0"
               },
               "mobile": {
-                "fontSize": "40px"
+                "fontSize": "38px"
               }
             },
             "animation": null,
@@ -155,14 +155,14 @@
               "base": {
                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                 "fontWeight": "500",
-                "fontSize": "44px",
+                "fontSize": "38px",
                 "lineHeight": "1.15",
                 "letterSpacing": "-0.015em",
                 "margin": "0",
                 "textAlign": "center"
               },
               "mobile": {
-                "fontSize": "32px"
+                "fontSize": "30px"
               }
             },
             "animation": {
@@ -225,13 +225,13 @@
                       "base": {
                         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                         "fontWeight": "500",
-                        "fontSize": "24px",
+                        "fontSize": "22px",
                         "lineHeight": "1.25",
                         "letterSpacing": "-0.005em",
                         "margin": "0"
                       },
                       "mobile": {
-                        "fontSize": "21px"
+                        "fontSize": "20px"
                       }
                     },
                     "animation": null,
@@ -285,13 +285,13 @@
                       "base": {
                         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
                         "fontWeight": "500",
-                        "fontSize": "24px",
+                        "fontSize": "22px",
                         "lineHeight": "1.25",
                         "letterSpacing": "-0.005em",
                         "margin": "0"
                       },
                       "mobile": {
-                        "fontSize": "21px"
+                        "fontSize": "20px"
                       }
                     },
                     "animation": null,

@@ -24,7 +24,7 @@ export default {
     simple: { label: t('bloque.centrado'), crear: () => {
       const m = MODOS.claro;
       return seccion('Contacto', { gap: '24px', alignItems: 'center', textAlign: 'center', ...fondoModo(m) }, [
-        tit(2, '¿Hablamos?', { fontSize: '48px' }, { fontSize: '34px' }),
+        tit(2, '¿Hablamos?', { fontSize: '42px' }, { fontSize: '32px' }),
         lead('Cuéntanos tu idea y te respondemos hoy mismo.', m, { maxWidth: '44ch' }),
         botonWa(m),
       ]);
@@ -68,7 +68,7 @@ export default {
       const fondo = MODOS.claro, m = MODOS.acento;
       return seccion('Contacto', { ...fondoModo(fondo), paddingTop: '24px', paddingBottom: '40px' }, [
         n('container', { name: 'Franja', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '32px', flexWrap: 'wrap', padding: '72px 56px', borderRadius: RADIO.franja, ...fondoModo(m) }, mobile: { padding: '48px 28px' }, children: [
-          tit(2, 'Reserva tu mesa para el fin de semana', { color: m.fg, maxWidth: '11em', fontSize: '60px' }, { fontSize: '38px' }),
+          tit(2, 'Reserva tu mesa para el fin de semana', { color: m.fg, maxWidth: '13em', fontSize: '46px' }, { fontSize: '32px' }),
           botonWa(m, botonTema(m, 'l')),
         ] }),
       ], { paddingTop: '16px', paddingBottom: '32px', paddingLeft: '16px', paddingRight: '16px' });
@@ -77,7 +77,7 @@ export default {
     oscuro: { label: t('bloque.oscuro'), crear: () => {
       const m = MODOS.oscuro;
       return seccion('Contacto', { gap: '24px', alignItems: 'center', textAlign: 'center', ...fondoModo(m) }, [
-        tit(2, 'Empecemos hoy', { fontSize: '52px' }, { fontSize: '36px' }),
+        tit(2, 'Empecemos hoy', { fontSize: '44px' }, { fontSize: '32px' }),
         lead('Un mensaje y tu proyecto está en marcha.', m),
         botonWa(m),
       ]);

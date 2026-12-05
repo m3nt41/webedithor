@@ -11,7 +11,9 @@
 // ---- Lo que NO cambia entre estilos ----
 export const ANCHO = 1120;   // ancho máximo del contenido
 export const ANCHO_TEXTO = 760; // secciones de lectura (listas)
-export const AIRE = { d: '112px', m: '64px' };  // padding vertical de las secciones
+// Padding vertical de las secciones. Era 112px: en una laptop (1536×735 útiles con la escala de Windows al 125 %) casi un
+// tercio de la pantalla era aire y ninguna sección cabía (m3nt41, 2026-12-05).
+export const AIRE = { d: '80px', m: '56px' };
 /** Padding lateral que centra el contenido a un ancho máximo SIN añadir contenedores:
  *  el fondo de la sección ocupa todo el ancho y el contenido queda a `ancho` px como máximo. */
 export const lado = (ancho = ANCHO, minimo = 32) => `max(${minimo}px, calc((100% - ${ancho}px) / 2))`;
@@ -99,7 +101,7 @@ export const ESTILOS = {
     // botón primario: tinta en claro, acento en oscuro; eyebrows grises en claro, acento en oscuro
     MODOS: modosDe(C_EDITORIAL, { btnBg: C_EDITORIAL.tinta, btnFg: C_EDITORIAL.papel }, { btnBg: C_EDITORIAL.acento, btnFg: C_EDITORIAL.oscuro }, C_EDITORIAL.gris, C_EDITORIAL.acento),
     ...escalaDe({ fontFamily: F_EDITORIAL.titulo, fontWeight: '500' },
-      { h1: ['64px', '40px'], h2: ['44px', '32px'], h3: ['24px', '21px'], cita: ['36px', '26px'], precio: ['48px', '40px'], alto: ['1.08', '1.15', '1.25'] }),
+      { h1: ['56px', '38px'], h2: ['38px', '30px'], h3: ['22px', '20px'], cita: ['30px', '24px'], precio: ['42px', '36px'], alto: ['1.08', '1.15', '1.25'] }),
     ETIQUETA: { d: { fontSize: '12px', lineHeight: '1.4', letterSpacing: '0.18em', textTransform: 'uppercase', fontWeight: '500' }, m: {} },
     RADIO: { boton: '0', tarjeta: '0', foto: '0', franja: '0', circulo: '50%' },
     BOTON: { fontWeight: '500', letterSpacing: '0.02em' },
@@ -115,7 +117,7 @@ export const ESTILOS = {
     MODOS: modosDe(C_CALIDO, { btnBg: C_CALIDO.acento, btnFg: C_CALIDO.papel2 }, { btnBg: C_CALIDO.acento, btnFg: C_CALIDO.papel2 }, C_CALIDO.acento, C_CALIDO.acentoClaro),
     // Instrument Serif es estrecha y fina: va más grande, en grosor 400 y con menos interlineado
     ...escalaDe({ fontFamily: F_CALIDO.titulo, fontWeight: '400' },
-      { h1: ['76px', '44px'], h2: ['52px', '36px'], h3: ['28px', '23px'], cita: ['40px', '28px'], precio: ['56px', '44px'], alto: ['1.02', '1.08', '1.2'] }),
+      { h1: ['62px', '40px'], h2: ['44px', '32px'], h3: ['25px', '21px'], cita: ['32px', '25px'], precio: ['46px', '38px'], alto: ['1.02', '1.08', '1.2'] }),
     ETIQUETA: { d: { fontSize: '12px', lineHeight: '1.4', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: '600' }, m: {} },
     RADIO: { boton: '999px', tarjeta: '24px', foto: '20px', franja: '32px', circulo: '50%' },
     BOTON: { fontWeight: '600', letterSpacing: '0' },
@@ -133,8 +135,9 @@ export let C, MODOS, FUENTE, H1, H2, H3, CITA, PRECIO, ETIQUETA, RADIO, BOTON, T
 /** Esquina de las fotos (nombre antiguo; en Editorial es 0, de ahí "recto"). */
 export let RECTO;
 export const LEAD = { d: { fontSize: '20px', lineHeight: '1.6' }, m: { fontSize: '17px' } };
-export const CUERPO = { d: { fontSize: '16px', lineHeight: '1.65' }, m: {} };
-export const PEQUENO = { d: { fontSize: '14px', lineHeight: '1.5' }, m: {} };
+// Letra de lectura: un punto más grande que antes (con títulos gigantes y texto de 14 px "se lee fatal en PC", m3nt41)
+export const CUERPO = { d: { fontSize: '17px', lineHeight: '1.6' }, m: { fontSize: '16px' } };
+export const PEQUENO = { d: { fontSize: '15px', lineHeight: '1.5' }, m: {} };
 
 let activo = null;
 /** Pone un estilo como activo (si no existe, Editorial). Devuelve el nombre del que estaba. */

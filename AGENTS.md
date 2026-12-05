@@ -3,7 +3,7 @@
 This file is for agents (Claude Code, Codex, Cursor, Copilot…) working in this repository. There are two kinds of tasks:
 
 1. **Build a landing page** with WebEdiThor (the usual one) → read [Build a page](#build-a-page).
-2. **Change the editor's code** → read [`CLAUDE.md`](CLAUDE.md) (project rules, in Spanish) and [`CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+2. **Change the editor's code** → read [`CONTRIBUTING.md`](.github/CONTRIBUTING.md).
 
 ---
 

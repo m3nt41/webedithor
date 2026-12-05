@@ -77,6 +77,6 @@ There is no linter or TypeScript setup; please match the style of the surroundin
 
 ## About the AI context files
 
-`CLAUDE.md`, `PROGRESS.md` and `docs/historial.md` are the maintainer's working notes (in Spanish). You don't need to read them to contribute, but `PROGRESS.md` has the up-to-date list of known bugs and limitations.
+`PROGRESS.md` and `docs/historial.md` are the maintainer's working notes (in Spanish). You don't need to read them to contribute, but `PROGRESS.md` has the up-to-date list of known bugs and limitations.
 
 By contributing you agree that your work is released under the [MIT license](../LICENSE) and that you'll follow the [Code of Conduct](CODE_OF_CONDUCT.md).

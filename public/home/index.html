@@ -121,6 +121,7 @@
     footer .envoltura { display: flex; gap: 24px; align-items: center; height: 72px; font-size: 14px; color: var(--gris); }
     footer .envoltura span { margin-right: auto; }
     footer a { text-decoration: none; } footer a:hover { color: var(--tinta); }
+    footer .autor { border-bottom: 1px solid var(--linea); } footer .autor:hover { border-color: var(--tinta); }
 
     /* ---- teléfono y tableta ---- */
     @media (max-width: 960px) {
@@ -283,7 +284,7 @@
 
   <footer>
     <div class="envoltura">
-      <span>WebEdiThor · <span lang="en">by</span><span lang="es">por</span> m3nt41</span>
+      <span>WebEdiThor · <span lang="en">by</span><span lang="es">por</span> <a class="autor" href="https://m3nt41.com" target="_blank" rel="noopener">m3nt41</a></span>
       <a href="/editor"><span lang="en">Editor</span><span lang="es">Editor</span></a>
       <a href="/home/barva.html" target="_blank" rel="noopener"><span lang="en">Café page</span><span lang="es">Página del café</span></a>
     </div>

@@ -10,12 +10,6 @@
 </div>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="An animated café landing page scrolling: a hero with quick booking, a price marquee, the menu, a scroll story that uncovers four photos, a product in a circle with curved text, a carousel and a giant footer name" width="100%">
-  <br>
-  <sub>The sample landing (a café), made only with the editor · La landing de muestra (una cafetería), hecha solo con el editor</sub>
-</p>
-
-<p align="center">
   <img src="docs/assets/editor.jpg" alt="The WebEdiThor editor: layers on the left, the page in the middle, the inspector on the right" width="100%">
 </p>
 

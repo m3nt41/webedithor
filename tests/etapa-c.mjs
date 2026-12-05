@@ -1,5 +1,6 @@
 // Prueba de la etapa C de versatilidad (2026-12-03): botón flotante de WhatsApp, texto en círculo y reserva rápida.
-// Lógica en Node y, al final, la reserva exportada en un Firefox de prueba (elige opciones, envía y mira el mensaje).
+// Lógica en Node y, al final, la reserva exportada en un Firefox de prueba (elige opciones, envía y mira el mensaje)
+// y la reserva en el lienzo del editor (necesita npm run build).
 // Ejecutar: node tests/etapa-c.mjs
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -112,6 +113,27 @@ try {
   await d.sleep(300);
   const fl = await d.executeScript("return getComputedStyle(document.querySelector('.wa-flota')).display");
   t('Firefox: en el teléfono sí sale el botón flotante', () => assert.equal(fl, 'flex'));
+
+  // ---- En el lienzo del editor: las opciones se ven como el desplegable del export (primera + ▾) ----
+  const pr = pagina({ estilo: 'calido' }, createBlock('hero', 'reserva', 'calido'));
+  const op = [...rolesReserva(pr)].filter(([, r]) => r.rol === 'opciones').map(([id]) => id);
+  let lista; walk(pr, (x) => { if (x.id === op[0]) lista = x.content.text; });
+  const url = pathToFileURL(resolve('dist/editor.html')).href;
+  await d.manage().window().setRect({ width: 1500, height: 900 });
+  await d.get(url); await d.executeScript(`localStorage.setItem('editor-landings:pagina', arguments[0])`, JSON.stringify(pr)); await d.get(url); await d.sleep(900);
+  const sel = `#preview [data-id="${op[0]}"]`;
+  const visto = await d.executeScript(`return [...document.querySelectorAll('#preview [data-opciones]')].length + '|' + document.querySelector('${sel}').textContent`);
+  t('lienzo: cada lista de la reserva se ve como desplegable (primera opción + ▾), no la lista entera', () => {
+    assert.equal(visto, `3|${opcionesDe(lista)[0]} ▾`);
+  });
+  await d.executeScript(`document.querySelector('${sel}').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))`); await d.sleep(300);
+  const editando = await d.executeScript(`return document.querySelector('${sel}').textContent`);
+  await d.executeScript(`document.querySelector('${sel}').blur()`); await d.sleep(500);
+  const guardado = await d.executeScript(`let r; JSON.stringify(JSON.parse(localStorage.getItem('editor-landings:pagina')), (k, v) => { if (v && v.id === '${op[0]}') r = v.content.text; return v; }); return [r, document.querySelector('${sel}').textContent]`);
+  t('lienzo: con doble clic se edita la lista entera, y al salir se guarda entera y vuelve a verse como desplegable', () => {
+    assert.equal(editando, lista);
+    assert.deepEqual(guardado, [lista, `${opcionesDe(lista)[0]} ▾`]);
+  });
 } finally { await d.quit(); }
 
 console.log(`\n${ok} pruebas OK`);

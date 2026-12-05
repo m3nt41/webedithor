@@ -13,6 +13,7 @@ import { CSS_MENU_EDITOR } from '../core/menumovil.js';
 import { CSS_FILTRO } from '../animations/filtro.js';
 import { CSS_PESTANAS } from '../animations/pestanas.js';
 import { initTiradores } from './tiradores.js';
+import { rolesReserva, opcionesDe } from '../core/reserva.js';
 
 export function initPreview(host) {
   // 'stage' es la "pantalla"; en la Etapa 3 cambiará de ancho (móvil/escritorio)
@@ -43,8 +44,22 @@ export function initPreview(host) {
     conservarImagenes(nuevo);
     stage.replaceChildren(estilo, nuevo);
     desplazados.forEach(([id, x]) => { const e = stage.querySelector(`[data-id="${CSS.escape(id)}"]`); if (e) e.scrollLeft = x; });
+    verReservas(page);
     marcarSeleccion();
     medirLineas(stage);
+  }
+
+  // Reserva rápida: en el export cada lista de opciones es un desplegable (<select>) que enseña solo la primera.
+  // En el lienzo se ve igual (primera opción + ▾) en vez de la lista entera; la lista queda en data-opciones y
+  // vuelve al editar con doble clic (editar()). Solo cambia lo que se ve: el árbol no se toca.
+  function verReservas(page) {
+    for (const [id, r] of rolesReserva(page)) {
+      if (r.rol !== 'opciones') continue;
+      const el = stage.querySelector(`[data-id="${CSS.escape(id)}"]`);
+      if (!el) continue;
+      el.dataset.opciones = el.textContent;
+      el.textContent = (opcionesDe(el.textContent)[0] ?? '') + ' ▾';
+    }
   }
 
   // Una <img> recién creada mide 0 px hasta que carga, aunque sea la misma foto: la página se encogía un instante y el scroll saltaba.
@@ -97,7 +112,9 @@ export function initPreview(host) {
   // ---- Edición directa de texto ----
   function editar(el) {
     if (el.isContentEditable) return;
-    el.textContent = el.textContent; // por si tiene <span> de animación: queda texto plano
+    // por si tiene <span> de animación: queda texto plano. Las opciones de una reserva vuelven a su lista entera.
+    el.textContent = el.dataset.opciones ?? el.textContent;
+    delete el.dataset.opciones;
     // 'plaintext-only' evita pegar HTML ajeno; si el navegador no lo soporta, cae a 'true'
     el.contentEditable = 'plaintext-only';
     if (!el.isContentEditable) el.contentEditable = 'true';

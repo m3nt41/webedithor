@@ -16,19 +16,19 @@
 <!-- TODO (polish phase): logo above the title. The GIF is generated with: node tools/gen-gif-readme.mjs -->
 
 <p align="center">
-  <img src="docs/assets/demo.gif" alt="An animated landing page scrolling: hero text appearing, a marquee, a multi-step scroll scene, a gallery and giant moving words" width="100%">
+  <img src="docs/assets/demo.gif" alt="An animated café landing page scrolling: a hero with quick booking, a price marquee, the menu, a scroll story that uncovers four photos, a product in a circle with curved text, a carousel and a giant footer name" width="100%">
   <br>
-  <sub><b>The sample landing, built with WebEdiThor and exported as a single <code>.html</code></b> (its sample text is in Spanish)</sub>
+  <sub><b>The sample landing (a café), built only with WebEdiThor's blocks and exported as a single <code>.html</code></b> (its sample text is in Spanish)</sub>
 </p>
 
 <p align="center">
-  <img src="docs/assets/editor.png" alt="The WebEdiThor editor: layers on the left, the page in the middle, the inspector on the right" width="100%">
+  <img src="docs/assets/editor.jpg" alt="The WebEdiThor editor: layers on the left, the page in the middle, the inspector on the right" width="100%">
 </p>
 
 <table>
   <tr>
-    <td width="62%"><img src="docs/assets/vista-previa.png" alt="Preview: the real exported HTML running in an iframe"></td>
-    <td width="38%"><img src="docs/assets/movil.png" alt="Mobile view of the editor"></td>
+    <td width="62%"><img src="docs/assets/vista-previa.jpg" alt="Preview: the real exported HTML running in an iframe"></td>
+    <td width="38%"><img src="docs/assets/movil.jpg" alt="Mobile view of the editor"></td>
   </tr>
   <tr>
     <td align="center"><sub><b>👁 Preview</b>: the real exported HTML, not a simulation</sub></td>

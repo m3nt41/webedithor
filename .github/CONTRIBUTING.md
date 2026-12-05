@@ -7,7 +7,7 @@ Issues and PRs can be written in **English or Spanish**.
 ## Ways to help
 
 - 🐞 **Report a bug**: use the bug template. Say which browser you saw it in (Firefox and Chrome behave differently here) and, if you can, attach the page JSON (**Save JSON**).
-- 💡 **Suggest a feature**: open an issue first. The animation list in [`FEATURES.md`](FEATURES.md) is the official scope and is curated by the maintainer, so changes to it are discussed before any code.
+- 💡 **Suggest a feature**: open an issue first. The animation list in [`FEATURES.md`](../FEATURES.md) is the official scope and is curated by the maintainer, so changes to it are discussed before any code.
 - 🧱 **Add a block variant**: the easiest contribution. See [Adding things](#adding-things).
 - 🎬 **Add or improve an animation**: one module per animation in `src/animations/`.
 - 📝 **Docs, translations and tests** are always welcome.
@@ -63,7 +63,7 @@ If you add a test, register it in `SUITE` (`tools/lib-tests.mjs`) and in the rel
 
 `npm run test:firefox` (Playwright) may report **skipped** on some Windows machines when Firefox can't be launched. That is an environment issue, not a failure.
 
-The CLI in [`cli/`](cli/README.md) has its own tests (no browser needed): `cd cli && npm test`. It imports the editor's exporter, so run them too if you change `exporter.js`, `tree.js` or the blocks.
+The CLI in [`cli/`](../cli/README.md) has its own tests (no browser needed): `cd cli && npm test`. It imports the editor's exporter, so run them too if you change `exporter.js`, `tree.js` or the blocks.
 
 There is no linter or TypeScript setup; please match the style of the surrounding code and don't reformat files you aren't changing.
 
@@ -79,4 +79,4 @@ There is no linter or TypeScript setup; please match the style of the surroundin
 
 `CLAUDE.md`, `PROGRESS.md` and `docs/historial.md` are the maintainer's working notes (in Spanish). You don't need to read them to contribute, but `PROGRESS.md` has the up-to-date list of known bugs and limitations.
 
-By contributing you agree that your work is released under the [MIT license](LICENSE) and that you'll follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+By contributing you agree that your work is released under the [MIT license](../LICENSE) and that you'll follow the [Code of Conduct](CODE_OF_CONDUCT.md).

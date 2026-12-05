@@ -2,7 +2,7 @@
 
 An honest, living list. Nothing here is a promise or a date: it is the direction. Ideas are welcome through issues.
 
-The animation scope itself is tracked in [`FEATURES.md`](FEATURES.md), and known bugs and limitations in [`PROGRESS.md`](PROGRESS.md).
+The animation scope itself is tracked in [`FEATURES.md`](../FEATURES.md), and known bugs and limitations in [`PROGRESS.md`](../PROGRESS.md).
 
 ## ✅ Shipped
 
@@ -34,7 +34,7 @@ These are the cases where plain CSS isn't enough, so a small script (own code or
 
 ## 🛠️ Companion CLI (early version exists)
 
-A small command-line tool that **complements** the visual editor instead of replacing it. A first version (v0.1.0) lives in [`cli/`](cli/README.md) and is on npm: `npx webedithor`. It has `create`, `dev`, `audit`, `export` and `publish`, with no dependencies.
+A small command-line tool that **complements** the visual editor instead of replacing it. A first version (v0.1.0) lives in [`cli/`](../cli/README.md) and is on npm: `npx webedithor`. It has `create`, `dev`, `audit`, `export` and `publish`, with no dependencies.
 
 What is still open:
 

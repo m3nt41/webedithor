@@ -61,7 +61,7 @@ The editor keeps your page in the browser (`localStorage`) and cannot write to y
 3. **File › Save JSON** → save it back over `page.json`.
 4. `audit`, `export`, `publish` work on that file.
 
-Making `dev` save straight into the folder needs a design decision (a tiny local save endpoint, or the File System Access API, which is Chromium-only). It is listed in the [roadmap](../ROADMAP.md).
+Making `dev` save straight into the folder needs a design decision (a tiny local save endpoint, or the File System Access API, which is Chromium-only). It is listed in the [roadmap](../docs/ROADMAP.md).
 
 ## Templates
 

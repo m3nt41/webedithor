@@ -1,6 +1,6 @@
 // Plantillas de `create`. Se construyen con los MISMOS bloques del editor (createBlock), no son copias de un JSON:
 // si un bloque cambia, la plantilla se actualiza sola. Son combinaciones de bloques con el texto de ejemplo del editor.
-// (Plantillas con contenido real, tipo "saas" o "portfolio", son trabajo pendiente: ver ROADMAP.md.)
+// (Plantillas con contenido real, tipo "saas" o "portfolio", son trabajo pendiente: ver docs/ROADMAP.md.)
 import { createBlock, createPage, NOMBRES_ESTILO } from './lib/editor.js';
 
 export const STYLES = NOMBRES_ESTILO; // editorial (paper, square) | calido (cream, terracotta, rounded)

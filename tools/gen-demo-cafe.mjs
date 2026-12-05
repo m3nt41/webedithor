@@ -83,7 +83,7 @@ const plan = {
       ],
     ] },
     { bloque: 'producto', variante: 'claro', aparecer: 'fundido', valores: [
-      foto('1587734195503-904fca47e0e9', 900, 'Taza llena de granos de café'),
+      foto('1512568400610-62da28bc8a13', 900, 'Taza de café vista desde arriba sobre granos tostados'), // centrada: va en un círculo
       'Café en casa',
       'Barva, tueste medio',
       '₡7 500',

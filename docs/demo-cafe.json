@@ -2,7 +2,7 @@
   "app": "editor-landings",
   "version": 1,
   "page": {
-    "id": "6d791b9c8h",
+    "id": "6e86dcf08h",
     "type": "page",
     "name": "Página",
     "styles": {
@@ -22,7 +22,7 @@
     "animation": null,
     "children": [
       {
-        "id": "eda046442",
+        "id": "8ee4a9a52",
         "type": "section",
         "name": "Aviso",
         "styles": {
@@ -51,7 +51,7 @@
         "animation": null,
         "children": [
           {
-            "id": "2431a3950",
+            "id": "219ecae90",
             "type": "text",
             "name": "Texto",
             "styles": {
@@ -70,7 +70,7 @@
             "children": []
           },
           {
-            "id": "499dd5da1",
+            "id": "1864e44c1",
             "type": "button",
             "name": "Enlace",
             "styles": {
@@ -97,7 +97,7 @@
         ]
       },
       {
-        "id": "7cbfa71e9",
+        "id": "87ab47869",
         "type": "section",
         "name": "Navbar",
         "styles": {
@@ -131,7 +131,7 @@
         "animation": null,
         "children": [
           {
-            "id": "bdbbd4e73",
+            "id": "07297e6e3",
             "type": "text",
             "name": "Logo",
             "styles": {
@@ -151,7 +151,7 @@
             "children": []
           },
           {
-            "id": "9d5d05227",
+            "id": "4a9ed7ca7",
             "type": "container",
             "name": "Enlaces",
             "styles": {
@@ -172,7 +172,7 @@
             "animation": null,
             "children": [
               {
-                "id": "c777b7b24",
+                "id": "7d548d7a4",
                 "type": "button",
                 "name": "Enlace",
                 "styles": {
@@ -199,7 +199,7 @@
                 "children": []
               },
               {
-                "id": "250a7efe5",
+                "id": "829b98915",
                 "type": "button",
                 "name": "Enlace",
                 "styles": {
@@ -226,7 +226,7 @@
                 "children": []
               },
               {
-                "id": "470bed886",
+                "id": "cedf850f6",
                 "type": "button",
                 "name": "Enlace",
                 "styles": {
@@ -253,7 +253,7 @@
                 "children": []
               },
               {
-                "id": "5a38c180a",
+                "id": "511a58b3a",
                 "type": "button",
                 "name": "Enlace",
                 "styles": {
@@ -280,7 +280,7 @@
                 "children": []
               },
               {
-                "id": "f9e93162b",
+                "id": "3112a02eb",
                 "type": "button",
                 "name": "Enlace",
                 "styles": {
@@ -309,7 +309,7 @@
             ]
           },
           {
-            "id": "31a2319e8",
+            "id": "eb78d7398",
             "type": "button",
             "name": "Botón de acción",
             "styles": {
@@ -341,7 +341,7 @@
         ]
       },
       {
-        "id": "35c1d9c8s",
+        "id": "adef0a69s",
         "type": "section",
         "name": "Hero",
         "styles": {
@@ -376,7 +376,7 @@
         "animation": null,
         "children": [
           {
-            "id": "d7283b50c",
+            "id": "7106e208c",
             "type": "text",
             "name": "Dato",
             "styles": {
@@ -396,7 +396,7 @@
             "children": []
           },
           {
-            "id": "09e0ee56d",
+            "id": "0e57b2f6d",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -427,7 +427,7 @@
             "children": []
           },
           {
-            "id": "05d95997e",
+            "id": "6fc9bfcce",
             "type": "text",
             "name": "Segunda línea",
             "styles": {
@@ -450,7 +450,7 @@
             "children": []
           },
           {
-            "id": "7c18dec1r",
+            "id": "f4979c6br",
             "type": "container",
             "name": "Pie de portada",
             "styles": {
@@ -468,7 +468,7 @@
             "animation": null,
             "children": [
               {
-                "id": "66ce4bc2f",
+                "id": "204a0474f",
                 "type": "text",
                 "name": "Subtítulo",
                 "styles": {
@@ -490,7 +490,7 @@
                 "children": []
               },
               {
-                "id": "91ba90e4q",
+                "id": "f08d6a04q",
                 "type": "container",
                 "name": "Reserva",
                 "styles": {
@@ -518,7 +518,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "02c89389i",
+                    "id": "f0a94f4fi",
                     "type": "container",
                     "name": "Campo",
                     "styles": {
@@ -539,7 +539,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "ff2affb1g",
+                        "id": "6739e043g",
                         "type": "text",
                         "name": "Etiqueta",
                         "styles": {
@@ -561,7 +561,7 @@
                         "children": []
                       },
                       {
-                        "id": "a5d36908h",
+                        "id": "d0405e3ah",
                         "type": "text",
                         "name": "Opciones",
                         "styles": {
@@ -582,7 +582,7 @@
                     ]
                   },
                   {
-                    "id": "6d64f572l",
+                    "id": "b5c5307al",
                     "type": "container",
                     "name": "Campo",
                     "styles": {
@@ -603,7 +603,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "0b441b69j",
+                        "id": "1a5eabf6j",
                         "type": "text",
                         "name": "Etiqueta",
                         "styles": {
@@ -625,7 +625,7 @@
                         "children": []
                       },
                       {
-                        "id": "40fb4b09k",
+                        "id": "5e4ce49fk",
                         "type": "text",
                         "name": "Opciones",
                         "styles": {
@@ -646,7 +646,7 @@
                     ]
                   },
                   {
-                    "id": "22b27f8do",
+                    "id": "5c92ee77o",
                     "type": "container",
                     "name": "Campo",
                     "styles": {
@@ -667,7 +667,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "cab1f45bm",
+                        "id": "309b7831m",
                         "type": "text",
                         "name": "Etiqueta",
                         "styles": {
@@ -689,7 +689,7 @@
                         "children": []
                       },
                       {
-                        "id": "b430e349n",
+                        "id": "fde8582an",
                         "type": "text",
                         "name": "Opciones",
                         "styles": {
@@ -710,7 +710,7 @@
                     ]
                   },
                   {
-                    "id": "e0d6515cp",
+                    "id": "b43325dap",
                     "type": "button",
                     "name": "Botón",
                     "styles": {
@@ -749,7 +749,7 @@
         ]
       },
       {
-        "id": "28a32b748g",
+        "id": "96062d328g",
         "type": "section",
         "name": "Marquesina",
         "styles": {
@@ -772,7 +772,7 @@
         "animation": null,
         "children": [
           {
-            "id": "ea76e2b58f",
+            "id": "7d32b8128f",
             "type": "container",
             "name": "Marquesina cinta",
             "styles": {
@@ -797,7 +797,7 @@
             "animation": null,
             "children": [
               {
-                "id": "e1c3293e85",
+                "id": "9befe3fa85",
                 "type": "text",
                 "name": "Texto",
                 "styles": {
@@ -819,7 +819,7 @@
                 "children": []
               },
               {
-                "id": "bbab78c086",
+                "id": "57e56a1586",
                 "type": "text",
                 "name": "Separador",
                 "styles": {
@@ -841,7 +841,7 @@
                 "children": []
               },
               {
-                "id": "5b23587387",
+                "id": "8806f07887",
                 "type": "text",
                 "name": "Texto",
                 "styles": {
@@ -863,7 +863,7 @@
                 "children": []
               },
               {
-                "id": "4165e4ca88",
+                "id": "d713977888",
                 "type": "text",
                 "name": "Separador",
                 "styles": {
@@ -885,7 +885,7 @@
                 "children": []
               },
               {
-                "id": "690600f889",
+                "id": "facffa4489",
                 "type": "text",
                 "name": "Texto",
                 "styles": {
@@ -907,7 +907,7 @@
                 "children": []
               },
               {
-                "id": "b69ddbce8a",
+                "id": "4519645e8a",
                 "type": "text",
                 "name": "Separador",
                 "styles": {
@@ -929,7 +929,7 @@
                 "children": []
               },
               {
-                "id": "e6ec1a758b",
+                "id": "b89e48d78b",
                 "type": "text",
                 "name": "Texto",
                 "styles": {
@@ -951,7 +951,7 @@
                 "children": []
               },
               {
-                "id": "1047e82a8c",
+                "id": "5f721a858c",
                 "type": "text",
                 "name": "Separador",
                 "styles": {
@@ -973,7 +973,7 @@
                 "children": []
               },
               {
-                "id": "3c243e1f8d",
+                "id": "0d28af508d",
                 "type": "text",
                 "name": "Texto",
                 "styles": {
@@ -995,7 +995,7 @@
                 "children": []
               },
               {
-                "id": "c16396528e",
+                "id": "4ee646b08e",
                 "type": "text",
                 "name": "Separador",
                 "styles": {
@@ -1021,7 +1021,7 @@
         ]
       },
       {
-        "id": "6946fb7016",
+        "id": "e7ee28b316",
         "type": "section",
         "name": "Manifiesto",
         "styles": {
@@ -1052,7 +1052,7 @@
         "animation": null,
         "children": [
           {
-            "id": "81f9b6dav",
+            "id": "3ed12247v",
             "type": "container",
             "name": "Frase",
             "styles": {
@@ -1067,7 +1067,7 @@
             "animation": null,
             "children": [
               {
-                "id": "78060d3ct",
+                "id": "c0ab1efft",
                 "type": "text",
                 "name": "Frase",
                 "styles": {
@@ -1093,7 +1093,7 @@
                 "children": []
               },
               {
-                "id": "0988a2aau",
+                "id": "acd868feu",
                 "type": "text",
                 "name": "Frase apagada",
                 "styles": {
@@ -1120,7 +1120,7 @@
             ]
           },
           {
-            "id": "45b19aae15",
+            "id": "99e42a9715",
             "type": "container",
             "name": "Datos",
             "styles": {
@@ -1145,7 +1145,7 @@
             },
             "children": [
               {
-                "id": "72ece071y",
+                "id": "613e93e7y",
                 "type": "container",
                 "name": "Dato",
                 "styles": {
@@ -1160,7 +1160,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "2b88ae57w",
+                    "id": "2dadd2a9w",
                     "type": "text",
                     "name": "Cifra",
                     "styles": {
@@ -1183,7 +1183,7 @@
                     "children": []
                   },
                   {
-                    "id": "b1854743x",
+                    "id": "c78d1940x",
                     "type": "text",
                     "name": "Texto",
                     "styles": {
@@ -1204,7 +1204,7 @@
                 ]
               },
               {
-                "id": "bf0f0b6311",
+                "id": "87e03a2d11",
                 "type": "container",
                 "name": "Dato",
                 "styles": {
@@ -1219,7 +1219,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "afbd7fb3z",
+                    "id": "e84f1182z",
                     "type": "text",
                     "name": "Cifra",
                     "styles": {
@@ -1242,7 +1242,7 @@
                     "children": []
                   },
                   {
-                    "id": "16802fbd10",
+                    "id": "7a1b207410",
                     "type": "text",
                     "name": "Texto",
                     "styles": {
@@ -1263,7 +1263,7 @@
                 ]
               },
               {
-                "id": "855b487614",
+                "id": "fe54790514",
                 "type": "container",
                 "name": "Dato",
                 "styles": {
@@ -1278,7 +1278,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "b06d04ab12",
+                    "id": "57e5882c12",
                     "type": "text",
                     "name": "Cifra",
                     "styles": {
@@ -1301,7 +1301,7 @@
                     "children": []
                   },
                   {
-                    "id": "bd11787413",
+                    "id": "f797fba413",
                     "type": "text",
                     "name": "Texto",
                     "styles": {
@@ -1326,7 +1326,7 @@
         ]
       },
       {
-        "id": "fff3184129",
+        "id": "7ac3fef629",
         "type": "section",
         "name": "Carta",
         "styles": {
@@ -1361,7 +1361,7 @@
         },
         "children": [
           {
-            "id": "c36d2a9917",
+            "id": "2dd59d1a17",
             "type": "image",
             "name": "Foto",
             "styles": {
@@ -1381,7 +1381,7 @@
             "children": []
           },
           {
-            "id": "412aa3a028",
+            "id": "1864475128",
             "type": "container",
             "name": "Carta",
             "styles": {
@@ -1396,7 +1396,7 @@
             "animation": null,
             "children": [
               {
-                "id": "9586e49d1a",
+                "id": "0a0a1c731a",
                 "type": "container",
                 "name": "Cabecera",
                 "styles": {
@@ -1411,7 +1411,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "e045e45618",
+                    "id": "4faee3d118",
                     "type": "text",
                     "name": "Etiqueta",
                     "styles": {
@@ -1433,7 +1433,7 @@
                     "children": []
                   },
                   {
-                    "id": "c567d1f219",
+                    "id": "1dcaad9e19",
                     "type": "heading",
                     "name": "Título",
                     "styles": {
@@ -1459,7 +1459,7 @@
                 ]
               },
               {
-                "id": "cb26c33b24",
+                "id": "4f40ed7b24",
                 "type": "container",
                 "name": "Grupos",
                 "styles": {
@@ -1474,7 +1474,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "244b01331r",
+                    "id": "2b2100711r",
                     "type": "container",
                     "name": "Grupo",
                     "styles": {
@@ -1489,7 +1489,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "0f1e3c221b",
+                        "id": "dc598b631b",
                         "type": "text",
                         "name": "Nombre del grupo",
                         "styles": {
@@ -1513,7 +1513,7 @@
                         "children": []
                       },
                       {
-                        "id": "8fd6524c1g",
+                        "id": "4a352f5c1g",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -1531,7 +1531,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "0130805b1e",
+                            "id": "ee2d9ac31e",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -1546,7 +1546,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "369b67ba1c",
+                                "id": "4b25228a1c",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -1564,7 +1564,7 @@
                                 "children": []
                               },
                               {
-                                "id": "27d41c7f1d",
+                                "id": "66965f231d",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -1585,7 +1585,7 @@
                             ]
                           },
                           {
-                            "id": "db94b8351f",
+                            "id": "ce1486201f",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -1608,7 +1608,7 @@
                         ]
                       },
                       {
-                        "id": "642e55e71l",
+                        "id": "bfd21daf1l",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -1626,7 +1626,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "8c61253c1j",
+                            "id": "9c41ddf01j",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -1641,7 +1641,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "edd6105c1h",
+                                "id": "1e2014ef1h",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -1659,7 +1659,7 @@
                                 "children": []
                               },
                               {
-                                "id": "c5f3b6311i",
+                                "id": "358581181i",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -1680,7 +1680,7 @@
                             ]
                           },
                           {
-                            "id": "c8160cd41k",
+                            "id": "bbf3ea851k",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -1703,7 +1703,7 @@
                         ]
                       },
                       {
-                        "id": "15f60cdc1q",
+                        "id": "2ffbe36c1q",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -1721,7 +1721,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "49abf63f1o",
+                            "id": "011edc301o",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -1736,7 +1736,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "750fefc01m",
+                                "id": "ee08f5151m",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -1754,7 +1754,7 @@
                                 "children": []
                               },
                               {
-                                "id": "89969d911n",
+                                "id": "fba38f7b1n",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -1775,7 +1775,7 @@
                             ]
                           },
                           {
-                            "id": "d5aa0e9e1p",
+                            "id": "7bf81cc11p",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -1798,7 +1798,7 @@
                         ]
                       },
                       {
-                        "id": "1ffe33362a",
+                        "id": "28a5d2002a",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -1816,7 +1816,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "0e2956422b",
+                            "id": "e73da5712b",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -1831,7 +1831,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "9e21cbc12c",
+                                "id": "351530482c",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -1849,7 +1849,7 @@
                                 "children": []
                               },
                               {
-                                "id": "8166c7ae2d",
+                                "id": "5b9070152d",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -1870,7 +1870,7 @@
                             ]
                           },
                           {
-                            "id": "fab0e78a2e",
+                            "id": "b444d0b52e",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -1895,7 +1895,7 @@
                     ]
                   },
                   {
-                    "id": "c662732323",
+                    "id": "08581f4a23",
                     "type": "container",
                     "name": "Grupo",
                     "styles": {
@@ -1910,7 +1910,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "88fc69b61s",
+                        "id": "0d3ccca21s",
                         "type": "text",
                         "name": "Nombre del grupo",
                         "styles": {
@@ -1934,7 +1934,7 @@
                         "children": []
                       },
                       {
-                        "id": "c99440ad1x",
+                        "id": "a8b9d6fb1x",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -1952,7 +1952,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "db6535ce1v",
+                            "id": "c6b465961v",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -1967,7 +1967,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "73c124e51t",
+                                "id": "d4af0db31t",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -1985,7 +1985,7 @@
                                 "children": []
                               },
                               {
-                                "id": "bfe420c81u",
+                                "id": "a073e3611u",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -2006,7 +2006,7 @@
                             ]
                           },
                           {
-                            "id": "0703100e1w",
+                            "id": "944ab0e41w",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -2029,7 +2029,7 @@
                         ]
                       },
                       {
-                        "id": "bbc2509422",
+                        "id": "eb716f1622",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -2047,7 +2047,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "83d4cc0220",
+                            "id": "d20c496620",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -2062,7 +2062,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "fba580fb1y",
+                                "id": "15a78c161y",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -2080,7 +2080,7 @@
                                 "children": []
                               },
                               {
-                                "id": "234264031z",
+                                "id": "76a815561z",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -2101,7 +2101,7 @@
                             ]
                           },
                           {
-                            "id": "5311e02f21",
+                            "id": "228f597321",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -2124,7 +2124,7 @@
                         ]
                       },
                       {
-                        "id": "87009f0d2f",
+                        "id": "ca18308f2f",
                         "type": "container",
                         "name": "Plato",
                         "styles": {
@@ -2142,7 +2142,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "9059ea6e2g",
+                            "id": "a2a63c452g",
                             "type": "container",
                             "name": "Nombre y detalle",
                             "styles": {
@@ -2157,7 +2157,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "ea2bf8952h",
+                                "id": "6996cd1e2h",
                                 "type": "text",
                                 "name": "Nombre",
                                 "styles": {
@@ -2175,7 +2175,7 @@
                                 "children": []
                               },
                               {
-                                "id": "fe8ffc5a2i",
+                                "id": "852a1a272i",
                                 "type": "text",
                                 "name": "Descripción",
                                 "styles": {
@@ -2196,7 +2196,7 @@
                             ]
                           },
                           {
-                            "id": "8dcb9ecb2j",
+                            "id": "c38fcc1e2j",
                             "type": "text",
                             "name": "Precio",
                             "styles": {
@@ -2223,7 +2223,7 @@
                 ]
               },
               {
-                "id": "18a5920027",
+                "id": "1433e5f627",
                 "type": "container",
                 "name": "Botones",
                 "styles": {
@@ -2238,7 +2238,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "2fd6faef25",
+                    "id": "aeed967425",
                     "type": "button",
                     "name": "Botón",
                     "styles": {
@@ -2268,7 +2268,7 @@
                     "children": []
                   },
                   {
-                    "id": "f181ff4126",
+                    "id": "d9c0cabb26",
                     "type": "button",
                     "name": "Botón secundario",
                     "styles": {
@@ -2304,7 +2304,7 @@
         ]
       },
       {
-        "id": "4cc050533c",
+        "id": "bd9c0c163c",
         "type": "section",
         "name": "Historia",
         "styles": {
@@ -2330,7 +2330,7 @@
         "animation": null,
         "children": [
           {
-            "id": "dc99a7003a",
+            "id": "45eb58323a",
             "type": "container",
             "name": "Cabecera",
             "styles": {
@@ -2348,7 +2348,7 @@
             "animation": null,
             "children": [
               {
-                "id": "114f892e38",
+                "id": "ab19bf1838",
                 "type": "text",
                 "name": "Etiqueta",
                 "styles": {
@@ -2370,7 +2370,7 @@
                 "children": []
               },
               {
-                "id": "bf8b7efb39",
+                "id": "f37073d539",
                 "type": "heading",
                 "name": "Título",
                 "styles": {
@@ -2397,7 +2397,7 @@
             ]
           },
           {
-            "id": "cc9b568d3b",
+            "id": "4772eca53b",
             "type": "container",
             "name": "Historia",
             "styles": {
@@ -2417,7 +2417,7 @@
             },
             "children": [
               {
-                "id": "b25f92312p",
+                "id": "f8b7fb9a2p",
                 "type": "container",
                 "name": "Paso",
                 "styles": {
@@ -2435,7 +2435,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "be90dc162k",
+                    "id": "bc0ecdd42k",
                     "type": "image",
                     "name": "Foto",
                     "styles": {
@@ -2458,7 +2458,7 @@
                     "children": []
                   },
                   {
-                    "id": "357b61b32o",
+                    "id": "1e583e7a2o",
                     "type": "container",
                     "name": "Texto",
                     "styles": {
@@ -2483,7 +2483,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "fce1aeee2l",
+                        "id": "cc0ff0c42l",
                         "type": "text",
                         "name": "Número",
                         "styles": {
@@ -2505,7 +2505,7 @@
                         "children": []
                       },
                       {
-                        "id": "bfb1f8af2m",
+                        "id": "f073cd5e2m",
                         "type": "heading",
                         "name": "Título",
                         "styles": {
@@ -2529,7 +2529,7 @@
                         "children": []
                       },
                       {
-                        "id": "e0bc7cec2n",
+                        "id": "4000443b2n",
                         "type": "text",
                         "name": "Texto",
                         "styles": {
@@ -2553,7 +2553,7 @@
                 ]
               },
               {
-                "id": "0d33558e2v",
+                "id": "ee64e35b2v",
                 "type": "container",
                 "name": "Paso",
                 "styles": {
@@ -2571,7 +2571,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "c61ae30c2q",
+                    "id": "a876bc162q",
                     "type": "image",
                     "name": "Foto",
                     "styles": {
@@ -2594,7 +2594,7 @@
                     "children": []
                   },
                   {
-                    "id": "c3e805d32u",
+                    "id": "b99adf622u",
                     "type": "container",
                     "name": "Texto",
                     "styles": {
@@ -2619,7 +2619,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "0a24b0602r",
+                        "id": "3f806e352r",
                         "type": "text",
                         "name": "Número",
                         "styles": {
@@ -2641,7 +2641,7 @@
                         "children": []
                       },
                       {
-                        "id": "d21e3fa72s",
+                        "id": "5c573d872s",
                         "type": "heading",
                         "name": "Título",
                         "styles": {
@@ -2665,7 +2665,7 @@
                         "children": []
                       },
                       {
-                        "id": "1c94457f2t",
+                        "id": "2c30fedc2t",
                         "type": "text",
                         "name": "Texto",
                         "styles": {
@@ -2689,7 +2689,7 @@
                 ]
               },
               {
-                "id": "443e4dca31",
+                "id": "ce85597431",
                 "type": "container",
                 "name": "Paso",
                 "styles": {
@@ -2707,7 +2707,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "71b568ed2w",
+                    "id": "4e9b078d2w",
                     "type": "image",
                     "name": "Foto",
                     "styles": {
@@ -2730,7 +2730,7 @@
                     "children": []
                   },
                   {
-                    "id": "9ed3902830",
+                    "id": "0eab3f2230",
                     "type": "container",
                     "name": "Texto",
                     "styles": {
@@ -2755,7 +2755,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "73d80df32x",
+                        "id": "70e257cf2x",
                         "type": "text",
                         "name": "Número",
                         "styles": {
@@ -2777,7 +2777,7 @@
                         "children": []
                       },
                       {
-                        "id": "a976befa2y",
+                        "id": "60e053c82y",
                         "type": "heading",
                         "name": "Título",
                         "styles": {
@@ -2801,7 +2801,7 @@
                         "children": []
                       },
                       {
-                        "id": "48b4c9602z",
+                        "id": "b2185c3d2z",
                         "type": "text",
                         "name": "Texto",
                         "styles": {
@@ -2825,7 +2825,7 @@
                 ]
               },
               {
-                "id": "b0eb308c37",
+                "id": "d0b2a71b37",
                 "type": "container",
                 "name": "Paso",
                 "styles": {
@@ -2843,7 +2843,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "dbf8d0f832",
+                    "id": "93e3164d32",
                     "type": "image",
                     "name": "Foto",
                     "styles": {
@@ -2866,7 +2866,7 @@
                     "children": []
                   },
                   {
-                    "id": "c432dc8336",
+                    "id": "fa3fe12936",
                     "type": "container",
                     "name": "Texto",
                     "styles": {
@@ -2891,7 +2891,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "4f264ff933",
+                        "id": "304d5aca33",
                         "type": "text",
                         "name": "Número",
                         "styles": {
@@ -2913,7 +2913,7 @@
                         "children": []
                       },
                       {
-                        "id": "04612e0f34",
+                        "id": "95b3bf5034",
                         "type": "heading",
                         "name": "Título",
                         "styles": {
@@ -2937,7 +2937,7 @@
                         "children": []
                       },
                       {
-                        "id": "81a5b9c435",
+                        "id": "0483babf35",
                         "type": "text",
                         "name": "Texto",
                         "styles": {
@@ -2965,7 +2965,7 @@
         ]
       },
       {
-        "id": "a51d40d73v",
+        "id": "ba2f81d33v",
         "type": "section",
         "name": "Producto",
         "styles": {
@@ -3000,7 +3000,7 @@
         },
         "children": [
           {
-            "id": "7e92c1f23e",
+            "id": "2feaf4113e",
             "type": "container",
             "name": "Círculo",
             "styles": {
@@ -3024,7 +3024,7 @@
             "animation": null,
             "children": [
               {
-                "id": "ac00337f3d",
+                "id": "b7d44a843d",
                 "type": "image",
                 "name": "Foto",
                 "styles": {
@@ -3037,8 +3037,8 @@
                   "mobile": {}
                 },
                 "content": {
-                  "src": "https://images.unsplash.com/photo-1587734195503-904fca47e0e9?w=900&q=80&auto=format&fit=crop",
-                  "alt": "Taza llena de granos de café"
+                  "src": "https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=900&q=80&auto=format&fit=crop",
+                  "alt": "Taza de café vista desde arriba sobre granos tostados"
                 },
                 "animation": null,
                 "children": []
@@ -3046,7 +3046,7 @@
             ]
           },
           {
-            "id": "d21b82a73u",
+            "id": "f753645f3u",
             "type": "container",
             "name": "Texto",
             "styles": {
@@ -3062,7 +3062,7 @@
             "animation": null,
             "children": [
               {
-                "id": "69bba3aa3f",
+                "id": "3c55175c3f",
                 "type": "text",
                 "name": "Etiqueta",
                 "styles": {
@@ -3085,7 +3085,7 @@
                 "children": []
               },
               {
-                "id": "f489dee83g",
+                "id": "e81c3a403g",
                 "type": "heading",
                 "name": "Título",
                 "styles": {
@@ -3109,7 +3109,7 @@
                 "children": []
               },
               {
-                "id": "d61c66cb3h",
+                "id": "5c014f113h",
                 "type": "text",
                 "name": "Precio",
                 "styles": {
@@ -3133,7 +3133,7 @@
                 "children": []
               },
               {
-                "id": "125e27323i",
+                "id": "a549f3e53i",
                 "type": "text",
                 "name": "Subtítulo",
                 "styles": {
@@ -3154,7 +3154,7 @@
                 "children": []
               },
               {
-                "id": "cbb1922b3s",
+                "id": "9ed59de83s",
                 "type": "container",
                 "name": "Detalles",
                 "styles": {
@@ -3171,7 +3171,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "1573b5323l",
+                    "id": "a4f8a28a3l",
                     "type": "container",
                     "name": "Detalle",
                     "styles": {
@@ -3189,7 +3189,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "d23f94793j",
+                        "id": "eaf33b9c3j",
                         "type": "text",
                         "name": "Nombre",
                         "styles": {
@@ -3206,7 +3206,7 @@
                         "children": []
                       },
                       {
-                        "id": "57252be13k",
+                        "id": "476354ad3k",
                         "type": "text",
                         "name": "Valor",
                         "styles": {
@@ -3226,7 +3226,7 @@
                     ]
                   },
                   {
-                    "id": "da8bdb213o",
+                    "id": "2df92c513o",
                     "type": "container",
                     "name": "Detalle",
                     "styles": {
@@ -3244,7 +3244,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "ef4462a13m",
+                        "id": "3ccf2d3f3m",
                         "type": "text",
                         "name": "Nombre",
                         "styles": {
@@ -3261,7 +3261,7 @@
                         "children": []
                       },
                       {
-                        "id": "fb55f4913n",
+                        "id": "9f41190a3n",
                         "type": "text",
                         "name": "Valor",
                         "styles": {
@@ -3281,7 +3281,7 @@
                     ]
                   },
                   {
-                    "id": "531b43723r",
+                    "id": "db89f1643r",
                     "type": "container",
                     "name": "Detalle",
                     "styles": {
@@ -3299,7 +3299,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "b6a007dd3p",
+                        "id": "12d2c2833p",
                         "type": "text",
                         "name": "Nombre",
                         "styles": {
@@ -3316,7 +3316,7 @@
                         "children": []
                       },
                       {
-                        "id": "4c259a2b3q",
+                        "id": "08ad39123q",
                         "type": "text",
                         "name": "Valor",
                         "styles": {
@@ -3336,7 +3336,7 @@
                     ]
                   },
                   {
-                    "id": "773b5fca3w",
+                    "id": "8ac9c9da3w",
                     "type": "container",
                     "name": "Detalle",
                     "styles": {
@@ -3354,7 +3354,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "9a224f633x",
+                        "id": "760719763x",
                         "type": "text",
                         "name": "Nombre",
                         "styles": {
@@ -3371,7 +3371,7 @@
                         "children": []
                       },
                       {
-                        "id": "504806fd3y",
+                        "id": "135bc35f3y",
                         "type": "text",
                         "name": "Valor",
                         "styles": {
@@ -3393,7 +3393,7 @@
                 ]
               },
               {
-                "id": "d39b1c323t",
+                "id": "a97e67053t",
                 "type": "button",
                 "name": "Botón WhatsApp",
                 "styles": {
@@ -3427,7 +3427,7 @@
         ]
       },
       {
-        "id": "7ec479fd4m",
+        "id": "535330964m",
         "type": "section",
         "name": "Pestañas",
         "styles": {
@@ -3453,7 +3453,7 @@
         "animation": null,
         "children": [
           {
-            "id": "c12b25673z",
+            "id": "309468f43z",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -3484,7 +3484,7 @@
             "children": []
           },
           {
-            "id": "96a2d7ef4l",
+            "id": "eb350a404l",
             "type": "container",
             "name": "Pestañas",
             "styles": {
@@ -3505,7 +3505,7 @@
             },
             "children": [
               {
-                "id": "15d73b7f46",
+                "id": "4ad937ac46",
                 "type": "container",
                 "name": "Pestaña",
                 "styles": {
@@ -3520,7 +3520,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "59bed12940",
+                    "id": "127fa14840",
                     "type": "text",
                     "name": "Nombre",
                     "styles": {
@@ -3536,7 +3536,7 @@
                     "children": []
                   },
                   {
-                    "id": "1a64ced545",
+                    "id": "1bea2fa745",
                     "type": "container",
                     "name": "Contenido",
                     "styles": {
@@ -3555,7 +3555,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "092aed4543",
+                        "id": "737ddfe243",
                         "type": "container",
                         "name": "Textos",
                         "styles": {
@@ -3570,7 +3570,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "b8f29a5741",
+                            "id": "7d4d4fcb41",
                             "type": "heading",
                             "name": "Título",
                             "styles": {
@@ -3594,7 +3594,7 @@
                             "children": []
                           },
                           {
-                            "id": "8635facd42",
+                            "id": "9fdaf99342",
                             "type": "text",
                             "name": "Texto",
                             "styles": {
@@ -3615,7 +3615,7 @@
                         ]
                       },
                       {
-                        "id": "85cfd57244",
+                        "id": "8924585544",
                         "type": "image",
                         "name": "Foto",
                         "styles": {
@@ -3639,7 +3639,7 @@
                 ]
               },
               {
-                "id": "454361bc4d",
+                "id": "5733713d4d",
                 "type": "container",
                 "name": "Pestaña",
                 "styles": {
@@ -3654,7 +3654,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "269f3cf747",
+                    "id": "ed76dc7947",
                     "type": "text",
                     "name": "Nombre",
                     "styles": {
@@ -3670,7 +3670,7 @@
                     "children": []
                   },
                   {
-                    "id": "0f9f4a5b4c",
+                    "id": "4d5935f74c",
                     "type": "container",
                     "name": "Contenido",
                     "styles": {
@@ -3689,7 +3689,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "0a9cd2984a",
+                        "id": "08f481644a",
                         "type": "container",
                         "name": "Textos",
                         "styles": {
@@ -3704,7 +3704,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "b084fa3848",
+                            "id": "d1379e3e48",
                             "type": "heading",
                             "name": "Título",
                             "styles": {
@@ -3728,7 +3728,7 @@
                             "children": []
                           },
                           {
-                            "id": "16faa95e49",
+                            "id": "ddb393f249",
                             "type": "text",
                             "name": "Texto",
                             "styles": {
@@ -3749,7 +3749,7 @@
                         ]
                       },
                       {
-                        "id": "f0205b124b",
+                        "id": "2b73f9584b",
                         "type": "image",
                         "name": "Foto",
                         "styles": {
@@ -3773,7 +3773,7 @@
                 ]
               },
               {
-                "id": "287100094k",
+                "id": "533017954k",
                 "type": "container",
                 "name": "Pestaña",
                 "styles": {
@@ -3788,7 +3788,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "0450b1434e",
+                    "id": "698cfd9f4e",
                     "type": "text",
                     "name": "Nombre",
                     "styles": {
@@ -3804,7 +3804,7 @@
                     "children": []
                   },
                   {
-                    "id": "75be61b74j",
+                    "id": "4cbb11334j",
                     "type": "container",
                     "name": "Contenido",
                     "styles": {
@@ -3823,7 +3823,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "8fd3cdcc4h",
+                        "id": "dbeed4b94h",
                         "type": "container",
                         "name": "Textos",
                         "styles": {
@@ -3838,7 +3838,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "022f83fd4f",
+                            "id": "13bac1014f",
                             "type": "heading",
                             "name": "Título",
                             "styles": {
@@ -3862,7 +3862,7 @@
                             "children": []
                           },
                           {
-                            "id": "eee0205d4g",
+                            "id": "068012fb4g",
                             "type": "text",
                             "name": "Texto",
                             "styles": {
@@ -3883,7 +3883,7 @@
                         ]
                       },
                       {
-                        "id": "e657a3234i",
+                        "id": "2190db434i",
                         "type": "image",
                         "name": "Foto",
                         "styles": {
@@ -3911,7 +3911,7 @@
         ]
       },
       {
-        "id": "bae399be4t",
+        "id": "dbc147114t",
         "type": "section",
         "name": "Galería",
         "styles": {
@@ -3942,7 +3942,7 @@
         },
         "children": [
           {
-            "id": "333f554a4n",
+            "id": "6ed0dbd24n",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -3967,7 +3967,7 @@
             "children": []
           },
           {
-            "id": "8abbb1044s",
+            "id": "4fad8fa84s",
             "type": "container",
             "name": "Grid",
             "styles": {
@@ -3995,7 +3995,7 @@
             },
             "children": [
               {
-                "id": "1820d97d4o",
+                "id": "dfe90ea04o",
                 "type": "image",
                 "name": "Foto 1",
                 "styles": {
@@ -4018,7 +4018,7 @@
                 "children": []
               },
               {
-                "id": "bd5a7e594p",
+                "id": "3a71d7544p",
                 "type": "image",
                 "name": "Foto 2",
                 "styles": {
@@ -4041,7 +4041,7 @@
                 "children": []
               },
               {
-                "id": "7bba5e2a4q",
+                "id": "b65c96384q",
                 "type": "image",
                 "name": "Foto 3",
                 "styles": {
@@ -4064,7 +4064,7 @@
                 "children": []
               },
               {
-                "id": "921def114r",
+                "id": "1c99828b4r",
                 "type": "image",
                 "name": "Foto 4",
                 "styles": {
@@ -4087,7 +4087,7 @@
                 "children": []
               },
               {
-                "id": "4987cafb4u",
+                "id": "f73296174u",
                 "type": "image",
                 "name": "Foto 5",
                 "styles": {
@@ -4110,7 +4110,7 @@
                 "children": []
               },
               {
-                "id": "52aad3494v",
+                "id": "955c28d74v",
                 "type": "image",
                 "name": "Foto 6",
                 "styles": {
@@ -4133,7 +4133,7 @@
                 "children": []
               },
               {
-                "id": "b76fa8184w",
+                "id": "9e2e6d004w",
                 "type": "image",
                 "name": "Foto 7",
                 "styles": {
@@ -4156,7 +4156,7 @@
                 "children": []
               },
               {
-                "id": "55bc89d54x",
+                "id": "92962c544x",
                 "type": "image",
                 "name": "Foto 8",
                 "styles": {
@@ -4183,7 +4183,7 @@
         ]
       },
       {
-        "id": "acaa631f5v",
+        "id": "c425c03a5v",
         "type": "section",
         "name": "Testimonios",
         "styles": {
@@ -4209,7 +4209,7 @@
         "animation": null,
         "children": [
           {
-            "id": "5bc25f1152",
+            "id": "a6f3e7d152",
             "type": "container",
             "name": "Cabecera",
             "styles": {
@@ -4226,7 +4226,7 @@
             "animation": null,
             "children": [
               {
-                "id": "f56b96244y",
+                "id": "27f3f8c14y",
                 "type": "heading",
                 "name": "Título",
                 "styles": {
@@ -4250,7 +4250,7 @@
                 "children": []
               },
               {
-                "id": "9a3c450b51",
+                "id": "9c2d603851",
                 "type": "container",
                 "name": "Nota",
                 "styles": {
@@ -4265,7 +4265,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "66b7352a4z",
+                    "id": "5547259e4z",
                     "type": "text",
                     "name": "Nota",
                     "styles": {
@@ -4288,7 +4288,7 @@
                     "children": []
                   },
                   {
-                    "id": "8f3d63ff50",
+                    "id": "83a1cba350",
                     "type": "text",
                     "name": "Fuente",
                     "styles": {
@@ -4311,7 +4311,7 @@
             ]
           },
           {
-            "id": "7eb257375u",
+            "id": "1b1946f55u",
             "type": "container",
             "name": "Grid",
             "styles": {
@@ -4331,7 +4331,7 @@
             },
             "children": [
               {
-                "id": "917995885b",
+                "id": "baf811885b",
                 "type": "container",
                 "name": "Opinión",
                 "styles": {
@@ -4349,7 +4349,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "67412f3e58",
+                    "id": "d03123cf58",
                     "type": "container",
                     "name": "Estrellas",
                     "styles": {
@@ -4364,7 +4364,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "89a0f07553",
+                        "id": "2a519c2b53",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4381,7 +4381,7 @@
                         "children": []
                       },
                       {
-                        "id": "5619ecda54",
+                        "id": "c1a2b15354",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4398,7 +4398,7 @@
                         "children": []
                       },
                       {
-                        "id": "abf0ac4155",
+                        "id": "1ab2f4c055",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4415,7 +4415,7 @@
                         "children": []
                       },
                       {
-                        "id": "7e52b9e356",
+                        "id": "dd4b5d2d56",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4432,7 +4432,7 @@
                         "children": []
                       },
                       {
-                        "id": "46502dbd57",
+                        "id": "dec5ef1757",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4451,7 +4451,7 @@
                     ]
                   },
                   {
-                    "id": "6c45d2a259",
+                    "id": "d228d18b59",
                     "type": "text",
                     "name": "Cita",
                     "styles": {
@@ -4474,7 +4474,7 @@
                     "children": []
                   },
                   {
-                    "id": "875c44ae5a",
+                    "id": "c621dfcc5a",
                     "type": "text",
                     "name": "Autor",
                     "styles": {
@@ -4495,7 +4495,7 @@
                 ]
               },
               {
-                "id": "9dfcda6f5k",
+                "id": "f7f81eb25k",
                 "type": "container",
                 "name": "Opinión",
                 "styles": {
@@ -4513,7 +4513,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "885fbfd25h",
+                    "id": "de68529a5h",
                     "type": "container",
                     "name": "Estrellas",
                     "styles": {
@@ -4528,7 +4528,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "cdd29e155c",
+                        "id": "b0aec0e35c",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4545,7 +4545,7 @@
                         "children": []
                       },
                       {
-                        "id": "aa8391415d",
+                        "id": "61bf1aea5d",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4562,7 +4562,7 @@
                         "children": []
                       },
                       {
-                        "id": "e0dd9d9f5e",
+                        "id": "4a50e7fc5e",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4579,7 +4579,7 @@
                         "children": []
                       },
                       {
-                        "id": "2d7476ff5f",
+                        "id": "e43afd515f",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4596,7 +4596,7 @@
                         "children": []
                       },
                       {
-                        "id": "ec686b165g",
+                        "id": "4e72a27c5g",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4615,7 +4615,7 @@
                     ]
                   },
                   {
-                    "id": "c6d4a5b25i",
+                    "id": "1c43fc125i",
                     "type": "text",
                     "name": "Cita",
                     "styles": {
@@ -4638,7 +4638,7 @@
                     "children": []
                   },
                   {
-                    "id": "985b55f55j",
+                    "id": "3d2f85845j",
                     "type": "text",
                     "name": "Autor",
                     "styles": {
@@ -4659,7 +4659,7 @@
                 ]
               },
               {
-                "id": "25548dc05t",
+                "id": "55776f665t",
                 "type": "container",
                 "name": "Opinión",
                 "styles": {
@@ -4677,7 +4677,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "af534af15q",
+                    "id": "2f1fd0485q",
                     "type": "container",
                     "name": "Estrellas",
                     "styles": {
@@ -4692,7 +4692,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "76ca29495l",
+                        "id": "1c5bc3dc5l",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4709,7 +4709,7 @@
                         "children": []
                       },
                       {
-                        "id": "9845d4405m",
+                        "id": "ccfbf4955m",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4726,7 +4726,7 @@
                         "children": []
                       },
                       {
-                        "id": "875f8bdc5n",
+                        "id": "8a280e6e5n",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4743,7 +4743,7 @@
                         "children": []
                       },
                       {
-                        "id": "e8a616165o",
+                        "id": "02e45a275o",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4760,7 +4760,7 @@
                         "children": []
                       },
                       {
-                        "id": "a31309ce5p",
+                        "id": "b583727e5p",
                         "type": "icon",
                         "name": "Estrella",
                         "styles": {
@@ -4779,7 +4779,7 @@
                     ]
                   },
                   {
-                    "id": "eb8ed1265r",
+                    "id": "f47bb9425r",
                     "type": "text",
                     "name": "Cita",
                     "styles": {
@@ -4802,7 +4802,7 @@
                     "children": []
                   },
                   {
-                    "id": "584341255s",
+                    "id": "f277c23c5s",
                     "type": "text",
                     "name": "Autor",
                     "styles": {
@@ -4827,7 +4827,7 @@
         ]
       },
       {
-        "id": "90a38b9e70",
+        "id": "000690e670",
         "type": "section",
         "name": "Locales",
         "styles": {
@@ -4855,7 +4855,7 @@
         "animation": null,
         "children": [
           {
-            "id": "f0a6d8a15y",
+            "id": "60fe1f7c5y",
             "type": "container",
             "name": "Cabecera",
             "styles": {
@@ -4870,7 +4870,7 @@
             "animation": null,
             "children": [
               {
-                "id": "c31b25ea5w",
+                "id": "16e7b8065w",
                 "type": "text",
                 "name": "Etiqueta",
                 "styles": {
@@ -4892,7 +4892,7 @@
                 "children": []
               },
               {
-                "id": "49e20e825x",
+                "id": "78267afe5x",
                 "type": "heading",
                 "name": "Título",
                 "styles": {
@@ -4918,7 +4918,7 @@
             ]
           },
           {
-            "id": "6dc0889c6z",
+            "id": "dfd650466z",
             "type": "container",
             "name": "Lista de locales",
             "styles": {
@@ -4940,7 +4940,7 @@
             },
             "children": [
               {
-                "id": "2291d5776g",
+                "id": "8a3a33a46g",
                 "type": "container",
                 "name": "Local",
                 "styles": {
@@ -4960,7 +4960,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "216563d35z",
+                    "id": "3cca55475z",
                     "type": "image",
                     "name": "Foto",
                     "styles": {
@@ -4985,7 +4985,7 @@
                     "children": []
                   },
                   {
-                    "id": "14cb29aa6f",
+                    "id": "57a50b016f",
                     "type": "container",
                     "name": "Datos",
                     "styles": {
@@ -5001,7 +5001,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "ab502ab760",
+                        "id": "609ffc7e60",
                         "type": "text",
                         "name": "Nombre",
                         "styles": {
@@ -5024,7 +5024,7 @@
                         "children": []
                       },
                       {
-                        "id": "07ac8f5261",
+                        "id": "9e404e9361",
                         "type": "text",
                         "name": "Dirección",
                         "styles": {
@@ -5043,7 +5043,7 @@
                         "children": []
                       },
                       {
-                        "id": "eef56c9d6b",
+                        "id": "cfcf58ce6b",
                         "type": "container",
                         "name": "Horarios",
                         "styles": {
@@ -5059,7 +5059,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "b8c4b40b64",
+                            "id": "21abba6864",
                             "type": "container",
                             "name": "Horario",
                             "styles": {
@@ -5077,7 +5077,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "ef85976f62",
+                                "id": "f1d2778962",
                                 "type": "text",
                                 "name": "Días",
                                 "styles": {
@@ -5094,7 +5094,7 @@
                                 "children": []
                               },
                               {
-                                "id": "de8bf82e63",
+                                "id": "e1e4c44c63",
                                 "type": "text",
                                 "name": "Horas",
                                 "styles": {
@@ -5114,7 +5114,7 @@
                             ]
                           },
                           {
-                            "id": "8af665e967",
+                            "id": "1da3af8867",
                             "type": "container",
                             "name": "Horario",
                             "styles": {
@@ -5132,7 +5132,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "1a2f5da265",
+                                "id": "a05e7bf365",
                                 "type": "text",
                                 "name": "Días",
                                 "styles": {
@@ -5149,7 +5149,7 @@
                                 "children": []
                               },
                               {
-                                "id": "b23f19fd66",
+                                "id": "a38e570566",
                                 "type": "text",
                                 "name": "Horas",
                                 "styles": {
@@ -5169,7 +5169,7 @@
                             ]
                           },
                           {
-                            "id": "f356ebb66a",
+                            "id": "f576d73a6a",
                             "type": "container",
                             "name": "Horario",
                             "styles": {
@@ -5187,7 +5187,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "88aea27768",
+                                "id": "37583e8068",
                                 "type": "text",
                                 "name": "Días",
                                 "styles": {
@@ -5204,7 +5204,7 @@
                                 "children": []
                               },
                               {
-                                "id": "1291e3c169",
+                                "id": "f6efb03769",
                                 "type": "text",
                                 "name": "Horas",
                                 "styles": {
@@ -5226,7 +5226,7 @@
                         ]
                       },
                       {
-                        "id": "1cbaa9c46e",
+                        "id": "62c598f26e",
                         "type": "container",
                         "name": "Botones",
                         "styles": {
@@ -5241,7 +5241,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "e9ac17b26c",
+                            "id": "41d83ab86c",
                             "type": "button",
                             "name": "Botón",
                             "styles": {
@@ -5271,7 +5271,7 @@
                             "children": []
                           },
                           {
-                            "id": "14386fc26d",
+                            "id": "1c70caa36d",
                             "type": "button",
                             "name": "Botón secundario",
                             "styles": {
@@ -5307,7 +5307,7 @@
                 ]
               },
               {
-                "id": "a4c1dbea6y",
+                "id": "e8bdf3826y",
                 "type": "container",
                 "name": "Local",
                 "styles": {
@@ -5327,7 +5327,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "604f3f226h",
+                    "id": "2c4af5cd6h",
                     "type": "image",
                     "name": "Foto",
                     "styles": {
@@ -5352,7 +5352,7 @@
                     "children": []
                   },
                   {
-                    "id": "fbd3a42a6x",
+                    "id": "634b025b6x",
                     "type": "container",
                     "name": "Datos",
                     "styles": {
@@ -5368,7 +5368,7 @@
                     "animation": null,
                     "children": [
                       {
-                        "id": "825f1a4b6i",
+                        "id": "d5f6381c6i",
                         "type": "text",
                         "name": "Nombre",
                         "styles": {
@@ -5391,7 +5391,7 @@
                         "children": []
                       },
                       {
-                        "id": "43c9056c6j",
+                        "id": "dd83bf9f6j",
                         "type": "text",
                         "name": "Dirección",
                         "styles": {
@@ -5410,7 +5410,7 @@
                         "children": []
                       },
                       {
-                        "id": "896a969e6t",
+                        "id": "5e7dffac6t",
                         "type": "container",
                         "name": "Horarios",
                         "styles": {
@@ -5426,7 +5426,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "f1e2a93c6m",
+                            "id": "7d91cbb66m",
                             "type": "container",
                             "name": "Horario",
                             "styles": {
@@ -5444,7 +5444,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "ca06bdc06k",
+                                "id": "aa6a66906k",
                                 "type": "text",
                                 "name": "Días",
                                 "styles": {
@@ -5461,7 +5461,7 @@
                                 "children": []
                               },
                               {
-                                "id": "1013bf976l",
+                                "id": "2de092916l",
                                 "type": "text",
                                 "name": "Horas",
                                 "styles": {
@@ -5481,7 +5481,7 @@
                             ]
                           },
                           {
-                            "id": "3868046d6p",
+                            "id": "b4d3cef96p",
                             "type": "container",
                             "name": "Horario",
                             "styles": {
@@ -5499,7 +5499,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "585c49726n",
+                                "id": "81d1e6696n",
                                 "type": "text",
                                 "name": "Días",
                                 "styles": {
@@ -5516,7 +5516,7 @@
                                 "children": []
                               },
                               {
-                                "id": "b95df7136o",
+                                "id": "cc8f1a3a6o",
                                 "type": "text",
                                 "name": "Horas",
                                 "styles": {
@@ -5536,7 +5536,7 @@
                             ]
                           },
                           {
-                            "id": "39b73b3b6s",
+                            "id": "3ff9f86f6s",
                             "type": "container",
                             "name": "Horario",
                             "styles": {
@@ -5554,7 +5554,7 @@
                             "animation": null,
                             "children": [
                               {
-                                "id": "040d4d906q",
+                                "id": "74ec3be26q",
                                 "type": "text",
                                 "name": "Días",
                                 "styles": {
@@ -5571,7 +5571,7 @@
                                 "children": []
                               },
                               {
-                                "id": "05a141056r",
+                                "id": "6d7e9cbb6r",
                                 "type": "text",
                                 "name": "Horas",
                                 "styles": {
@@ -5593,7 +5593,7 @@
                         ]
                       },
                       {
-                        "id": "112f439b6w",
+                        "id": "113fb1486w",
                         "type": "container",
                         "name": "Botones",
                         "styles": {
@@ -5608,7 +5608,7 @@
                         "animation": null,
                         "children": [
                           {
-                            "id": "195304746u",
+                            "id": "3ae575d86u",
                             "type": "button",
                             "name": "Botón",
                             "styles": {
@@ -5638,7 +5638,7 @@
                             "children": []
                           },
                           {
-                            "id": "799539fe6v",
+                            "id": "bef5a3ab6v",
                             "type": "button",
                             "name": "Botón secundario",
                             "styles": {
@@ -5678,7 +5678,7 @@
         ]
       },
       {
-        "id": "89f3e74c7c",
+        "id": "ef2836a97c",
         "type": "section",
         "name": "Preguntas",
         "styles": {
@@ -5705,7 +5705,7 @@
         "animation": null,
         "children": [
           {
-            "id": "283fee867b",
+            "id": "01a343977b",
             "type": "heading",
             "name": "Título",
             "styles": {
@@ -5736,7 +5736,7 @@
             "children": []
           },
           {
-            "id": "346c79887a",
+            "id": "467424367a",
             "type": "container",
             "name": "Preguntas",
             "styles": {
@@ -5758,7 +5758,7 @@
             },
             "children": [
               {
-                "id": "ecc5721773",
+                "id": "ac56762b73",
                 "type": "container",
                 "name": "Pregunta",
                 "styles": {
@@ -5775,7 +5775,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "f5bc722e71",
+                    "id": "68f640af71",
                     "type": "heading",
                     "name": "Pregunta",
                     "styles": {
@@ -5799,7 +5799,7 @@
                     "children": []
                   },
                   {
-                    "id": "1f670f9a72",
+                    "id": "9a14112272",
                     "type": "text",
                     "name": "Respuesta",
                     "styles": {
@@ -5820,7 +5820,7 @@
                 ]
               },
               {
-                "id": "7d756e8676",
+                "id": "aef3acb676",
                 "type": "container",
                 "name": "Pregunta",
                 "styles": {
@@ -5837,7 +5837,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "5401129274",
+                    "id": "b2ec231c74",
                     "type": "heading",
                     "name": "Pregunta",
                     "styles": {
@@ -5861,7 +5861,7 @@
                     "children": []
                   },
                   {
-                    "id": "d529f8da75",
+                    "id": "eca14cf975",
                     "type": "text",
                     "name": "Respuesta",
                     "styles": {
@@ -5882,7 +5882,7 @@
                 ]
               },
               {
-                "id": "0b52b25c79",
+                "id": "cf6b06e979",
                 "type": "container",
                 "name": "Pregunta",
                 "styles": {
@@ -5899,7 +5899,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "81d3c05c77",
+                    "id": "d428a01a77",
                     "type": "heading",
                     "name": "Pregunta",
                     "styles": {
@@ -5923,7 +5923,7 @@
                     "children": []
                   },
                   {
-                    "id": "9982c09078",
+                    "id": "c5cee03178",
                     "type": "text",
                     "name": "Respuesta",
                     "styles": {
@@ -5944,7 +5944,7 @@
                 ]
               },
               {
-                "id": "7aa5a6547d",
+                "id": "50bff1b27d",
                 "type": "container",
                 "name": "Pregunta",
                 "styles": {
@@ -5961,7 +5961,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "0d4a719f7e",
+                    "id": "06be00cf7e",
                     "type": "heading",
                     "name": "Pregunta",
                     "styles": {
@@ -5985,7 +5985,7 @@
                     "children": []
                   },
                   {
-                    "id": "2f8ebe587f",
+                    "id": "24ae266d7f",
                     "type": "text",
                     "name": "Respuesta",
                     "styles": {
@@ -6006,7 +6006,7 @@
                 ]
               },
               {
-                "id": "5232241b7g",
+                "id": "4747e7207g",
                 "type": "container",
                 "name": "Pregunta",
                 "styles": {
@@ -6023,7 +6023,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "1a0b4d557h",
+                    "id": "cfdb9e7c7h",
                     "type": "heading",
                     "name": "Pregunta",
                     "styles": {
@@ -6047,7 +6047,7 @@
                     "children": []
                   },
                   {
-                    "id": "50df04497i",
+                    "id": "7ac5ad4a7i",
                     "type": "text",
                     "name": "Respuesta",
                     "styles": {
@@ -6068,7 +6068,7 @@
                 ]
               },
               {
-                "id": "8ad6656d7j",
+                "id": "3f74d99f7j",
                 "type": "container",
                 "name": "Pregunta",
                 "styles": {
@@ -6085,7 +6085,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "04c7c0a07k",
+                    "id": "f7f46d5a7k",
                     "type": "heading",
                     "name": "Pregunta",
                     "styles": {
@@ -6109,7 +6109,7 @@
                     "children": []
                   },
                   {
-                    "id": "facbb7267l",
+                    "id": "97d514677l",
                     "type": "text",
                     "name": "Respuesta",
                     "styles": {
@@ -6134,7 +6134,7 @@
         ]
       },
       {
-        "id": "42897b7e7p",
+        "id": "f8f24f477p",
         "type": "section",
         "name": "Contacto",
         "styles": {
@@ -6171,7 +6171,7 @@
         },
         "children": [
           {
-            "id": "35a225867o",
+            "id": "66d25c697o",
             "type": "container",
             "name": "Franja",
             "styles": {
@@ -6194,7 +6194,7 @@
             "animation": null,
             "children": [
               {
-                "id": "b2a0064c7m",
+                "id": "9e3a1c787m",
                 "type": "heading",
                 "name": "Título",
                 "styles": {
@@ -6220,7 +6220,7 @@
                 "children": []
               },
               {
-                "id": "a828e75f7n",
+                "id": "547ac2c97n",
                 "type": "button",
                 "name": "Botón WhatsApp",
                 "styles": {
@@ -6254,7 +6254,7 @@
         ]
       },
       {
-        "id": "e8ddf08884",
+        "id": "2c2f240184",
         "type": "section",
         "name": "Footer",
         "styles": {
@@ -6281,7 +6281,7 @@
         "animation": null,
         "children": [
           {
-            "id": "ba6b323d7z",
+            "id": "036c1af17z",
             "type": "container",
             "name": "Columnas",
             "styles": {
@@ -6301,7 +6301,7 @@
             "animation": null,
             "children": [
               {
-                "id": "71c6d1627s",
+                "id": "d7ecda277s",
                 "type": "container",
                 "name": "Columna 1",
                 "styles": {
@@ -6316,7 +6316,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "6fe977ad7q",
+                    "id": "55c55b667q",
                     "type": "text",
                     "name": "Título",
                     "styles": {
@@ -6334,7 +6334,7 @@
                     "children": []
                   },
                   {
-                    "id": "f9bafe027r",
+                    "id": "2e95f6ef7r",
                     "type": "text",
                     "name": "Texto",
                     "styles": {
@@ -6355,7 +6355,7 @@
                 ]
               },
               {
-                "id": "ae34c1ad7v",
+                "id": "41fe11e37v",
                 "type": "container",
                 "name": "Columna 2",
                 "styles": {
@@ -6370,7 +6370,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "621e720e7t",
+                    "id": "a6a9064e7t",
                     "type": "text",
                     "name": "Título",
                     "styles": {
@@ -6388,7 +6388,7 @@
                     "children": []
                   },
                   {
-                    "id": "d94f2afe7u",
+                    "id": "c21501987u",
                     "type": "text",
                     "name": "Texto",
                     "styles": {
@@ -6409,7 +6409,7 @@
                 ]
               },
               {
-                "id": "c8af797f7y",
+                "id": "972cb8e67y",
                 "type": "container",
                 "name": "Columna 3",
                 "styles": {
@@ -6424,7 +6424,7 @@
                 "animation": null,
                 "children": [
                   {
-                    "id": "4bd0349c7w",
+                    "id": "728b144b7w",
                     "type": "text",
                     "name": "Título",
                     "styles": {
@@ -6442,7 +6442,7 @@
                     "children": []
                   },
                   {
-                    "id": "5d8c637a7x",
+                    "id": "bf35593a7x",
                     "type": "text",
                     "name": "Texto",
                     "styles": {
@@ -6465,7 +6465,7 @@
             ]
           },
           {
-            "id": "d1107d1e80",
+            "id": "a1a14de580",
             "type": "text",
             "name": "Nombre gigante",
             "styles": {
@@ -6489,7 +6489,7 @@
             "children": []
           },
           {
-            "id": "d6a12fdf83",
+            "id": "3776fbbd83",
             "type": "container",
             "name": "Legal",
             "styles": {
@@ -6508,7 +6508,7 @@
             "animation": null,
             "children": [
               {
-                "id": "50b722ba81",
+                "id": "29dac20081",
                 "type": "text",
                 "name": "Copyright",
                 "styles": {
@@ -6527,7 +6527,7 @@
                 "children": []
               },
               {
-                "id": "4b9c96a482",
+                "id": "5eac24d282",
                 "type": "text",
                 "name": "Lugar",
                 "styles": {

@@ -2,7 +2,7 @@
 
 An honest, living list. Nothing here is a promise or a date: it is the direction. Ideas are welcome through issues.
 
-The animation scope itself is tracked in [`FEATURES.md`](../FEATURES.md), and known bugs and limitations in [`PROGRESS.md`](../PROGRESS.md).
+The animation scope itself is tracked in [`FEATURES.md`](../FEATURES.md).
 
 ## ✅ Shipped
 

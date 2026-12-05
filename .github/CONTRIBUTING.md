@@ -72,11 +72,11 @@ There is no linter or TypeScript setup; please match the style of the surroundin
 1. Branch from `main`; one focused change per PR.
 2. Describe *what* changed and *why*, and how you checked it (which tests, which browser).
 3. Include a screenshot or GIF for anything visual.
-4. Update `FEATURES.md`/`PROGRESS.md` only if the maintainer asked, otherwise mention it in the PR and we'll sort it out.
+4. Update `FEATURES.md` only if the maintainer asked, otherwise mention it in the PR and we'll sort it out.
 5. Be patient: this is maintained by one person.
 
 ## About the AI context files
 
-`PROGRESS.md` and `docs/historial.md` are the maintainer's working notes (in Spanish). You don't need to read them to contribute, but `PROGRESS.md` has the up-to-date list of known bugs and limitations.
+`docs/historial.md` holds the maintainer's working notes (in Spanish). You don't need to read it to contribute; known bugs are tracked in the issues.
 
 By contributing you agree that your work is released under the [MIT license](../LICENSE) and that you'll follow the [Code of Conduct](CODE_OF_CONDUCT.md).

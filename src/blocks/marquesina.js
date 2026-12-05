@@ -1,7 +1,7 @@
 // BLOQUE MARQUESINA (ticker): una sección con un contenedor-marquesina dentro (content.marquesina, ver core/marquesina.js).
 // 3 estilos × clara/oscura. Todo sale del tema (colores, serif, líneas de 1px, recto, sin sombras ni degradados).
 // También exporta las tiras sueltas (contornoTira, cintaTira, logosTira) para el elemento "Marquesina" de la pestaña Añadir.
-// excluidoIA: la guía y el plan de la IA no lo ofrecen por ahora (ver PROGRESS.md, Pendientes).
+// excluidoIA: la guía y el plan de la IA no lo ofrecen por ahora (ver las notas de trabajo, Pendientes).
 
 import { t as tr } from '../i18n/index.js';
 import { n, texto, icono, fondoModo } from './util.js';

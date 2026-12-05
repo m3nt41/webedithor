@@ -9,8 +9,7 @@
 // Preferencia recordada en localStorage (con try/catch). Sin preferencia: Esencial, salvo en navegadores automatizados
 // (navigator.webdriver: los tests de Selenium y Playwright), que arrancan en Completo como el editor de siempre.
 //
-// Ojo con los nombres (m3nt41, 2026-12-04): los dos modos son GRATIS y viven en el repo público. "Pro" queda reservado
-// para lo de pago (la IA integrada con créditos, servidor propio); no es un modo de este interruptor.
+// Ojo con los nombres (m3nt41, 2026-12-04): los dos modos son GRATIS y viven en el repo público.
 
 const CLAVE = 'editor-landings:modo';
 export const MODOS = ['esencial', 'completo'];

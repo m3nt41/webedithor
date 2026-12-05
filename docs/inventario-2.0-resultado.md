@@ -20,7 +20,7 @@ Marcado por m3nt41 el 2026-12-04 en `docs/inventario-2.0.html`. Coincide al 100 
 ## ↻ Rehacer (3)
 - ap-slide: Subir / bajar / izquierda / derecha (será la entrada C de `docs/comparar-aparecer.html`)
 - sc-parallax: Parallax
-- ia-panel: Panel de IA a la derecha (la IA que conversa, de pago)
+- ia-panel: Panel de IA a la derecha (la IA que conversa)
 
 ## 👁 Escondida, solo en Completo (28)
 - **Entradas:** ap-zoom (Zoom) · ap-blur (Desenfoque) · ap-flip (Voltear) · ap-rotate (Rotar)

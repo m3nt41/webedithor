@@ -161,9 +161,8 @@ Things you should know before you try it:
 - 🔤 System fonts, plus [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) (OFL) for the Warm style, embedded in the export only when the page uses it. Exports never depend on the internet.
 - 🧪 Requires a modern browser (2023+): individual `translate` / `scale` and `linear()` easing. Tested in **Firefox and Chrome** (automated tests run in Firefox); motion smoothness is tuned in Chrome, where some effects look smoother than in Firefox.
 - 🧪 `audit` contrast checks are approximate (plain colors only).
-- 📚 Internal notes (`PROGRESS.md`, `docs/historial.md`, audits) are written in Spanish.
+- 📚 Internal notes (`docs/historial.md`, audits) are written in Spanish.
 
-The full list of known limitations is in [`PROGRESS.md`](../PROGRESS.md).
 
 ## 🧭 Roadmap
 

@@ -1,23 +1,20 @@
-// PÁGINAS EN MASA: una página hecha en el editor sirve de PLANTILLA y una hoja de datos trae una fila por página.
-// Es la "combinación de correspondencia" de Word, pero para landings: 1 plantilla + 50 filas = 50 archivos .html en un ZIP.
-// Lógica pura (sin DOM): la usan ui/masa.js (el espacio de trabajo) y los tests en Node.
+// PÁGINAS EN MASA: la página del editor es la PLANTILLA y una hoja de datos trae una fila por página.
+// Es la "combinación de correspondencia" de Word (o el «Bulk create» de Canva), pero para landings:
+// 1 plantilla + 50 filas = 50 archivos .html en un ZIP. Lógica pura (sin DOM): la usan ui/masa.js y los tests en Node.
 //
-// LA PLANTILLA: en cualquier texto, enlace o foto va un hueco entre llaves dobles:
-//   {{nombre}}  {{ciudad}}  {{foto}}  https://maps.google.com/?q={{direccion}}
-// Se escriben a mano en el editor o con un clic en «Qué cambia» (casillasDe + ponerCasilla). Mayúsculas, tildes y
-// espacios no importan: {{ Teléfono }} y la columna "telefono" son lo mismo (ver clave()).
+// COLUMNAS CONECTADAS: cada columna de la hoja está CONECTADA a uno o varios sitios de la página (una "casilla": el texto
+// de un título, la dirección de una foto, el número de WhatsApp…). La página del editor NO se toca: no lleva marcas ni
+// huecos, se sigue editando y exportando normal. Las conexiones se guardan en page.content.lotes (viajan en su .json; el
+// exportador no las usa):  { columnas: [ { col: 'nombre', en: ['id-del-logo:text', 'id-pagina:title'] } ] }.
+// Cada casilla se nombra «id:campo»; el WhatsApp de toda la página es la casilla especial 'whatsapp'.
 //
-// COLUMNAS: cada hueco es una columna de la hoja. Cada columna sabe de qué TIPO es (texto, foto o enlace, según dónde
-// está) y su LÍMITE de caracteres (calculado del texto de ejemplo que había antes de convertirlo en hueco, menos lo fijo
-// que lo rodea). Ese ejemplo y ese límite viajan DENTRO de la página, en page.content.lotes (ver lotesDe), así la
-// plantilla se guarda entera en su .json. El exportador no lo usa: no sale en el HTML.
-// Columnas especiales:
-//   whatsapp → cambia TODOS los números de WhatsApp de la página (reserva, botón flotante y enlaces wa.me/…). Esos
-//              campos solo aceptan dígitos, así que no llevan {{…}}: la plantilla guarda uno de ejemplo y la hoja lo cambia.
-//   archivo  → nombre del archivo de esa página (si no está: la columna "nombre", o la primera).
+// Al generar, cada celda con algo reemplaza el valor de sus casillas. CELDA VACÍA = lo que tiene la plantilla (se avisa:
+// un texto de otro negocio puede colarse). El LÍMITE de caracteres de una columna sale del texto que tiene hoy la
+// plantilla en ese sitio (lo que cabe en el diseño, con margen): así todas las páginas quedan como la plantilla.
+// Columna especial sin conectar: archivo → nombre del archivo de esa página (si no hay: nombre, o la primera columna).
 //
 // SEGURIDAD: lo que viene de la hoja son datos ajenos. Cada página rellena pasa por normalizePage (igual que un .json
-// abierto) y el exportador escapa textos y valida enlaces y fotos: una celda con "javascript:…" se queda en "#".
+// abierto) y el exportador escapa textos y valida enlaces y fotos: una celda con "javascript:…" no sale.
 
 import { t } from '../i18n/index.js';
 import { normalizePage, walk } from './tree.js';
@@ -30,90 +27,77 @@ import { exportHTML } from '../export/exporter.js';
 export const lotesDisponibles = () => true;
 
 export const MAX_FILAS = 500; // tope por ZIP: más filas = un archivo enorme y el navegador sufre
-const HUECO = /\{\{\s*([^{}]+?)\s*\}\}/g;
-export const ESPECIALES = ['whatsapp', 'archivo'];
+export const WA = 'whatsapp'; // la casilla especial: todos los números de WhatsApp de la página
 
-/** Lo que la página guarda de las páginas en masa, ya limpio (viene de un .json: puede traer cualquier cosa):
- *  { columnas: { col: { ejemplo: '…', limite: 30 } }, whatsapp: true|false }. */
-export function lotesDe(page) {
-  const l = page?.content?.lotes;
-  const columnas = {};
-  if (l && typeof l === 'object' && l.columnas && typeof l.columnas === 'object') {
-    for (const [k, v] of Object.entries(l.columnas)) {
-      const col = clave(k);
-      if (!col || !v || typeof v !== 'object') continue;
-      columnas[col] = { ejemplo: String(v.ejemplo ?? '').slice(0, 2000), limite: Number.isInteger(v.limite) && v.limite > 0 && v.limite <= 2000 ? v.limite : null };
-    }
-  }
-  return { columnas, whatsapp: l?.whatsapp === true };
-}
-
-/** Nombre normalizado de un hueco o una columna: "Teléfono fijo" → "telefono_fijo". */
-export const clave = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+/** Nombre normalizado de una columna: "Teléfono fijo" → "telefono_fijo". */
+export const clave = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
   .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 
-/** Huecos de un texto: "Hola {{Nombre}} de {{ciudad}}" → ['nombre', 'ciudad']. */
-export const huecosDeTexto = (s) => [...String(s ?? '').matchAll(HUECO)].map((m) => clave(m[1])).filter(Boolean);
+// ---- Las casillas: todo lo que se puede cambiar en la página ----
 
-/** Recorre todos los textos de un valor (objeto, lista o texto) y los cambia con fn. Devuelve una copia. */
-function cambiarTextos(v, fn) {
-  if (typeof v === 'string') return fn(v);
-  if (Array.isArray(v)) return v.map((x) => cambiarTextos(x, fn));
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cambiarTextos(x, fn)]));
-  return v;
-}
+/** Clave de una casilla: «id:campo» (o 'whatsapp'). */
+export const claveCasilla = (c) => (c.tipo === 'whatsapp' ? WA : `${c.id}:${c.campo}`);
 
-/** Huecos que usa la plantilla, en orden de aparición y sin repetir: ['nombre', 'ciudad', 'foto']. */
-export function camposDe(page) {
-  const vistos = new Set();
-  cambiarTextos(page, (s) => { huecosDeTexto(s).forEach((k) => vistos.add(k)); return s; });
-  return [...vistos];
-}
+/** Grupo de una casilla (qué se escribe en la celda): texto | foto | enlace | whatsapp. */
+export const grupoDe = (tipo) => (tipo === 'foto' || tipo === 'fondo' ? 'foto' : tipo === 'enlace' ? 'enlace' : tipo === 'whatsapp' ? 'whatsapp' : 'texto');
 
-// ---- Las casillas de la plantilla («Qué cambia en cada página») ----
-
-/** Todo lo que se puede rellenar en la página, en orden: título y descripción de la página, y por cada sección sus
- *  títulos, textos, botones (texto y enlace) y fotos (dirección y texto alternativo).
- *  y las fotos de fondo de secciones y cajas (un estilo: campo 'fondoImagen').
- *  Cada casilla: { id, campo, tipo, seccion, nombre, valor } — tipo: titulo | desc | h1 | h | texto | boton | enlace | foto | alt | fondo. */
+/** Todo lo que se puede rellenar en la página, en orden: título y descripción de la página, el WhatsApp (si lo usa) y,
+ *  por cada sección, sus fotos de fondo, títulos, textos, botones (texto y destino) y fotos (dirección y texto alternativo).
+ *  Cada casilla: { id, campo, tipo, seccion, nombre, valor, k } — tipo: titulo | desc | whatsapp | h1 | h | texto | boton |
+ *  enlace | foto | alt | fondo; k = claveCasilla. */
 export function casillasDe(page) {
   const lista = [];
   const pg = page.content ?? {};
-  lista.push({ id: page.id, campo: 'title', tipo: 'titulo', seccion: t('masa.laPagina'), nombre: t('masa.tituloPestana'), valor: String(pg.title ?? '') });
-  lista.push({ id: page.id, campo: 'description', tipo: 'desc', seccion: t('masa.laPagina'), nombre: t('masa.descripcion'), valor: String(pg.description ?? '') });
+  const pon = (c) => lista.push({ ...c, k: claveCasilla(c) });
+  pon({ id: page.id, campo: 'title', tipo: 'titulo', seccion: t('masa.laPagina'), nombre: t('masa.tituloPestana'), valor: String(pg.title ?? '') });
+  pon({ id: page.id, campo: 'description', tipo: 'desc', seccion: t('masa.laPagina'), nombre: t('masa.descripcion'), valor: String(pg.description ?? '') });
+  const wa = numeroDe(page);
+  if (wa != null) pon({ id: null, campo: WA, tipo: 'whatsapp', seccion: t('masa.laPagina'), nombre: t('masa.numeroWa'), valor: wa });
   for (const sec of page.children ?? []) {
-    // "Tarjeta 2 › Título": el contenedor con nombre más cercano ayuda a saber cuál es cuál en las listas
     // hermanos con el mismo nombre ("Enlace", "Enlace", "Enlace"): se numeran para distinguirlos ("Enlace 2")
     const nombreDe = (n, hermanos) => {
       const iguales = hermanos.filter((h) => h.name === n.name);
       return iguales.length > 1 && !/\d$/.test(n.name) ? `${n.name} ${iguales.indexOf(n) + 1}` : n.name;
     };
+    // "Tarjeta 2 › Título": el contenedor con nombre más cercano ayuda a saber cuál es cuál en las listas
     const recorrer = (n, grupo, hermanos) => {
       const propio = nombreDe(n, hermanos);
       const nombre = grupo ? `${grupo} › ${propio}` : propio;
       const c = n.content ?? {};
       const base = { id: n.id, seccion: sec.name, nombre };
-      if (n.type === 'heading') lista.push({ ...base, campo: 'text', tipo: n.content.level === 1 ? 'h1' : 'h', valor: String(c.text ?? '') });
-      else if (n.type === 'text' && !decorativo(c.text)) lista.push({ ...base, campo: 'text', tipo: 'texto', valor: String(c.text ?? '') });
+      if (n.type === 'container' && n.styles?.base?.fondoImagen) pon({ ...base, nombre: grupo ? `${nombre} › ${t('masa.fotoFondo')}` : `${propio} › ${t('masa.fotoFondo')}`, campo: 'fondoImagen', tipo: 'fondo', valor: String(n.styles.base.fondoImagen) });
+      if (n.type === 'heading') pon({ ...base, campo: 'text', tipo: c.level === 1 ? 'h1' : 'h', valor: String(c.text ?? '') });
+      else if (n.type === 'text' && !decorativo(c.text)) pon({ ...base, campo: 'text', tipo: 'texto', valor: String(c.text ?? '') });
       else if (n.type === 'button') {
-        lista.push({ ...base, campo: 'text', tipo: 'boton', valor: String(c.text ?? '') });
-        lista.push({ ...base, campo: 'href', tipo: 'enlace', valor: String(c.href ?? '') });
+        pon({ ...base, campo: 'text', tipo: 'boton', valor: String(c.text ?? '') });
+        if (!/wa\.me\//.test(String(c.href ?? ''))) pon({ ...base, campo: 'href', tipo: 'enlace', valor: String(c.href ?? '') }); // el de WhatsApp va con el número
       } else if (n.type === 'image') {
-        lista.push({ ...base, campo: 'src', tipo: 'foto', valor: String(c.src ?? '') });
-        lista.push({ ...base, campo: 'alt', tipo: 'alt', valor: String(c.alt ?? '') });
+        pon({ ...base, campo: 'src', tipo: 'foto', valor: String(c.src ?? '') });
+        pon({ ...base, campo: 'alt', tipo: 'alt', valor: String(c.alt ?? '') });
       }
-      if (n.type === 'container' && n.styles?.base?.fondoImagen) lista.push({ ...base, campo: 'fondoImagen', tipo: 'fondo', valor: String(n.styles.base.fondoImagen) });
       const sub = n.type === 'container' && (n.children ?? []).length ? propio : grupo;
       (n.children ?? []).forEach((h) => recorrer(h, sub, n.children));
     };
-    if (sec.styles?.base?.fondoImagen) lista.push({ id: sec.id, seccion: sec.name, nombre: t('masa.fotoFondo'), campo: 'fondoImagen', tipo: 'fondo', valor: String(sec.styles.base.fondoImagen) });
+    if (sec.styles?.base?.fondoImagen) pon({ id: sec.id, seccion: sec.name, nombre: t('masa.fotoFondo'), campo: 'fondoImagen', tipo: 'fondo', valor: String(sec.styles.base.fondoImagen) });
     (sec.children ?? []).forEach((h) => recorrer(h, '', sec.children));
   }
   return lista;
 }
 
-/** Un texto sin letras ni números ("✦", "·", "—") es adorno: no se ofrece como casilla (salvo que ya lleve un hueco). */
+/** Un texto sin letras ni números ("✦", "·", "—") es adorno: no se ofrece como casilla. */
 const decorativo = (v) => !/[\p{L}\p{N}]/u.test(String(v ?? '')) && String(v ?? '').trim() !== '';
+
+/** El número de WhatsApp de la página (botón flotante, reserva o un enlace wa.me), o null si no usa WhatsApp. */
+export function numeroDe(page) {
+  let n = page.content?.waFlotante ? String(page.content.waFlotante) : null;
+  walk(page, (x) => {
+    if (n) return;
+    if (x.content?.reserva) n = String(x.content.reserva.numero ?? '');
+    else if (typeof x.content?.href === 'string') { const m = /wa\.me\/(\d+)/.exec(x.content.href); if (m) n = m[1]; }
+  });
+  return n;
+}
+export const usaWhatsapp = (page) => numeroDe(page) != null;
 
 /** Busca el nodo de una casilla (la página o un nodo por id). */
 function nodoDe(page, id) {
@@ -122,15 +106,18 @@ function nodoDe(page, id) {
   return r;
 }
 
-/** Valor actual de una casilla en una página (o undefined si ya no existe). */
-export function leerCasilla(page, casilla) {
-  const n = nodoDe(page, casilla.id);
-  if (!n) return undefined;
-  return String((casilla.campo === 'fondoImagen' ? n.styles?.base?.fondoImagen : n.content?.[casilla.campo]) ?? '');
-}
-
-/** Cambia el valor de una casilla (sobre una copia: se usa dentro de mutate). Devuelve false si el nodo ya no está. */
+/** Cambia el valor de una casilla en una página (sobre una copia). Devuelve false si el nodo ya no está. */
 export function ponerCasilla(page, casilla, valor) {
+  if (casilla.tipo === 'whatsapp') {
+    const wa = numeroWa(valor);
+    if (!wa) return false;
+    walk(page, (n) => {
+      if (n.content?.reserva) n.content.reserva.numero = wa;
+      if (typeof n.content?.href === 'string') n.content.href = n.content.href.replace(/(wa\.me\/)\d+/g, `$1${wa}`);
+    });
+    if (page.content?.waFlotante) page.content.waFlotante = wa;
+    return true;
+  }
   const n = nodoDe(page, casilla.id);
   if (!n) return false;
   if (casilla.campo === 'fondoImagen') { n.styles.base.fondoImagen = valor; return true; } // la foto de fondo es un estilo
@@ -139,13 +126,12 @@ export function ponerCasilla(page, casilla, valor) {
   return true;
 }
 
-/** Límite de caracteres de una casilla (null = sin límite: enlaces y fotos). Sale del texto de EJEMPLO de la plantilla:
- *  lo que cabía en ese sitio del diseño, con margen (un título enorme de 13 letras no admite 70). Así todas las páginas
- *  quedan como la plantilla. Sin ejemplo (hueco escrito a mano): valores holgados, los mismos que la guía de la IA. */
+/** Límite de caracteres de una casilla (null = sin límite: enlaces, fotos, WhatsApp). Sale del texto que tiene la
+ *  plantilla: lo que cabía en ese sitio del diseño, con margen (un título enorme de 13 letras no admite 70). */
 export function limiteDe(tipo, ejemplo = '') {
   const n = String(ejemplo ?? '').trim().length;
   const redondo = (x, paso) => Math.ceil(x / paso) * paso;
-  if (tipo === 'enlace' || tipo === 'foto' || tipo === 'fondo') return null;
+  if (grupoDe(tipo) !== 'texto') return null;
   if (tipo === 'titulo') return 60;
   if (tipo === 'desc') return 160;
   if (tipo === 'alt') return 120;
@@ -155,58 +141,119 @@ export function limiteDe(tipo, ejemplo = '') {
   return Math.max(20, redondo(n * 1.5, 10));
 }
 
-/** Nombre de columna que se propone al convertir una casilla en hueco: «Título» → titulo; si ya existe, hero_titulo, … */
-export function sugerirColumna(casilla, usadas) {
-  const fija = { titulo: 'titulo_pagina', desc: 'descripcion', fondo: 'foto_fondo' }[casilla.tipo];
+/** Nombre de columna que se propone para una casilla: «Título» → titulo; si ya existe, hero_titulo, hero_titulo_2… */
+export function sugerirColumna(casilla, usadas = []) {
+  const fija = { titulo: 'titulo_pagina', desc: 'descripcion', whatsapp: 'whatsapp', fondo: 'foto' }[casilla.tipo];
   if (fija && !usadas.includes(fija)) return fija;
-  const ultimo = String(casilla.nombre).split('›').map((x) => x.trim()).filter(Boolean);
+  const partes = String(casilla.nombre).split('›').map((x) => x.trim()).filter(Boolean);
   const sufijo = { enlace: '_enlace', alt: '_alt' }[casilla.tipo] ?? '';
-  const base = (clave(ultimo.at(-1)?.replace(/\s*\d+$/, '')) || 'campo') + sufijo;
+  const base = (clave(partes.at(-1)?.replace(/\s*\d+$/, '')) || 'campo') + sufijo;
   const conSeccion = clave(`${casilla.seccion}_${base}`);
-  for (const c of [base, conSeccion]) if (!usadas.includes(c)) return c;
+  for (const c of [base, conSeccion]) if (!usadas.includes(c) && c !== 'archivo') return c;
   let n = 2;
   while (usadas.includes(`${conSeccion}_${n}`)) n++;
   return `${conSeccion}_${n}`;
 }
 
-/** ¿La página tiene algún número de WhatsApp que pueda cambiar la columna whatsapp? */
-export function usaWhatsapp(page) {
-  let si = Boolean(page.content?.waFlotante);
-  walk(page, (n) => {
-    if (n.content?.reserva) si = true;
-    if (typeof n.content?.href === 'string' && /wa\.me\/\d+/.test(n.content.href)) si = true;
-  });
-  return si;
+// ---- Las conexiones (page.content.lotes) ----
+
+/** Las conexiones que guarda la página, ya limpias (viene de un .json: puede traer cualquier cosa):
+ *  [{ col: 'nombre', en: ['id:text', …] }] — nombres únicos, nunca 'archivo'. */
+export function lotesDe(page) {
+  const l = page?.content?.lotes;
+  const out = [];
+  if (!l || !Array.isArray(l.columnas)) return out; // (el formato viejo del prototipo, con {{huecos}}, no se lee)
+  for (const c of l.columnas.slice(0, 60)) {
+    const col = clave(c?.col);
+    if (!col || col === 'archivo' || out.some((x) => x.col === col)) continue;
+    const en = Array.isArray(c.en) ? [...new Set(c.en.filter((k) => typeof k === 'string' && k.length <= 80))].slice(0, 30) : [];
+    out.push({ col, en });
+  }
+  return out;
 }
 
-/** Las columnas de la plantilla con su información, en orden:
- *  [{ col, tipo: texto|foto|enlace|whatsapp, limite (número o null), usos: ['Hero › Título'], ejemplo }].
- *  El ejemplo y el límite de cada columna, y si cambia el WhatsApp, salen de page.content.lotes (lotesDe). */
-export function columnasDe(page) {
-  const { columnas: meta, whatsapp: conWhatsapp } = lotesDe(page);
-  const info = new Map();
-  for (const c of casillasDe(page)) {
-    const cols = huecosDeTexto(c.valor);
-    if (!cols.length) continue;
-    const fijo = c.valor.replace(HUECO, '').length; // lo que rodea al hueco también ocupa sitio
-    for (const col of cols) {
-      const m = meta[col] ?? {};
-      const tipo = c.tipo === 'foto' || c.tipo === 'fondo' ? 'foto' : c.tipo === 'enlace' ? 'enlace' : 'texto';
-      // la casilla que es SOLO el hueco usa el límite de su ejemplo (guardado al marcarla); un texto con huecos mezclados,
-      // el general de su tipo menos lo fijo que lo rodea, repartido entre sus huecos
-      const solo = cols.length === 1 && c.valor.replace(HUECO, '').trim() === '';
-      const base = solo && typeof m.limite === 'number' ? m.limite : limiteDe(c.tipo, '');
-      const lim = base == null ? null : Math.max(5, Math.floor((base - fijo) / cols.length));
-      const x = info.get(col) ?? { col, tipo, limite: lim, usos: [], ejemplo: m.ejemplo ?? '' };
-      if (x.tipo === 'texto' && tipo !== 'texto') x.tipo = tipo; // si una columna va en una foto o un enlace, manda eso
-      if (lim != null) x.limite = x.limite == null ? lim : Math.min(x.limite, lim);
-      x.usos.push(`${c.seccion} › ${c.nombre}`);
-      info.set(col, x);
-    }
+/** Las columnas con toda su información, en orden: primero las conectadas (las de la página) y detrás las de la hoja
+ *  que no están conectadas (extras: lo que traía un CSV y no encajó, o 'archivo').
+ *  [{ col, tipo: texto|foto|enlace|whatsapp|libre|archivo, conectada, casillas, limite, ejemplo, usos: ['Hero › Título'] }].
+ *  Una casilla que ya no existe (se borró en el editor) se ignora; si no le queda ninguna, la columna queda sin conectar. */
+export function columnasDe(page, extras = []) {
+  const mapa = new Map(casillasDe(page).map((c) => [c.k, c]));
+  const lista = lotesDe(page).map(({ col, en }) => {
+    let casillas = en.map((k) => mapa.get(k)).filter(Boolean);
+    const tipo = casillas.length ? grupoDe(casillas[0].tipo) : 'libre';
+    casillas = casillas.filter((c) => grupoDe(c.tipo) === tipo); // una columna no mezcla textos con fotos
+    const lims = casillas.map((c) => limiteDe(c.tipo, c.valor)).filter((x) => x != null);
+    return {
+      col, tipo, conectada: casillas.length > 0, casillas,
+      limite: lims.length ? Math.min(...lims) : null,
+      ejemplo: casillas[0]?.valor ?? '',
+      usos: casillas.map((c) => (c.seccion === t('masa.laPagina') ? c.nombre : `${c.seccion} › ${c.nombre}`)),
+    };
+  });
+  for (const e of extras) {
+    const col = clave(e);
+    if (!col || lista.some((c) => c.col === col)) continue;
+    lista.push({ col, tipo: col === 'archivo' ? 'archivo' : 'libre', conectada: false, casillas: [], limite: null, ejemplo: '', usos: [] });
   }
-  const lista = [...info.values()];
-  if (conWhatsapp && usaWhatsapp(page) && !info.has('whatsapp')) lista.push({ col: 'whatsapp', tipo: 'whatsapp', limite: null, usos: [t('masa.usoWhatsapp')], ejemplo: '' });
   return lista;
+}
+
+/** Las columnas que se proponen la primera vez (lo que casi siempre cambia de un negocio a otro), ya conectadas:
+ *  nombre (el logo o la marca), titulo (el título grande), subtitulo (el párrafo de debajo), foto (la de esa sección)
+ *  y whatsapp. Solo las que la página tiene. */
+export function columnasAuto(page) {
+  const cs = casillasDe(page);
+  const out = [];
+  const pon = (col, c) => { if (c && !out.some((x) => x.en.includes(c.k))) out.push({ col, en: [c.k] }); };
+  const ultimo = (c) => clave(String(c.nombre).split('›').at(-1));
+  pon('nombre', cs.find((c) => ['h', 'h1', 'texto'].includes(c.tipo) && /^(logo|marca|nombre|brand)/.test(ultimo(c))));
+  const h1 = cs.find((c) => c.tipo === 'h1');
+  if (h1) {
+    pon('titulo', h1);
+    const resto = cs.slice(cs.indexOf(h1) + 1).filter((c) => c.seccion === h1.seccion);
+    pon('subtitulo', resto.find((c) => c.tipo === 'texto' && c.valor.trim().length >= 40));
+    pon('foto', cs.find((c) => c.seccion === h1.seccion && (c.tipo === 'fondo' || c.tipo === 'foto')));
+  }
+  pon('whatsapp', cs.find((c) => c.tipo === 'whatsapp'));
+  return out;
+}
+
+/** Sinónimos para emparejar las columnas de una hoja ajena con las de la plantilla (como el «Auto-match» de Canva). */
+const SINONIMOS = [
+  ['nombre', 'negocio', 'nombre_negocio', 'nombre_del_negocio', 'empresa', 'marca', 'logo', 'local', 'comercio', 'name', 'business', 'business_name', 'brand', 'company'],
+  ['whatsapp', 'wa', 'whatsapp_numero', 'numero_whatsapp', 'telefono', 'tel', 'celular', 'movil', 'numero', 'phone', 'telephone', 'mobile', 'cell'],
+  ['foto', 'imagen', 'foto_principal', 'imagen_principal', 'foto_fondo', 'portada', 'image', 'photo', 'picture', 'cover'],
+  ['titulo', 'titular', 'title', 'headline', 'eslogan', 'slogan'],
+  ['subtitulo', 'bajada', 'descripcion_corta', 'subtitle', 'subheadline', 'intro'],
+  ['direccion', 'address', 'ubicacion', 'location'],
+  ['horario', 'horarios', 'hours', 'schedule', 'opening_hours'],
+];
+const grupoSinonimo = (k) => SINONIMOS.find((g) => g.includes(k));
+
+/** Empareja las columnas de una hoja (CSV subido o pegado) con las de la plantilla. Devuelve
+ *  { mapa: { 'Nombre del negocio' (clave) → 'nombre' }, nuevas: [{ col, en }] (columnas que se conectan solas porque
+ *  su nombre es el de un sitio de la página: "horario" ↔ la casilla «Horario»), sueltas: ['notas'] (sin conectar) }. */
+export function emparejar(titulos, page) {
+  const conectadas = lotesDe(page);
+  const cs = casillasDe(page);
+  const usadas = new Set(conectadas.flatMap((c) => c.en));
+  const tomadas = new Set();
+  const mapa = {}, nuevas = [], sueltas = [];
+  for (const h of titulos.map(clave).filter(Boolean)) {
+    if (mapa[h]) continue;
+    const libre = (col) => col && !tomadas.has(col);
+    let col = conectadas.find((c) => c.col === h)?.col;
+    if (!libre(col)) { const g = grupoSinonimo(h); col = g && conectadas.find((c) => libre(c.col) && g.includes(c.col))?.col; }
+    if (!libre(col) && !conectadas.some((c) => c.col === h) && h !== 'archivo') {
+      // ¿un sitio de la página con ese nombre (y libre)? → columna nueva conectada
+      const g = grupoSinonimo(h);
+      const candidatas = cs.filter((c) => !usadas.has(c.k) && c.tipo !== 'alt' && c.tipo !== 'enlace'
+        && (clave(String(c.nombre).split('›').at(-1).replace(/\s*\d+$/, '')) === h || (g?.[0] === 'whatsapp' && c.tipo === 'whatsapp')));
+      if (candidatas.length === 1) { nuevas.push({ col: h, en: [candidatas[0].k] }); usadas.add(candidatas[0].k); col = h; }
+    }
+    if (libre(col)) { mapa[h] = col; tomadas.add(col); } else { mapa[h] = h; sueltas.push(h); }
+  }
+  return { mapa, nuevas, sueltas };
 }
 
 // ---- La hoja de datos ----
@@ -215,9 +262,19 @@ export function columnasDe(page) {
  *  el Excel en español usa ";"), entiende comillas ("Café, pan" y "" dentro) y saltos de línea dentro de comillas.
  *  Devuelve { columnas: ['nombre', …] (ya con clave()), titulos: ['Nombre', …] (como venían), filas: [{nombre: '…'}, …] }. */
 export function leerCSV(texto) {
-  const tx = String(texto ?? '').replace(/^﻿/, '');
+  const celdas = celdasDe(texto);
+  if (!celdas.length) return { columnas: [], titulos: [], filas: [] };
+  const titulos = celdas[0].map((x) => x.trim());
+  const columnas = titulos.map(clave);
+  const filas = celdas.slice(1).map((f) => Object.fromEntries(columnas.map((k, i) => [k, (f[i] ?? '').trim()]).filter(([k]) => k)));
+  return { columnas: columnas.filter(Boolean), titulos, filas };
+}
+
+/** Las celdas de un texto separado (CSV o lo que se copia de una hoja de cálculo: tabuladores), sin filas vacías. */
+export function celdasDe(texto) {
+  const tx = String(texto ?? '').replace(/^\uFEFF/, '');
   const primera = tx.split(/\r?\n/, 1)[0] ?? '';
-  const sep = [';', '\t', ','].map((c) => [c, primera.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const sep = ['\t', ';', ','].map((c) => [c, primera.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
   const celdas = [[]];
   let campo = '', comillas = false;
   for (let i = 0; i < tx.length; i++) {
@@ -232,12 +289,7 @@ export function leerCSV(texto) {
     } else campo += c;
   }
   celdas.at(-1).push(campo);
-  const filasCrudas = celdas.filter((f) => f.some((x) => x.trim() !== '')); // sin filas vacías
-  if (!filasCrudas.length) return { columnas: [], titulos: [], filas: [] };
-  const titulos = filasCrudas[0].map((x) => x.trim());
-  const columnas = titulos.map(clave);
-  const filas = filasCrudas.slice(1).map((f) => Object.fromEntries(columnas.map((k, i) => [k, (f[i] ?? '').trim()]).filter(([k]) => k)));
-  return { columnas: columnas.filter(Boolean), titulos, filas };
+  return celdas.filter((f) => f.some((x) => x.trim() !== ''));
 }
 
 /** Lo que pega alguien desde un chat de IA: quita los ``` y las frases de antes ("Aquí tienes la tabla:"), empezando
@@ -258,14 +310,19 @@ export function extraerCSV(texto, esperadas = []) {
 /** Escribe una hoja como CSV con punto y coma (lo que abre bien el Excel en español) y BOM (tildes bien en Excel). */
 export function escribirCSV(columnas, filas) {
   const celda = (v) => { const s = String(v ?? ''); return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  return '﻿' + [columnas.join(';'), ...filas.map((f) => columnas.map((c) => celda(f[c])).join(';'))].join('\r\n') + '\r\n';
+  return '\uFEFF' + [columnas.join(';'), ...filas.map((f) => columnas.map((c) => celda(f[c])).join(';'))].join('\r\n') + '\r\n';
 }
 
+/** ¿Una fila no tiene nada en ninguna columna? (no cuenta como página) */
+export const filaVacia = (columnas, fila) => !columnas.some((c) => String(fila?.[c.col] ?? '').trim());
+
 /** Problema de una celda según su columna, o null. tipo: vacia | larga | foto | enlace | whatsapp.
- *  Vacía es solo un aviso (en fotos y enlaces se queda lo de la plantilla); el resto rompe el diseño o se descarta. */
+ *  vacia es un AVISO (sale lo de la plantilla); el resto, un problema (rompe el diseño o se descarta).
+ *  Las columnas sin conectar no se revisan: no cambian nada. */
 export function problemaCelda(info, valor) {
+  if (!info?.conectada) return null;
   const v = String(valor ?? '').trim();
-  if (!v) return info.tipo === 'texto' ? { tipo: 'vacia' } : null;
+  if (!v) return { tipo: 'vacia', ejemplo: info.ejemplo };
   if (info.tipo === 'whatsapp') return numeroWa(v) ? null : { tipo: 'whatsapp' };
   if (info.tipo === 'foto') return srcValido(v) ? null : { tipo: 'foto' };
   if (info.tipo === 'enlace') return enlaceValido(v) ? null : { tipo: 'enlace' };
@@ -273,79 +330,81 @@ export function problemaCelda(info, valor) {
   return null;
 }
 
-/** Revisión completa ANTES de generar: celda a celda y en resumen.
- *  Devuelve { problemas: Map('fila:col' → problema), cuenta: {vacia, larga, foto, enlace, whatsapp}, faltan, sobran, filas, recortadas }. */
-export function revisarHoja(columnas, hoja) {
+/** Revisión de toda la hoja. Las filas vacías no cuentan (no son páginas).
+ *  Devuelve { problemas: Map('fila:col' → problema), estado: ['bien'|'aviso'|'mal'|null por fila], paginas, malas, avisos, recortadas }. */
+export function revisarHoja(columnas, filas) {
   const problemas = new Map();
-  const cuenta = { vacia: 0, larga: 0, foto: 0, enlace: 0, whatsapp: 0 };
-  const cols = columnas.map((c) => c.col);
-  const faltan = cols.filter((c) => !hoja.columnas.includes(c));
-  const sobran = hoja.columnas.filter((c) => c && !cols.includes(c) && !ESPECIALES.includes(c));
-  hoja.filas.slice(0, MAX_FILAS).forEach((f, i) => {
+  const estado = [];
+  let paginas = 0, malas = 0, avisos = 0;
+  filas.forEach((f, i) => {
+    if (filaVacia(columnas, f) || paginas >= MAX_FILAS) { estado.push(null); return; }
+    paginas++;
+    let e = 'bien';
     for (const info of columnas) {
-      if (faltan.includes(info.col)) continue;
       const p = problemaCelda(info, f[info.col]);
-      if (p) { problemas.set(`${i}:${info.col}`, p); cuenta[p.tipo]++; }
+      if (!p) continue;
+      problemas.set(`${i}:${info.col}`, p);
+      if (p.tipo === 'vacia') { if (e === 'bien') e = 'aviso'; } else e = 'mal';
     }
+    if (e === 'mal') malas++; else if (e === 'aviso') avisos++;
+    estado.push(e);
   });
-  return { problemas, cuenta, faltan, sobran, filas: Math.min(hoja.filas.length, MAX_FILAS), recortadas: Math.max(0, hoja.filas.length - MAX_FILAS) };
+  const llenas = filas.filter((f) => !filaVacia(columnas, f)).length;
+  return { problemas, estado, paginas, malas, avisos, recortadas: Math.max(0, llenas - MAX_FILAS) };
 }
 
-/** Respaldo de las columnas de foto y enlace: si su celda viene vacía (o no vale) se usa lo que tenía la plantilla
- *  (una foto vacía sería un hueco roto en la página). Los textos vacíos se quedan vacíos (uno de otro negocio sería peor). */
-export const respaldoDe = (columnas) => Object.fromEntries(columnas.filter((c) => (c.tipo === 'foto' || c.tipo === 'enlace') && c.ejemplo).map((c) => [c.col, c.ejemplo]));
-
-/** La fila lista para rellenar: fotos, enlaces y WhatsApp que no valen se vacían (así entra el respaldo o el de la plantilla). */
+/** La fila lista para rellenar: lo que no vale (foto, enlace o WhatsApp malos) se vacía, así queda lo de la plantilla. */
 export function filaLimpia(columnas, fila) {
   const out = { ...fila };
-  for (const c of columnas) if (c.tipo !== 'texto' && out[c.col] && problemaCelda(c, out[c.col])) out[c.col] = '';
+  for (const c of columnas) if (c.conectada && c.tipo !== 'texto' && String(out[c.col] ?? '').trim() && problemaCelda(c, out[c.col])) out[c.col] = '';
   return out;
 }
 
-/** La plantilla rellena con una fila (sin normalizar todavía). Huecos sin dato → respaldo o texto vacío. */
-export function rellenar(page, fila, respaldo = {}) {
-  const datos = Object.fromEntries(Object.entries(fila).map(([k, v]) => [clave(k), String(v ?? '').trim()]));
-  const copia = cambiarTextos(page, (s) => s.replace(HUECO, (_, k) => datos[clave(k)] || respaldo[clave(k)] || ''));
-  const wa = numeroWa(datos.whatsapp);
-  if (wa) {
-    walk(copia, (n) => {
-      if (n.content?.reserva) n.content.reserva.numero = wa;
-      if (typeof n.content?.href === 'string') n.content.href = n.content.href.replace(/(wa\.me\/)\d+/g, `$1${wa}`);
-    });
-    if (copia.content?.waFlotante) copia.content.waFlotante = wa;
+/** La plantilla rellena con una fila (una copia, sin normalizar todavía). Celda vacía = se queda lo de la plantilla. */
+export function rellenar(page, columnas, fila) {
+  const copia = JSON.parse(JSON.stringify(page));
+  delete copia.content?.lotes; // las conexiones no viajan a las páginas generadas
+  for (const c of columnas) {
+    const v = String(fila?.[c.col] ?? '').trim();
+    if (!c.conectada || !v) continue;
+    for (const cas of c.casillas) ponerCasilla(copia, cas, v);
   }
   return copia;
 }
 
-/** Nombre de archivo de cada fila ("Café Barva" → cafe-barva.html), sin repetir (cafe-barva-2.html). */
-export function nombresDeArchivo(hoja) {
+/** Nombre de archivo de cada fila ("Café Barva" → cafe-barva.html), sin repetir (cafe-barva-2.html).
+ *  Las filas vacías dan null (no son páginas). */
+export function nombresDeArchivo(columnas, filas) {
   const usados = new Set();
-  const cols = ['archivo', 'nombre', hoja.columnas[0]]; // por fila: la primera de estas que tenga algo
-  return hoja.filas.slice(0, MAX_FILAS).map((f, i) => {
-    const dato = cols.map((c) => f[c]).find((v) => v && clave(v)) ?? '';
-    const base = clave(dato).replace(/_/g, '-').slice(0, 60) || `pagina-${i + 1}`;
-    let nombre = base, n = 2;
-    while (usados.has(nombre)) nombre = `${base}-${n++}`;
+  // por fila: «archivo», si no «nombre», si no la primera columna de texto que tenga algo
+  const orden = ['archivo', 'nombre', ...columnas.filter((c) => c.conectada && c.tipo === 'texto').map((c) => c.col)];
+  let n = 0;
+  return filas.map((f) => {
+    if (filaVacia(columnas, f) || n >= MAX_FILAS) return null;
+    n++;
+    const dato = orden.map((c) => f[c]).find((v) => v && clave(v)) ?? '';
+    const base = clave(dato).replace(/_/g, '-').slice(0, 60) || `pagina-${n}`;
+    let nombre = base, k = 2;
+    while (usados.has(nombre)) nombre = `${base}-${k++}`;
     usados.add(nombre);
     return `${nombre}.html`;
   });
 }
 
-/** El HTML de UNA fila (lo que se ve en «Resultado» y lo que va al ZIP). columnas = columnasDe(…): con ellas se limpian
- *  las celdas que no valen y se usa el respaldo de fotos y enlaces. */
-export const paginaDeFila = (page, fila, columnas = []) => exportHTML(normalizePage(rellenar(page, filaLimpia(columnas, fila), respaldoDe(columnas))));
+/** El HTML de UNA fila (la vista previa y lo que va al ZIP). */
+export const paginaDeFila = (page, columnas, fila) => exportHTML(normalizePage(rellenar(page, columnas, filaLimpia(columnas, fila))));
 
-/** Todas las páginas: [{ nombre: 'cafe-barva.html', html: '<!doctype…' }, …]. */
-export function generarPaginas(page, hoja, columnas = []) {
-  return nombresDeArchivo(hoja).map((nombre, i) => ({ nombre, html: paginaDeFila(page, hoja.filas[i], columnas) }));
+/** Todas las páginas: [{ nombre: 'cafe-barva.html', html: '<!doctype…' }, …] (sin las filas vacías). */
+export function generarPaginas(page, columnas, filas) {
+  return nombresDeArchivo(columnas, filas).map((nombre, i) => (nombre ? { nombre, html: paginaDeFila(page, columnas, filas[i]) } : null)).filter(Boolean);
 }
 
 // ---- Pedirle los datos a una IA de chat ----
 
 /** Instrucción para pegar en ChatGPT, Claude o Gemini junto con la información de los negocios: devuelve el CSV con
- *  las columnas exactas, los límites de cada una y las reglas de la guía (sin inventar datos, textos concretos…). */
+ *  las columnas exactas (solo las conectadas), los límites de cada una y las reglas (sin inventar datos…). */
 export function instruccionIA(columnas) {
-  const cols = columnas.map((c) => c.col);
+  const cols = columnas.filter((c) => c.conectada);
   const linea = (c) => {
     const donde = c.usos.slice(0, 2).join('; ') + (c.usos.length > 2 ? '…' : '');
     if (c.tipo === 'whatsapp') return `- ${c.col}: ${t('masa.iaWhatsapp')}`;
@@ -354,7 +413,7 @@ export function instruccionIA(columnas) {
     const ej = String(c.ejemplo ?? '').replace(/\s+/g, ' ').trim();
     return `- ${c.col}: ${t('masa.iaTexto', { donde, max: c.limite })}${ej ? ` ${t('masa.iaEjemplo', { ejemplo: ej.length > 60 ? `${ej.slice(0, 58)}…` : ej })}` : ''}`;
   };
-  return [t('masa.ia1'), '', t('masa.ia2'), cols.join(';'), '', t('masa.ia3'), ...columnas.map(linea), '', t('masa.ia4'), t('masa.ia5'), t('masa.ia6'), t('masa.ia7'), '', t('masa.ia8'), t('masa.ia9'), ''].join('\n');
+  return [t('masa.ia1'), '', t('masa.ia2'), cols.map((c) => c.col).join(';'), '', t('masa.ia3'), ...cols.map(linea), '', t('masa.ia4'), t('masa.ia5'), t('masa.ia6'), t('masa.ia7'), '', t('masa.ia8'), t('masa.ia9'), ''].join('\n');
 }
 
 // ---- ZIP (sin dependencias) ----

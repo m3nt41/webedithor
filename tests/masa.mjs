@@ -1,14 +1,14 @@
-// Prueba de la lógica de PÁGINAS EN MASA (core/masa.js): casillas, columnas con tipo y límite, CSV, revisión celda a
-// celda, rellenar (con respaldo de fotos y WhatsApp), seguridad, instrucción para la IA y ZIP.
-// Node, sin navegador. Ejecutar: node tests/masa.mjs
+// Prueba de la lógica de PÁGINAS EN MASA (core/masa.js): casillas, columnas conectadas (con tipo, límite y ejemplo),
+// las que se proponen solas, emparejar una hoja ajena, CSV, revisión celda a celda, rellenar (celda vacía = plantilla),
+// seguridad, nombres de archivo, instrucción para la IA y ZIP. Node, sin navegador. Ejecutar: node tests/masa.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { createPage, createNode, normalizePage, walk } from '../src/core/tree.js';
 import {
-  clave, camposDe, casillasDe, leerCasilla, ponerCasilla, limiteDe, sugerirColumna, columnasDe, lotesDe, usaWhatsapp,
-  leerCSV, extraerCSV, escribirCSV, problemaCelda, revisarHoja, rellenar, filaLimpia, nombresDeArchivo, paginaDeFila,
-  generarPaginas, instruccionIA, crearZip, MAX_FILAS,
+  clave, casillasDe, ponerCasilla, limiteDe, sugerirColumna, columnasDe, columnasAuto, lotesDe, usaWhatsapp, emparejar,
+  leerCSV, celdasDe, extraerCSV, escribirCSV, problemaCelda, revisarHoja, rellenar, filaLimpia, filaVacia,
+  nombresDeArchivo, paginaDeFila, generarPaginas, instruccionIA, crearZip, MAX_FILAS,
 } from '../src/core/masa.js';
 
 let ok = 0;
@@ -35,27 +35,36 @@ function leerZip(bytes) {
   return salida;
 }
 
-/** Plantilla de prueba: título, texto con huecos, foto, botón de WhatsApp, reserva y botón flotante. */
+/** Plantilla de prueba: logo, título, texto, horario, foto, botón con enlace, botón de WhatsApp, reserva y flotante. */
 function plantilla() {
   const p = createPage();
-  p.content.title = '{{nombre}} en {{ Ciudad }}';
+  p.content.title = 'Café Barva';
   p.content.waFlotante = '50600000000';
-  p.content.lotes = { columnas: { foto: { ejemplo: 'https://x.test/plantilla.jpg', limite: null }, nombre: { ejemplo: 'Café Barva', limite: 25 } }, whatsapp: true };
   const s = createNode('section', { name: 'Hero' });
   s.children.push(
-    createNode('heading', { content: { text: 'Bienvenidos a {{Nombre}}', level: 1 } }),
-    createNode('text', { content: { text: 'Abrimos {{horario}}.' } }),
-    createNode('image', { content: { src: '{{foto}}', alt: 'Foto de {{nombre}}' } }),
-    createNode('button', { content: { text: 'Escríbenos', href: 'https://wa.me/50600000000?text=Hola' } }),
-    createNode('container', { content: { reserva: { numero: '50600000000', mensaje: 'Hola, quiero reservar:' } }, children: [
-      createNode('container', { children: [createNode('text', { content: { text: 'Día' } }), createNode('text', { content: { text: 'Hoy, Mañana' } })] }),
-      createNode('button', { content: { text: 'Reservar' } }),
+    createNode('text', { name: 'Logo', content: { text: 'Barva' } }),
+    createNode('heading', { name: 'Título', content: { text: 'Café de Barva', level: 1 } }),
+    createNode('text', { name: 'Texto', content: { text: 'Granos de seis fincas de Heredia, tostados cada martes.' } }),
+    createNode('text', { name: 'Horario', content: { text: 'De lunes a sábado, 7:00 a 19:00' } }),
+    createNode('image', { name: 'Foto', content: { src: 'https://x.test/plantilla.jpg', alt: 'El café' } }),
+    createNode('button', { name: 'Ver carta', content: { text: 'Ver la carta', href: 'https://x.test/carta' } }),
+    createNode('button', { name: 'Escribir', content: { text: 'Escríbenos', href: 'https://wa.me/50600000000?text=Hola' } }),
+    createNode('container', { name: 'Reserva', content: { reserva: { numero: '50600000000', mensaje: 'Hola, quiero reservar:' } }, children: [
+      createNode('container', { name: 'Campo', children: [createNode('text', { name: 'Etiqueta', content: { text: 'Día' } }), createNode('text', { name: 'Opciones', content: { text: 'Hoy, Mañana' } })] }),
+      createNode('button', { name: 'Reservar', content: { text: 'Reservar' } }),
     ] }),
   );
   p.children.push(s);
   return normalizePage(p);
 }
 const demo = () => normalizePage(JSON.parse(readFileSync('docs/demo-cafe.json', 'utf8')).page);
+/** La casilla de un nodo por su nombre (y campo o tipo). */
+const casilla = (page, nombre, campo = 'text') => casillasDe(page).find((c) => c.nombre === nombre && (c.campo === campo || c.tipo === campo));
+/** Página con conexiones: { col: [nombre de casilla | [nombre, campo] | 'whatsapp', …] }. */
+function conectada(page, mapa) {
+  page.content.lotes = { columnas: Object.entries(mapa).map(([col, nombres]) => ({ col, en: nombres.map((n) => (n === 'whatsapp' ? 'whatsapp' : (Array.isArray(n) ? casilla(page, ...n) : casilla(page, n)).k)) })) };
+  return page;
+}
 
 await t('clave(): mayúsculas, tildes y espacios no importan', () => {
   assert.equal(clave(' Teléfono fijo '), 'telefono_fijo');
@@ -63,203 +72,210 @@ await t('clave(): mayúsculas, tildes y espacios no importan', () => {
   assert.equal(clave('Dirección (calle)'), 'direccion_calle');
 });
 
-await t('los huecos de la plantilla, sin repetir y en orden; el editor los guarda tal cual', () => {
-  assert.deepEqual(camposDe(plantilla()), ['nombre', 'ciudad', 'horario', 'foto']);
-  let img; walk(plantilla(), (n) => { if (n.type === 'image') img = n; });
-  assert.equal(img.content.src, '{{foto}}');
-});
-
-await t('casillas de la demo: título y descripción de la página, textos, botones con su enlace, fotos de fondo; sin adornos', () => {
+await t('casillas de la demo: título, descripción, WhatsApp, fotos de fondo, textos; sin adornos ni el enlace de WhatsApp', () => {
   const cs = casillasDe(demo());
-  assert.equal(cs[0].tipo, 'titulo');
-  assert.equal(cs[1].tipo, 'desc');
+  assert.deepEqual(cs.slice(0, 3).map((c) => c.tipo), ['titulo', 'desc', 'whatsapp']);
+  assert.equal(cs[2].valor, '50600000000');
+  assert.equal(new Set(cs.map((c) => c.k)).size, cs.length, 'cada casilla tiene su clave');
   assert.ok(cs.some((c) => c.tipo === 'h1' && c.valor === 'Café de Barva'));
-  assert.ok(cs.some((c) => c.tipo === 'fondo' && c.seccion === 'Hero'), 'la foto de fondo del hero es una casilla');
-  assert.ok(cs.some((c) => c.tipo === 'enlace'), 'los botones traen su enlace');
-  assert.ok(!cs.some((c) => c.valor === '✦'), 'los separadores (sin letras) no son casillas');
-  const enlaces = cs.filter((c) => c.seccion === 'Navbar' && c.tipo === 'boton').map((c) => c.nombre);
-  assert.equal(new Set(enlaces).size, enlaces.length, `los enlaces repetidos se numeran: ${enlaces.join(', ')}`);
+  assert.ok(cs.some((c) => c.tipo === 'fondo' && c.seccion === 'Hero'));
+  assert.ok(!cs.some((c) => c.tipo === 'enlace' && /wa\.me/.test(c.valor)), 'el destino de WhatsApp va con el número');
+  assert.ok(!cs.some((c) => c.tipo === 'texto' && !/[\p{L}\p{N}]/u.test(c.valor) && c.valor.trim()), 'sin adornos (✦, ·)');
 });
 
-await t('ponerCasilla / leerCasilla: textos y la foto de fondo (que es un estilo)', () => {
-  const p = demo();
-  const cs = casillasDe(p);
-  const h1 = cs.find((c) => c.tipo === 'h1'), fondo = cs.find((c) => c.tipo === 'fondo');
-  ponerCasilla(p, h1, '{{titulo}}'); ponerCasilla(p, fondo, '{{foto_fondo}}');
-  assert.equal(leerCasilla(p, h1), '{{titulo}}');
-  assert.equal(leerCasilla(p, fondo), '{{foto_fondo}}');
-  assert.equal(normalizePage(p).children.find((s) => s.name === 'Hero').styles.base.fondoImagen, '{{foto_fondo}}', 'el hueco sobrevive a normalizar');
-});
-
-await t('límites sacados del ejemplo: un título corto no admite 70 letras; sin ejemplo, holgados', () => {
+await t('límite de caracteres: sale del texto de la plantilla, con tope por tipo', () => {
   assert.equal(limiteDe('h1', 'Café de Barva'), 25);
+  assert.equal(limiteDe('h1', 'x'.repeat(60)), 70);
   assert.equal(limiteDe('h1', ''), 70);
-  assert.equal(limiteDe('boton', 'Ver la carta'), 20);
-  assert.equal(limiteDe('texto', 'Granos de seis fincas de Heredia y Tarrazú.'), 70);
-  assert.equal(limiteDe('foto', 'x'), null);
-  assert.ok(limiteDe('h1', 'x'.repeat(200)) <= 70, 'con tope');
+  assert.equal(limiteDe('boton', 'Reservar'), 16);
+  assert.equal(limiteDe('texto', 'x'.repeat(40)), 60);
+  assert.equal(limiteDe('titulo', 'lo que sea'), 60);
+  assert.equal(limiteDe('desc', ''), 160);
+  assert.equal(limiteDe('foto', 'https://x'), null);
+  assert.equal(limiteDe('whatsapp', '506'), null);
 });
 
-await t('nombre de columna propuesto: corto, sin repetir; los fijos para título, descripción y foto de fondo', () => {
-  assert.equal(sugerirColumna({ nombre: 'Título', seccion: 'Hero', tipo: 'h1' }, []), 'titulo');
-  assert.equal(sugerirColumna({ nombre: 'Título', seccion: 'Hero', tipo: 'h1' }, ['titulo']), 'hero_titulo');
-  assert.equal(sugerirColumna({ nombre: 'Título', seccion: 'Hero', tipo: 'h1' }, ['titulo', 'hero_titulo']), 'hero_titulo_2');
-  assert.equal(sugerirColumna({ nombre: 'Tarjeta 2 › Título', seccion: 'Servicios', tipo: 'h' }, []), 'titulo');
-  assert.equal(sugerirColumna({ nombre: 'x', seccion: 'La página', tipo: 'titulo' }, []), 'titulo_pagina');
-  assert.equal(sugerirColumna({ nombre: 'Foto de fondo', seccion: 'Hero', tipo: 'fondo' }, []), 'foto_fondo');
-  assert.equal(sugerirColumna({ nombre: 'Botón', seccion: 'Hero', tipo: 'enlace' }, []), 'boton_enlace');
+await t('sugerirColumna(): nombres que se entienden y sin repetir', () => {
+  const p = plantilla();
+  assert.equal(sugerirColumna(casilla(p, 'Título'), []), 'titulo');
+  assert.equal(sugerirColumna(casilla(p, 'Título'), ['titulo']), 'hero_titulo');
+  assert.equal(sugerirColumna(casilla(p, 'Título'), ['titulo', 'hero_titulo']), 'hero_titulo_2');
+  assert.equal(sugerirColumna(casilla(p, 'Ver carta', 'href'), []), 'ver_carta_enlace');
+  assert.equal(sugerirColumna(casillasDe(p)[0], []), 'titulo_pagina');
+  assert.equal(sugerirColumna(casillasDe(p).find((c) => c.tipo === 'whatsapp'), []), 'whatsapp');
 });
 
-await t('columnas: tipo según dónde están, límite (menos lo fijo que las rodea) y la de WhatsApp', () => {
-  const cols = columnasDe(plantilla());
-  const de = (k) => cols.find((c) => c.col === k);
-  assert.deepEqual(cols.map((c) => c.col), ['nombre', 'ciudad', 'horario', 'foto', 'whatsapp']);
-  assert.equal(de('foto').tipo, 'foto');
-  assert.equal(de('foto').limite, null);
-  assert.equal(de('whatsapp').tipo, 'whatsapp');
-  // nombre va mezclado con texto fijo: en cada sitio, el límite general de ese tipo menos lo fijo, repartido entre sus
-  // huecos → el menor es el título de la pestaña: (60 - " en ".length) / 2 = 28
-  assert.equal(de('nombre').limite, 28);
-  // la casilla que es SOLO el hueco usa el límite de su ejemplo (el 25 guardado en page.content.lotes)
-  const p = plantilla(); p.children[0].children.push(createNode('heading', { content: { text: '{{nombre}}', level: 2 } }));
-  assert.equal(columnasDe(normalizePage(p)).find((c) => c.col === 'nombre').limite, 25);
-  assert.ok(de('nombre').usos.length >= 2, 'dice dónde sale');
-  assert.equal(de('nombre').ejemplo, 'Café Barva');
+await t('columnas que se proponen solas: nombre, titulo, subtitulo, foto y whatsapp', () => {
+  const p = plantilla();
+  const auto = columnasAuto(p);
+  assert.deepEqual(auto.map((c) => c.col), ['nombre', 'titulo', 'subtitulo', 'foto', 'whatsapp']);
+  p.content.lotes = { columnas: auto };
+  assert.deepEqual(columnasDe(p).map((c) => c.ejemplo), ['Barva', 'Café de Barva', 'Granos de seis fincas de Heredia, tostados cada martes.', 'https://x.test/plantilla.jpg', '50600000000']);
+  assert.deepEqual(columnasAuto(demo()).map((c) => c.col), ['nombre', 'titulo', 'subtitulo', 'foto', 'whatsapp'], 'en la demo del café también');
+  assert.deepEqual(columnasAuto(normalizePage(createPage())), [], 'página vacía: nada');
 });
 
-await t('lotesDe(): lo que trae un .json ajeno se limpia (tipos raros fuera)', () => {
-  const l = lotesDe({ content: { lotes: { columnas: { 'Mi Col': { ejemplo: 5, limite: -3 }, x: 'no', '': {} }, whatsapp: 'si' } } });
-  assert.deepEqual(l, { columnas: { mi_col: { ejemplo: '5', limite: null } }, whatsapp: false });
-  assert.deepEqual(lotesDe({ content: {} }), { columnas: {}, whatsapp: false });
+await t('lotesDe(): limpia lo que trae un .json (basura, formato viejo, repetidas, «archivo»)', () => {
+  assert.deepEqual(lotesDe({ content: {} }), []);
+  assert.deepEqual(lotesDe({ content: { lotes: { columnas: { nombre: { ejemplo: 'x' } } } } }), [], 'el formato viejo del prototipo no se lee');
+  const l = lotesDe({ content: { lotes: { columnas: [{ col: 'Teléfono', en: ['a:text', 'a:text', 5] }, { col: 'telefono', en: [] }, { col: 'archivo', en: [] }, null, { col: '', en: [] }, { col: 'x' }] } } });
+  assert.deepEqual(l, [{ col: 'telefono', en: ['a:text'] }, { col: 'x', en: [] }]);
 });
 
-await t('sin WhatsApp en la página, no hay columna whatsapp', () => {
-  const p = createPage(); p.content.lotes = { whatsapp: true };
-  assert.equal(usaWhatsapp(normalizePage(p)), false);
-  assert.deepEqual(columnasDe(normalizePage(p)), []);
+await t('columnasDe(): tipo, límite (el menor), ejemplo, dónde sale; borrado → sin conectar; no mezcla tipos; extras detrás', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo', 'Título'], foto: [['Foto', 'src'], 'Logo'], wa: ['whatsapp'], perdida: [] });
+  p.content.lotes.columnas.push({ col: 'borrada', en: ['no-existe:text'] });
+  const cols = columnasDe(p, ['notas', 'nombre', 'archivo']);
+  const c = Object.fromEntries(cols.map((x) => [x.col, x]));
+  assert.deepEqual(cols.map((x) => x.col), ['nombre', 'foto', 'wa', 'perdida', 'borrada', 'notas', 'archivo']);
+  assert.equal(c.nombre.tipo, 'texto');
+  assert.equal(c.nombre.limite, Math.min(limiteDe('texto', 'Barva'), limiteDe('h1', 'Café de Barva')));
+  assert.deepEqual(c.nombre.usos, ['Hero › Logo', 'Hero › Título']);
+  assert.equal(c.foto.tipo, 'foto');
+  assert.equal(c.foto.casillas.length, 1, 'el Logo (texto) no entra en una columna de foto');
+  assert.equal(c.wa.tipo, 'whatsapp');
+  assert.equal(c.borrada.conectada, false);
+  assert.equal(c.perdida.tipo, 'libre');
+  assert.equal(c.notas.conectada, false);
+  assert.equal(c.archivo.tipo, 'archivo');
 });
 
-await t('CSV de Excel en español: punto y coma, BOM, CRLF, comillas y filas vacías', () => {
-  const h = leerCSV('﻿Nombre;Ciudad;WhatsApp\r\n"Café; Barva";San José;+506 8888-1111\r\n;;\r\n"La ""Esquina""";"Heredia\ncentro";\r\n');
-  assert.deepEqual(h.columnas, ['nombre', 'ciudad', 'whatsapp']);
-  assert.equal(h.filas.length, 2, 'la fila vacía no cuenta');
-  assert.equal(h.filas[0].nombre, 'Café; Barva');
-  assert.equal(h.filas[1].nombre, 'La "Esquina"');
-  assert.equal(h.filas[1].ciudad, 'Heredia\ncentro');
+await t('emparejar(): por nombre, por parecido (Teléfono → whatsapp) y con sitios de la página («Horario»); el resto, suelto', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'], whatsapp: ['whatsapp'] });
+  const r = emparejar(['Nombre del negocio', 'Teléfono', 'TITULO', 'Horario', 'Notas', 'archivo', 'celular'], p);
+  assert.equal(r.mapa.nombre_del_negocio, 'nombre');
+  assert.equal(r.mapa.telefono, 'whatsapp');
+  assert.equal(r.mapa.titulo, 'titulo');
+  assert.equal(r.mapa.horario, 'horario');
+  assert.deepEqual(r.nuevas, [{ col: 'horario', en: [casilla(p, 'Horario').k] }]);
+  assert.deepEqual(r.sueltas, ['notas', 'archivo', 'celular'], 'celular también es WhatsApp, pero ya lo tomó Teléfono');
+  // sin columna de WhatsApp conectada, "telefono" se conecta solo al WhatsApp de la página
+  const r2 = emparejar(['telefono'], conectada(plantilla(), { nombre: ['Logo'] }));
+  assert.deepEqual(r2.nuevas, [{ col: 'telefono', en: ['whatsapp'] }]);
 });
 
-await t('CSV con comas (Google Sheets) y con tabuladores (copiar y pegar desde una hoja)', () => {
-  assert.equal(leerCSV('nombre,ciudad\nA,B\n').filas[0].ciudad, 'B');
-  assert.equal(leerCSV('nombre\tciudad\nA\tB, C\n').filas[0].ciudad, 'B, C');
-  assert.deepEqual(leerCSV('').filas, []);
+await t('leerCSV(): Excel en español (;), comas, tabuladores (copiado de Sheets), comillas, saltos dentro y BOM', () => {
+  const a = leerCSV('﻿Nombre;Ciudad\r\nCafé Barva;"San José; centro"\r\n\r\n"La ""Esquina""";Heredia\r\n');
+  assert.deepEqual(a.columnas, ['nombre', 'ciudad']);
+  assert.deepEqual(a.filas, [{ nombre: 'Café Barva', ciudad: 'San José; centro' }, { nombre: 'La "Esquina"', ciudad: 'Heredia' }]);
+  const b = leerCSV('nombre,texto\nX,"línea 1\nlínea 2"');
+  assert.equal(b.filas[0].texto, 'línea 1\nlínea 2');
+  assert.deepEqual(celdasDe('Barva\tCafé de Barva\nRosa\tSoda Rosa\n'), [['Barva', 'Café de Barva'], ['Rosa', 'Soda Rosa']]);
+  assert.deepEqual(leerCSV(''), { columnas: [], titulos: [], filas: [] });
 });
 
-await t('la respuesta de una IA: sin ``` ni la frase de antes', () => {
-  const r = 'Claro, aquí tienes:\n```csv\nnombre;ciudad\nA;B\n```\n¿Algo más?';
-  assert.equal(leerCSV(extraerCSV(r, ['nombre', 'ciudad'])).filas[0].ciudad, 'B');
-  const sinValla = 'Aquí está la tabla:\n\nnombre;ciudad\nA;B';
-  assert.deepEqual(leerCSV(extraerCSV(sinValla, ['nombre', 'ciudad'])).columnas, ['nombre', 'ciudad']);
+await t('extraerCSV(): la respuesta de una IA con ``` y frases alrededor', () => {
+  assert.equal(extraerCSV('¡Claro! Aquí tienes:\n```csv\nnombre;titulo\nA;B\n```\nEspero que sirva.', ['nombre', 'titulo']), 'nombre;titulo\nA;B');
+  assert.equal(extraerCSV('Te paso la tabla:\nnombre;titulo\nA;B', ['nombre', 'titulo']), 'nombre;titulo\nA;B');
 });
 
-await t('escribir el CSV y volverlo a leer da lo mismo (comillas, punto y coma, saltos de línea)', () => {
-  const filas = [{ nombre: 'Café; "Barva"', ciudad: 'San José\ncentro' }, { nombre: 'B', ciudad: '' }];
-  const h = leerCSV(escribirCSV(['nombre', 'ciudad'], filas));
-  assert.deepEqual(h.filas, filas);
+await t('escribirCSV(): punto y coma, BOM y comillas; se vuelve a leer igual', () => {
+  const filas = [{ nombre: 'Café; Barva', texto: 'Dice "hola"' }, { nombre: 'X', texto: 'a\nb' }];
+  const csv = escribirCSV(['nombre', 'texto'], filas);
+  assert.ok(csv.startsWith('﻿nombre;texto\r\n'));
+  assert.deepEqual(leerCSV(csv).filas, filas);
 });
 
-await t('problema de cada celda: larga, foto, enlace, WhatsApp; vacía solo en textos', () => {
-  const txt = { tipo: 'texto', limite: 10 };
-  assert.equal(problemaCelda(txt, 'corto'), null);
-  assert.deepEqual(problemaCelda(txt, 'x'.repeat(11)), { tipo: 'larga', largo: 11, limite: 10 });
-  assert.deepEqual(problemaCelda(txt, ''), { tipo: 'vacia' });
-  assert.deepEqual(problemaCelda({ tipo: 'foto' }, 'nofoto'), { tipo: 'foto' });
-  assert.equal(problemaCelda({ tipo: 'foto' }, ''), null);
-  assert.equal(problemaCelda({ tipo: 'foto' }, 'https://x.test/a.jpg'), null);
-  assert.deepEqual(problemaCelda({ tipo: 'enlace' }, 'javascript:alert(1)'), { tipo: 'enlace' });
-  assert.deepEqual(problemaCelda({ tipo: 'whatsapp' }, '123'), { tipo: 'whatsapp' });
-  assert.equal(problemaCelda({ tipo: 'whatsapp' }, '+506 8888-1111'), null);
+await t('problemaCelda(): vacía = aviso (con lo de la plantilla); larga, foto, enlace y WhatsApp = problema; sin conectar, nada', () => {
+  const p = conectada(plantilla(), { titulo: ['Título'], foto: [['Foto', 'src']], carta: [['Ver carta', 'href']], whatsapp: ['whatsapp'] });
+  const c = Object.fromEntries(columnasDe(p, ['notas']).map((x) => [x.col, x]));
+  assert.deepEqual(problemaCelda(c.titulo, ''), { tipo: 'vacia', ejemplo: 'Café de Barva' });
+  assert.deepEqual(problemaCelda(c.titulo, 'x'.repeat(30)), { tipo: 'larga', largo: 30, limite: 25 });
+  assert.equal(problemaCelda(c.titulo, 'Soda Doña Rosa'), null);
+  assert.equal(problemaCelda(c.foto, 'nofoto').tipo, 'foto');
+  assert.equal(problemaCelda(c.foto, 'https://x.test/a.jpg'), null);
+  assert.equal(problemaCelda(c.carta, 'javascript:alert(1)').tipo, 'enlace');
+  assert.equal(problemaCelda(c.whatsapp, '123').tipo, 'whatsapp');
+  assert.equal(problemaCelda(c.whatsapp, '+506 8888-1111'), null);
+  assert.equal(problemaCelda(c.notas, ''), null);
 });
 
-await t('revisarHoja(): celda a celda, cuentas, columnas que faltan y que sobran', () => {
-  const cols = columnasDe(plantilla());
-  const r = revisarHoja(cols, leerCSV('nombre;ciudad;extra;whatsapp;archivo\nUn nombre larguísimo que no cabe en el diseño;;x;123;a\nB;C;y;50611112222;b\n'));
-  assert.deepEqual(r.faltan, ['horario', 'foto']);
-  assert.deepEqual(r.sobran, ['extra'], 'whatsapp y archivo son columnas especiales');
-  assert.equal(r.problemas.get('0:nombre').tipo, 'larga');
-  assert.equal(r.problemas.get('0:ciudad').tipo, 'vacia');
-  assert.equal(r.problemas.get('0:whatsapp').tipo, 'whatsapp');
-  assert.deepEqual(r.cuenta, { vacia: 1, larga: 1, foto: 0, enlace: 0, whatsapp: 1 });
-  assert.equal(r.filas, 2);
+await t('revisarHoja(): estado por fila (bien, aviso, mal), las vacías no son páginas, y el tope', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'] });
+  const cols = columnasDe(p);
+  const r = revisarHoja(cols, [{ nombre: 'A', titulo: 'B' }, { nombre: 'A' }, {}, { nombre: 'A', titulo: 'x'.repeat(40) }]);
+  assert.deepEqual(r.estado, ['bien', 'aviso', null, 'mal']);
+  assert.equal(r.paginas, 3);
+  assert.equal(r.malas, 1);
+  assert.equal(r.avisos, 1);
+  assert.ok(filaVacia(cols, { otra: 'x' }), 'una fila con datos solo en columnas que no existen está vacía');
+  const muchas = revisarHoja(cols, Array.from({ length: MAX_FILAS + 3 }, () => ({ nombre: 'x', titulo: 'y' })));
+  assert.equal(muchas.paginas, MAX_FILAS);
+  assert.equal(muchas.recortadas, 3);
 });
 
-await t('rellenar(): textos, título, foto y todos los números de WhatsApp', () => {
-  const p = rellenar(plantilla(), { Nombre: 'Café Barva', ciudad: 'San José', horario: 'a las 7', foto: 'https://x.test/a.jpg', whatsapp: '+506 8888-1111' });
-  const nodos = []; walk(p, (n) => nodos.push(n));
-  assert.equal(p.content.title, 'Café Barva en San José');
-  assert.equal(nodos.find((n) => n.type === 'heading').content.text, 'Bienvenidos a Café Barva');
-  assert.equal(nodos.find((n) => n.type === 'image').content.src, 'https://x.test/a.jpg');
-  assert.equal(nodos.find((n) => n.type === 'button').content.href, 'https://wa.me/50688881111?text=Hola');
-  assert.equal(nodos.find((n) => n.content?.reserva).content.reserva.numero, '50688881111');
-  assert.equal(p.content.waFlotante, '50688881111');
+await t('rellenar(): cambia sus casillas en una COPIA; vacía = plantilla; el WhatsApp cambia en todos lados; sin conexiones', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'], whatsapp: ['whatsapp'], foto: [['Foto', 'src']] });
+  p.content.lotes.columnas[0].en.push(casillasDe(p)[0].k); // el nombre también en el título de la pestaña
+  const antes = JSON.stringify(p);
+  const r = rellenar(p, columnasDe(p), { nombre: 'Doña Rosa', titulo: '', whatsapp: '+506 8888-1111' });
+  assert.equal(JSON.stringify(p), antes, 'la plantilla no se toca');
+  assert.equal(r.content.title, 'Doña Rosa');
+  assert.equal(r.content.waFlotante, '50688881111');
+  assert.equal(r.content.lotes, undefined, 'las conexiones no viajan a la página generada');
+  const textos = []; let res, wa, img;
+  walk(r, (n) => { if (n.type === 'text' || n.type === 'heading') textos.push(n.content.text); if (n.content?.reserva) res = n.content.reserva.numero; if (/wa\.me/.test(n.content?.href ?? '')) wa = n.content.href; if (n.type === 'image') img = n.content.src; });
+  assert.ok(textos.includes('Doña Rosa'));
+  assert.ok(textos.includes('Café de Barva'), 'título vacío → el de la plantilla');
+  assert.equal(res, '50688881111');
+  assert.equal(wa, 'https://wa.me/50688881111?text=Hola');
+  assert.equal(img, 'https://x.test/plantilla.jpg');
 });
 
-await t('una foto vacía o que no vale usa la de la plantilla; un WhatsApp malo deja el de la plantilla', () => {
-  const cols = columnasDe(plantilla());
-  for (const foto of ['', 'nofoto']) {
-    const html = paginaDeFila(plantilla(), { nombre: 'X', foto, whatsapp: '12' }, cols);
-    assert.ok(html.includes('https://x.test/plantilla.jpg'), `foto «${foto}» → la de la plantilla`);
-    assert.ok(html.includes('wa.me/50600000000'), 'WhatsApp de la plantilla');
-  }
-  assert.equal(filaLimpia(cols, { foto: 'nofoto', nombre: 'Y' }).foto, '');
-  assert.equal(filaLimpia(cols, { foto: 'nofoto', nombre: 'Y' }).nombre, 'Y', 'los textos no se tocan');
+await t('paginaDeFila(): lo que no vale usa lo de la plantilla y nada peligroso llega al HTML', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], foto: [['Foto', 'src']], carta: [['Ver carta', 'href']], whatsapp: ['whatsapp'] });
+  const cols = columnasDe(p);
+  const h = paginaDeFila(p, cols, { nombre: '<script>alert(1)</script>', foto: 'nofoto', carta: 'javascript:alert(1)', whatsapp: '12' });
+  assert.ok(!h.includes('<script>alert(1)'), 'el texto se escapa');
+  assert.ok(h.includes('&lt;script&gt;'));
+  assert.ok(h.includes('https://x.test/plantilla.jpg'), 'foto mala → la de la plantilla');
+  assert.ok(h.includes('https://x.test/carta') && !h.includes('javascript:alert'), 'enlace malo → el de la plantilla');
+  assert.ok(h.includes('wa.me/50600000000'), 'WhatsApp malo → el de la plantilla');
+  assert.deepEqual(filaLimpia(cols, { foto: 'nofoto', nombre: 'x' }), { foto: '', nombre: 'x' });
 });
 
-await t('un texto sin dato queda vacío; la plantilla no se toca', () => {
-  const base = plantilla();
-  assert.equal(rellenar(base, { nombre: 'X' }).content.title, 'X en ');
-  assert.equal(base.content.title, '{{nombre}} en {{ Ciudad }}');
+await t('nombres de archivo: «archivo», si no «nombre»; sin tildes, sin repetir; filas vacías = null', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'] });
+  const cols = columnasDe(p, ['archivo']);
+  assert.deepEqual(nombresDeArchivo(cols, [{ nombre: 'Café Barva' }, {}, { nombre: 'Café Barva' }, { archivo: 'Mi Página', nombre: 'X' }, { titulo: 'Solo título' }]),
+    ['cafe-barva.html', null, 'cafe-barva-2.html', 'mi-pagina.html', 'solo-titulo.html']);
 });
 
-await t('seguridad: lo que trae la hoja no se cuela en el HTML', () => {
-  const hoja = leerCSV('nombre;foto\n<script>alert(1)</script>;javascript:alert(1)\n');
-  const [pag] = generarPaginas(plantilla(), hoja, columnasDe(plantilla()));
-  assert.ok(!pag.html.includes('<script>alert(1)'), 'el texto se escapa');
-  assert.ok(pag.html.includes('&lt;script&gt;'), 'y se ve como texto');
-  assert.ok(!/javascript:alert/i.test(pag.html), 'una foto con javascript: no pasa');
-  assert.ok(!pag.html.includes('"lotes"') && !pag.html.includes('plantilla.jpg"lim'), 'lo de page.content.lotes no sale en el HTML');
+await t('generarPaginas(): una por fila con datos, en orden', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'] });
+  const paginas = generarPaginas(p, columnasDe(p), [{ nombre: 'Uno' }, {}, { nombre: 'Dos' }]);
+  assert.deepEqual(paginas.map((x) => x.nombre), ['uno.html', 'dos.html']);
+  assert.ok(paginas[1].html.includes('Dos'));
 });
 
-await t('nombres de archivo: de la columna archivo, si no de nombre, sin repetir', () => {
-  assert.deepEqual(nombresDeArchivo(leerCSV('nombre;ciudad\nCafé Barva;a\nCafé Barva;b\n;c\n')), ['cafe-barva.html', 'cafe-barva-2.html', 'pagina-3.html']);
-  assert.deepEqual(nombresDeArchivo(leerCSV('nombre;archivo\nA;sucursal-norte\nB;\n')), ['sucursal-norte.html', 'b.html']);
+await t('la instrucción para la IA: solo las columnas conectadas, con sus máximos y el ejemplo', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'], foto: [['Foto', 'src']], whatsapp: ['whatsapp'] });
+  const txt = instruccionIA(columnasDe(p, ['notas']));
+  assert.ok(txt.includes('nombre;titulo;foto;whatsapp\n'));
+  assert.ok(!txt.includes('notas'));
+  assert.match(txt, /- titulo: .*Máximo 25 caracteres.*Café de Barva/);
+  assert.match(txt, /- whatsapp: /);
+  assert.ok(usaWhatsapp(p));
 });
 
-await t(`tope de ${MAX_FILAS} páginas por ZIP`, () => {
-  const filas = Array.from({ length: MAX_FILAS + 3 }, (_, i) => `n${i}`).join('\n');
-  const r = revisarHoja(columnasDe(plantilla()), leerCSV(`nombre\n${filas}\n`));
-  assert.equal(r.filas, MAX_FILAS);
-  assert.equal(r.recortadas, 3);
+await t('ponerCasilla(): la foto de fondo es un estilo; un nodo que ya no está devuelve false', () => {
+  const d = demo();
+  const fondo = casillasDe(d).find((c) => c.tipo === 'fondo');
+  assert.ok(ponerCasilla(d, fondo, 'https://x.test/f.jpg'));
+  let v; walk(d, (n) => { if (n.id === fondo.id) v = n.styles.base.fondoImagen; });
+  assert.equal(v, 'https://x.test/f.jpg');
+  assert.equal(ponerCasilla(d, { id: 'nada', campo: 'text', tipo: 'texto' }, 'x'), false);
 });
 
-await t('instrucción para la IA: la fila de títulos exacta, el máximo de cada columna, el ejemplo y que no invente', () => {
-  const txt = instruccionIA(columnasDe(plantilla()));
-  assert.ok(txt.includes('\nnombre;ciudad;horario;foto;whatsapp\n'), 'fila de títulos');
-  assert.ok(/- nombre: .*Máximo 28 caracteres.*«Café Barva»/.test(txt), 'máximo y ejemplo del tono');
-  assert.ok(/- foto: .*https/.test(txt) && /- whatsapp: .*código de país/.test(txt));
-  assert.ok(/No inventes/.test(txt) && /punto y coma/.test(txt));
-});
-
-await t('ZIP: se abre, nombres con tildes en UTF-8, cada página con sus datos y comprimido', async () => {
-  const hoja = leerCSV('nombre;ciudad;archivo\nCafé Barva;San José;café-barva\nLa Esquina;Heredia;\n');
-  const paginas = generarPaginas(plantilla(), hoja, columnasDe(plantilla()));
-  const zip = await crearZip(paginas);
+await t('crearZip(): un ZIP válido, comprimido y con nombres en UTF-8', async () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'] });
+  const paginas = generarPaginas(p, columnasDe(p), [{ nombre: 'Café Barva', titulo: 'Café de Barva' }, { nombre: 'Doña Rosa', titulo: 'Soda Doña Rosa' }]);
+  const zip = await crearZip([...paginas, { nombre: 'ñandú.html', html: 'hola' }]);
   const dentro = leerZip(zip);
-  assert.deepEqual(Object.keys(dentro), ['cafe-barva.html', 'la-esquina.html']);
-  assert.ok(dentro['cafe-barva.html'].includes('<title>Café Barva en San José</title>'));
-  assert.ok(dentro['la-esquina.html'].includes('Bienvenidos a La Esquina'));
-  const total = paginas.reduce((s, p) => s + Buffer.byteLength(p.html), 0);
+  assert.deepEqual(Object.keys(dentro), ['cafe-barva.html', 'dona-rosa.html', 'ñandú.html']);
+  assert.ok(dentro['dona-rosa.html'].includes('Soda Doña Rosa'));
+  const total = paginas.reduce((s, x) => s + Buffer.byteLength(x.html), 0);
   assert.ok(zip.length < total * 0.8, `comprimido (${zip.length} de ${total} bytes)`);
-  assert.deepEqual(Object.keys(leerZip(await crearZip([{ nombre: 'añejo.html', html: 'x' }]))), ['añejo.html']);
 });
 
 console.log(`\n${ok} pruebas OK`);

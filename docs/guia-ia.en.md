@@ -11,8 +11,8 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 - "plan": always 2. "titulo": the site name. "secciones": list in page order (top to bottom). "estilo" (optional): "editorial" (paper and ink, classic serif, all square) or "calido" (cream, terracotta, thin titles, rounded corners); if the user does not ask, pick the one that suits the business.
 - "bloque" and "variante": exact keys from the list below (without "variante" the first one is used).
 - "valores": a LIST with one value per number of the variant, in that order. Where it says LIST, the value is an array with as many items as you want (1 to 12); each item is another array with its values in the order of [ … ], or a single value if the item has only one.
-- List notation: «…» = sample text; ≤N = maximum characters; (≤N) = text, (H1/H2/H3 ≤N) = heading, (button ≤N), (image); →target = default link of a button (no arrow: #contacto).
-- A button is filled with a string or with {"texto":"Book now","enlace":"#contacto"} (links: #anchor, https://…, mailto: or tel:).
+- List notation: «…» = sample text; ≤N = maximum characters; (≤N) = text, (H1/H2/H3 ≤N) = heading, (button ≤N), (image); →target = default link of a button (no arrow: #contact).
+- A button is filled with a string or with {"texto":"Book now","enlace":"#contact"} (links: #anchor, https://…, mailto: or tel:).
 - An image is null (a placeholder stays) or {"src":"https://…","alt":"description"} if you have a real address. In a LIST of photos, one null per photo: as many nulls, as many photos.
 - "fondo" (optional, on the section): "https://…" or "/path" = background photo. Only on variants marked «takes background».
 - An extra value is ignored with a warning; a block or variant that does not exist is an error and nothing is applied.
@@ -28,7 +28,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 ## Rules
 
 - Fill EVERY text value of each section you use. Values you leave out keep the sample text, which does not match your business. Only images may be null.
-- Navbar and footer links are a LIST: add the ones you need and make each point to a section of your plan (#inicio only exists with a hero; #servicios, #precios, #preguntas and #contacto only if you include those blocks).
+- Navbar and footer links are a LIST: add the ones you need and make each point to a section of your plan (#home only exists with a hero; #services, #pricing, #faq and #contact only if you include those blocks).
 - Decide how many items each list has from the business (3 services, 5 questions, 8 photos…): do not copy the sample count.
 - WhatsApp: ask the user for their number. The WhatsApp button link is https://wa.me/NUMBER with no spaces or symbols (country code + number). If they did not give it, do not make one up: keep the default and tell the user to change it later.
 - Write all text in the language of the user's request, concise and concrete; respect the character limits (long texts break the design). The slot names and sample texts below are in Spanish because they come from the templates: never copy them, write your own.
@@ -43,18 +43,18 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 ### aviso — Notice bar
 - variants "oscuro" (background dark) · "claro" (background light)
   1 Texto (≤50) «New: Sunday brunch, 8 am to…»
-  2 Enlace (button ≤24) «See the menu» →#carta
+  2 Enlace (button ≤24) «See the menu» →#menu
 
 ### navbar — Navbar
 - variants "claro" (background light) · "oscuro" (background dark) · "boton" (With button, background light)
   1 Logo (≤30) «My Brand»
-  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#home
   3 Botón de acción (button ≤24) «Contact»
 - variant "centrado" (Centered, background light)
   1 Logo (≤30) «My Brand»
-  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#home
 
-### hero — Hero (anchor #inicio)
+### hero — Hero (anchor #home)
 - variants "oscuro" (background dark) · "degradado" (Accent, background dark)
   1 Título (H1 ≤70) «Your idea, as a landing page…»
   2 Subtítulo (≤80) «Custom design, smooth animat…»
@@ -64,7 +64,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   2 Título (H1 ≤70) «We make your brand stand out»
   3 Subtítulo (≤100) «A clear, fast landing page b…»
   4 Botón (button ≤24) «Get started»
-  5 Botón secundario (button ≤24) «See more» →#servicios
+  5 Botón secundario (button ≤24) «See more» →#services
 - variant "dividido" (Text + image, background light)
   1 Título (H1 ≤70) «Everything your business needs»
   2 Subtítulo (≤90) «A two-column hero: message o…»
@@ -80,7 +80,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   3 Segunda línea (≤30) «roasted in San José»
   4 Subtítulo (≤160) «We roast in the neighborhood…»
   5 Botón (button ≤24) «Book a table»
-  6 Botón secundario (button ≤24) «See the menu» →#carta
+  6 Botón secundario (button ≤24) «See the menu» →#menu
 - variant "reserva" (Photo + quick booking, background dark) · takes background
   1 Dato (≤80) «Open today 7 am to 7 pm · Ca…»
   2 Título (H1 ≤70) «Specialty coffee»
@@ -95,7 +95,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   2 Frase apagada (≤90) «and buy it straight from six…»
   3 LIST of «Dato», each: [Cifra (≤30) «6», Texto (≤50) «farms in Tarrazú and Naranjo»]
 
-### services — Services (anchor #servicios)
+### services — Services (anchor #services)
 - variants "tarjetas" (Cards, background light) · "iconos" (With icons, background light) · "oscuro" (background dark) · effect
   1 Título (H2 ≤45) «What we do»
   2 LIST of «Tarjeta», each: [Título (H3 ≤45) «Design», Texto (≤60) «Clear interfaces that feel l…»]
@@ -103,7 +103,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   1 Título (H2 ≤45) «How we work»
   2 LIST of «Fila», each: [Número (≤30) «01», Título (H3 ≤45) «We talk», Texto (≤80) «We learn about your business…»]
 
-### carta — Menu (anchor #carta)
+### carta — Menu (anchor #menu)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
   2 Etiqueta (≤30) «The menu»
@@ -112,7 +112,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   5 Botón (button ≤24) «Book a table»
   6 Botón secundario (button ≤27) «Download the menu» →#
 
-### producto — Product (anchor #tienda)
+### producto — Product (anchor #shop)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
   2 Etiqueta (≤30) «Coffee at home»
@@ -146,7 +146,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   3 Fuente (≤50) «out of 5 · 320 Google reviews»
   4 LIST of «Opinión», each: [Cita (≤100) «“The best flat white in San…», Autor (≤30) «Andrea · Google»]
 
-### pricing — Pricing (anchor #precios)
+### pricing — Pricing (anchor #pricing)
 - variants "tres" (3 plans, background light) · "dos" (2 plans, background light) · "oscuro" (background dark) · effect
   1 Título (H2 ≤45) «Plans and pricing»
   2 LIST of «Plan», each: [Nombre (≤30) «Basic», Precio (≤30) «$99», LIST of «Ventaja», each: Texto (≤30) «1 section», Botón (button ≤24) «Choose»]
@@ -162,12 +162,12 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   1 Título (H2 ≤45) «What we offer»
   2 LIST of «Pestaña», each: [Nombre (≤30) «Design», Título (H3 ≤45) «A look people remember», Texto (≤80) «Colors, type and photos that…», Foto (image)]
 
-### faq — FAQ (anchor #preguntas)
+### faq — FAQ (anchor #faq)
 - variants "claro" (background light) · "oscuro" (background dark)
   1 Título (H2 ≤45) «Frequently asked questions»
   2 LIST of «Pregunta», each: [Pregunta (H3 ≤45) «How long does it take?», Respuesta (≤80) «It depends on the project; u…»]
 
-### locales — Locations and hours (anchor #locales)
+### locales — Locations and hours (anchor #locations)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Etiqueta (≤30) «Where to find us»
   2 Título (H2 ≤45) «Two locations in San José»
@@ -179,7 +179,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   2 Título (H2 ≤45) «How the coffee gets to your…»
   3 LIST of «Paso», each: [Foto (image), Número (≤30) «01», Título (H3 ≤45) «We buy the beans», Texto (≤100) «Straight from six farms in T…»]
 
-### contact — WhatsApp contact (anchor #contacto)
+### contact — WhatsApp contact (anchor #contact)
 - variants "simple" (Centered, background light) · "oscuro" (background dark)
   1 Título (H2 ≤45) «Shall we talk?»
   2 Subtítulo (≤60) «Tell us your idea and we'll…»
@@ -208,13 +208,13 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   1 Marca (≤30) «My Brand»
   2 Lema (≤50) «Landing pages that feel alive.»
   3 Título (≤30) «Site»
-  4 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  4 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#home
   5 Título (≤30) «Contact»
   6 Correo (≤30) «hello@yourbrand.com»
   7 Teléfono (≤30) «+506 0000 0000»
 - variant "centrado" (Centered, background light)
   1 Marca (≤30) «My Brand»
-  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#home
   3 Copyright (≤40) «© 2026 All rights reserved»
 - variant "gigante" (Giant name, background light) · effect
   1 LIST of «Columna», each: [Título (≤30) «Write to us», Texto (≤40) «WhatsApp +506 0000 0000»]

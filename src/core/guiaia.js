@@ -12,6 +12,7 @@ import { huecosDe } from './plan.js';
 import { moldeDe, moldeItem, MAX_ITEMS } from './molde.js';
 import { admiteEfecto, traeFiltro } from './plan2.js';
 import { ejemplosPlan } from './guiaia-ejemplos.js';
+import { traducirAncla } from '../i18n/muestras.js';
 
 /** La guía publicada (texto plano: las IAs la leen mejor). La genera tools/gen-guia-ia.mjs en docs/, en los dos idiomas,
  *  y tools/renombrar-build.mjs la copia a dist/, así que la sirve el propio dominio de la demo (no depende de que el
@@ -51,7 +52,7 @@ function hueco(h) {
   // el ejemplo, recortado: con el límite (≤N) al lado basta el principio para dar el tono (la guía tiene tope de longitud)
   const ej0 = String(h.content.text ?? '').replace(/\s+/g, ' ');
   const ej = ej0.length > 30 ? `${ej0.slice(0, 28).trimEnd()}…` : ej0;
-  if (h.type === 'button') return `${nombre} (${t('guia.boton')} ≤${limite(h)}) «${ej}»${h.content.href === '#contacto' ? '' : ` →${destino(h.content.href)}`}`;
+  if (h.type === 'button') return `${nombre} (${t('guia.boton')} ≤${limite(h)}) «${ej}»${h.content.href === '#' + traducirAncla('contacto') ? '' : ` →${destino(h.content.href)}`}`;
   const tipo = h.type === 'heading' ? `H${h.content.level} ` : '';
   return `${nombre} (${tipo}≤${limite(h)}) «${ej}»`;
 }
@@ -75,7 +76,7 @@ const lineasMolde = (nodo) => moldeDe(nodo).map((c, i) => `  ${i + 1} ${casilla(
 /** Lista de bloques y variantes con su molde (también la usan los tests). */
 export function catalogoHuecos() {
   return BLOCKS.filter((b) => !b.excluidoIA).map((b) => ({
-    bloque: b.id, etiqueta: b.label, ancla: b.ancla ?? null,
+    bloque: b.id, etiqueta: b.label, ancla: b.ancla ? traducirAncla(b.ancla) : null, // en el idioma de la guía
     variantes: Object.entries(b.variants).filter(([, v]) => !v.excluidoIA).map(([clave, v]) => {
       const nodo = createBlock(b.id, clave);
       return {

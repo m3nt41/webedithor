@@ -18,6 +18,9 @@ const LANDING = JSON.parse(readFileSync('docs/demo-cafe.json', 'utf8')).page;
 const TITULO = LANDING.content.title;
 assert.ok(readFileSync(DEMO, 'utf8').includes(TITULO), 'el build de la demo no lleva la landing');
 assert.ok(!readFileSync(NORMAL, 'utf8').includes(TITULO), 'el build normal NO debe llevar la landing');
+const TITULO_EN = JSON.parse(readFileSync('docs/demo-cafe.en.json', 'utf8')).page.content.title;
+assert.ok(readFileSync(DEMO, 'utf8').includes(TITULO_EN), 'el build de la demo no lleva la landing en inglés');
+assert.ok(!readFileSync(NORMAL, 'utf8').includes(TITULO_EN), 'el build normal NO debe llevar la landing en inglés');
 
 const CLAVE = 'editor-landings:pagina';
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
@@ -46,6 +49,13 @@ try {
   comprueba((await d.findElement(By.css('#toast-ia')).getText()).includes('Vista previa') || (await d.findElement(By.css('#toast-ia')).getText()).includes('ojo'), 'el aviso explica cómo ver las animaciones');
   comprueba(await guardado() === null, 'solo mirar no guarda nada');
   comprueba(await d.findElement(By.css('#btn-undo')).getAttribute('disabled') !== null, 'la demo no cuenta como un cambio que deshacer');
+
+  // 1b. Con el editor en inglés, la misma landing en inglés (textos y anclas)
+  await d.executeScript(`localStorage.clear(); localStorage.setItem('editor-landings:idioma', 'en')`);
+  await d.navigate().refresh(); await esperar(900);
+  comprueba((await texto()).includes('How we work our coffee') && !(await hayDemo()), 'con el editor en inglés sale la landing en inglés');
+  comprueba(await d.executeScript(`return !!document.querySelector('#preview #menu') && !document.querySelector('#preview #carta')`), 'y sus anclas también (#menu, no #carta)');
+  await d.executeScript(`localStorage.clear()`); await d.navigate().refresh(); await esperar(900);
 
   // Nuevo y Ver demo viven en el menú Archivo
   const enMenu = async (css) => { await d.findElement(By.css('#menu-archivo > summary')).click(); await d.findElement(By.css(css)).click(); };

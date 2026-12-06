@@ -3,7 +3,9 @@
 // Con el editor en otro idioma, lo que se AÑADE nace ya traducido: createBlock / createElement / createPage pasan el
 // árbol nuevo por traducirMuestras. A diferencia de los nombres de capa (nombres.js), esto SÍ se guarda en la página:
 // es contenido, y una página en inglés tiene que exportarse en inglés. Lo que ya está en la página no cambia.
-// Solo se cambian textos que estén EXACTOS en la tabla; lo demás (precios sin moneda, horas, anclas…) se queda.
+// Solo se cambian textos que estén EXACTOS en la tabla; lo demás (precios sin moneda, horas…) se queda.
+// Las ANCLAS de los bloques (#servicios, #contacto…) también nacen en el idioma (tabla ANCLAS): la sección y los
+// enlaces que apuntan a ella cambian juntos, así que siguen funcionando.
 // Si un bloque trae un texto nuevo, añádelo aquí: tests/i18n.mjs falla si alguno se queda sin traducir.
 
 import { idioma } from './index.js';
@@ -314,6 +316,25 @@ const TABLAS = {
   },
 };
 
+/** Anclas de los bloques en otros idiomas (las que trae cada bloque en `ancla` y las de sus enlaces). */
+const ANCLAS = {
+  en: {
+    inicio: 'home', servicios: 'services', precios: 'pricing', contacto: 'contact', preguntas: 'faq',
+    carta: 'menu', locales: 'locations', tienda: 'shop', proceso: 'process',
+  },
+};
+
+/** Ancla de un bloque en ese idioma ('servicios' -> 'services'); si no está en la tabla, la misma. */
+export const traducirAncla = (ancla, lengua = idioma) => ANCLAS[lengua]?.[ancla] ?? ancla;
+
+/** Todas las formas conocidas de un ancla (la española y sus traducciones), para casar enlaces escritos en otro idioma. */
+export function formasDeAncla(ancla) {
+  for (const [es, porIdioma] of Object.entries(ANCLAS.en)) {
+    if (ancla === es || ancla === porIdioma) return [es, ...Object.values(ANCLAS).map((t) => t[es]).filter(Boolean)];
+  }
+  return [ancla];
+}
+
 /** Llama fn(texto, guardar) por cada texto de content del árbol (los de SALTAR no). guardar(nuevo) lo cambia ahí mismo. */
 export function recorrerTextos(nodo, fn) {
   const ver = (obj) => {
@@ -334,7 +355,16 @@ export function recorrerTextos(nodo, fn) {
 export function traducirMuestras(nodo, lengua = idioma) {
   const tabla = TABLAS[lengua];
   if (!tabla || !nodo) return nodo;
-  recorrerTextos(nodo, (texto, guardar) => { if (Object.hasOwn(tabla, texto)) guardar(tabla[texto]); });
+  const anclas = ANCLAS[lengua] ?? {};
+  recorrerTextos(nodo, (texto, guardar) => {
+    if (Object.hasOwn(tabla, texto)) guardar(tabla[texto]);
+    else if (texto.startsWith('#') && Object.hasOwn(anclas, texto.slice(1))) guardar('#' + anclas[texto.slice(1)]); // enlace #ancla
+  });
+  const andar = (n) => {
+    if (n.content && Object.hasOwn(anclas, n.content.anchor ?? '')) n.content.anchor = anclas[n.content.anchor];
+    (n.children ?? []).forEach(andar);
+  };
+  andar(nodo);
   return nodo;
 }
 

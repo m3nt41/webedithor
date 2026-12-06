@@ -11,7 +11,9 @@ import { BLOCKS } from '../src/blocks/index.js';
 import { ELEMENTS, createElement } from '../src/blocks/elements.js';
 import { ESTILOS } from '../src/blocks/tema.js';
 import { nombreVisible, tieneTraduccion } from '../src/i18n/nombres.js';
-import { recorrerTextos, esTextoDeMuestra, tieneMuestra } from '../src/i18n/muestras.js';
+import { recorrerTextos, esTextoDeMuestra, tieneMuestra, traducirAncla } from '../src/i18n/muestras.js';
+import { casarEnlaces } from '../src/core/plan.js';
+import { walk } from '../src/core/tree.js';
 import { BASE, IDIOMAS, elegirIdioma, crearT, idioma, t as traducir, guardarIdioma } from '../src/i18n/index.js';
 
 let ok = 0;
@@ -157,11 +159,44 @@ t('un bloque creado en inglés no deja textos en español; en español queda igu
     recorrerTextos(en, (x) => { if (cuenta(x)) textosEn.push(x); });
     assert.equal(textosEs.length, textosEn.length, `${b.id}/${v}: mismo número de textos`);
     assert.equal(JSON.stringify(es.content.bloque), JSON.stringify(en.content.bloque), `${b.id}/${v}: la marca del bloque igual`);
-    assert.equal(es.content.anchor, en.content.anchor, `${b.id}/${v}: la misma ancla`);
+    assert.equal(en.content.anchor, traducirAncla(es.content.anchor, 'en'), `${b.id}/${v}: el ancla, traducida`);
+    if (b.ancla) assert.notEqual(en.content.anchor, b.ancla, `${b.id}/${v}: el ancla ${b.ancla} tiene traducción en ANCLAS`);
+    // los enlaces #ancla del bloque en inglés apuntan a anclas en inglés
+    recorrerTextos(en, (x) => { if (/^#[a-z]/.test(x)) assert.equal(traducirAncla(x.slice(1), 'en'), x.slice(1), `${b.id}/${v}: enlace ${x} sin traducir`); });
     assert.ok(!/[¿¡ñ]|ción\b/.test(textosEn.join(' ').replace(/Tarrazú|San José|Río Oro|Sofía|María|Jiménez|Díaz|Pérez|León/g, '')), `${b.id}/${v}: sin restos en español: ${textosEn.join(' | ')}`);
   }
   const reserva = createBlock('hero', 'reserva', 'calido', 'en');
   assert.ok(JSON.stringify(reserva).includes('Book on WhatsApp'), 'la reserva también (botón y mensaje)');
+});
+
+t('anclas: un plan con enlaces en el otro idioma se casa con las secciones; la demo en inglés queda en inglés', () => {
+  // bloques en español, enlace escrito en inglés -> se cambia al ancla que existe
+  const sec = createBlock('services', undefined, 'editorial', 'es');
+  const contacto = createBlock('contact', 'franja', 'editorial', 'es');
+  let boton = null; walk(contacto, (n) => { if (!boton && n.type === 'button') boton = n; });
+  boton.content.href = '#services';
+  casarEnlaces([sec, contacto]);
+  assert.equal(boton.content.href, '#servicios');
+  // y al revés: bloques en inglés, enlace en español
+  const secEn = createBlock('services', undefined, 'editorial', 'en');
+  boton.content.href = '#servicios';
+  casarEnlaces([contacto], [secEn]);
+  assert.equal(boton.content.href, '#services');
+  // un enlace a algo que no existe en ningún idioma se queda (lo avisa avisosEnlaces)
+  boton.content.href = '#nada';
+  casarEnlaces([sec, contacto]);
+  assert.equal(boton.content.href, '#nada');
+  // la demo en inglés: mismas secciones, lang en, sin restos en español, enlaces que llevan a sus anclas
+  const es = JSON.parse(readFileSync('docs/demo-cafe.json', 'utf8')).page;
+  const en = JSON.parse(readFileSync('docs/demo-cafe.en.json', 'utf8')).page;
+  assert.equal(en.children.length, es.children.length);
+  assert.equal(en.content.lang, 'en');
+  const textos = []; recorrerTextos(en, (x) => { if (esTextoDeMuestra(x)) textos.push(x); });
+  assert.ok(!/[¿¡]|ción\b|\b(los|las|para|con)\b/.test(textos.join(' ')), 'restos en español en la demo inglesa');
+  const anclas = new Set(); const enlaces = [];
+  walk(en, (n) => { if (n.content?.anchor) anclas.add(n.content.anchor); if (/^#./.test(n.content?.href ?? '')) enlaces.push(n.content.href.slice(1)); });
+  assert.ok(anclas.has('menu') && anclas.has('contact'), [...anclas].join());
+  for (const a of enlaces) assert.ok(anclas.has(a), `el enlace #${a} no lleva a ninguna sección`);
 });
 
 console.log(`\n${ok} comprobaciones OK`);

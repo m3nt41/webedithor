@@ -21,7 +21,7 @@ import producto from './producto.js';
 import locales from './locales.js';
 import { conEstilo, estiloActivo } from './tema.js';
 import { idioma } from '../i18n/index.js';
-import { traducirMuestras } from '../i18n/muestras.js';
+import { traducirMuestras, traducirAncla } from '../i18n/muestras.js';
 
 export const BLOCKS = [aviso, navbar, hero, manifiesto, services, carta, producto, gallery, testimonials, pricing, tabs, faq, locales, scene, marquesina, contact, footer];
 
@@ -38,7 +38,7 @@ export function createBlock(blockId, variant, estilo = estiloActivo(), lengua = 
   // forma conservando lo escrito (core/bloque.js). No va al HTML exportado.
   nodo.content.bloque = { id: blockId, forma, estilo };
   // Ancla por defecto del bloque (para que los enlaces #contacto, #precios... funcionen)
-  if (bloque.ancla) nodo.content.anchor = bloque.ancla;
+  if (bloque.ancla) nodo.content.anchor = traducirAncla(bloque.ancla, lengua);
   // Marca para que addElement lo ponga arriba de todo (el navbar)
   if (bloque.alInicio) nodo.content.alInicio = true;
   return nodo;

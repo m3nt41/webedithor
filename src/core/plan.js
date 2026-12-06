@@ -16,6 +16,7 @@ import { walk, normalizePage } from './tree.js';
 import { validarPagina } from './validar.js';
 import { construirPlan2 } from './plan2.js';
 import { NOMBRES_ESTILO } from '../blocks/tema.js';
+import { formasDeAncla } from '../i18n/muestras.js';
 
 export const TIPOS_HUECO = ['heading', 'text', 'button', 'image'];
 const MAX_TEXTO = 2000; // tope de seguridad por valor (la guía sugiere límites mucho más cortos)
@@ -57,6 +58,21 @@ export function avisosEnlaces(secciones) {
     });
   }
   return avisos;
+}
+
+/** Enlaces escritos en el otro idioma: con el editor en inglés las secciones nacen con #services, #contact…, pero la
+ *  guía de la IA y los planes viejos dicen #servicios, #contacto. Si un botón apunta a un ancla que no existe y sí existe
+ *  su traducción (o su original), se cambia ahí mismo. Solo toca los nodos nuevos, nunca los que ya están en la página. */
+export function casarEnlaces(nuevos, existentes = []) {
+  const anclas = new Set([...existentes, ...nuevos].map((s) => s.content?.anchor).filter(Boolean));
+  for (const s of nuevos) {
+    walk(s, (x) => {
+      const h = x.type === 'button' ? String(x.content?.href ?? '').trim() : '';
+      if (h.length < 2 || !h.startsWith('#') || anclas.has(h.slice(1))) return;
+      const otra = formasDeAncla(h.slice(1)).find((a) => anclas.has(a));
+      if (otra) x.content.href = '#' + otra;
+    });
+  }
 }
 
 /** ¿Es un plan o una página (lo único que el editor sabe cargar)? */
@@ -200,6 +216,7 @@ export function leerEntrada(texto, existentes = [], estiloBase = 'editorial') {
   if (!obj) return { tipo: null, secciones: [], titulo: null, errores: [tr('plan.sinJson')], avisos: [] };
   if (obj.plan !== undefined) {
     const r = construirPlan(obj, estiloBase);
+    casarEnlaces(r.nodos, existentes);
     const avisos = r.errores.length ? r.avisos : [...r.avisos, ...avisosEnlaces([...existentes, ...r.nodos])];
     return { tipo: 'plan', secciones: r.nodos, titulo: r.titulo, estilo: r.estilo, errores: r.errores, avisos };
   }

@@ -10,13 +10,18 @@
 // Fotos: Unsplash (licencia libre), enlazadas desde su CDN; no viajan dentro del archivo.
 // Textos: concretos (qué, dónde, cuándo, precio), sin frases hechas ni cursivas de acento.
 //
-// Ejecutar: node tools/gen-demo-cafe.mjs            → docs/demo-cafe.json
-//           node tools/gen-demo-cafe.mjs --html RUTA → además el .html exportado en RUTA
+// Ejecutar: node tools/gen-demo-cafe.mjs            → docs/demo-cafe.json y docs/demo-cafe.en.json (la misma, en inglés)
+//           node tools/gen-demo-cafe.mjs --html RUTA → además el .html exportado (en español) en RUTA
+//
+// La versión en inglés es la que ve quien abre la demo con el editor en inglés (core/demo.js). Sale de la española:
+// los textos de muestra de los bloques con i18n/muestras.js y los propios del café con la tabla EN de abajo. Si cambias
+// un texto del plan, añade su traducción: el script falla y dice cuál falta.
 import { writeFileSync } from 'node:fs';
 import { createPage, normalizePage, walk } from '../src/core/tree.js';
 import { leerEntrada } from '../src/core/plan.js';
 import { createBlock } from '../src/blocks/index.js';
 import { ESTILOS } from '../src/blocks/tema.js';
+import { traducirMuestras, recorrerTextos, esTextoDeMuestra } from '../src/i18n/muestras.js';
 
 // Foto de Unsplash por su id, al ancho pedido
 const foto = (id, w, alt) => ({ src: `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`, alt });
@@ -220,6 +225,109 @@ if (informe.quitados) { console.error('normalizePage quitó', informe.quitados, 
 
 writeFileSync('docs/demo-cafe.json', JSON.stringify({ app: 'editor-landings', version: 1, page: limpia }, null, 2));
 console.log('docs/demo-cafe.json con', limpia.children.length, 'secciones');
+
+// ------------------------------------------------------------------ la versión en inglés
+// Textos propios del café (los de muestra de los bloques ya los traduce muestras.js). Los precios se quedan en colones:
+// el café está en San José.
+const EN = {
+  'Café Barva — tostadores en Escalante': 'Café Barva — coffee roasters in Escalante',
+  'Brunch los domingos de 8:00 a 13:00': 'Sunday brunch from 8:00 to 13:00',
+  'Carta': 'Menu', 'El tueste': 'The roast', 'Locales': 'Locations', 'Preguntas': 'FAQ',
+  'Abierto hoy de 7:00 a 19:00 · Calle 33, Barrio Escalante': 'Open today 7:00 to 19:00 · Calle 33, Barrio Escalante',
+  'Café de Barva': 'Barva coffee',
+  'tostado en Escalante': 'roasted in Escalante',
+  'Granos de seis fincas de Heredia y Tarrazú, tostados cada martes. Espresso, filtrados y desayunos.':
+    'Beans from six farms in Heredia and Tarrazú, roasted every Tuesday. Espresso, pour-overs and breakfast.',
+  'Hola, quiero reservar en Barva:': "Hi, I'd like to book a table at Barva:",
+  '2, 1, 3, 4, 5, 6 o más': '2, 1, 3, 4, 5, 6 or more',
+  'Espresso ₡1 400': 'Espresso ₡1 400', 'Flat white ₡2 300': 'Flat white ₡2 300',
+  'Bolsa de 340 g ₡7 500': '340 g bag ₡7 500', 'Brunch los domingos': 'Sunday brunch',
+  'Envíos martes y viernes': 'Delivery Tuesdays and Fridays',
+  'Compramos el grano directo a seis fincas': 'We buy our beans straight from six farms',
+  'y lo tostamos en Escalante cada martes, en tandas de 12 kg.': 'and roast them in Escalante every Tuesday, in 12 kg batches.',
+  'fincas en Barva y Tarrazú': 'farms in Barva and Tarrazú', 'por tanda de tueste': 'per roast batch',
+  'tostando en el barrio': 'roasting in the neighborhood',
+  'Leche texturizada cayendo sobre un espresso': 'Steamed milk pouring into an espresso',
+  'Café y desayunos todo el día': 'Coffee and breakfast all day',
+  'Barva, notas de chocolate y panela': 'Barva, notes of chocolate and panela',
+  'El lote de la semana, al momento': "This week's lot, brewed to order",
+  '18 horas en frío, con o sin leche': '18 hours cold, with or without milk',
+  'Aguacate, huevo pochado y chile': 'Avocado, poached egg and chili',
+  'Con huevo, natilla y plátano maduro': 'With egg, sour cream and sweet plantain',
+  'Croissant de mantequilla': 'Butter croissant', 'Pedir para llevar': 'Order to go',
+  'Así trabajamos el café': 'How we work our coffee',
+  'Granos de café tostado': 'Roasted coffee beans', 'Elegimos el lote': 'We pick the lot',
+  'Probamos las muestras de cada finca y compramos directo, sin intermediarios.':
+    'We cup samples from every farm and buy direct, with no middlemen.',
+  'Café molido y en grano en portafiltros': 'Ground and whole-bean coffee in portafilters',
+  'Lo tostamos el martes': 'We roast it on Tuesday',
+  'En tandas de 12 kg. Reposa dos días antes de llegar a la barra.': 'In 12 kg batches. It rests two days before it reaches the bar.',
+  'Barista preparando un filtrado': 'Barista making a pour-over', 'Lo molemos al pedir': 'We grind it to order',
+  'Cada bebida se muele en el momento, con la receta del lote.': "Every drink is ground on the spot, with the lot's recipe.",
+  'Latte con dibujo de hoja': 'Latte with leaf art', 'Y llega a tu mesa': 'And it reaches your table',
+  'Espresso, V60 o cold brew: te contamos de qué finca es.': "Espresso, V60 or cold brew: we'll tell you which farm it's from.",
+  'Taza de café vista desde arriba sobre granos tostados': 'Cup of coffee seen from above on roasted beans',
+  'Barva, tueste medio': 'Barva, medium roast',
+  'Bolsa de 340 g, en grano o molido para tu cafetera.': '340 g bag, whole bean or ground for your coffee maker.',
+  'Barva, Heredia': 'Barva, Heredia', 'Altura': 'Altitude', 'Chocolate, panela, naranja': 'Chocolate, panela, orange',
+  'Cómo lo preparamos': 'How we brew it', '18 g de café, 36 ml en taza': '18 g of coffee, 36 ml in the cup',
+  'Molido fino, 27 segundos. La base del flat white y del capuchino.': 'Fine grind, 27 seconds. The base of the flat white and the cappuccino.',
+  'Espresso, café molido y latte sobre tablas': 'Espresso, ground coffee and a latte on wooden boards',
+  'Filtrado en 3 minutos': 'Brewed in 3 minutes',
+  'Agua a 93 °C en tres vertidos. Resalta lo frutal de cada lote.': 'Water at 93 °C in three pours. It brings out the fruit in each lot.',
+  'Vaso de café filtrado al sol': 'Glass of pour-over coffee in the sun', '18 horas en frío': '18 hours cold',
+  'Molido grueso en agua fría toda la noche. Suave y con poca acidez.': 'Coarse grind in cold water overnight. Smooth and low in acidity.',
+  'Vaso de cold brew con leche': 'Glass of cold brew with milk', 'Un día en la barra': 'A day at the bar',
+  'Barra con lámparas colgantes': 'Bar with hanging lamps', 'Capuchinos entre plantas': 'Cappuccinos among plants',
+  'Tostada con huevo y aguacate': 'Toast with egg and avocado', 'Estantes de la barra': 'Shelves behind the bar',
+  'Dos lattes entre hojas verdes': 'Two lattes among green leaves', 'Croissants recién horneados': 'Freshly baked croissants',
+  'Salón con mesas y plantas': 'Dining room with tables and plants', 'Cuatro lattes vistos desde arriba': 'Four lattes seen from above',
+  'Lo que dicen en Google': 'What people say on Google', 'de 5 · 412 opiniones en Google': 'out of 5 · 412 Google reviews',
+  '“El flat white más rico que he probado en San José. Te explican de qué finca es cada café.”':
+    '“The best flat white I have had in San José. They tell you which farm each coffee comes from.”',
+  '“Fui por un espresso y salí con una bolsa de 340 g. El cold brew también vale la pena.”':
+    '“I went in for an espresso and left with a 340 g bag. The cold brew is worth it too.”',
+  '“El brunch del domingo se llena antes de las 9:00. Reserven por WhatsApp.”':
+    '“Sunday brunch fills up before 9:00. Book on WhatsApp.”',
+  'Dos barras en San José': 'Two bars in San José',
+  'Bancas de madera en el local de Escalante': 'Wooden benches at the Escalante location',
+  'Calle 33, frente al parque Francia': 'Calle 33, across from Parque Francia',
+  'Terraza con plantas del local de Santa Ana': 'Terrace with plants at the Santa Ana location',
+  'Antes de venir': 'Before you come',
+  '¿Hace falta reservar?': 'Do I need to book?',
+  'Entre semana no. Sábados y domingos de 8:00 a 12:00, sí: se llena.': 'Not on weekdays. On Saturdays and Sundays from 8:00 to 12:00, yes: it fills up.',
+  '¿Tienen leche vegetal?': 'Do you have plant milk?',
+  'Avena y almendra, sin costo extra en todas las bebidas.': 'Oat and almond, at no extra cost in every drink.',
+  '¿Puedo ir con mi perro?': 'Can I bring my dog?',
+  'Sí, en la terraza de Escalante. Te llevamos agua.': "Yes, on the Escalante terrace. We'll bring water.",
+  '¿Venden el café molido?': 'Do you sell ground coffee?',
+  'Lo molemos al momento para tu cafetera: espresso, V60, prensa o greca.': 'We grind it on the spot for your brewer: espresso, V60, French press or moka pot.',
+  '¿Hacen envíos?': 'Do you deliver?',
+  'En San José, martes y viernes. Pide por WhatsApp antes de las 12:00.': 'In San José, Tuesdays and Fridays. Order on WhatsApp before 12:00.',
+  '¿Hay parqueo?': 'Is there parking?',
+  'En Escalante, en la calle. En Santa Ana, el del centro comercial.': "In Escalante, on the street. In Santa Ana, the shopping center's lot.",
+  '¿Brunch el domingo? Reserva tu mesa por WhatsApp': 'Brunch on Sunday? Book your table on WhatsApp',
+  '© 2026 Café Barva': '© 2026 Café Barva',
+  'TOSTADO EN ESCALANTE · CADA MARTES': 'ROASTED IN ESCALANTE · EVERY TUESDAY',
+};
+// Se quedan igual en inglés (nombres propios, bebidas, cifras con unidad)
+const IGUAL = new Set(['Barva', 'Espresso', 'Flat white', 'Cold brew', 'V60', 'Gallo pinto', '12 kg', '1 450 m', 'Escalante',
+  'Santa Ana', 'San José, Costa Rica', 'WhatsApp +506 0000 0000', 'Instagram · TikTok', 'Andrea · Google', 'Diego · Google',
+  'Mariela · Google', 'Río Oro shopping center, unit 4', 'es', 'calido']);
+
+const en = structuredClone(limpia);
+traducirMuestras(en, 'en');                       // textos de muestra de los bloques + anclas (#carta -> #menu…)
+const faltan = new Set();
+const traducir = (texto, guardar) => {
+  if (Object.hasOwn(EN, texto)) guardar(EN[texto]);
+  else if (esTextoDeMuestra(texto) && !IGUAL.has(texto) && /[áéíóúñ¿¡]|\b(de|el|la|los|las|y|en|con|por|para)\b/i.test(texto)) faltan.add(texto);
+};
+recorrerTextos(en, traducir);
+walk(en, (n) => { const c = n.styles?.base; if (c?.textoCurvo) traducir(c.textoCurvo, (x) => { c.textoCurvo = x; }); });
+if (faltan.size) { console.error('Falta la traducción al inglés de:\n- ' + [...faltan].join('\n- ')); process.exit(1); }
+en.content.lang = 'en';
+writeFileSync('docs/demo-cafe.en.json', JSON.stringify({ app: 'editor-landings', version: 1, page: normalizePage(en) }, null, 2));
+console.log('docs/demo-cafe.en.json (la misma, en inglés)');
 
 const iHtml = process.argv.indexOf('--html');
 if (iHtml !== -1) {

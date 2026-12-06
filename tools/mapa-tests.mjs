@@ -171,6 +171,7 @@ export const MAPA = {
   'docs/demo-estrella.json': ['demo-inicial'],
   'tools/gen-demo-cafe.mjs': ['demo-inicial', 'validar'],   // genera docs/demo-cafe.json (la landing que carga la demo web)
   'docs/demo-cafe.json': ['demo-inicial', 'validar'],
+  'docs/demo-cafe.en.json': ['demo-inicial', 'validar', 'i18n'],   // la misma landing en inglés (la carga la demo con el editor en inglés)
   'src/core/demo.js': ['demo-inicial', 'editor-file'],
   'tools/gen-lenis.mjs': ['selenium'],
   'tools/gen-fuentes.mjs': ['tema'],

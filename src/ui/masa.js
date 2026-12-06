@@ -24,20 +24,50 @@ const GUARDADO = 'editor-landings:lotes';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const corto = (s, n = 60) => { const x = String(s ?? '').replace(/\s+/g, ' ').trim(); return x.length > n ? `${x.slice(0, n - 1)}…` : x; };
 
-// ---- la hoja (se guarda sola en este navegador) ----
-// hoja.columnas = columnas que trajo la hoja y no están conectadas (se ven detrás de las conectadas); hoja.filas = datos
-function cargar() {
+// ---- la hoja (se guarda sola en este navegador, UNA POR PÁGINA) ----
+// hoja.columnas = columnas que trajo la hoja y no están conectadas (se ven detrás de las conectadas); hoja.filas = datos.
+// En localStorage: { porPagina: { <id de la página>: { hoja, t } } }. Así «Página nueva» empieza con la hoja vacía y,
+// si vuelves a una página (deshacer, abrir su .json), vuelve su hoja. Se guardan las MAX_HOJAS usadas más recientes.
+const MAX_HOJAS = 20;
+const VIEJA = '*'; // la hoja del formato de antes (una sola, sin página): se la queda la primera página que abra Páginas en masa
+function leerTodo() {
   try {
-    const h = JSON.parse(localStorage.getItem(GUARDADO) ?? 'null')?.hoja;
-    if (h && typeof h === 'object') {
-      return { hoja: { columnas: Array.isArray(h.columnas) ? h.columnas.map(clave).filter(Boolean) : [], filas: Array.isArray(h.filas) ? h.filas.filter((f) => f && typeof f === 'object' && !Array.isArray(f)) : [] } };
-    }
+    const g = JSON.parse(localStorage.getItem(GUARDADO) ?? 'null');
+    if (g?.porPagina && typeof g.porPagina === 'object') return g.porPagina;
+    if (g?.hoja && typeof g.hoja === 'object') return { [VIEJA]: { hoja: g.hoja, t: 0 } };
   } catch { /* guardado roto: se empieza de cero */ }
-  return { hoja: { columnas: [], filas: [] } };
+  return {};
 }
-let estado = cargar();
+function limpiarHoja(h) {
+  if (!h || typeof h !== 'object') return { columnas: [], filas: [] };
+  return { columnas: Array.isArray(h.columnas) ? h.columnas.map(clave).filter(Boolean) : [], filas: Array.isArray(h.filas) ? h.filas.filter((f) => f && typeof f === 'object' && !Array.isArray(f)) : [] };
+}
+function cargar(id) {
+  const todo = leerTodo();
+  return { id, hoja: limpiarHoja(todo[id]?.hoja ?? todo[VIEJA]?.hoja) };
+}
+let estado = { id: null, hoja: { columnas: [], filas: [] } };
 let temporizador = 0;
-const guardar = () => { clearTimeout(temporizador); temporizador = setTimeout(() => { try { localStorage.setItem(GUARDADO, JSON.stringify(estado)); } catch { /* sin sitio */ } }, 300); };
+function guardarYa() {
+  clearTimeout(temporizador); temporizador = 0;
+  if (!estado.id) return;
+  const todo = leerTodo();
+  delete todo[VIEJA];
+  todo[estado.id] = { hoja: estado.hoja, t: Date.now() };
+  const ids = Object.keys(todo).sort((x, y) => (todo[y].t ?? 0) - (todo[x].t ?? 0));
+  for (const id of ids.slice(MAX_HOJAS)) delete todo[id];
+  try { localStorage.setItem(GUARDADO, JSON.stringify({ porPagina: todo })); } catch { /* sin sitio */ }
+}
+const guardar = () => { clearTimeout(temporizador); temporizador = setTimeout(guardarYa, 300); };
+/** Si la página ya no es la de la hoja (página nueva, deshacer, abrir otro .json), se cambia a la hoja de esa página. */
+function hojaDeEstaPagina() {
+  const id = getState().page.id;
+  if (estado.id === id) return false;
+  if (estado.id && temporizador) guardarYa();
+  estado = cargar(id);
+  filaVista = 0;
+  return true;
+}
 
 let capa = null;
 let desuscribir = null;
@@ -70,7 +100,8 @@ function tocarLotes(fn) {
 
 export function abrirDialogoMasa() {
   if (capa) return capa;
-  estado = cargar();
+  estado = { id: null, hoja: { columnas: [], filas: [] } }; // se relee del guardado (por si otra pestaña lo cambió)
+  hojaDeEstaPagina();
   // la primera vez, la hoja ya viene con lo típico conectado (no toca lo que se ve: solo guarda las conexiones)
   if (!vacia() && page().content?.lotes === undefined) tocarLotes((l) => { l.push(...columnasAuto(page())); });
   capa = document.createElement('div');
@@ -132,7 +163,7 @@ export function abrirDialogoMasa() {
   addEventListener('keydown', alEsc, true);
   addEventListener('pointerdown', fueraDelPop, true);
   // Si la página cambia (deshacer, una conexión nueva…), se vuelve a pintar
-  desuscribir = subscribe(() => { if (capa) { pintar(); pintarPop(); } });
+  desuscribir = subscribe(() => { if (capa) { hojaDeEstaPagina(); pintar(); pintarPop(); } });
   vigia = new ResizeObserver(() => ajustarEscala());
   vigia.observe($('.lt-escenario'));
   filaVista = 0;

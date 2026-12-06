@@ -86,7 +86,7 @@ try {
   await t1.clear(); await t1.sendKeys('Soda Doña Rosa'); await esperar(150);
   v(!(await d.executeScript('return document.querySelector(\'#lotes [data-f="1"][data-c="titulo"]\').parentElement.classList.contains("mal")')), 'al arreglarla deja de estar en rojo');
   await esperar(400);
-  v(JSON.parse(await d.executeScript('return localStorage.getItem("editor-landings:lotes")')).hoja.filas[1].titulo === 'Soda Doña Rosa', 'la hoja se guarda sola');
+  v(JSON.parse(await d.executeScript('return localStorage.getItem("editor-landings:lotes")')).porPagina[(await guardada()).id].hoja.filas[1].titulo === 'Soda Doña Rosa', 'la hoja se guarda sola (con su página)');
 
   // ---- pegar texto normal y «Copiar a todas las filas» ----
   const prosa = await d.executeScript(`const i = document.querySelector('#lotes [data-f="0"][data-c="subtitulo"]'); i.focus();
@@ -149,6 +149,30 @@ try {
   await $('#btn-undo').click(); await esperar(150);
   const cols = (await guardada()).content.lotes.columnas.map((c) => c.col);
   v(cols.includes('segunda_linea') && !cols.includes('linea_2'), 'deshacer en el editor deshace el último cambio de columnas (el nombre)');
+
+  // ---- una hoja por página: otra página empieza con la hoja vacía; al volver, vuelve la suya ----
+  const conDatos = () => d.executeScript(`return [...document.querySelectorAll('#lotes .lt-hoja tbody tr')].filter(tr=>[...tr.querySelectorAll('input')].some(i=>i.value.trim())).length`);
+  const abrirOtraVez = async (id) => {
+    await d.executeScript('const p = JSON.parse(localStorage.getItem("editor-landings:pagina")); p.id = arguments[0]; localStorage.setItem("editor-landings:pagina", JSON.stringify(p))', id);
+    await d.get(url); await esperar(800);
+    await d.executeScript(`document.querySelectorAll('.toast,#toast-ia').forEach(t=>t.remove())`);
+    await $('#menu-archivo summary').click(); await $('#btn-masa').click(); await esperar(400);
+  };
+  const idOriginal = (await guardada()).id;
+  await abrirOtraVez('otrapagina1');
+  v((await conDatos()) === 0 && (await $$('#lotes .lt-hoja tbody tr')).length === 1, 'otra página: la hoja empieza vacía (no arrastra las filas de la anterior)');
+  await celda(0, 'nombre').sendKeys('Solo de esta'); await esperar(500);
+  await abrirOtraVez(idOriginal);
+  v((await conDatos()) === 4, 'al volver a la primera página vuelven sus 4 filas');
+  await abrirOtraVez('otrapagina1');
+  v((await celda(0, 'nombre').getAttribute('value')) === 'Solo de esta' && (await conDatos()) === 1, 'y la otra conserva la suya');
+  // la hoja del formato de antes (una sola para todo) no se pierde: se la queda la página que abra Páginas en masa
+  await d.executeScript('localStorage.setItem("editor-landings:lotes", JSON.stringify({ hoja: { columnas: [], filas: [{ nombre: "Vieja" }] } }))');
+  await abrirOtraVez('otrapagina2');
+  v((await celda(0, 'nombre').getAttribute('value')) === 'Vieja', 'la hoja guardada a la antigua aparece');
+  await celda(0, 'titulo').sendKeys('x'); await esperar(500);
+  v(await d.executeScript('const g = JSON.parse(localStorage.getItem("editor-landings:lotes")); return !!g.porPagina?.otrapagina2 && !g.hoja && !g.porPagina["*"]'), 'y se guarda ya con su página');
+  await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(150);
 
   // ---- página vacía ----
   await d.executeScript('const p = JSON.parse(arguments[0]); p.children = []; delete p.content.lotes; localStorage.setItem("editor-landings:pagina", JSON.stringify(p))', PAGINA);

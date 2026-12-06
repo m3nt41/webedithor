@@ -5,7 +5,7 @@
 
 **A visual editor for animated landing pages. Build it in the browser, export clean HTML, keep everything.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-f5c518.svg)](../LICENSE)
+[![License: proprietary](https://img.shields.io/badge/license-proprietary-f5c518.svg)](../LICENSE)
 ![No backend](https://img.shields.io/badge/backend-none-111111)
 ![Output](https://img.shields.io/badge/output-one%20static%20.html-111111)
 ![Stack](https://img.shields.io/badge/stack-Vite%20%2B%20vanilla%20JS-111111)
@@ -182,4 +182,4 @@ Bug reports, ideas, new block variants and new animations are welcome. Start wit
 
 ## 📄 License
 
-[MIT](../LICENSE) © 2026 m3nt41. Do what you want with it, and with the pages you make.
+© 2026 m3nt41. All rights reserved ([LICENSE](../LICENSE)). The pages you make with it are yours.

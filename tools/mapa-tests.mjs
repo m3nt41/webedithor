@@ -82,7 +82,7 @@ export const MAPA = {
   'src/ui/espaciado.js': ['mover', 'tiradores', 'cruceta'],
   'src/ui/imagen.js': ['fondo', 'imagen-elemento'],
   'src/ui/iconos.js': ['inspector', 'vistaprevia', 'sidebar', 'iconos'],
-  'src/ui/toolbar.js': ['arreglos-auditoria', 'tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders', 'modo-esencial'],
+  'src/ui/toolbar.js': ['masa-ui', 'arreglos-auditoria', 'tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders', 'modo-esencial'],
   'src/ui/sidebar.js': ['arreglos-auditoria', 'tareas-basicas', 'sidebar', 'editor-file', 'fuga-estilos'],
   'src/ui/vistaprevia.js': ['vistaprevia', 'xss-import'],
 
@@ -97,6 +97,9 @@ export const MAPA = {
   'src/core/plan2.js': ['plan-ia', 'plan-ia-ui', 'validar', 'historias'],
   'src/core/guiaia-ejemplos.js': ['plan-ia', 'plan-ia-ui'],
   'src/ui/plania.js': ['plan-ia-ui'],
+  // páginas en masa (plantilla + hoja CSV → ZIP)
+  'src/core/masa.js': ['masa', 'masa-ui'],
+  'src/ui/masa.js': ['masa-ui', 'i18n'],
 
   // ---- Iconos ----
   'src/core/icono.js': ['iconos', 'ronda7'],

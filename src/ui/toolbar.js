@@ -1,4 +1,4 @@
-// BARRA SUPERIOR: menú Archivo (nuevo/abrir/guardar/IA/idioma), deshacer/rehacer, escritorio/móvil, tiradores,
+// BARRA SUPERIOR: menú Archivo (nuevo/abrir/guardar/páginas en masa/IA/idioma), deshacer/rehacer, escritorio/móvil, tiradores,
 // ajustes de la página, vista previa y exportar HTML.
 // También registra los atajos Ctrl+Z / Ctrl+Y (o Ctrl+Shift+Z).
 
@@ -7,6 +7,7 @@ import { getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMo
 import { exportHTML, descargar } from '../export/exporter.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { toast, copiarGuia, copiarInstruccion, abrirDialogoPlan } from './plania.js';
+import { abrirDialogoMasa } from './masa.js';
 import { avisoQuitados } from '../core/seguridad.js';
 import { PAGINA_DEMO } from '../core/demo.js';
 
@@ -36,6 +37,7 @@ export function initToolbar(host) {
         <button id="btn-nuevo">${tr('barra.nuevo')}</button>
         <button id="btn-abrir">${tr('barra.abrir')}</button>
         <button id="btn-guardar">${tr('barra.guardar')}</button>
+        <button id="btn-masa">${tr('masa.menu')}</button>
         ${PAGINA_DEMO ? `<button id="btn-demo">${tr('barra.verDemo')}</button>` : ''}
         <hr>
         <span class="menu-titulo">${tr('ia.titulo')}</span>
@@ -79,6 +81,7 @@ export function initToolbar(host) {
   $('#btn-ia-copiar').addEventListener('click', copiarGuia);
   $('#btn-ia-enlace').addEventListener('click', copiarInstruccion);
   $('#btn-ia-pegar').addEventListener('click', abrirDialogoPlan);
+  $('#btn-masa').addEventListener('click', abrirDialogoMasa); // páginas en masa: plantilla + hoja CSV → ZIP (ui/masa.js)
 
   // Menú Archivo: se cierra al elegir algo, al hacer clic fuera o con Esc
   const menu = $('#menu-archivo');

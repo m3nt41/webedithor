@@ -105,6 +105,8 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['i18n-ui', 'node tests/i18n-ui.mjs', 480], // revisa cada pieza de la interfaz: crece con cada bloque (17 bloques → ~250 s)
   ['plan-ia', 'node tests/plan-ia.mjs', 60],
   ['plan-ia-ui', 'node tests/plan-ia-ui.mjs', 180],
+  ['masa', 'node tests/masa.mjs', 60],
+  ['masa-ui', 'node tests/masa-ui.mjs', 120], // páginas en masa: plantilla + hoja CSV → ZIP
   ['menu-movil', 'node tests/menu-movil.mjs', 240],
   ['menu-scroll', 'node tests/menu-scroll.mjs', 240],
   ['marquesina', 'node tests/marquesina.mjs', 60],

@@ -356,6 +356,25 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #dlg-plan .dlg-botones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
 #dlg-plan .dlg-botones button { padding: 7px 14px; background: var(--boton); color: #fff; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; font: inherit; }
 #dlg-plan .dlg-botones button.primario { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+/* Páginas en masa (ui/masa.js): mismo aspecto que el diálogo de la IA */
+#dlg-masa { width: min(640px, 92vw); background: #1d1d23; color: #e8e8ee; border: 1px solid var(--borde); border-radius: 10px; padding: 18px; }
+#dlg-masa::backdrop { background: rgba(0,0,0,.6); }
+#dlg-masa h2 { margin: 0 0 6px; font-size: 16px; }
+#dlg-masa .masa-pasos { margin: 0 0 10px; padding-left: 20px; font-size: 13px; line-height: 1.5; color: #c9c9d4; display: grid; gap: 4px; }
+#dlg-masa code { background: #14141a; border: 1px solid var(--borde); border-radius: 4px; padding: 0 4px; font: 12px ui-monospace, Consolas, monospace; color: #e8e8ee; }
+#dlg-masa .masa-campos { margin: 0 0 10px; font-size: 13px; }
+#dlg-masa .masa-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+#dlg-masa .masa-acciones button, #dlg-masa .dlg-botones button { padding: 7px 14px; background: var(--boton); color: #fff; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; font: inherit; }
+#dlg-masa textarea { width: 100%; box-sizing: border-box; background: #14141a; color: #e8e8ee; border: 1px solid var(--borde); border-radius: 6px; padding: 8px; font: 12px/1.4 ui-monospace, Consolas, monospace; resize: vertical; }
+#dlg-masa #dlg-masa-msg { margin: 6px 0; padding: 8px 10px; border-radius: 6px; font-size: 12px; line-height: 1.5; max-height: 180px; overflow: auto; }
+#dlg-masa #dlg-masa-msg ul { margin: 6px 0 0; padding-left: 18px; }
+#dlg-masa #dlg-masa-msg.bien { background: #16301f; border: 1px solid #3f9a5f; color: #d3f5df; }
+#dlg-masa #dlg-masa-msg.error { background: #4a1717; border: 1px solid #d14b4b; color: #ffd6d6; }
+#dlg-masa #dlg-masa-msg.aviso { background: #3b2a12; border: 1px solid #c98a2b; color: #ffe2b0; }
+#dlg-masa #dlg-masa-msg[hidden] { display: none; }
+#dlg-masa .dlg-botones { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+#dlg-masa .dlg-botones button.primario { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+#dlg-masa .dlg-botones button:disabled { opacity: .5; cursor: default; }
 #toast-ia { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2000; padding: 9px 14px; background: #1f2f22; border: 1px solid #3f8f55; border-radius: 8px; color: #d6ffe0; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
 #toast-ia.error { background: #4a1717; border-color: #d14b4b; color: #ffd6d6; }
 #toast-ia[hidden] { display: none; }

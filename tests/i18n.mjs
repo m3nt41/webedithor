@@ -11,6 +11,7 @@ import { BLOCKS } from '../src/blocks/index.js';
 import { ELEMENTS, createElement } from '../src/blocks/elements.js';
 import { ESTILOS } from '../src/blocks/tema.js';
 import { nombreVisible, tieneTraduccion } from '../src/i18n/nombres.js';
+import { recorrerTextos, esTextoDeMuestra, tieneMuestra } from '../src/i18n/muestras.js';
 import { BASE, IDIOMAS, elegirIdioma, crearT, idioma, t as traducir, guardarIdioma } from '../src/i18n/index.js';
 
 let ok = 0;
@@ -132,6 +133,35 @@ t('nombres de capa: traduce también con número; lo que puso el usuario se qued
   assert.equal(nombreVisible('Mi sección rara', 'en'), 'Mi sección rara');
   assert.equal(nombreVisible('Título', 'es'), 'Título');
   assert.equal(nombreVisible('Título'), 'Título'); // fuera del navegador, español
+});
+
+// los textos de muestra de los bloques nacen en el idioma del editor (eso sí se guarda: es contenido)
+t('cada texto de muestra de los bloques, los elementos y la página nueva tiene su traducción en cada idioma', () => {
+  const textos = new Set();
+  const juntar = (n) => recorrerTextos(n, (x) => { if (esTextoDeMuestra(x)) textos.add(x); });
+  for (const estilo of Object.keys(ESTILOS)) for (const b of BLOCKS) for (const v of Object.keys(b.variants)) juntar(createBlock(b.id, v, estilo));
+  for (const el of ELEMENTS) juntar(createElement(el.id));
+  juntar(createPage());
+  for (const lengua of Object.keys(IDIOMAS).filter((l) => l !== BASE)) {
+    const faltan = [...textos].filter((x) => !tieneMuestra(x, lengua));
+    assert.deepEqual(faltan, [], `textos sin traducir al ${lengua} (añádelos en src/i18n/muestras.js): ${faltan.join(' | ')}`);
+  }
+});
+t('un bloque creado en inglés no deja textos en español; en español queda igual; lo técnico no se toca', () => {
+  for (const b of BLOCKS) for (const v of Object.keys(b.variants)) {
+    const es = createBlock(b.id, v, 'editorial', 'es');
+    const en = createBlock(b.id, v, 'editorial', 'en');
+    const textosEs = [], textosEn = [];
+    const cuenta = (x) => esTextoDeMuestra(x) || /\$/.test(x); // los precios en colones pasan a dólares
+    recorrerTextos(es, (x) => { if (cuenta(x)) textosEs.push(x); });
+    recorrerTextos(en, (x) => { if (cuenta(x)) textosEn.push(x); });
+    assert.equal(textosEs.length, textosEn.length, `${b.id}/${v}: mismo número de textos`);
+    assert.equal(JSON.stringify(es.content.bloque), JSON.stringify(en.content.bloque), `${b.id}/${v}: la marca del bloque igual`);
+    assert.equal(es.content.anchor, en.content.anchor, `${b.id}/${v}: la misma ancla`);
+    assert.ok(!/[¿¡ñ]|ción\b/.test(textosEn.join(' ').replace(/Tarrazú|San José|Río Oro|Sofía|María|Jiménez|Díaz|Pérez|León/g, '')), `${b.id}/${v}: sin restos en español: ${textosEn.join(' | ')}`);
+  }
+  const reserva = createBlock('hero', 'reserva', 'calido', 'en');
+  assert.ok(JSON.stringify(reserva).includes('Book on WhatsApp'), 'la reserva también (botón y mensaje)');
 });
 
 console.log(`\n${ok} comprobaciones OK`);

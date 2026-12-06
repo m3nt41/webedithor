@@ -7,6 +7,7 @@
 
 import { t as tr } from '../i18n/index.js';
 import { nombreVisible } from '../i18n/nombres.js';
+import { traducirMuestras } from '../i18n/muestras.js';
 import { getState, subscribe, select, addElement, removeNode, duplicateNode, moveNode, puedeMover } from '../core/store.js';
 import { findNode, findParent, canContain, walk } from '../core/tree.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
@@ -92,7 +93,7 @@ export function initSidebar(host) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.innerHTML = `${SVG_TIPO[e.id] ?? SVG_TIPO[e.type]}<span>${e.label}</span>`;
-    btn.addEventListener('click', () => addElement(conEstilo(estiloPagina(), () => e.crear())));
+    btn.addEventListener('click', () => addElement(traducirMuestras(conEstilo(estiloPagina(), () => e.crear())))); // texto de muestra en el idioma del editor
     botonesEl.appendChild(btn);
   });
 

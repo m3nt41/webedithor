@@ -20,17 +20,20 @@ import carta from './carta.js';
 import producto from './producto.js';
 import locales from './locales.js';
 import { conEstilo, estiloActivo } from './tema.js';
+import { idioma } from '../i18n/index.js';
+import { traducirMuestras } from '../i18n/muestras.js';
 
 export const BLOCKS = [aviso, navbar, hero, manifiesto, services, carta, producto, gallery, testimonials, pricing, tabs, faq, locales, scene, marquesina, contact, footer];
 
 /** Crea un bloque nuevo. variant opcional (por defecto la primera).
- *  estilo opcional ('editorial', 'calido'… ver ESTILOS en tema.js): sin él, el estilo activo (Editorial). */
-export function createBlock(blockId, variant, estilo = estiloActivo()) {
+ *  estilo opcional ('editorial', 'calido'… ver ESTILOS en tema.js): sin él, el estilo activo (Editorial).
+ *  lengua: los textos de muestra nacen en el idioma del editor (i18n/muestras.js); fuera del navegador, español. */
+export function createBlock(blockId, variant, estilo = estiloActivo(), lengua = idioma) {
   const bloque = BLOCKS.find((b) => b.id === blockId);
   if (!bloque) throw new Error(`Bloque desconocido: ${blockId}`);
   const forma = Object.hasOwn(bloque.variants, variant ?? '') ? variant : Object.keys(bloque.variants)[0];
   const v = bloque.variants[forma];
-  const nodo = conEstilo(estilo, () => v.crear());
+  const nodo = traducirMuestras(conEstilo(estilo, () => v.crear()), lengua);
   // De qué bloque y forma sale, y con qué estilo (ronda del modelo, F0, m3nt41 2026-12-04): con esto se puede cambiar de
   // forma conservando lo escrito (core/bloque.js). No va al HTML exportado.
   nodo.content.bloque = { id: blockId, forma, estilo };

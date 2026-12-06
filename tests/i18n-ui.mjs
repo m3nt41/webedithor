@@ -20,15 +20,16 @@ const v = (c, m) => { assert.ok(c, m); ok++; console.log('OK   ' + m); };
 const js = (c, ...a) => d.executeScript(c, ...a);
 const clic = async (css) => { await d.findElement(By.css(css)).click(); await esperar(150); };
 
-// Todo el texto de la INTERFAZ (no la página que se edita, ni lo que son datos: nombres de capas, valores, JSON).
+// Todo el texto de la INTERFAZ (no la página que se edita, ni lo que son datos: valores, JSON). Los nombres de capa
+// SÍ se revisan: se ven en el idioma del editor (src/i18n/nombres.js).
 const TEXTOS = `
-  const fuera = '.stage, #arbol span, pre, textarea, #sel-idioma, #hint-elemento, .ruta, .chip.padre, .paso-nom, .guia-lista, .guia-fotos';
+  const fuera = '.stage, pre, textarea, #sel-idioma, #hint-elemento';
   const out = new Set();
   for (const raiz of document.querySelectorAll('#toolbar, #sidebar, #inspector, #vista-previa, dialog, #toast-ia, .tir-capa, #aviso-pestanas, #aviso-guardado')) {
     const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
     for (let n = w.nextNode(); n; n = w.nextNode()) if (!n.parentElement.closest(fuera) && n.textContent.trim()) out.add(n.textContent.trim());
     for (const el of [raiz, ...raiz.querySelectorAll('*')]) {
-      if (el.closest('.stage, #arbol li, #sel-idioma, .ruta, .chip.padre, .paso, .guia-fotos')) continue;
+      if (el.closest('.stage, #sel-idioma')) continue;
       for (const a of ['title', 'aria-label', 'placeholder']) if (el.getAttribute(a)) out.add(el.getAttribute(a));
     }
   }
@@ -60,6 +61,13 @@ try {
   await js(`document.querySelectorAll('#botones-elementos button').forEach((b) => b.click())`);
   await esperar(500);
   await revisar('con bloques');
+  // lo que se añade nace en inglés (textos de muestra) y la página nueva es lang="en"
+  const pag = await js('return JSON.parse(localStorage.getItem("editor-landings:pagina"))');
+  const todo = JSON.stringify(pag.children);
+  v(pag.content.lang === 'en' && pag.content.title === 'My landing page', 'la página nueva nace en inglés (lang="en", título)');
+  const esperados = ['Frequently asked questions', 'What we do', 'Plans and pricing', 'Write your text here.', 'New heading'];
+  v(esperados.every((x) => todo.includes(x)), 'los bloques añadidos traen sus textos en inglés; faltan: ' + esperados.filter((x) => !todo.includes(x)).join(', '));
+  v(!['Preguntas frecuentes', 'Lo que hacemos', 'Reservar por WhatsApp', 'Planes y precios', 'Escribe aquí tu texto.', '₡'].some((x) => todo.includes(x)), 'y ningún texto de muestra en español');
 
   // Una fila de capas por cada combinación de tipo y nombre: se revisa apagado y con las animaciones encendidas
   await clic('#tab-capas');

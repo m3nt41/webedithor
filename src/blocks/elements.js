@@ -2,6 +2,7 @@
 // Cada uno es { id, label, type, crear }. Para añadir otro: una entrada aquí.
 
 import { t } from '../i18n/index.js';
+import { traducirMuestras } from '../i18n/muestras.js';
 import { n, texto, boton, imagen, placeholder, icono, tit } from './util.js';
 import { C, CUERPO, AIRE, colorPh, MODOS } from './tema.js';
 import { cintaTira } from './marquesina.js';
@@ -31,5 +32,5 @@ export const ELEMENTS = [
 export function createElement(id) {
   const e = ELEMENTS.find((x) => x.id === id);
   if (!e) throw new Error(`Elemento desconocido: ${id}`);
-  return e.crear();
+  return traducirMuestras(e.crear()); // el texto de muestra, en el idioma del editor
 }

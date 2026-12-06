@@ -42,187 +42,187 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 
 ### aviso — Notice bar
 - variants "oscuro" (background dark) · "claro" (background light)
-  1 Texto (≤60) «Nuevo: brunch los domingos d…»
-  2 Enlace (button ≤24) «Ver la carta» →#carta
+  1 Texto (≤50) «New: Sunday brunch, 8 am to…»
+  2 Enlace (button ≤24) «See the menu» →#carta
 
 ### navbar — Navbar
 - variants "claro" (background light) · "oscuro" (background dark) · "boton" (With button, background light)
-  1 Logo (≤30) «Mi Marca»
-  2 LIST of «Enlace», each: Enlace (button ≤24) «Inicio» →#inicio
-  3 Botón de acción (button ≤24) «Contacto»
+  1 Logo (≤30) «My Brand»
+  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  3 Botón de acción (button ≤24) «Contact»
 - variant "centrado" (Centered, background light)
-  1 Logo (≤30) «Mi Marca»
-  2 LIST of «Enlace», each: Enlace (button ≤24) «Inicio» →#inicio
+  1 Logo (≤30) «My Brand»
+  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
 
 ### hero — Hero (anchor #inicio)
 - variants "oscuro" (background dark) · "degradado" (Accent, background dark)
-  1 Título (H1 ≤70) «Tu idea, en una landing inol…»
-  2 Subtítulo (≤90) «Diseño a medida, animaciones…»
-  3 Botón (button ≤24) «Hablemos»
+  1 Título (H1 ≤70) «Your idea, as a landing page…»
+  2 Subtítulo (≤80) «Custom design, smooth animat…»
+  3 Botón (button ≤24) «Let's talk»
 - variant "claro" (background light)
-  1 Etiqueta (≤30) «Nuevo»
-  2 Título (H1 ≤70) «Hacemos que tu marca se note»
-  3 Subtítulo (≤110) «Una landing clara, rápida y…»
-  4 Botón (button ≤24) «Empezar»
-  5 Botón secundario (button ≤24) «Ver más» →#servicios
+  1 Etiqueta (≤30) «New»
+  2 Título (H1 ≤70) «We make your brand stand out»
+  3 Subtítulo (≤100) «A clear, fast landing page b…»
+  4 Botón (button ≤24) «Get started»
+  5 Botón secundario (button ≤24) «See more» →#servicios
 - variant "dividido" (Text + image, background light)
-  1 Título (H1 ≤70) «Todo lo que tu negocio neces…»
-  2 Subtítulo (≤110) «Un hero en dos columnas: men…»
-  3 Botón (button ≤24) «Cotizar»
+  1 Título (H1 ≤70) «Everything your business needs»
+  2 Subtítulo (≤90) «A two-column hero: message o…»
+  3 Botón (button ≤24) «Get a quote»
   4 Imagen (image)
 - variant "fondo" (With background, background dark) · takes background
-  1 Título (H1 ≤70) «Un lugar que se queda en la…»
-  2 Subtítulo (≤140) «Sube tu foto en el panel "Fo…»
-  3 Botón (button ≤24) «Reservar»
+  1 Título (H1 ≤70) «A place you remember»
+  2 Subtítulo (≤170) «Upload your photo in the "Ba…»
+  3 Botón (button ≤24) «Book»
 - variant "foto" (Full-screen photo, background dark) · takes background
-  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ca…»
-  2 Título (H1 ≤70) «Café de especialidad»
-  3 Segunda línea (≤30) «tostado en San José»
-  4 Subtítulo (≤160) «Tostamos en el barrio cada s…»
-  5 Botón (button ≤24) «Reservar mesa»
-  6 Botón secundario (button ≤24) «Ver la carta» →#carta
+  1 Dato (≤80) «Open today 7 am to 7 pm · Ca…»
+  2 Título (H1 ≤70) «Specialty coffee»
+  3 Segunda línea (≤30) «roasted in San José»
+  4 Subtítulo (≤160) «We roast in the neighborhood…»
+  5 Botón (button ≤24) «Book a table»
+  6 Botón secundario (button ≤24) «See the menu» →#carta
 - variant "reserva" (Photo + quick booking, background dark) · takes background
-  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ca…»
-  2 Título (H1 ≤70) «Café de especialidad»
-  3 Segunda línea (≤30) «tostado en San José»
-  4 Subtítulo (≤120) «Tostamos en el barrio cada s…»
-  5 LIST of «Campo», each: [Etiqueta (≤30) «Día», Opciones (≤50) «Hoy, Mañana, Sábado, Domingo»]
-  6 Botón (button ≤30) «Reservar por WhatsApp» →#
+  1 Dato (≤80) «Open today 7 am to 7 pm · Ca…»
+  2 Título (H1 ≤70) «Specialty coffee»
+  3 Segunda línea (≤30) «roasted in San José»
+  4 Subtítulo (≤130) «We roast in the neighborhood…»
+  5 LIST of «Campo», each: [Etiqueta (≤30) «Day», Opciones (≤50) «Today, Tomorrow, Saturday, S…»]
+  6 Botón (button ≤26) «Book on WhatsApp» →#
 
 ### manifiesto — Manifesto
 - variants "claro" (background light) · "oscuro" (background dark) · effect
-  1 Frase (≤80) «Tostamos el café cada martes…»
-  2 Frase apagada (≤90) «y lo compramos directo a sei…»
-  3 LIST of «Dato», each: [Cifra (≤30) «6», Texto (≤50) «fincas de Tarrazú y Naranjo»]
+  1 Frase (≤90) «We roast our coffee every Tu…»
+  2 Frase apagada (≤90) «and buy it straight from six…»
+  3 LIST of «Dato», each: [Cifra (≤30) «6», Texto (≤50) «farms in Tarrazú and Naranjo»]
 
 ### services — Services (anchor #servicios)
 - variants "tarjetas" (Cards, background light) · "iconos" (With icons, background light) · "oscuro" (background dark) · effect
-  1 Título (H2 ≤45) «Lo que hacemos»
-  2 LIST of «Tarjeta», each: [Título (H3 ≤45) «Diseño», Texto (≤60) «Interfaces claras que se sie…»]
+  1 Título (H2 ≤45) «What we do»
+  2 LIST of «Tarjeta», each: [Título (H3 ≤45) «Design», Texto (≤60) «Clear interfaces that feel l…»]
 - variant "lista" (Numbered list, background light)
-  1 Título (H2 ≤45) «Cómo trabajamos»
-  2 LIST of «Fila», each: [Número (≤30) «01», Título (H3 ≤45) «Conversamos», Texto (≤70) «Entendemos tu negocio y lo q…»]
+  1 Título (H2 ≤45) «How we work»
+  2 LIST of «Fila», each: [Número (≤30) «01», Título (H3 ≤45) «We talk», Texto (≤80) «We learn about your business…»]
 
 ### carta — Menu (anchor #carta)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
-  2 Etiqueta (≤30) «La carta»
-  3 Título (H2 ≤45) «Café, desayunos y pan»
-  4 LIST of «Grupo», each: [Nombre del grupo (≤30) «Café», LIST of «Plato», each: [Nombre (≤30) «Espresso de la casa», Descripción (≤50) «Tarrazú, notas de cacao y na…», Precio (≤30) «₡1 400»]]
-  5 Botón (button ≤24) «Reservar mesa»
-  6 Botón secundario (button ≤28) «Descargar la carta» →#
+  2 Etiqueta (≤30) «The menu»
+  3 Título (H2 ≤45) «Coffee, breakfast and bread»
+  4 LIST of «Grupo», each: [Nombre del grupo (≤30) «Coffee», LIST of «Plato», each: [Nombre (≤30) «House espresso», Descripción (≤60) «Tarrazú, notes of cocoa and…», Precio (≤30) «$3.50»]]
+  5 Botón (button ≤24) «Book a table»
+  6 Botón secundario (button ≤27) «Download the menu» →#
 
 ### producto — Product (anchor #tienda)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
-  2 Etiqueta (≤30) «Café en casa»
-  3 Título (H2 ≤45) «Nuestra mezcla, recién tostada»
-  4 Precio (≤30) «₡7 500»
-  5 Subtítulo (≤70) «Bolsa de 340 g, en grano o m…»
-  6 LIST of «Detalle», each: [Nombre (≤30) «Origen», Valor (≤30) «Tarrazú y Naranjo»]
-  7 Botón WhatsApp (button ≤28) «Pedir por WhatsApp» →wa.me
+  2 Etiqueta (≤30) «Coffee at home»
+  3 Título (H2 ≤45) «Our blend, freshly roasted»
+  4 Precio (≤30) «$16»
+  5 Subtítulo (≤80) «12 oz bag, whole bean or gro…»
+  6 LIST of «Detalle», each: [Nombre (≤30) «Origin», Valor (≤30) «Tarrazú and Naranjo»]
+  7 Botón WhatsApp (button ≤27) «Order on WhatsApp» →wa.me
 
 ### gallery — Gallery
 - variants "cuadricula" (3-column grid, background light) · "destacada" (Featured photo, background light) · "fila" (Row of 4, background light) · "oscura" (background dark) · effect
-  1 Título (H2 ≤45) «Galería»
+  1 Título (H2 ≤45) «Gallery»
   2 LIST of «Foto», each: Foto (image)
 - variant "filtro" (With filter, background light) · categories
-  1 Título (H2 ≤45) «Proyectos»
+  1 Título (H2 ≤45) «Projects»
   2 LIST of «Foto», each: Foto (image)
 
 ### testimonials — Testimonials
 - variants "tarjetas" (Cards, background light) · "oscuro" (background dark) · effect
-  1 Título (H2 ≤45) «Lo que dicen de nosotros»
-  2 LIST of «Testimonio», each: [Cita (≤80) «“Quedó mejor de lo que imagi…», Nombre (≤30) «Ana Mora», Cargo (≤30) «Dueña de cafetería»]
+  1 Título (H2 ≤45) «What people say about us»
+  2 LIST of «Testimonio», each: [Cita (≤60) «“Better than I imagined. Sup…», Nombre (≤30) «Ana Mora», Cargo (≤30) «Coffee shop owner»]
 - variant "cita" (Big quote, background light)
-  1 Cita (≤110) «“Pasamos de tener una página…»
-  2 Autor (≤70) «Carla Jiménez · Directora, E…»
+  1 Cita (≤100) «“We went from a forgotten we…»
+  2 Autor (≤60) «Carla Jiménez · Director, Es…»
 - variant "avatares" (With photo, background light) · effect
-  1 Título (H2 ≤45) «Clientes felices»
-  2 LIST of «Testimonio», each: [Foto (image), Cita (≤40) «“Atención de primera.”», Nombre (≤30) «María León»]
+  1 Título (H2 ≤45) «Happy clients»
+  2 LIST of «Testimonio», each: [Foto (image), Cita (≤40) «“First-class service.”», Nombre (≤30) «María León»]
 - variant "nota" (With rating, background dark) · effect
-  1 Título (H2 ≤45) «Opiniones de clientes»
+  1 Título (H2 ≤45) «Customer reviews»
   2 Nota (≤30) «4,8»
-  3 Fuente (≤50) «de 5 · 320 opiniones en Google»
-  4 LIST of «Opinión», each: [Cita (≤110) «“El flat white más rico de S…», Autor (≤30) «Andrea · Google»]
+  3 Fuente (≤50) «out of 5 · 320 Google reviews»
+  4 LIST of «Opinión», each: [Cita (≤100) «“The best flat white in San…», Autor (≤30) «Andrea · Google»]
 
 ### pricing — Pricing (anchor #precios)
 - variants "tres" (3 plans, background light) · "dos" (2 plans, background light) · "oscuro" (background dark) · effect
-  1 Título (H2 ≤45) «Planes y precios»
-  2 LIST of «Plan», each: [Nombre (≤30) «Básico», Precio (≤30) «$99», LIST of «Ventaja», each: Texto (≤30) «1 sección», Botón (button ≤24) «Elegir»]
+  1 Título (H2 ≤45) «Plans and pricing»
+  2 LIST of «Plan», each: [Nombre (≤30) «Basic», Precio (≤30) «$99», LIST of «Ventaja», each: Texto (≤30) «1 section», Botón (button ≤24) «Choose»]
 - variant "lista" (Simple list, background light)
-  1 Título (H2 ≤45) «Tarifas»
-  2 LIST of «Fila», each: [Título (H3 ≤45) «Consulta», Texto (≤60) «Una charla para conocer tu p…», Precio (≤30) «Gratis»]
+  1 Título (H2 ≤45) «Rates»
+  2 LIST of «Fila», each: [Título (H3 ≤45) «Consultation», Texto (≤60) «A call to get to know your p…», Precio (≤30) «Free»]
 
 ### tabs — Tabs
 - variant "linea" (Underlined, background light)
-  1 Título (H2 ≤45) «Cómo trabajamos»
-  2 LIST of «Pestaña», each: [Nombre (≤30) «Idea», Título (H3 ≤45) «Empezamos por escuchar», Texto (≤90) «Una charla corta para entend…»]
+  1 Título (H2 ≤45) «How we work»
+  2 LIST of «Pestaña», each: [Nombre (≤30) «Idea», Título (H3 ≤45) «We start by listening», Texto (≤100) «A short call to understand w…»]
 - variant "foto" (With photo (dark), background dark)
-  1 Título (H2 ≤45) «Lo que ofrecemos»
-  2 LIST of «Pestaña», each: [Nombre (≤30) «Diseño», Título (H3 ≤45) «Una imagen que se recuerda», Texto (≤80) «Colores, letras y fotos que…», Foto (image)]
+  1 Título (H2 ≤45) «What we offer»
+  2 LIST of «Pestaña», each: [Nombre (≤30) «Design», Título (H3 ≤45) «A look people remember», Texto (≤80) «Colors, type and photos that…», Foto (image)]
 
 ### faq — FAQ (anchor #preguntas)
 - variants "claro" (background light) · "oscuro" (background dark)
-  1 Título (H2 ≤45) «Preguntas frecuentes»
-  2 LIST of «Pregunta», each: [Pregunta (H3 ≤45) «¿Cuánto tarda?», Respuesta (≤90) «Depende del proyecto; casi s…»]
+  1 Título (H2 ≤45) «Frequently asked questions»
+  2 LIST of «Pregunta», each: [Pregunta (H3 ≤45) «How long does it take?», Respuesta (≤80) «It depends on the project; u…»]
 
 ### locales — Locations and hours (anchor #locales)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
-  1 Etiqueta (≤30) «Dónde estamos»
-  2 Título (H2 ≤45) «Dos locales en San José»
-  3 LIST of «Local», each: [Foto (image), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, frente al parque,…», LIST of «Horario», each: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (button ≤24) «Cómo llegar» →www.google.com, Botón secundario (button ≤24) «Escribir» →wa.me]
+  1 Etiqueta (≤30) «Where to find us»
+  2 Título (H2 ≤45) «Two locations in San José»
+  3 LIST of «Local», each: [Foto (image), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, across from the pa…», LIST of «Horario», each: [Días (≤30) «Monday to Friday», Horas (≤30) «7:00 – 19:00»], Botón (button ≤24) «Get directions» →www.google.com, Botón secundario (button ≤24) «Message us» →wa.me]
 
 ### scene — Scene
 - variants "apiladas" (Stacking cards, background light) · "fija" (Pinned photo, background light) · "destapa" (Photo reveal, background dark)
-  1 Etiqueta (≤30) «Del grano a tu taza»
-  2 Título (H2 ≤45) «Así llega el café a tu casa»
-  3 LIST of «Paso», each: [Foto (image), Número (≤30) «01», Título (H3 ≤45) «Compramos el grano», Texto (≤100) «Directo a seis fincas de Tar…»]
+  1 Etiqueta (≤30) «From bean to cup»
+  2 Título (H2 ≤45) «How the coffee gets to your…»
+  3 LIST of «Paso», each: [Foto (image), Número (≤30) «01», Título (H3 ≤45) «We buy the beans», Texto (≤100) «Straight from six farms in T…»]
 
 ### contact — WhatsApp contact (anchor #contacto)
 - variants "simple" (Centered, background light) · "oscuro" (background dark)
-  1 Título (H2 ≤45) «¿Hablamos?»
-  2 Subtítulo (≤70) «Cuéntanos tu idea y te respo…»
-  3 Botón WhatsApp (button ≤30) «Escríbenos por WhatsApp» →wa.me
+  1 Título (H2 ≤45) «Shall we talk?»
+  2 Subtítulo (≤60) «Tell us your idea and we'll…»
+  3 Botón WhatsApp (button ≤30) «Message us on WhatsApp» →wa.me
 - variant "tarjeta" (Card, background light)
-  1 Título (H2 ≤45) «Pide tu cotización»
-  2 Subtítulo (≤50) «Respuesta en menos de 24 hor…»
-  3 Botón WhatsApp (button ≤30) «Escríbenos por WhatsApp» →wa.me
-  4 Horario (≤40) «Lun a Vie · 8:00 – 18:00»
+  1 Título (H2 ≤45) «Request a quote»
+  2 Subtítulo (≤40) «Reply in under 24 hours.»
+  3 Botón WhatsApp (button ≤30) «Message us on WhatsApp» →wa.me
+  4 Horario (≤40) «Mon to Fri · 8 am – 6 pm»
 - variant "dividido" (Text + details, background light)
-  1 Título (H2 ≤45) «Estamos a un mensaje»
-  2 Subtítulo (≤60) «Escríbenos y armamos juntos…»
+  1 Título (H2 ≤45) «We're one message away»
+  2 Subtítulo (≤80) «Write to us and we'll build…»
   3 Texto (≤30) «+506 0000 0000»
-  4 Texto (≤30) «hola@tumarca.com»
+  4 Texto (≤30) «hello@yourbrand.com»
   5 Texto (≤30) «San José, Costa Rica»
-  6 Botón WhatsApp (button ≤30) «Escríbenos por WhatsApp» →wa.me
+  6 Botón WhatsApp (button ≤30) «Message us on WhatsApp» →wa.me
 - variant "franja" (Color band, background light)
-  1 Título (H2 ≤55) «Reserva tu mesa para el fin…»
-  2 Botón WhatsApp (button ≤30) «Escríbenos por WhatsApp» →wa.me
+  1 Título (H2 ≤45) «Book your table for the week…»
+  2 Botón WhatsApp (button ≤30) «Message us on WhatsApp» →wa.me
 
 ### footer — Footer
 - variant "simple" (Simple, background dark)
-  1 Marca (≤30) «Mi Marca»
-  2 Copyright (≤60) «© 2026 Todos los derechos re…»
+  1 Marca (≤30) «My Brand»
+  2 Copyright (≤40) «© 2026 All rights reserved»
 - variant "columnas" (Columns, background dark)
-  1 Marca (≤30) «Mi Marca»
-  2 Lema (≤50) «Landings que se sienten vivas.»
-  3 Título (≤30) «Sitio»
-  4 LIST of «Enlace», each: Enlace (button ≤24) «Inicio» →#inicio
-  5 Título (≤30) «Contacto»
-  6 Correo (≤30) «hola@tumarca.com»
+  1 Marca (≤30) «My Brand»
+  2 Lema (≤50) «Landing pages that feel alive.»
+  3 Título (≤30) «Site»
+  4 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  5 Título (≤30) «Contact»
+  6 Correo (≤30) «hello@yourbrand.com»
   7 Teléfono (≤30) «+506 0000 0000»
 - variant "centrado" (Centered, background light)
-  1 Marca (≤30) «Mi Marca»
-  2 LIST of «Enlace», each: Enlace (button ≤24) «Inicio» →#inicio
-  3 Copyright (≤60) «© 2026 Todos los derechos re…»
+  1 Marca (≤30) «My Brand»
+  2 LIST of «Enlace», each: Enlace (button ≤24) «Home» →#inicio
+  3 Copyright (≤40) «© 2026 All rights reserved»
 - variant "gigante" (Giant name, background light) · effect
-  1 LIST of «Columna», each: [Título (≤30) «Escríbenos», Texto (≤40) «WhatsApp +506 0000 0000»]
+  1 LIST of «Columna», each: [Título (≤30) «Write to us», Texto (≤40) «WhatsApp +506 0000 0000»]
   2 Nombre gigante (≤30) «Almendro»
   3 Copyright (≤30) «© 2026 Café Almendro»
   4 Lugar (≤30) «San José, Costa Rica»
 - variant "minimo" (Minimal, background light)
-  1 Copyright (≤30) «© 2026 Mi Marca»
+  1 Copyright (≤30) «© 2026 My Brand»
 
 ## Complete examples (in Spanish)
 

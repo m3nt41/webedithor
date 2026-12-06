@@ -5,6 +5,8 @@
 // El árbol se autoguarda en localStorage.
 
 import { createPage, createNode, findNode, findParent, cloneWithNewIds, normalizePage, canContain, anclasUnicas, walk } from './tree.js';
+import { idioma, BASE } from '../i18n/index.js';
+import { traducirMuestras } from '../i18n/muestras.js';
 import { DEFAULTS, PRINCIPAL } from '../animations/index.js';
 import { crearEstado } from '../animations/variants.js';
 import { copiarAnimacion, efectosParaNodo } from '../animations/copiar.js';
@@ -45,7 +47,7 @@ function cargarGuardado() {
 }
 
 const state = {
-  page: cargarGuardado() ?? createPage(),
+  page: cargarGuardado() ?? paginaNueva(),
   selectedId: null, // id del nodo seleccionado
   viewMode: 'desktop', // 'desktop' | 'mobile'
   conflicto: null, // JSON (texto) que otra pestaña guardó mientras esta estaba abierta; null = sin aviso
@@ -656,7 +658,14 @@ export function replacePage(obj) {
   return informe.quitados; // valores peligrosos descartados (0 en un JSON normal)
 }
 
-export const newPage = () => replacePage(createPage());
+/** Página en blanco en el idioma del editor: con el editor en inglés nace con su título en inglés y lang="en"
+ *  (el HTML exportado y los textos que pone el propio export —menú móvil, carrusel…— salen en inglés). */
+function paginaNueva() {
+  const p = createPage();
+  if (idioma !== BASE) { traducirMuestras(p); p.content.lang = idioma; }
+  return p;
+}
+export const newPage = () => replacePage(paginaNueva());
 
 /** Página con la que ARRANCA el editor (la landing de la demo web). Va antes de montar la interfaz: no entra en
  *  el undo y NO se guarda hasta que se cambie algo (así "nada guardado" sigue siendo cierto si solo miran). */

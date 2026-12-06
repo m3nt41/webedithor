@@ -143,7 +143,7 @@ export function limiteDe(tipo, ejemplo = '') {
 
 /** Nombre de columna que se propone para una casilla: «Título» → titulo; si ya existe, hero_titulo, hero_titulo_2… */
 export function sugerirColumna(casilla, usadas = []) {
-  const fija = { titulo: 'titulo_pagina', desc: 'descripcion', whatsapp: 'whatsapp', fondo: 'foto' }[casilla.tipo];
+  const fija = { titulo: t('masa.colTituloPagina'), desc: t('masa.colDescripcion'), whatsapp: 'whatsapp', fondo: t('masa.colFoto') }[casilla.tipo];
   if (fija && !usadas.includes(fija)) return fija;
   const partes = String(casilla.nombre).split('›').map((x) => x.trim()).filter(Boolean);
   const sufijo = { enlace: '_enlace', alt: '_alt' }[casilla.tipo] ?? '';
@@ -200,19 +200,19 @@ export function columnasDe(page, extras = []) {
 
 /** Las columnas que se proponen la primera vez (lo que casi siempre cambia de un negocio a otro), ya conectadas:
  *  nombre (el logo o la marca), titulo (el título grande), subtitulo (el párrafo de debajo), foto (la de esa sección)
- *  y whatsapp. Solo las que la página tiene. */
+ *  y whatsapp. Solo las que la página tiene. Los nombres van en el idioma del editor (name, title… en inglés). */
 export function columnasAuto(page) {
   const cs = casillasDe(page);
   const out = [];
   const pon = (col, c) => { if (c && !out.some((x) => x.en.includes(c.k))) out.push({ col, en: [c.k] }); };
   const ultimo = (c) => clave(String(c.nombre).split('›').at(-1));
-  pon('nombre', cs.find((c) => ['h', 'h1', 'texto'].includes(c.tipo) && /^(logo|marca|nombre|brand)/.test(ultimo(c))));
+  pon(t('masa.colNombre'), cs.find((c) => ['h', 'h1', 'texto'].includes(c.tipo) && /^(logo|marca|nombre|brand|name)/.test(ultimo(c))));
   const h1 = cs.find((c) => c.tipo === 'h1');
   if (h1) {
-    pon('titulo', h1);
+    pon(t('masa.colTitulo'), h1);
     const resto = cs.slice(cs.indexOf(h1) + 1).filter((c) => c.seccion === h1.seccion);
-    pon('subtitulo', resto.find((c) => c.tipo === 'texto' && c.valor.trim().length >= 40));
-    pon('foto', cs.find((c) => c.seccion === h1.seccion && (c.tipo === 'fondo' || c.tipo === 'foto')));
+    pon(t('masa.colSubtitulo'), resto.find((c) => c.tipo === 'texto' && c.valor.trim().length >= 40));
+    pon(t('masa.colFoto'), cs.find((c) => c.seccion === h1.seccion && (c.tipo === 'fondo' || c.tipo === 'foto')));
   }
   pon('whatsapp', cs.find((c) => c.tipo === 'whatsapp'));
   return out;
@@ -377,7 +377,7 @@ export function rellenar(page, columnas, fila) {
 export function nombresDeArchivo(columnas, filas) {
   const usados = new Set();
   // por fila: «archivo», si no «nombre», si no la primera columna de texto que tenga algo
-  const orden = ['archivo', 'nombre', ...columnas.filter((c) => c.conectada && c.tipo === 'texto').map((c) => c.col)];
+  const orden = ['archivo', 'nombre', 'name', ...columnas.filter((c) => c.conectada && c.tipo === 'texto').map((c) => c.col)];
   let n = 0;
   return filas.map((f) => {
     if (filaVacia(columnas, f) || n >= MAX_FILAS) return null;

@@ -144,6 +144,13 @@ try {
   await $('#menu-archivo summary').click(); await $('#btn-masa').click(); await esperar(300);
   v((await $('#lotes .lt-vacia').getText()).includes('vacía'), 'con la página vacía, explica que primero hay que armarla');
   v((await guardada()).content.lotes === undefined, 'y no guarda conexiones en una página vacía');
+
+  // ---- con el editor en inglés, las columnas que se proponen solas también van en inglés ----
+  await d.executeScript('localStorage.setItem("editor-landings:idioma", "en"); localStorage.setItem("editor-landings:pagina", arguments[0])', PAGINA);
+  await d.get(url); await esperar(800);
+  await d.executeScript(`window.__err=[];addEventListener('error',e=>__err.push(e.message));document.querySelectorAll('.toast,#toast-ia').forEach(t=>t.remove())`);
+  await $('#menu-archivo summary').click(); await $('#btn-masa').click(); await esperar(400);
+  v((await columnasVistas()).join() === 'name,title,subtitle,photo,whatsapp', 'en inglés: ' + (await columnasVistas()).join(', '));
   v((await d.executeScript('return window.__err')).length === 0, 'sin errores de JavaScript');
   console.log(`\n${ok} comprobaciones OK`);
 } finally { await d.quit(); }

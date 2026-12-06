@@ -371,7 +371,7 @@ export default {
   "masa.filaNueva": "+ Add row",
   "masa.quitarFila": "Remove the row",
   "masa.fila": "row",
-  "masa.celdaAyuda": "Click a cell to see how many characters fit and where it shows. You can paste several rows copied from a spreadsheet; Ctrl+D copies the cell above.",
+  "masa.celdaAyuda": "Click a cell to see how many characters fit and where it shows. You can paste several rows copied from a spreadsheet.",
   "masa.copiarTodas": "Copy to all rows",
   "masa.copiarTodasTitulo": "Puts this value in this column on every page. If it's the same on all of them, better change it on your page (in the editor) and leave the cell empty.",
   "masa.copiadas": "Copied to {n} rows",

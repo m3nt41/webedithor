@@ -373,7 +373,7 @@ export default {
   "masa.filaNueva": "+ Añadir fila",
   "masa.quitarFila": "Quitar la fila",
   "masa.fila": "fila",
-  "masa.celdaAyuda": "Haz clic en una celda para ver cuántos caracteres caben y dónde sale. Puedes pegar varias filas copiadas de una hoja de cálculo; Ctrl+D copia la celda de arriba.",
+  "masa.celdaAyuda": "Haz clic en una celda para ver cuántos caracteres caben y dónde sale. Puedes pegar varias filas copiadas de una hoja de cálculo.",
   "masa.copiarTodas": "Copiar a todas las filas",
   "masa.copiarTodasTitulo": "Pone este valor en esta columna en todas las páginas. Si es igual en todas, mejor cámbialo en tu página (en el editor) y deja la celda vacía.",
   "masa.copiadas": "Copiado a {n} filas",

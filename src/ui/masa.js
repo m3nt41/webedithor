@@ -375,13 +375,6 @@ function enganchar(izq, cols) {
       const abajo = izq.querySelector(`[data-f="${Number(inp.dataset.f) + (e.shiftKey ? -1 : 1)}"][data-c="${CSS.escape(inp.dataset.c)}"]`);
       abajo?.focus();
     });
-    // Ctrl+D = copiar la celda de arriba (como en Excel y Google Sheets)
-    inp.addEventListener('keydown', (e) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'd') return;
-      e.preventDefault();
-      const i = Number(inp.dataset.f);
-      if (i > 0) escribirCelda(inp, filas()[i - 1][inp.dataset.c] ?? '');
-    });
     // pegar: lo copiado de Excel o Google Sheets (celdas separadas por tabuladores) se reparte desde esta celda hacia la
     // derecha y abajo; una tabla con nombres de columnas (la respuesta de una IA) se importa. Cualquier otro texto, aunque
     // traiga saltos de línea o comas, lo pega el navegador tal cual en la celda.
@@ -403,12 +396,6 @@ function pareceCabecera(linea) {
   const { mapa, sueltas } = emparejar(celdas, page());
   const casan = Object.keys(mapa).length - sueltas.length;
   return casan > 0 && casan >= celdas.length / 2;
-}
-
-/** Escribe una celda como si se tecleara (se guarda, se revisa y se repinta lo que toca). */
-function escribirCelda(inp, valor) {
-  inp.value = valor;
-  inp.dispatchEvent(new Event('input'));
 }
 
 /** «Copiar a todas las filas»: el valor de una celda pasa a esa columna en todas las páginas (las filas con datos). */

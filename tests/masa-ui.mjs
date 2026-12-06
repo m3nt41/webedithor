@@ -86,17 +86,12 @@ try {
   await esperar(400);
   v(JSON.parse(await d.executeScript('return localStorage.getItem("editor-landings:lotes")')).hoja.filas[1].titulo === 'Soda Doña Rosa', 'la hoja se guarda sola');
 
-  // ---- pegar texto normal, Ctrl+D y «Copiar a todas las filas» ----
+  // ---- pegar texto normal y «Copiar a todas las filas» ----
   const prosa = await d.executeScript(`const i = document.querySelector('#lotes [data-f="0"][data-c="subtitulo"]'); i.focus();
     const ev = new Event('paste', { bubbles: true, cancelable: true });
     Object.defineProperty(ev, 'clipboardData', { value: { getData: () => arguments[0] } });
     i.dispatchEvent(ev); return ev.defaultPrevented;`, 'Pan de masa madre, café y repostería.\nTodos los días.\n');
   v(!prosa, 'pegar un texto con comas y saltos de línea lo pega el navegador en la celda (no lo reparte)');
-  const t2 = celda(2, 'titulo');
-  await t2.click();
-  await d.actions().keyDown(Key.CONTROL).sendKeys('d').keyUp(Key.CONTROL).perform(); await esperar(200);
-  v((await celda(2, 'titulo').getAttribute('value')) === 'Soda Doña Rosa', 'Ctrl+D copia la celda de arriba');
-  await celda(2, 'titulo').clear(); await celda(2, 'titulo').sendKeys('Pastelería La Cigüeña'); await esperar(100);
   await celda(0, 'subtitulo').click(); await celda(0, 'subtitulo').sendKeys('Pan recién hecho cada mañana en el barrio.'); await esperar(150);
   await $('#lt-celda [data-copiar]').click(); await esperar(300);
   const subs = await d.executeScript('return [...document.querySelectorAll(\'#lotes [data-c="subtitulo"]\')].map((i) => i.value)');

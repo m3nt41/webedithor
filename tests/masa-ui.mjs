@@ -66,10 +66,12 @@ try {
   // ---- escribir y pegar ----
   await celda(0, 'nombre').sendKeys('Ñandú'); await esperar(300);
   v((await $$('#lotes .lt-hoja tbody tr')).length === 2, 'al escribir en la última fila aparece otra libre debajo');
+  v(await d.executeScript(`const f=document.querySelectorAll('#lotes .lt-hoja tbody tr');document.activeElement.blur();const ph=getComputedStyle(f[1].querySelector('input'),'::placeholder').color;return !f[0].classList.contains('vacia')&&f[1].classList.contains('vacia')&&f[1].querySelector('.lt-n').title!==''&&(ph==='transparent'||ph==='rgba(0, 0, 0, 0)')`), 'la fila vacía se ve vacía (sin el gris de la plantilla) y dice que no sale página');
+  await celda(0, 'nombre').click();
   v((await puntos())[0] === 'aviso', 'fila con celdas vacías: punto ámbar (usa algo de la plantilla)');
   v(await d.executeScript('return document.activeElement.dataset.c === "nombre" && document.activeElement.value === "Ñandú"'), 'el foco sigue en la celda tras repintar');
   await esperar(500);
-  v((await $('#lt-cual').getText()).includes('nandu.html') && (await srcdoc()).includes('Ñandú'), 'la vista previa enseña esa fila: ' + await $('#lt-cual').getText());
+  v((await $('#lt-cual').getText()).includes('01-nandu.html') && (await srcdoc()).includes('Ñandú'), 'la vista previa enseña esa fila: ' + await $('#lt-cual').getText());
   await pegar(1, 'nombre', 'Doña Rosa\tSoda Doña Rosa de Heredia centro norte\t\tnofoto\t123\nLa Cigüeña\tPastelería La Cigüeña\t\t\t50633334444\n');
   await esperar(400);
   v((await $$('#lotes .lt-hoja tbody tr')).length === 4, 'pegar desde una hoja de cálculo reparte las filas (y deja una libre)');
@@ -135,11 +137,11 @@ try {
   for (let i = 0; i < 60 && !zip; i++) { await esperar(150); zip = await d.executeScript('return window.__zip'); }
   v(zip, 'se descarga un ZIP');
   const dentro = leerZip(Buffer.from(zip, 'base64'));
-  v(Object.keys(dentro).join() === 'nandu.html,dona-rosa.html,la-ciguena.html,la-esquina.html', 'una página por fila: ' + Object.keys(dentro).join(', '));
+  v(Object.keys(dentro).join() === '01-nandu.html,02-dona-rosa.html,03-la-ciguena.html,04-la-esquina.html', 'una página por fila: ' + Object.keys(dentro).join(', '));
   v(Object.values(dentro).every((h) => /^<!doctype html>/i.test(h) && !h.includes('lotes')), 'páginas completas, sin las conexiones dentro');
-  v(sinEtiquetas(dentro['dona-rosa.html']).includes('Soda Doña Rosa') && dentro['dona-rosa.html'].includes('wa.me/50600000000'), 'WhatsApp malo → el de la plantilla');
-  v(dentro['dona-rosa.html'].includes('photo-1521017432531'), 'foto mala → la de la plantilla');
-  v(dentro['la-ciguena.html'].includes('wa.me/50633334444'), 'cada página con su WhatsApp');
+  v(sinEtiquetas(dentro['02-dona-rosa.html']).includes('Soda Doña Rosa') && dentro['02-dona-rosa.html'].includes('wa.me/50600000000'), 'WhatsApp malo → el de la plantilla');
+  v(dentro['02-dona-rosa.html'].includes('photo-1521017432531'), 'foto mala → la de la plantilla');
+  v(dentro['03-la-ciguena.html'].includes('wa.me/50633334444'), 'cada página con su WhatsApp');
 
   // ---- cerrar, deshacer desde el editor ----
   await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(150);

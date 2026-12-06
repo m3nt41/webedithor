@@ -370,6 +370,7 @@ export default {
   "masa.listo": "Done",
   "masa.filaNueva": "+ Add row",
   "masa.quitarFila": "Remove the row",
+  "masa.filaVacia": "Empty row: no page until you write something in it",
   "masa.fila": "row",
   "masa.celdaAyuda": "Click a cell to see how many characters fit and where it shows. You can paste several rows copied from a spreadsheet.",
   "masa.copiarTodas": "Copy to all rows",

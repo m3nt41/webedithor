@@ -373,22 +373,20 @@ export function rellenar(page, columnas, fila) {
   return copia;
 }
 
-/** Nombre de archivo de cada fila ("Café Barva" → cafe-barva.html), sin repetir (cafe-barva-2.html).
+/** Nombre de archivo de cada fila, con su número de la hoja delante para saber cuál es cuál
+ *  (fila 2 "Café Barva" → 02-cafe-barva.html; los números no se repiten, así que los nombres tampoco).
  *  Las filas vacías dan null (no son páginas). */
 export function nombresDeArchivo(columnas, filas) {
-  const usados = new Set();
   // por fila: «archivo», si no «nombre», si no la primera columna de texto que tenga algo
   const orden = ['archivo', 'nombre', 'name', ...columnas.filter((c) => c.conectada && c.tipo === 'texto').map((c) => c.col)];
+  const cifras = Math.max(2, String(Math.min(filas.length, MAX_FILAS)).length); // 01, 02… (o 001 si hay 100 o más): se ordenan bien en la carpeta
   let n = 0;
-  return filas.map((f) => {
+  return filas.map((f, i) => {
     if (filaVacia(columnas, f) || n >= MAX_FILAS) return null;
     n++;
     const dato = orden.map((c) => f[c]).find((v) => v && clave(v)) ?? '';
-    const base = clave(dato).replace(/_/g, '-').slice(0, 60) || `pagina-${n}`;
-    let nombre = base, k = 2;
-    while (usados.has(nombre)) nombre = `${base}-${k++}`;
-    usados.add(nombre);
-    return `${nombre}.html`;
+    const base = clave(dato).replace(/_/g, '-').slice(0, 60) || 'pagina';
+    return `${String(i + 1).padStart(cifras, '0')}-${base}.html`;
   });
 }
 

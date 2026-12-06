@@ -409,6 +409,9 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #lotes .lt-hoja td { padding: 0; border-bottom: 1px solid var(--linea); border-right: 1px solid var(--linea); vertical-align: middle; }
 #lotes .lt-hoja td input { width: 100%; min-width: 130px; box-sizing: border-box; background: transparent; color: #e8e8ee; border: 0; padding: 7px 9px; font: inherit; }
 #lotes .lt-hoja td input::placeholder { color: #5f5f6c; }
+/* fila vacía = no sale página: sin el gris de la plantilla (aparece al entrar en ella, para ver qué saldría) */
+#lotes .lt-hoja tr.vacia:not(:focus-within) td input::placeholder { color: transparent; }
+#lotes .lt-hoja tr.vacia td.lt-n { color: #55555f; }
 #lotes .lt-hoja td input:focus { outline: 2px solid var(--acento); outline-offset: -2px; background: var(--panel-2); }
 #lotes .lt-hoja td.mal { background: #3a1616; box-shadow: inset 3px 0 #d14b4b; }
 #lotes .lt-hoja tr.activa td { background: var(--acento-heredado); }

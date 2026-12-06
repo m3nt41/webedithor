@@ -234,17 +234,24 @@ await t('paginaDeFila(): lo que no vale usa lo de la plantilla y nada peligroso 
   assert.deepEqual(filaLimpia(cols, { foto: 'nofoto', nombre: 'x' }), { foto: '', nombre: 'x' });
 });
 
-await t('nombres de archivo: «archivo», si no «nombre»; sin tildes, sin repetir; filas vacías = null', () => {
+await t('nombres de archivo: número de fila delante; «archivo», si no «nombre»; sin tildes; filas vacías = null', () => {
   const p = conectada(plantilla(), { nombre: ['Logo'], titulo: ['Título'] });
   const cols = columnasDe(p, ['archivo']);
   assert.deepEqual(nombresDeArchivo(cols, [{ nombre: 'Café Barva' }, {}, { nombre: 'Café Barva' }, { archivo: 'Mi Página', nombre: 'X' }, { titulo: 'Solo título' }]),
-    ['cafe-barva.html', null, 'cafe-barva-2.html', 'mi-pagina.html', 'solo-titulo.html']);
+    ['01-cafe-barva.html', null, '03-cafe-barva.html', '04-mi-pagina.html', '05-solo-titulo.html']);
+  // el caso de m3nt41: nombre solo en la fila 1, las demás caen al título → el número dice cuál es cuál
+  assert.deepEqual(nombresDeArchivo(cols, [{ nombre: 'hola', titulo: 'Lugar' }, { titulo: 'Lugar' }, { titulo: 'Lugar' }, {}]),
+    ['01-hola.html', '02-lugar.html', '03-lugar.html', null]);
+  // con 100 filas o más, tres cifras (se ordenan bien en la carpeta)
+  const muchas = Array.from({ length: 120 }, (_, i) => ({ nombre: 'N' + i }));
+  assert.equal(nombresDeArchivo(cols, muchas)[0], '001-n0.html');
+  assert.equal(nombresDeArchivo(cols, [{ titulo: '¡!' }])[0], '01-pagina.html');
 });
 
 await t('generarPaginas(): una por fila con datos, en orden', () => {
   const p = conectada(plantilla(), { nombre: ['Logo'] });
   const paginas = generarPaginas(p, columnasDe(p), [{ nombre: 'Uno' }, {}, { nombre: 'Dos' }]);
-  assert.deepEqual(paginas.map((x) => x.nombre), ['uno.html', 'dos.html']);
+  assert.deepEqual(paginas.map((x) => x.nombre), ['01-uno.html', '03-dos.html']);
   assert.ok(paginas[1].html.includes('Dos'));
 });
 
@@ -272,8 +279,8 @@ await t('crearZip(): un ZIP válido, comprimido y con nombres en UTF-8', async (
   const paginas = generarPaginas(p, columnasDe(p), [{ nombre: 'Café Barva', titulo: 'Café de Barva' }, { nombre: 'Doña Rosa', titulo: 'Soda Doña Rosa' }]);
   const zip = await crearZip([...paginas, { nombre: 'ñandú.html', html: 'hola' }]);
   const dentro = leerZip(zip);
-  assert.deepEqual(Object.keys(dentro), ['cafe-barva.html', 'dona-rosa.html', 'ñandú.html']);
-  assert.ok(dentro['dona-rosa.html'].includes('Soda Doña Rosa'));
+  assert.deepEqual(Object.keys(dentro), ['01-cafe-barva.html', '02-dona-rosa.html', 'ñandú.html']);
+  assert.ok(dentro['02-dona-rosa.html'].includes('Soda Doña Rosa'));
   const total = paginas.reduce((s, x) => s + Buffer.byteLength(x.html), 0);
   assert.ok(zip.length < total * 0.8, `comprimido (${zip.length} de ${total} bytes)`);
 });

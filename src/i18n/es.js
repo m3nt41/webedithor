@@ -372,6 +372,7 @@ export default {
   "masa.listo": "Listo",
   "masa.filaNueva": "+ Añadir fila",
   "masa.quitarFila": "Quitar la fila",
+  "masa.filaVacia": "Fila vacía: no sale página hasta que escribas algo en ella",
   "masa.fila": "fila",
   "masa.celdaAyuda": "Haz clic en una celda para ver cuántos caracteres caben y dónde sale. Puedes pegar varias filas copiadas de una hoja de cálculo.",
   "masa.copiarTodas": "Copiar a todas las filas",

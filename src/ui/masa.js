@@ -191,7 +191,7 @@ function pintar() {
     return `<th class="${c.conectada ? '' : 'sin'}"><button type="button" class="lt-colbtn" data-pop="${esc(c.col)}" title="${esc(c.conectada ? c.usos.join('\n') : tr('masa.conectar'))}" aria-label="${esc(`${c.col}: ${c.conectada ? tr('masa.cambiarDonde') : tr('masa.conectar')}`)}">
       <span class="lt-colnombre">${esc(c.col)} <span aria-hidden="true">▾</span></span><small>${esc(donde)}${lim}</small></button>${botonQuitar(c)}</th>`;
   }).join('');
-  const cuerpo = filas().slice(0, MAX_FILAS + 1).map((f, i) => `<tr class="${i === filaVista ? 'activa' : ''}"><td class="lt-n"><span class="lt-punto ${r.estado[i] ?? ''}" aria-hidden="true"></span>${i + 1}</td>${cols.map((c) => {
+  const cuerpo = filas().slice(0, MAX_FILAS + 1).map((f, i) => `<tr class="${i === filaVista ? 'activa' : ''}${r.estado[i] ? '' : ' vacia'}"><td class="lt-n" title="${r.estado[i] ? '' : tr('masa.filaVacia')}"><span class="lt-punto ${r.estado[i] ?? ''}" aria-hidden="true"></span>${i + 1}</td>${cols.map((c) => {
     const p = r.problemas.get(`${i}:${c.col}`);
     const mal = p && p.tipo !== 'vacia';
     const ph = c.conectada ? corto(c.ejemplo, 48) : '';
@@ -361,7 +361,10 @@ function enganchar(izq, cols) {
       const mal = p && p.tipo !== 'vacia';
       inp.parentElement.className = mal ? 'mal' : '';
       if (mal) inp.title = mensajeProblema(p); else inp.removeAttribute('title');
-      inp.closest('tr').querySelector('.lt-punto').className = `lt-punto ${r.estado[i] ?? ''}`;
+      const fila = inp.closest('tr');
+      fila.querySelector('.lt-punto').className = `lt-punto ${r.estado[i] ?? ''}`;
+      fila.classList.toggle('vacia', !r.estado[i]);
+      fila.querySelector('.lt-n').title = r.estado[i] ? '' : tr('masa.filaVacia');
       contar(inp);
       pintarResumen(r);
       // al escribir en la última fila (la libre) aparece otra libre debajo

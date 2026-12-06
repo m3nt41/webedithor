@@ -390,10 +390,10 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #lotes .lt-fila-ia { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
 #lotes .lt-caja-bot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 #lotes .lt-aviso { flex: none; margin: 0; padding: 7px 10px; border-radius: 6px; background: #3b2a12; border: 1px solid #c98a2b; color: #ffe2b0; }
-#lotes .lt-tabla-caja { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--linea); border-radius: 8px; background: var(--panel); }
+#lotes .lt-tabla-caja { flex: 0 1 auto; min-height: 0; overflow: auto; border: 1px solid var(--linea); border-radius: 8px; background: var(--panel); }
 #lotes table { border-collapse: collapse; }
 #lotes .lt-hoja { width: max-content; min-width: 100%; }
-#lotes .lt-hoja thead th { position: sticky; top: 0; z-index: 1; background: var(--panel-2); text-align: left; font-weight: 600; padding: 0; border-bottom: 1px solid var(--linea); border-right: 1px solid var(--linea); white-space: nowrap; vertical-align: top; }
+#lotes .lt-hoja thead th { position: sticky; top: 0; z-index: 2; background: var(--panel-2); text-align: left; font-weight: 600; padding: 0; border-bottom: 1px solid var(--linea); border-right: 1px solid var(--linea); white-space: nowrap; vertical-align: top; }
 #lotes .lt-hoja thead th > span.lt-colnombre, #lotes .lt-hoja thead th.sin > small { display: block; padding: 0 10px; }
 #lotes .lt-hoja thead th > span.lt-colnombre { padding-top: 7px; }
 #lotes .lt-hoja thead th.sin > small { padding-bottom: 7px; }
@@ -405,7 +405,6 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #lotes .lt-hoja th.sin small { color: #f0c27a; }
 #lotes .lt-colx { position: absolute; top: 5px; right: 4px; background: transparent !important; border-color: transparent !important; color: #6f6f7c; padding: 1px 6px !important; font-size: 13px; }
 #lotes .lt-colx:hover { color: #ff9b9b; }
-#lotes .lt-hoja th.lt-mas { border-right: 0; }
 #lotes .lt-hoja td { padding: 0; border-bottom: 1px solid var(--linea); border-right: 1px solid var(--linea); vertical-align: middle; }
 #lotes .lt-hoja td input { width: 100%; min-width: 130px; box-sizing: border-box; background: transparent; color: #e8e8ee; border: 0; padding: 7px 9px; font: inherit; }
 #lotes .lt-hoja td input::placeholder { color: #5f5f6c; }
@@ -416,14 +415,20 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #lotes .lt-hoja td.mal { background: #3a1616; box-shadow: inset 3px 0 #d14b4b; }
 #lotes .lt-hoja tr.activa td { background: var(--acento-heredado); }
 #lotes .lt-hoja tr.activa td.mal { background: #3a1616; }
-#lotes .lt-hoja .lt-n { width: 46px; min-width: 46px; text-align: left; color: #6f6f7c; padding: 0 6px 0 8px; white-space: nowrap; }
+#lotes .lt-hoja .lt-n { width: 46px; min-width: 46px; text-align: left; color: #6f6f7c; padding: 0 6px 0 8px; white-space: nowrap;
+  position: sticky; left: 0; z-index: 1; background: var(--panel); border-right: 0; box-shadow: inset -1px 0 var(--linea); }
+#lotes .lt-hoja thead th.lt-n { z-index: 3; background: var(--panel-2); }
+/* la × de quitar la fila tapa el número (no el punto) al pasar el ratón o al estar en la fila */
+#lotes .lt-x { position: absolute; top: 0; bottom: 0; left: 19px; right: 1px; margin: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: var(--panel-2) !important; color: #ff9b9b; font-size: 15px; opacity: 0; pointer-events: none; }
+#lotes .lt-hoja tr:hover .lt-x, #lotes .lt-hoja tr:focus-within .lt-x { opacity: 1; pointer-events: auto; }
+#lotes .lt-x:hover, #lotes .lt-x:focus-visible { background: #3a1616 !important; }
 #lotes .lt-punto { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: transparent; vertical-align: 1px; }
 #lotes .lt-punto.bien { background: #3f9a5f; } #lotes .lt-punto.aviso { background: #c98a2b; } #lotes .lt-punto.mal { background: #d14b4b; }
-#lotes .lt-quitar { width: 34px; border-right: 0 !important; text-align: center; }
-#lotes .lt-quitar button { background: transparent; border-color: transparent; color: #6f6f7c; padding: 2px 8px; }
-#lotes .lt-quitar button:hover { color: #ff9b9b; }
-#lotes #lt-fila-nueva { margin: 10px; }
-#lotes .lt-celda { flex: none; margin: 0; color: #9a9aa8; font-size: 12.5px; min-height: 18px; }
+#lotes .lt-bajo { flex: none; display: flex; gap: 8px; }
+#lotes #lt-vaciar { color: #9a9aa8; }
+#lotes #lt-vaciar:hover { color: #ff9b9b; }
+#lotes .lt-celda { flex: none; margin: auto 0 0; color: #9a9aa8; font-size: 12.5px; min-height: 18px; }
 #lotes .lt-copiar { margin-left: 8px; padding: 2px 9px !important; font-size: 12px; color: var(--acento-claro); }
 /* derecha: la página de la fila */
 #lotes .lt-der { flex: 1 1 45%; min-width: 380px; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-left: 1px solid var(--linea); background: var(--panel); }
@@ -461,6 +466,9 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #toast-ia { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2000; padding: 9px 14px; background: #1f2f22; border: 1px solid #3f8f55; border-radius: 8px; color: #d6ffe0; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
 #toast-ia.error { background: #4a1717; border-color: #d14b4b; color: #ffd6d6; }
 #toast-ia[hidden] { display: none; }
+#lotes .lt-deshacer { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2001; display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; background: #24242c; border: 1px solid var(--borde); border-radius: 8px; color: #e8e8ee; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+#lotes .lt-deshacer[hidden] { display: none; }
+#lotes .lt-deshacer button { color: var(--acento-claro); font-weight: 600; }
 
 /* ---- Inspector: cabecera fija (ruta, nombre, acciones, "Activo aquí") + buscador y pestañas + cuerpo con scroll ----
    Escala de espaciado única: 4 / 8 / 12 / 16 px. */

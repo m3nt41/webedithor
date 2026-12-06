@@ -139,6 +139,7 @@ export function abrirDialogoMasa() {
       </section>
     </div>
     <div class="lt-pop" id="lt-pop" role="dialog" aria-modal="false" hidden></div>
+    <div class="lt-deshacer" id="lt-deshacer" role="status" hidden></div>
     <input type="file" id="lt-archivo" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden>`;
   document.body.append(capa);
   const $ = (s) => capa.querySelector(s);
@@ -186,7 +187,7 @@ export function cerrarMasa() {
   removeEventListener('pointerdown', fueraDelPop, true);
   desuscribir?.(); desuscribir = null;
   vigia?.disconnect(); vigia = null;
-  clearTimeout(tVista);
+  clearTimeout(tVista); clearTimeout(tDeshacer);
   capa.remove(); capa = null; pop = null;
   document.querySelector('#menu-archivo summary')?.focus();
 }
@@ -214,6 +215,9 @@ function pintar() {
   const act = document.activeElement;
   const foco = act?.dataset?.f != null && izq.contains(act) ? { f: act.dataset.f, c: act.dataset.c, s: act.selectionStart, e: act.selectionEnd } : null;
   const r = revisarHoja(cols, filas());
+  // dónde estaba deslizada la tabla (se recupera al final: quitar o añadir una fila no te devuelve al principio)
+  const cajaVieja = izq.querySelector('.lt-tabla-caja');
+  const desliz = cajaVieja ? { x: cajaVieja.scrollLeft, y: cajaVieja.scrollTop } : null;
 
   const cabecera = cols.map((c) => {
     if (c.tipo === 'archivo') return `<th class="sin"><span class="lt-colnombre">${esc(c.col)}</span><small>${tr('masa.col_archivo')}</small>${botonQuitar(c)}</th>`;
@@ -222,12 +226,15 @@ function pintar() {
     return `<th class="${c.conectada ? '' : 'sin'}"><button type="button" class="lt-colbtn" data-pop="${esc(c.col)}" title="${esc(c.conectada ? c.usos.join('\n') : tr('masa.conectar'))}" aria-label="${esc(`${c.col}: ${c.conectada ? tr('masa.cambiarDonde') : tr('masa.conectar')}`)}">
       <span class="lt-colnombre">${esc(c.col)} <span aria-hidden="true">▾</span></span><small>${esc(donde)}${lim}</small></button>${botonQuitar(c)}</th>`;
   }).join('');
-  const cuerpo = filas().slice(0, MAX_FILAS + 1).map((f, i) => `<tr class="${i === filaVista ? 'activa' : ''}${r.estado[i] ? '' : ' vacia'}"><td class="lt-n" title="${r.estado[i] ? '' : tr('masa.filaVacia')}"><span class="lt-punto ${r.estado[i] ?? ''}" aria-hidden="true"></span>${i + 1}</td>${cols.map((c) => {
+  // la × de quitar la fila vive en el número (aparece al pasar el ratón o al estar en la fila): nunca hay que deslizar para llegar
+  const ultima = filas().length - 1;
+  const cuerpo = filas().slice(0, MAX_FILAS + 1).map((f, i) => `<tr class="${i === filaVista ? 'activa' : ''}${r.estado[i] ? '' : ' vacia'}"><td class="lt-n" title="${r.estado[i] ? '' : tr('masa.filaVacia')}"><span class="lt-punto ${r.estado[i] ?? ''}" aria-hidden="true"></span>${i + 1}${i === ultima && !r.estado[i] ? '' : `<button type="button" class="lt-x" data-quitar="${i}" title="${tr('masa.quitarFila')}" aria-label="${tr('masa.quitarFila')} ${i + 1}">×</button>`}</td>${cols.map((c) => {
     const p = r.problemas.get(`${i}:${c.col}`);
     const mal = p && p.tipo !== 'vacia';
     const ph = c.conectada ? corto(c.ejemplo, 48) : '';
     return `<td class="${mal ? 'mal' : ''}"><input data-f="${i}" data-c="${esc(c.col)}" value="${esc(f[c.col] ?? '')}" placeholder="${esc(ph)}" ${mal ? `title="${esc(mensajeProblema(p))}"` : ''} aria-label="${esc(`${c.col}, ${tr('masa.fila')} ${i + 1}`)}" spellcheck="false" autocomplete="off"></td>`;
-  }).join('')}<td class="lt-quitar"><button type="button" data-quitar="${i}" title="${tr('masa.quitarFila')}" aria-label="${tr('masa.quitarFila')} ${i + 1}">×</button></td></tr>`).join('');
+  }).join('')}</tr>`).join('');
+  const hayDatos = filas().some((f) => !filaVacia(cols, f));
 
   izq.innerHTML = `
     <div class="lt-sobre"><p class="lt-intro">${tr('masa.intro')}</p>
@@ -235,18 +242,20 @@ function pintar() {
     ${iaAbierta ? cajaIA(cols) : ''}
     ${r.recortadas ? `<p class="lt-aviso">${tr('masa.recortadas', { max: MAX_FILAS, n: r.recortadas })}</p>` : ''}
     <div class="lt-tabla-caja"><table class="lt-hoja">
-      <thead><tr><th class="lt-n">#</th>${cabecera}<th class="lt-mas"></th></tr></thead>
+      <thead><tr><th class="lt-n">#</th>${cabecera}</tr></thead>
       <tbody>${cuerpo}</tbody>
-    </table>
-    <button type="button" id="lt-fila-nueva">${tr('masa.filaNueva')}</button></div>
+    </table></div>
+    <div class="lt-bajo"><button type="button" id="lt-fila-nueva">${tr('masa.filaNueva')}</button>
+      ${hayDatos ? `<button type="button" id="lt-vaciar" title="${tr('masa.vaciarHojaTitulo')}">${tr('masa.vaciarHoja')}</button>` : ''}</div>
     <p class="lt-celda" id="lt-celda" aria-live="polite">${tr('masa.celdaAyuda')}</p>`;
   capa.querySelector('#lt-ia').setAttribute('aria-expanded', String(iaAbierta));
   capa.querySelector('#lt-ia').classList.toggle('activo', iaAbierta);
   pintarResumen(r);
   enganchar(izq, cols);
+  if (desliz) { const caja = izq.querySelector('.lt-tabla-caja'); caja.scrollLeft = desliz.x; caja.scrollTop = desliz.y; }
   if (foco) {
     const el = izq.querySelector(`[data-f="${foco.f}"][data-c="${CSS.escape(foco.c)}"]`);
-    if (el) { el.focus(); try { el.setSelectionRange(foco.s, foco.e); } catch { /* */ } }
+    if (el) { el.focus({ preventScroll: !!desliz }); try { el.setSelectionRange(foco.s, foco.e); } catch { /* */ } }
   }
   pintarVista();
 }
@@ -321,6 +330,24 @@ function ajustarEscala() {
   frame.style.height = `${caja.clientHeight / k}px`;
   frame.style.transform = k < 1 ? `scale(${k})` : '';
 }
+/** Aviso abajo con «Deshacer» (al quitar una fila o vaciar la hoja): sin ventanitas de «¿seguro?», y si fue sin querer, vuelve. */
+let tDeshacer = 0;
+function avisoDeshacer(texto, filasAntes) {
+  const el = capa?.querySelector('#lt-deshacer');
+  if (!el) return;
+  const id = estado.id;
+  const otro = document.getElementById('toast-ia'); // un aviso anterior (p. ej. «ZIP listo») saldría en el mismo sitio, encima
+  if (otro) otro.hidden = true;
+  el.innerHTML = `<span>${esc(texto)}</span><button type="button">${tr('masa.deshacer')}</button>`;
+  el.hidden = false;
+  el.querySelector('button').addEventListener('click', () => {
+    if (estado.id === id) { estado.hoja.filas = filasAntes; guardar(); pintar(); vistaLuego(); }
+    el.hidden = true;
+    clearTimeout(tDeshacer);
+  });
+  clearTimeout(tDeshacer);
+  tDeshacer = setTimeout(() => { el.hidden = true; }, 8000);
+}
 const vistaLuego = () => { clearTimeout(tVista); tVista = setTimeout(() => pintarVista(), 350); };
 
 // =====================================================================================================
@@ -339,9 +366,20 @@ function enganchar(izq, cols) {
     ult[ult.length - 1]?.querySelector('input')?.focus();
   });
   izq.querySelectorAll('[data-quitar]').forEach((b) => b.addEventListener('click', () => {
-    filas().splice(Number(b.dataset.quitar), 1);
-    guardar(); pintar();
+    const i = Number(b.dataset.quitar);
+    const antes = structuredClone(filas());
+    filas().splice(i, 1);
+    guardar(); pintar(); vistaLuego();
+    avisoDeshacer(tr('masa.filaQuitada', { n: i + 1 }), antes);
   }));
+  $('#lt-vaciar')?.addEventListener('click', () => {
+    const antes = structuredClone(filas());
+    estado.hoja.filas = [];
+    filaVista = 0;
+    guardar(); pintar(); vistaLuego();
+    avisoDeshacer(tr('masa.hojaVaciada'), antes);
+    izq.querySelector('[data-f="0"]')?.focus();
+  });
   // caja de la IA
   $('#lt-ia-copiar')?.addEventListener('click', async () => {
     const txt = $('#lt-ia-txt');

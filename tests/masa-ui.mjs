@@ -143,6 +143,26 @@ try {
   v(dentro['02-dona-rosa.html'].includes('photo-1521017432531'), 'foto mala → la de la plantilla');
   v(dentro['03-la-ciguena.html'].includes('wa.me/50633334444'), 'cada página con su WhatsApp');
 
+  // ---- quitar filas sin deslizar: la × está en el número; la tabla no salta; «Deshacer» ----
+  const llenas = () => d.executeScript(`return [...document.querySelectorAll('#lotes .lt-hoja tbody tr')].filter(tr=>[...tr.querySelectorAll('input')].some(i=>i.value.trim())).length`);
+  v(await d.executeScript(`const td=document.querySelector('#lotes .lt-hoja tbody td.lt-n');return getComputedStyle(td).position==='sticky'&&!document.querySelector('#lotes .lt-quitar')&&!!td.querySelector('.lt-x')`), 'la × de la fila está en el número (fijo a la izquierda), no en una columna al final');
+  v(await d.executeScript(`const f=document.querySelectorAll('#lotes .lt-hoja tbody tr');return !f[f.length-1].querySelector('.lt-x')`), 'la fila libre del final no tiene × (no hay nada que quitar)');
+  const x0 = await d.executeScript(`const c=document.querySelector('#lotes .lt-tabla-caja');c.scrollLeft=120;return c.scrollLeft`);
+  await celda(3, 'titulo').click(); await esperar(100);
+  v(await d.executeScript(`return getComputedStyle(document.querySelector('#lotes [data-quitar="3"]')).opacity==='1'`), 'en la fila donde estás, la × se ve');
+  await d.executeScript(`document.querySelector('#lotes .lt-tabla-caja').scrollLeft=arguments[0]`, x0);
+  await $('#lotes [data-quitar="3"]').click(); await esperar(250);
+  v((await llenas()) === 3, 'la × quita la fila');
+  v((await d.executeScript(`return document.querySelector('#lotes .lt-tabla-caja').scrollLeft`)) === x0, 'y la tabla no vuelve al principio (sigue deslizada en ' + x0 + ')');
+  v((await $('#lt-deshacer').isDisplayed()) && (await $('#lt-deshacer').getText()).includes('Fila 4 quitada'), 'aviso con «Deshacer»: ' + await $('#lt-deshacer').getText());
+  await $('#lt-deshacer button').click(); await esperar(250);
+  v((await llenas()) === 4 && (await celda(3, 'nombre').getAttribute('value')) === 'La Esquina', 'Deshacer la devuelve');
+  await $('#lt-vaciar').click(); await esperar(250);
+  v((await llenas()) === 0 && !(await $$('#lt-vaciar')).length, '«Vaciar hoja» deja la hoja en blanco (y el botón se va)');
+  await $('#lt-deshacer button').click(); await esperar(250);
+  v((await llenas()) === 4, 'y Deshacer devuelve las 4 filas');
+  v(await d.executeScript(`const c=document.querySelector('#lotes .lt-tabla-caja'),b=document.querySelector('#lotes .lt-bajo');return b.getBoundingClientRect().top-c.getBoundingClientRect().bottom<20`), '«+ Añadir fila» queda justo debajo de las filas (la barra de deslizar también)');
+
   // ---- cerrar, deshacer desde el editor ----
   await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(150);
   v(!(await d.executeScript('return !!document.getElementById("lotes")')), 'Esc cierra');

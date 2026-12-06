@@ -20,7 +20,7 @@ import { modoSombra } from '../animations/base.js';
 import { effectiveStyles, TIPOS_TEXTO } from '../render/renderer.js';
 import { srcSeguro } from '../core/seguridad.js';
 import { GRUPOS } from './fields.js';
-import { SVG_AVISO, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR } from './iconos.js';
+import { SVG_AVISO, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR, SVG_MARCADOR } from './iconos.js';
 import { copiarGuia, copiarInstruccion, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { NOMBRES_ESTILO, estiloDe } from '../blocks/tema.js';
@@ -38,6 +38,7 @@ import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo, e
 import { htmlRecetas, initRecetas } from './recetas.js';
 import { grupoEnReceta } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
+import { guardarEnMisSecciones } from './galeria.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
 import { pareceBarra, ofreceAnim, ofreceEstilo, GRUPOS_REPARTO, hijosReparto, datosDeHijos, cajasDelBloque } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
@@ -410,6 +411,7 @@ export function initInspector(host) {
         <button data-act="up" title="${tr('insp.subir')}" aria-label="${tr('insp.subir')}" ${i === 0 ? 'disabled' : ''}>${SVG_ARRIBA}</button>
         <button data-act="down" title="${tr('insp.bajar')}" aria-label="${tr('insp.bajar')}" ${i === padre.children.length - 1 ? 'disabled' : ''}>${SVG_ABAJO}</button>
         <button data-act="dup" title="${tr('insp.duplicar')}" aria-label="${tr('insp.duplicar')}">${SVG_DUPLICAR}</button>
+        ${nodo.type === 'section' ? `<button data-act="mia" title="${tr('insp.guardarSeccion')}" aria-label="${tr('insp.guardarSeccion')}">${SVG_MARCADOR}</button>` : ''}
         <button data-act="del" class="borrar" title="${tr('insp.borrar')}" aria-label="${tr('insp.borrar')}">${SVG_BASURA}</button>
       </div>`;
     }
@@ -1056,6 +1058,7 @@ export function initInspector(host) {
     else if (act === 'down') moveBy(id, 1);
     else if (act === 'dup') duplicateNode(id);
     else if (act === 'del') removeNode(id);
+    else if (act === 'mia') { forzar = false; guardarEnMisSecciones(findNode(getState().page, id)); } // ui/galeria.js
   });
 
   // Botones de los estados: añadir, ver, subir, bajar, borrar

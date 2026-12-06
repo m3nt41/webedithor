@@ -16,6 +16,7 @@
 // La versión en inglés es la que ve quien abre la demo con el editor en inglés (core/demo.js). Sale de la española:
 // los textos de muestra de los bloques con i18n/muestras.js y los propios del café con la tabla EN de abajo. Si cambias
 // un texto del plan, añade su traducción: el script falla y dice cuál falta.
+// La cafetería es también una plantilla de fábrica: después de regenerar, corre `npm run gen:plantillas`.
 import { writeFileSync } from 'node:fs';
 import { createPage, normalizePage, walk } from '../src/core/tree.js';
 import { leerEntrada } from '../src/core/plan.js';

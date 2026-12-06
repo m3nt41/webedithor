@@ -100,6 +100,13 @@ export const MAPA = {
   // páginas en masa (plantilla + hoja CSV → ZIP)
   'src/core/masa.js': ['masa', 'masa-ui'],
   'src/ui/masa.js': ['masa-ui', 'i18n'],
+  // ---- Plantillas: galería (Página nueva / Plantillas…), Mis plantillas y Mis secciones ----
+  'src/core/plantillas.js': ['plantillas', 'plantillas-ui'],
+  'src/ui/galeria.js': ['plantillas-ui', 'demo-inicial', 'i18n'],
+  'src/plantillas/': ['plantillas', 'plantillas-ui'],       // las de fábrica (.json) y su paquete (plantillas-data.js, GENERADO)
+  'tools/gen-plantillas.mjs': ['plantillas'],
+  'tests/plantillas.mjs': ['plantillas'],
+  'tests/plantillas-ui.mjs': ['plantillas-ui'],
 
   // ---- Iconos ----
   'src/core/icono.js': ['iconos', 'ronda7'],
@@ -169,9 +176,9 @@ export const MAPA = {
   'tools/gen-demo-estilo.mjs': ['tema'],
   'tools/gen-demo-estrella.mjs': ['demo-inicial'],   // genera docs/demo-estrella.json (la landing vieja «Órbita»: hoy página de prueba de varios tests)
   'docs/demo-estrella.json': ['demo-inicial'],
-  'tools/gen-demo-cafe.mjs': ['demo-inicial', 'validar'],   // genera docs/demo-cafe.json (la landing que carga la demo web)
-  'docs/demo-cafe.json': ['demo-inicial', 'validar'],
-  'docs/demo-cafe.en.json': ['demo-inicial', 'validar', 'i18n'],   // la misma landing en inglés (la carga la demo con el editor en inglés)
+  'tools/gen-demo-cafe.mjs': ['demo-inicial', 'validar', 'plantillas'], // después: npm run gen:plantillas (la cafetería es una de fábrica)   // genera docs/demo-cafe.json (la landing que carga la demo web)
+  'docs/demo-cafe.json': ['demo-inicial', 'validar', 'plantillas'],
+  'docs/demo-cafe.en.json': ['demo-inicial', 'validar', 'i18n', 'plantillas'],   // la misma landing en inglés (la carga la demo con el editor en inglés)
   'src/core/demo.js': ['demo-inicial', 'editor-file'],
   'tools/gen-lenis.mjs': ['selenium'],
   'tools/gen-fuentes.mjs': ['tema'],

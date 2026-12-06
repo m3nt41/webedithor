@@ -13,6 +13,7 @@ import { CSS_MENU_EDITOR } from '../core/menumovil.js';
 import { CSS_FILTRO } from '../animations/filtro.js';
 import { CSS_PESTANAS } from '../animations/pestanas.js';
 import { initTiradores } from './tiradores.js';
+import { abrirGaleria } from './galeria.js';
 import { rolesReserva, opcionesDe } from '../core/reserva.js';
 
 export function initPreview(host) {
@@ -21,6 +22,13 @@ export function initPreview(host) {
   stage.className = 'stage';
   stage.dataset.vacio = t('lienzo.vacio'); // mensaje de página vacía (lo pinta app.css; no es parte de la página)
   host.appendChild(stage);
+  // Con la página vacía, debajo del mensaje: "Empezar desde una plantilla" (solo se ve entonces: lo decide app.css con :has)
+  const conPlantilla = document.createElement('button');
+  conPlantilla.type = 'button';
+  conPlantilla.className = 'lienzo-plantilla';
+  conPlantilla.textContent = t('lienzo.plantilla');
+  conPlantilla.addEventListener('click', () => abrirGaleria('nueva'));
+  host.appendChild(conPlantilla);
 
   // El editor es solo de edición: la página queda quieta (escenas apiladas). Las animaciones se ven en Vista previa.
   const estilo = document.createElement('style');

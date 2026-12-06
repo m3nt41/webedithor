@@ -18,6 +18,7 @@ import { renderNode, effectiveStyles } from '../render/renderer.js';
 import { usaMarquesina } from '../core/marquesina.js';
 import { SVG_MAS, SVG_CAPAS, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_DUPLICAR, SVG_BASURA } from './iconos.js';
 import { irAGrupo } from './inspector.js';
+import { misPlantillas, alCambiarMias, insertarMiSeccion, quitarMiSeccion } from './galeria.js';
 
 // Estado de la vista (solo mientras la página esté abierta; no va a localStorage con la landing)
 let pestanaActiva = 'capas';
@@ -34,6 +35,7 @@ export function initSidebar(host) {
       <div class="sb-barra"><div class="sb-tabs" role="tablist" aria-label="${tr('lateral.paneles')}"></div></div>
       <div class="sb-panel" role="tabpanel" id="panel-anadir" aria-labelledby="tab-anadir">
         <p class="sb-hint" id="hint-elemento"></p>
+        <div id="mis-secciones"></div>
         <h2>${tr('lateral.elementos')}</h2>
         <div class="bloques paleta" id="botones-elementos"></div>
         <h2>${tr('lateral.bloques')}</h2>
@@ -199,6 +201,40 @@ export function initSidebar(host) {
     bloques.push(bl);
     botonesBl.appendChild(el);
   });
+
+  // ---- Mis secciones: las que el usuario guardó (cabecera del inspector de una sección → marcador). Arriba del todo:
+  // es su acceso rápido a lo que ya hizo. Se insertan como un bloque. Lo guardado vive en ui/galeria.js (localStorage).
+  const cajaMias = host.querySelector('#mis-secciones');
+  function pintarMias() {
+    const lista = misPlantillas().secciones;
+    cajaMias.innerHTML = `<h2>${tr('lateral.misSecciones')}</h2>`
+      + (lista.length ? '<div class="mis-secciones"></div>' : `<p class="sb-hint mias-vacia">${tr('lateral.misSeccionesVacia')}</p>`);
+    const caja = cajaMias.querySelector('.mis-secciones');
+    for (const s of lista) {
+      const fila = document.createElement('div');
+      fila.className = 'mia';
+      const usar = document.createElement('button');
+      usar.type = 'button';
+      usar.className = 'mia-usar';
+      usar.dataset.mia = s.id;
+      usar.title = tr('lateral.anadirMia', { nombre: s.nombre });
+      const nombre = document.createElement('span');
+      nombre.textContent = s.nombre;
+      usar.append(miniatura(s.nodo), nombre);
+      usar.addEventListener('click', () => insertarMiSeccion(s.id));
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'mia-quitar';
+      x.title = tr('lateral.quitarMia', { nombre: s.nombre });
+      x.setAttribute('aria-label', x.title);
+      x.innerHTML = SVG_BASURA;
+      x.addEventListener('click', () => quitarMiSeccion(s.id));
+      fila.append(usar, x);
+      caja.append(fila);
+    }
+  }
+  pintarMias();
+  alCambiarMias(pintarMias);
 
   // ---- Árbol de capas ----
   const plegados = new Set(); // ids de nodos plegados (solo vista, no se guarda)

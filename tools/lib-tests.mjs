@@ -107,6 +107,8 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['plan-ia-ui', 'node tests/plan-ia-ui.mjs', 180],
   ['masa', 'node tests/masa.mjs', 60],
   ['masa-ui', 'node tests/masa-ui.mjs', 120], // páginas en masa: plantilla + hoja CSV → ZIP
+  ['plantillas', 'node tests/plantillas.mjs', 60],
+  ['plantillas-ui', 'node tests/plantillas-ui.mjs', 180], // galería de plantillas, Mis plantillas y Mis secciones
   ['menu-movil', 'node tests/menu-movil.mjs', 240],
   ['menu-scroll', 'node tests/menu-scroll.mjs', 240],
   ['marquesina', 'node tests/marquesina.mjs', 60],

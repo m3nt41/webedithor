@@ -1,0 +1,7560 @@
+{
+ "id": "agencia",
+ "orden": 40,
+ "nombre": {
+  "es": "Agencia o estudio",
+  "en": "Agency or studio"
+ },
+ "descripcion": {
+  "es": "Servicios profesionales: trabajos con filtro, proceso, planes y contacto",
+  "en": "Professional services: filtered work, process, plans and contact"
+ },
+ "paginas": {
+  "es": {
+   "id": "eb7f8619qv",
+   "type": "page",
+   "name": "Página",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#111",
+     "background": "#f7f5f0"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Trazo — Estudio de diseño web",
+    "lang": "es",
+    "estilo": "editorial",
+    "waFlotante": "50600000000"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "390908cama",
+     "type": "section",
+     "name": "Navbar",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "gap": "16px",
+       "padding": "20px max(32px, calc((100% - 1120px) / 2))",
+       "background": "#f7f5f0",
+       "color": "#111111",
+       "borderBottom": "1px solid #d9d6cf",
+       "position": "sticky",
+       "top": "0",
+       "zIndex": "50"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "10px 16px"
+      }
+     },
+     "content": {
+      "menuMovil": true,
+      "bloque": {
+       "id": "navbar",
+       "forma": "boton",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "6dd37832m4",
+       "type": "text",
+       "name": "Logo",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "22px",
+         "letterSpacing": "-0.01em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Trazo"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a0e72e02m8",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "gap": "32px"
+        },
+        "mobile": {
+         "order": "3",
+         "width": "100%",
+         "justifyContent": "center",
+         "gap": "18px",
+         "flexWrap": "wrap"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "e69707b4m5",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.8",
+           "display": "inline-block",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "letterSpacing": "0.02em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Servicios",
+          "href": "#servicios"
+         },
+         "animation": {
+          "hover": {
+           "effect": "underline"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "7b209d1cm6",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.8",
+           "display": "inline-block",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "letterSpacing": "0.02em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Precios",
+          "href": "#precios"
+         },
+         "animation": {
+          "hover": {
+           "effect": "underline"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "ffde2809m7",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.8",
+           "display": "inline-block",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "letterSpacing": "0.02em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Preguntas",
+          "href": "#preguntas"
+         },
+         "animation": {
+          "hover": {
+           "effect": "underline"
+          }
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "b85b3286m9",
+       "type": "button",
+       "name": "Botón de acción",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "padding": "12px 24px",
+         "fontSize": "16px",
+         "borderRadius": "0",
+         "textDecoration": "none",
+         "fontWeight": "500",
+         "letterSpacing": "0.02em",
+         "background": "#111111",
+         "color": "#f7f5f0",
+         "border": "1px solid #111111"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Pedir presupuesto",
+        "href": "#contacto"
+       },
+       "animation": {
+        "hover": {
+         "effect": "tint"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "59b7ea6emh",
+     "type": "section",
+     "name": "Hero",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "center",
+       "gap": "28px",
+       "minHeight": "80vh",
+       "textAlign": "center",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px",
+       "minHeight": "70vh"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "hero",
+       "forma": "claro",
+       "estilo": "editorial"
+      },
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "b1aa96d1mb",
+       "type": "text",
+       "name": "Etiqueta",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.4",
+         "letterSpacing": "0.18em",
+         "textTransform": "uppercase",
+         "fontWeight": "500",
+         "color": "#5f5c55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Diseño web · San José"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "9f79c8damc",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "56px",
+         "lineHeight": "1.08",
+         "letterSpacing": "-0.02em",
+         "maxWidth": "18ch"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Webs para negocios que venden por WhatsApp",
+        "level": 1
+       },
+       "animation": {
+        "text": {
+         "mode": "words",
+         "effect": "fade",
+         "stagger": 0.06
+        }
+       },
+       "children": []
+      },
+      {
+       "id": "df1cc3b5md",
+       "type": "text",
+       "name": "Subtítulo",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "20px",
+         "lineHeight": "1.6",
+         "color": "#5f5c55",
+         "maxWidth": "50ch"
+        },
+        "mobile": {
+         "fontSize": "17px"
+        }
+       },
+       "content": {
+        "text": "Diseñamos y publicamos tu landing en dos semanas: textos, fotos, dominio y botón de WhatsApp incluidos."
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "fa07c80bmg",
+       "type": "container",
+       "name": "Botones",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "gap": "12px",
+         "flexWrap": "wrap",
+         "justifyContent": "center"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "946f4b2bme",
+         "type": "button",
+         "name": "Botón",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "padding": "16px 32px",
+           "fontSize": "18px",
+           "borderRadius": "0",
+           "textDecoration": "none",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "background": "#111111",
+           "color": "#f7f5f0",
+           "border": "1px solid #111111"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Pedir presupuesto",
+          "href": "#contacto"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "981b5c0dmf",
+         "type": "button",
+         "name": "Botón secundario",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "padding": "16px 32px",
+           "fontSize": "18px",
+           "borderRadius": "0",
+           "textDecoration": "none",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "background": "transparent",
+           "color": "#111111",
+           "border": "1px solid #111111"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ver servicios",
+          "href": "#servicios"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aa7e5a3dmv",
+     "type": "section",
+     "name": "Manifiesto",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "56px",
+       "background": "#0c0c0e",
+       "color": "#f2efe8",
+       "paddingTop": "104px",
+       "paddingBottom": "96px"
+      },
+      "mobile": {
+       "padding": "56px 20px",
+       "paddingTop": "72px",
+       "paddingBottom": "64px",
+       "gap": "40px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "manifiesto",
+       "forma": "oscuro",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "2ffed4d7mk",
+       "type": "container",
+       "name": "Frase",
+       "styles": {
+        "base": {
+         "display": "block",
+         "maxWidth": "1140px",
+         "fontSize": "0"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "c44b712fmi",
+         "type": "text",
+         "name": "Frase",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "400",
+           "fontSize": "46px",
+           "lineHeight": "1.15",
+           "letterSpacing": "-0.015em",
+           "display": "inline",
+           "color": "#f2efe8",
+           "marginRight": "0.25em"
+          },
+          "mobile": {
+           "fontSize": "30px"
+          }
+         },
+         "content": {
+          "text": "Hemos publicado 140 landings desde 2019"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "5e9a3b6cmj",
+         "type": "text",
+         "name": "Frase apagada",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "400",
+           "fontSize": "46px",
+           "lineHeight": "1.15",
+           "letterSpacing": "-0.015em",
+           "display": "inline",
+           "color": "#a3a09a"
+          },
+          "mobile": {
+           "fontSize": "30px"
+          }
+         },
+         "content": {
+          "text": "para cafeterías, clínicas, talleres y tiendas de todo el país."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "7e38935fmu",
+       "type": "container",
+       "name": "Datos",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3, 1fr)",
+         "gap": "28px",
+         "maxWidth": "900px",
+         "paddingTop": "28px",
+         "borderTop": "1px solid #2c2c30"
+        },
+        "mobile": {
+         "gap": "14px"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1
+        }
+       },
+       "children": [
+        {
+         "id": "21095730mn",
+         "type": "container",
+         "name": "Dato",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "6px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "765bbf91ml",
+           "type": "text",
+           "name": "Cifra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "400",
+             "fontSize": "40px",
+             "lineHeight": "1",
+             "color": "#f2efe8"
+            },
+            "mobile": {
+             "fontSize": "30px"
+            }
+           },
+           "content": {
+            "text": "140"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "ee7c56fdmm",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "15px",
+             "lineHeight": "1.5",
+             "color": "#a3a09a"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "landings publicadas"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "171e2ee4mq",
+         "type": "container",
+         "name": "Dato",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "6px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "982dd839mo",
+           "type": "text",
+           "name": "Cifra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "400",
+             "fontSize": "40px",
+             "lineHeight": "1",
+             "color": "#f2efe8"
+            },
+            "mobile": {
+             "fontSize": "30px"
+            }
+           },
+           "content": {
+            "text": "14 días"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4c3c7d84mp",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "15px",
+             "lineHeight": "1.5",
+             "color": "#a3a09a"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "de media hasta publicar"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "0f4dd816mt",
+         "type": "container",
+         "name": "Dato",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "6px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "c90b50bamr",
+           "type": "text",
+           "name": "Cifra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "400",
+             "fontSize": "40px",
+             "lineHeight": "1",
+             "color": "#f2efe8"
+            },
+            "mobile": {
+             "fontSize": "30px"
+            }
+           },
+           "content": {
+            "text": "4,9"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "f6189029ms",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "15px",
+             "lineHeight": "1.5",
+             "color": "#a3a09a"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "de nota en Google"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b376a368na",
+     "type": "section",
+     "name": "Servicios",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "56px",
+       "background": "#efece4",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "services",
+       "forma": "iconos",
+       "estilo": "editorial"
+      },
+      "anchor": "servicios"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "9b5d57a0mw",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Lo que hacemos",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "2f285e87n9",
+       "type": "container",
+       "name": "Grid",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+         "gap": "24px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1
+        }
+       },
+       "children": [
+        {
+         "id": "1e0acb9bn0",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "0422418bmx",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "zap"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "559be806my",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Landing de una página",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a408f585mz",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Diseño, textos y publicación en dos semanas."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "0d9d2863n4",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "9281b6aen1",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "palette"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d94946b7n2",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Tienda pequeña",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "54eee726n3",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Catálogo de hasta 40 productos y pedidos por WhatsApp."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "e2fd6d61n8",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "bcb42467n5",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "smartphone"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "efbc85fen6",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Fotos de producto",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9259f7c8n7",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Sesión en tu local y 30 fotos editadas."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "785ff6d1nb",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "09606f6anc",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "zap"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a101576cnd",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Mantenimiento",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4fb92313ne",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Cambios de textos, precios y fotos cada mes."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1b21c209nn",
+     "type": "section",
+     "name": "Galería",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "40px",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "gallery",
+       "forma": "filtro",
+       "estilo": "editorial"
+      }
+     },
+     "animation": {
+      "appear": {
+       "effect": "fade",
+       "duration": 0.8
+      }
+     },
+     "children": [
+      {
+       "id": "9a1c133dnm",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Trabajos recientes",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "48b29a7fnl",
+       "type": "container",
+       "name": "Grid",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3, 1fr)",
+         "gap": "20px",
+         "hijosAspectRatio": "4 / 3"
+        },
+        "mobile": {
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "12px"
+        }
+       },
+       "content": {},
+       "animation": {
+        "filtro": {
+         "effect": "fundido",
+         "vel": "medio",
+         "rebote": "suave"
+        }
+       },
+       "children": [
+        {
+         "id": "324a55b0nf",
+         "type": "image",
+         "name": "Foto 1",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1508766917616-d22f3f1eea14?w=900&q=80&auto=format&fit=crop",
+          "alt": "Cafetería en Escalante"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Restaurantes"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "da375277ng",
+         "type": "image",
+         "name": "Foto 2",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=900&q=80&auto=format&fit=crop",
+          "alt": "Salón de belleza en Curridabat"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Belleza"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "f6ba4c02nh",
+         "type": "image",
+         "name": "Foto 3",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop",
+          "alt": "Tienda de barrio en Moravia"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Tiendas"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "19cf0985ni",
+         "type": "image",
+         "name": "Foto 4",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1556740758-90de374c12ad?w=900&q=80&auto=format&fit=crop",
+          "alt": "Restaurante en Santa Ana"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Restaurantes"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "90c6afbbnj",
+         "type": "image",
+         "name": "Foto 5",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1761839256840-7780a45b85dc?w=900&q=80&auto=format&fit=crop",
+          "alt": "Estudio de uñas en Heredia"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Belleza"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "60f73fb2nk",
+         "type": "image",
+         "name": "Foto 6",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1764173039506-c5cc7b8ec14b?w=900&q=80&auto=format&fit=crop",
+          "alt": "Tienda de ropa en Cartago"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Tiendas"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f95afe40ob",
+     "type": "section",
+     "name": "Pestañas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "48px",
+       "background": "#0c0c0e",
+       "color": "#f2efe8"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "tabs",
+       "forma": "foto",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "a3c0048bno",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Cómo trabajamos",
+        "level": 2
+       },
+       "animation": {
+        "text": {
+         "mode": "words",
+         "effect": "fade",
+         "stagger": 0.06
+        }
+       },
+       "children": []
+      },
+      {
+       "id": "00d36aeeoa",
+       "type": "container",
+       "name": "Pestañas",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "32px",
+         "width": "100%"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "pestanas": {
+         "effect": "pildoras",
+         "vel": "medio"
+        }
+       },
+       "children": [
+        {
+         "id": "6d87e056nv",
+         "type": "container",
+         "name": "Pestaña",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "fec590d0np",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Semana 1"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3e81d0abnu",
+           "type": "container",
+           "name": "Contenido",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "gap": "40px",
+             "alignItems": "center"
+            },
+            "mobile": {
+             "gridTemplateColumns": "1fr",
+             "gap": "24px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "a13424e8ns",
+             "type": "container",
+             "name": "Textos",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "12px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "e93e7f63nq",
+               "type": "heading",
+               "name": "Título",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                 "fontWeight": "500",
+                 "fontSize": "22px",
+                 "lineHeight": "1.25",
+                 "letterSpacing": "-0.005em"
+                },
+                "mobile": {
+                 "fontSize": "20px"
+                }
+               },
+               "content": {
+                "text": "Contenido y diseño",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "2abdda1bnr",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "17px",
+                 "lineHeight": "1.6",
+                 "color": "#a3a09a"
+                },
+                "mobile": {
+                 "fontSize": "16px"
+                }
+               },
+               "content": {
+                "text": "Una reunión de 45 minutos y te enviamos textos y propuesta visual."
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "37eae1c7nt",
+             "type": "image",
+             "name": "Foto",
+             "styles": {
+              "base": {
+               "width": "100%",
+               "borderRadius": "0",
+               "aspectRatio": "4 / 3",
+               "objectFit": "cover"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "src": "https://images.unsplash.com/photo-1498075702571-ecb018f3752d?w=1100&q=80&auto=format&fit=crop",
+              "alt": "Bocetos de letras sobre papel de calco"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "e1496485o2",
+         "type": "container",
+         "name": "Pestaña",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "7e025870nw",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Semana 2"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8498ca45o1",
+           "type": "container",
+           "name": "Contenido",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "gap": "40px",
+             "alignItems": "center"
+            },
+            "mobile": {
+             "gridTemplateColumns": "1fr",
+             "gap": "24px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "6241577enz",
+             "type": "container",
+             "name": "Textos",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "12px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "3dbe250enx",
+               "type": "heading",
+               "name": "Título",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                 "fontWeight": "500",
+                 "fontSize": "22px",
+                 "lineHeight": "1.25",
+                 "letterSpacing": "-0.005em"
+                },
+                "mobile": {
+                 "fontSize": "20px"
+                }
+               },
+               "content": {
+                "text": "Ajustes y publicación",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "6b752e2any",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "17px",
+                 "lineHeight": "1.6",
+                 "color": "#a3a09a"
+                },
+                "mobile": {
+                 "fontSize": "16px"
+                }
+               },
+               "content": {
+                "text": "Dos rondas de cambios, dominio, correo y ficha de Google Maps."
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "928e43dbo0",
+             "type": "image",
+             "name": "Foto",
+             "styles": {
+              "base": {
+               "width": "100%",
+               "borderRadius": "0",
+               "aspectRatio": "4 / 3",
+               "objectFit": "cover"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "src": "https://images.unsplash.com/photo-1558174685-430919a96c8d?w=1100&q=80&auto=format&fit=crop",
+              "alt": "Portátil con una página web abierta"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "d4f5fc37o9",
+         "type": "container",
+         "name": "Pestaña",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "9ab803a1o3",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Después"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "f2248160o8",
+           "type": "container",
+           "name": "Contenido",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "gap": "40px",
+             "alignItems": "center"
+            },
+            "mobile": {
+             "gridTemplateColumns": "1fr",
+             "gap": "24px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "e7f41fb2o6",
+             "type": "container",
+             "name": "Textos",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "12px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "3a7c9c83o4",
+               "type": "heading",
+               "name": "Título",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                 "fontWeight": "500",
+                 "fontSize": "22px",
+                 "lineHeight": "1.25",
+                 "letterSpacing": "-0.005em"
+                },
+                "mobile": {
+                 "fontSize": "20px"
+                }
+               },
+               "content": {
+                "text": "Mantenimiento",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "8547ecb7o5",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "17px",
+                 "lineHeight": "1.6",
+                 "color": "#a3a09a"
+                },
+                "mobile": {
+                 "fontSize": "16px"
+                }
+               },
+               "content": {
+                "text": "Cambios cada mes y un informe de visitas en tu correo."
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "1fbc0639o7",
+             "type": "image",
+             "name": "Foto",
+             "styles": {
+              "base": {
+               "width": "100%",
+               "borderRadius": "0",
+               "aspectRatio": "4 / 3",
+               "objectFit": "cover"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "src": "https://images.unsplash.com/photo-1543269664-56d93c1b41a6?w=1100&q=80&auto=format&fit=crop",
+              "alt": "Clienta revisando su web en una tableta"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e5f4ca2epk",
+     "type": "section",
+     "name": "Precios",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "56px",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "pricing",
+       "forma": "tres",
+       "estilo": "editorial"
+      },
+      "anchor": "precios"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "de0ce9a0oc",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Planes",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "72bdebc5pj",
+       "type": "container",
+       "name": "Grid",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+         "gap": "24px",
+         "alignItems": "stretch"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1
+        }
+       },
+       "children": [
+        {
+         "id": "05a1f525oq",
+         "type": "container",
+         "name": "Plan",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 32px",
+           "borderRadius": "0",
+           "background": "#efece4",
+           "border": "1px solid #d9d6cf",
+           "gap": "16px",
+           "color": "#111111"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "c6d87a43od",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.4",
+             "letterSpacing": "0.18em",
+             "textTransform": "uppercase",
+             "fontWeight": "500",
+             "color": "#5f5c55"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Landing"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "17154835oe",
+           "type": "text",
+           "name": "Precio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "42px",
+             "lineHeight": "1.1",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {
+             "fontSize": "36px"
+            }
+           },
+           "content": {
+            "text": "₡390 000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "01682deaoo",
+           "type": "container",
+           "name": "Ventajas",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "10px",
+             "flex": "1",
+             "paddingTop": "8px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "a4527429oh",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "e43d65c7of",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "9a27b845og",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "1 página"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "552ee951ok",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "148cc74eoi",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "91e61de4oj",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Dominio 1 año"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "f8d9e5d6on",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "101a814aol",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "ff3f0172om",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Botón de WhatsApp"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "d446c9a1op",
+           "type": "button",
+           "name": "Botón",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "padding": "12px 24px",
+             "fontSize": "16px",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "fontWeight": "500",
+             "letterSpacing": "0.02em",
+             "background": "transparent",
+             "color": "#111111",
+             "border": "1px solid #111111",
+             "textAlign": "center"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Elegir",
+            "href": "#contacto"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            }
+           },
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "5fc35a86p4",
+         "type": "container",
+         "name": "Plan",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 32px",
+           "borderRadius": "0",
+           "background": "#17171a",
+           "border": "1px solid #2c2c30",
+           "gap": "16px",
+           "color": "#f2efe8"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "4cdb2897or",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.4",
+             "letterSpacing": "0.18em",
+             "textTransform": "uppercase",
+             "fontWeight": "500",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Tienda"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "849c08c5os",
+           "type": "text",
+           "name": "Precio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "42px",
+             "lineHeight": "1.1",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {
+             "fontSize": "36px"
+            }
+           },
+           "content": {
+            "text": "₡690 000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e5e06426p2",
+           "type": "container",
+           "name": "Ventajas",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "10px",
+             "flex": "1",
+             "paddingTop": "8px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "1df1040eov",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "5a671ad6ot",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "5523d720ou",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#a3a09a"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Hasta 40 productos"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "a289a146oy",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "47769e70ow",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "cdac7a63ox",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#a3a09a"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Pedidos por WhatsApp"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "67677cb4p1",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "7adee927oz",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "28742be7p0",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#a3a09a"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Fotos editadas"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "2c5799b3p3",
+           "type": "button",
+           "name": "Botón",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "padding": "12px 24px",
+             "fontSize": "16px",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "fontWeight": "500",
+             "letterSpacing": "0.02em",
+             "background": "#a68a56",
+             "color": "#0c0c0e",
+             "border": "1px solid #a68a56",
+             "textAlign": "center"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Elegir",
+            "href": "#contacto"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            }
+           },
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "238dfcb5pi",
+         "type": "container",
+         "name": "Plan",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 32px",
+           "borderRadius": "0",
+           "background": "#efece4",
+           "border": "1px solid #d9d6cf",
+           "gap": "16px",
+           "color": "#111111"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "f5fa7f9cp5",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.4",
+             "letterSpacing": "0.18em",
+             "textTransform": "uppercase",
+             "fontWeight": "500",
+             "color": "#5f5c55"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Mensual"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "ce82aaf1p6",
+           "type": "text",
+           "name": "Precio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "42px",
+             "lineHeight": "1.1",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {
+             "fontSize": "36px"
+            }
+           },
+           "content": {
+            "text": "₡45 000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "58761111pg",
+           "type": "container",
+           "name": "Ventajas",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "10px",
+             "flex": "1",
+             "paddingTop": "8px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "5c8af53bp9",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "0139681dp7",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "53141b0bp8",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Cambios cada mes"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "4e0b9c26pc",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "b811a4cfpa",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "d009b10dpb",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Informe de visitas"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "82991045pf",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "ac01693epd",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "91795b30pe",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Copias de seguridad"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "71c72dfbph",
+           "type": "button",
+           "name": "Botón",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "padding": "12px 24px",
+             "fontSize": "16px",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "fontWeight": "500",
+             "letterSpacing": "0.02em",
+             "background": "transparent",
+             "color": "#111111",
+             "border": "1px solid #111111",
+             "textAlign": "center"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Elegir",
+            "href": "#contacto"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            }
+           },
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9bc40180pn",
+     "type": "section",
+     "name": "Testimonio",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "28px",
+       "alignItems": "center",
+       "textAlign": "center",
+       "background": "#efece4",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "testimonials",
+       "forma": "cita",
+       "estilo": "editorial"
+      }
+     },
+     "animation": {
+      "appear": {
+       "effect": "fade",
+       "duration": 0.8
+      }
+     },
+     "children": [
+      {
+       "id": "4e68c277pl",
+       "type": "text",
+       "name": "Cita",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "30px",
+         "lineHeight": "1.3",
+         "letterSpacing": "-0.01em",
+         "maxWidth": "24ch"
+        },
+        "mobile": {
+         "fontSize": "24px"
+        }
+       },
+       "content": {
+        "text": "“Desde que tenemos la landing, la mitad de las citas nos llegan por WhatsApp.”"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "cb982908pm",
+       "type": "text",
+       "name": "Autor",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.4",
+         "letterSpacing": "0.18em",
+         "textTransform": "uppercase",
+         "fontWeight": "500",
+         "color": "#5f5c55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Mónica Vargas · Clínica dental Sonríe"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "f34f49c0pz",
+     "type": "section",
+     "name": "Preguntas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 760px) / 2))",
+       "gap": "40px",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "faq",
+       "forma": "claro",
+       "estilo": "editorial"
+      },
+      "anchor": "preguntas"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "11a910d6py",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Preguntas frecuentes",
+        "level": 2
+       },
+       "animation": {
+        "text": {
+         "mode": "words",
+         "effect": "fade",
+         "stagger": 0.06
+        }
+       },
+       "children": []
+      },
+      {
+       "id": "e5593896px",
+       "type": "container",
+       "name": "Preguntas",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "borderTop": "1px solid #d9d6cf"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "acordeon": {
+         "effect": "una",
+         "primera": "si",
+         "icono": "flecha",
+         "vel": "medio"
+        }
+       },
+       "children": [
+        {
+         "id": "290d9f19pq",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "90b31064po",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "¿Cuánto tarda?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "38ae002fpp",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Dos semanas desde que nos mandas textos y fotos."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "53af3babpt",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "622238e7pr",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "¿El dominio es mío?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "75789b57ps",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Sí, se registra a tu nombre y te damos los accesos."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "4191dc12pw",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2be610e0pu",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "¿Puedo cambiar textos después?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "570d7468pv",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Sí: te enseñamos en 20 minutos o lo hacemos con el plan mensual."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "8d34a25dq0",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "6d84b56bq1",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "¿Cómo se paga?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "5e1ddc83q2",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Mitad al empezar y mitad al publicar, por transferencia o SINPE."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9d05adfbqh",
+     "type": "section",
+     "name": "Contacto",
+     "styles": {
+      "base": {
+       "display": "grid",
+       "gridTemplateColumns": "1fr 1fr",
+       "gap": "64px",
+       "alignItems": "center",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "gridTemplateColumns": "1fr",
+       "padding": "56px 20px",
+       "gap": "32px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "contact",
+       "forma": "dividido",
+       "estilo": "editorial"
+      },
+      "anchor": "contacto"
+     },
+     "animation": {
+      "appear": {
+       "effect": "fade",
+       "duration": 0.8
+      }
+     },
+     "children": [
+      {
+       "id": "c7eaa548q5",
+       "type": "container",
+       "name": "Mensaje",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "20px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1405c0e9q3",
+         "type": "heading",
+         "name": "Título",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "500",
+           "fontSize": "38px",
+           "lineHeight": "1.1",
+           "letterSpacing": "-0.015em"
+          },
+          "mobile": {
+           "fontSize": "30px"
+          }
+         },
+         "content": {
+          "text": "Cuéntanos tu proyecto",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "ccebddb2q4",
+         "type": "text",
+         "name": "Subtítulo",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "20px",
+           "lineHeight": "1.6",
+           "color": "#5f5c55"
+          },
+          "mobile": {
+           "fontSize": "17px"
+          }
+         },
+         "content": {
+          "text": "Te enviamos el presupuesto en menos de 24 horas."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "9b130bdcqg",
+       "type": "container",
+       "name": "Datos",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "padding": "36px",
+         "borderRadius": "0",
+         "background": "#efece4",
+         "border": "1px solid #d9d6cf",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "c028e82fq8",
+         "type": "container",
+         "name": "Teléfono",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "gap": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "821e0a99q6",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "22px",
+             "height": "22px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "phone"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "ab708ed9q7",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "color": "#111111"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "+506 0000 0000"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "23079b30qb",
+         "type": "container",
+         "name": "Correo",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "gap": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "9d6b3975q9",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "22px",
+             "height": "22px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "mail"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8b062befqa",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "color": "#111111"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "hola@trazo.cr"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "ae817d94qe",
+         "type": "container",
+         "name": "Ubicación",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "gap": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "186ea1a1qc",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "22px",
+             "height": "22px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "map-pin"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "bae8ceeaqd",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "color": "#111111"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Barrio Escalante, San José"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "9cfe699fqf",
+         "type": "button",
+         "name": "Botón WhatsApp",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "padding": "12px 24px",
+           "fontSize": "16px",
+           "borderRadius": "0",
+           "textDecoration": "none",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "background": "#111111",
+           "color": "#f7f5f0",
+           "border": "1px solid #111111",
+           "textAlign": "center",
+           "marginTop": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Escribir por WhatsApp",
+          "href": "https://wa.me/50600000000"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "75563751qu",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "display": "grid",
+       "gridTemplateColumns": "2fr 1fr 1fr",
+       "gap": "48px",
+       "padding": "72px max(32px, calc((100% - 1120px) / 2))",
+       "background": "#0c0c0e",
+       "color": "#f2efe8"
+      },
+      "mobile": {
+       "gridTemplateColumns": "1fr",
+       "padding": "48px 20px",
+       "gap": "32px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "footer",
+       "forma": "columnas",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "0a993b04qk",
+       "type": "container",
+       "name": "Marca",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "12px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "0a89f364qi",
+         "type": "text",
+         "name": "Marca",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "500",
+           "fontSize": "22px",
+           "letterSpacing": "-0.01em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Trazo"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e752c9ceqj",
+         "type": "text",
+         "name": "Lema",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "17px",
+           "lineHeight": "1.6",
+           "color": "#a3a09a",
+           "maxWidth": "32ch"
+          },
+          "mobile": {
+           "fontSize": "16px"
+          }
+         },
+         "content": {
+          "text": "Estudio de diseño web en San José."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "e97518a4qp",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "10px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "6c62adccql",
+         "type": "text",
+         "name": "Título",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "12px",
+           "lineHeight": "1.4",
+           "letterSpacing": "0.18em",
+           "textTransform": "uppercase",
+           "fontWeight": "500",
+           "color": "#a68a56"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Sitio"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "7f00ab22qm",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.75",
+           "display": "inline-block",
+           "fontSize": "15px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Servicios",
+          "href": "#servicios"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "d8ba606bqn",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.75",
+           "display": "inline-block",
+           "fontSize": "15px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Precios",
+          "href": "#precios"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "dcb8887aqo",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.75",
+           "display": "inline-block",
+           "fontSize": "15px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contacto",
+          "href": "#contacto"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "2b70f37fqt",
+       "type": "container",
+       "name": "Contacto",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "10px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "4728859dqq",
+         "type": "text",
+         "name": "Título",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "12px",
+           "lineHeight": "1.4",
+           "letterSpacing": "0.18em",
+           "textTransform": "uppercase",
+           "fontWeight": "500",
+           "color": "#a68a56"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contacto"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "fa2cb3edqr",
+         "type": "text",
+         "name": "Correo",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "17px",
+           "lineHeight": "1.6",
+           "color": "#a3a09a"
+          },
+          "mobile": {
+           "fontSize": "16px"
+          }
+         },
+         "content": {
+          "text": "hola@trazo.cr"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "3ed8d1b3qs",
+         "type": "text",
+         "name": "Teléfono",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "17px",
+           "lineHeight": "1.6",
+           "color": "#a3a09a"
+          },
+          "mobile": {
+           "fontSize": "16px"
+          }
+         },
+         "content": {
+          "text": "+506 0000 0000"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "6686330avn",
+   "type": "page",
+   "name": "Página",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#111",
+     "background": "#f7f5f0"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Trazo — Web design studio",
+    "lang": "en",
+    "estilo": "editorial",
+    "waFlotante": "50600000000"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "530a2f26r2",
+     "type": "section",
+     "name": "Navbar",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "gap": "16px",
+       "padding": "20px max(32px, calc((100% - 1120px) / 2))",
+       "background": "#f7f5f0",
+       "color": "#111111",
+       "borderBottom": "1px solid #d9d6cf",
+       "position": "sticky",
+       "top": "0",
+       "zIndex": "50"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "10px 16px"
+      }
+     },
+     "content": {
+      "menuMovil": true,
+      "bloque": {
+       "id": "navbar",
+       "forma": "boton",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "32a2caaaqw",
+       "type": "text",
+       "name": "Logo",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "22px",
+         "letterSpacing": "-0.01em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Trazo"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "6802ac3fr0",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "gap": "32px"
+        },
+        "mobile": {
+         "order": "3",
+         "width": "100%",
+         "justifyContent": "center",
+         "gap": "18px",
+         "flexWrap": "wrap"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "2c86aa67qx",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.8",
+           "display": "inline-block",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "letterSpacing": "0.02em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Services",
+          "href": "#services"
+         },
+         "animation": {
+          "hover": {
+           "effect": "underline"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "9f29363cqy",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.8",
+           "display": "inline-block",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "letterSpacing": "0.02em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Pricing",
+          "href": "#pricing"
+         },
+         "animation": {
+          "hover": {
+           "effect": "underline"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "055dcf2fqz",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.8",
+           "display": "inline-block",
+           "fontSize": "15px",
+           "fontWeight": "400",
+           "letterSpacing": "0.02em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "FAQ",
+          "href": "#faq"
+         },
+         "animation": {
+          "hover": {
+           "effect": "underline"
+          }
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "f24e4b03r1",
+       "type": "button",
+       "name": "Botón de acción",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "padding": "12px 24px",
+         "fontSize": "16px",
+         "borderRadius": "0",
+         "textDecoration": "none",
+         "fontWeight": "500",
+         "letterSpacing": "0.02em",
+         "background": "#111111",
+         "color": "#f7f5f0",
+         "border": "1px solid #111111"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Get a quote",
+        "href": "#contact"
+       },
+       "animation": {
+        "hover": {
+         "effect": "tint"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "c9cebb43r9",
+     "type": "section",
+     "name": "Hero",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "center",
+       "gap": "28px",
+       "minHeight": "80vh",
+       "textAlign": "center",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px",
+       "minHeight": "70vh"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "hero",
+       "forma": "claro",
+       "estilo": "editorial"
+      },
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "4cb630c1r3",
+       "type": "text",
+       "name": "Etiqueta",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.4",
+         "letterSpacing": "0.18em",
+         "textTransform": "uppercase",
+         "fontWeight": "500",
+         "color": "#5f5c55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Web design · San José"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a64e1f75r4",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "56px",
+         "lineHeight": "1.08",
+         "letterSpacing": "-0.02em",
+         "maxWidth": "18ch"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Websites for businesses that sell on WhatsApp",
+        "level": 1
+       },
+       "animation": {
+        "text": {
+         "mode": "words",
+         "effect": "fade",
+         "stagger": 0.06
+        }
+       },
+       "children": []
+      },
+      {
+       "id": "bc09567dr5",
+       "type": "text",
+       "name": "Subtítulo",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "20px",
+         "lineHeight": "1.6",
+         "color": "#5f5c55",
+         "maxWidth": "50ch"
+        },
+        "mobile": {
+         "fontSize": "17px"
+        }
+       },
+       "content": {
+        "text": "We design and launch your landing page in two weeks: copy, photos, domain and WhatsApp included."
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "61344461r8",
+       "type": "container",
+       "name": "Botones",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "gap": "12px",
+         "flexWrap": "wrap",
+         "justifyContent": "center"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "bf71e58ar6",
+         "type": "button",
+         "name": "Botón",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "padding": "16px 32px",
+           "fontSize": "18px",
+           "borderRadius": "0",
+           "textDecoration": "none",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "background": "#111111",
+           "color": "#f7f5f0",
+           "border": "1px solid #111111"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Get a quote",
+          "href": "#contact"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "a0fad485r7",
+         "type": "button",
+         "name": "Botón secundario",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "padding": "16px 32px",
+           "fontSize": "18px",
+           "borderRadius": "0",
+           "textDecoration": "none",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "background": "transparent",
+           "color": "#111111",
+           "border": "1px solid #111111"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "See services",
+          "href": "#services"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4bdebcfbrn",
+     "type": "section",
+     "name": "Manifiesto",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "56px",
+       "background": "#0c0c0e",
+       "color": "#f2efe8",
+       "paddingTop": "104px",
+       "paddingBottom": "96px"
+      },
+      "mobile": {
+       "padding": "56px 20px",
+       "paddingTop": "72px",
+       "paddingBottom": "64px",
+       "gap": "40px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "manifiesto",
+       "forma": "oscuro",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "534c1d47rc",
+       "type": "container",
+       "name": "Frase",
+       "styles": {
+        "base": {
+         "display": "block",
+         "maxWidth": "1140px",
+         "fontSize": "0"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "496933fdra",
+         "type": "text",
+         "name": "Frase",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "400",
+           "fontSize": "46px",
+           "lineHeight": "1.15",
+           "letterSpacing": "-0.015em",
+           "display": "inline",
+           "color": "#f2efe8",
+           "marginRight": "0.25em"
+          },
+          "mobile": {
+           "fontSize": "30px"
+          }
+         },
+         "content": {
+          "text": "We have launched 140 landing pages since 2019"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "9eb68c35rb",
+         "type": "text",
+         "name": "Frase apagada",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "400",
+           "fontSize": "46px",
+           "lineHeight": "1.15",
+           "letterSpacing": "-0.015em",
+           "display": "inline",
+           "color": "#a3a09a"
+          },
+          "mobile": {
+           "fontSize": "30px"
+          }
+         },
+         "content": {
+          "text": "for cafés, clinics, workshops and shops across the country."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "7f0818carm",
+       "type": "container",
+       "name": "Datos",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3, 1fr)",
+         "gap": "28px",
+         "maxWidth": "900px",
+         "paddingTop": "28px",
+         "borderTop": "1px solid #2c2c30"
+        },
+        "mobile": {
+         "gap": "14px"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1
+        }
+       },
+       "children": [
+        {
+         "id": "18fb54fcrf",
+         "type": "container",
+         "name": "Dato",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "6px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "8f28c39frd",
+           "type": "text",
+           "name": "Cifra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "400",
+             "fontSize": "40px",
+             "lineHeight": "1",
+             "color": "#f2efe8"
+            },
+            "mobile": {
+             "fontSize": "30px"
+            }
+           },
+           "content": {
+            "text": "140"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "40cc8b11re",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "15px",
+             "lineHeight": "1.5",
+             "color": "#a3a09a"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "landing pages live"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "f08e4778ri",
+         "type": "container",
+         "name": "Dato",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "6px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "758b70c0rg",
+           "type": "text",
+           "name": "Cifra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "400",
+             "fontSize": "40px",
+             "lineHeight": "1",
+             "color": "#f2efe8"
+            },
+            "mobile": {
+             "fontSize": "30px"
+            }
+           },
+           "content": {
+            "text": "14 days"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b1071d70rh",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "15px",
+             "lineHeight": "1.5",
+             "color": "#a3a09a"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "on average to launch"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "033bf5a7rl",
+         "type": "container",
+         "name": "Dato",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "6px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "9c1aa6e2rj",
+           "type": "text",
+           "name": "Cifra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "400",
+             "fontSize": "40px",
+             "lineHeight": "1",
+             "color": "#f2efe8"
+            },
+            "mobile": {
+             "fontSize": "30px"
+            }
+           },
+           "content": {
+            "text": "4,9"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "de3c7dfark",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "15px",
+             "lineHeight": "1.5",
+             "color": "#a3a09a"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "rating on Google"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0c3c661as2",
+     "type": "section",
+     "name": "Servicios",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "56px",
+       "background": "#efece4",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "services",
+       "forma": "iconos",
+       "estilo": "editorial"
+      },
+      "anchor": "services"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "595191e6ro",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "What we do",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "5e3ddf5fs1",
+       "type": "container",
+       "name": "Grid",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+         "gap": "24px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1
+        }
+       },
+       "children": [
+        {
+         "id": "f2c063abrs",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "1e6040cfrp",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "zap"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "7831e1c5rq",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "One-page landing",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c59c6198rr",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Design, copy and launch in two weeks."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "7048e127rw",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "31d90c48rt",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "palette"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "f01b29bdru",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Small shop",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e3528ce7rv",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Catalog of up to 40 products, orders on WhatsApp."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "1056c8ces0",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "de99882frx",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "smartphone"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "633a2ba8ry",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Product photos",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8c61850brz",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "A shoot at your place and 30 edited photos."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "87225ab2s3",
+         "type": "container",
+         "name": "Tarjeta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 28px",
+           "borderRadius": "0",
+           "background": "#f7f5f0",
+           "border": "1px solid #d9d6cf",
+           "gap": "12px",
+           "alignItems": "center",
+           "textAlign": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "aa0a65cds4",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "40px",
+             "height": "40px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "zap"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b9e62a08s5",
+           "type": "heading",
+           "name": "Título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Maintenance",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "0935f977s6",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Monthly changes to copy, prices and photos."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ab45d1c1sf",
+     "type": "section",
+     "name": "Galería",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "40px",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "gallery",
+       "forma": "filtro",
+       "estilo": "editorial"
+      }
+     },
+     "animation": {
+      "appear": {
+       "effect": "fade",
+       "duration": 0.8
+      }
+     },
+     "children": [
+      {
+       "id": "dacdf7b4se",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Recent work",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "80031897sd",
+       "type": "container",
+       "name": "Grid",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3, 1fr)",
+         "gap": "20px",
+         "hijosAspectRatio": "4 / 3"
+        },
+        "mobile": {
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "12px"
+        }
+       },
+       "content": {},
+       "animation": {
+        "filtro": {
+         "effect": "fundido",
+         "vel": "medio",
+         "rebote": "suave"
+        }
+       },
+       "children": [
+        {
+         "id": "5cb2a609s7",
+         "type": "image",
+         "name": "Foto 1",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1508766917616-d22f3f1eea14?w=900&q=80&auto=format&fit=crop",
+          "alt": "Café in Escalante"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Restaurants"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "12967e90s8",
+         "type": "image",
+         "name": "Foto 2",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=900&q=80&auto=format&fit=crop",
+          "alt": "Beauty salon in Curridabat"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Beauty"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "ec864e4as9",
+         "type": "image",
+         "name": "Foto 3",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop",
+          "alt": "Neighborhood shop in Moravia"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Shops"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "586d9ab7sa",
+         "type": "image",
+         "name": "Foto 4",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1556740758-90de374c12ad?w=900&q=80&auto=format&fit=crop",
+          "alt": "Restaurant in Santa Ana"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Restaurants"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "c9bba891sb",
+         "type": "image",
+         "name": "Foto 5",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1761839256840-7780a45b85dc?w=900&q=80&auto=format&fit=crop",
+          "alt": "Nail studio in Heredia"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Beauty"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "292d57ecsc",
+         "type": "image",
+         "name": "Foto 6",
+         "styles": {
+          "base": {
+           "width": "100%",
+           "borderRadius": "0",
+           "objectFit": "cover"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1764173039506-c5cc7b8ec14b?w=900&q=80&auto=format&fit=crop",
+          "alt": "Clothing shop in Cartago"
+         },
+         "animation": {
+          "hover": {
+           "effect": "bright"
+          },
+          "filtroitem": {
+           "cats": "Shops"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "683306c9t3",
+     "type": "section",
+     "name": "Pestañas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "48px",
+       "background": "#0c0c0e",
+       "color": "#f2efe8"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "tabs",
+       "forma": "foto",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "3d0cafefsg",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "How we work",
+        "level": 2
+       },
+       "animation": {
+        "text": {
+         "mode": "words",
+         "effect": "fade",
+         "stagger": 0.06
+        }
+       },
+       "children": []
+      },
+      {
+       "id": "e1af835ct2",
+       "type": "container",
+       "name": "Pestañas",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "32px",
+         "width": "100%"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "pestanas": {
+         "effect": "pildoras",
+         "vel": "medio"
+        }
+       },
+       "children": [
+        {
+         "id": "f074afa5sn",
+         "type": "container",
+         "name": "Pestaña",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "1722fe1fsh",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Week 1"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "ab4ec74asm",
+           "type": "container",
+           "name": "Contenido",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "gap": "40px",
+             "alignItems": "center"
+            },
+            "mobile": {
+             "gridTemplateColumns": "1fr",
+             "gap": "24px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "26222a29sk",
+             "type": "container",
+             "name": "Textos",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "12px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "c614fbdcsi",
+               "type": "heading",
+               "name": "Título",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                 "fontWeight": "500",
+                 "fontSize": "22px",
+                 "lineHeight": "1.25",
+                 "letterSpacing": "-0.005em"
+                },
+                "mobile": {
+                 "fontSize": "20px"
+                }
+               },
+               "content": {
+                "text": "Content and design",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "9d970766sj",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "17px",
+                 "lineHeight": "1.6",
+                 "color": "#a3a09a"
+                },
+                "mobile": {
+                 "fontSize": "16px"
+                }
+               },
+               "content": {
+                "text": "One 45-minute meeting, then we send you copy and a visual proposal."
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "2438e54csl",
+             "type": "image",
+             "name": "Foto",
+             "styles": {
+              "base": {
+               "width": "100%",
+               "borderRadius": "0",
+               "aspectRatio": "4 / 3",
+               "objectFit": "cover"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "src": "https://images.unsplash.com/photo-1498075702571-ecb018f3752d?w=1100&q=80&auto=format&fit=crop",
+              "alt": "Lettering sketches on tracing paper"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "a8222e9esu",
+         "type": "container",
+         "name": "Pestaña",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "86b87b07so",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Week 2"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "7c251558st",
+           "type": "container",
+           "name": "Contenido",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "gap": "40px",
+             "alignItems": "center"
+            },
+            "mobile": {
+             "gridTemplateColumns": "1fr",
+             "gap": "24px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "18bcb172sr",
+             "type": "container",
+             "name": "Textos",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "12px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "5c898d5asp",
+               "type": "heading",
+               "name": "Título",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                 "fontWeight": "500",
+                 "fontSize": "22px",
+                 "lineHeight": "1.25",
+                 "letterSpacing": "-0.005em"
+                },
+                "mobile": {
+                 "fontSize": "20px"
+                }
+               },
+               "content": {
+                "text": "Changes and launch",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "08b4d58bsq",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "17px",
+                 "lineHeight": "1.6",
+                 "color": "#a3a09a"
+                },
+                "mobile": {
+                 "fontSize": "16px"
+                }
+               },
+               "content": {
+                "text": "Two rounds of changes, domain, email and Google Maps listing."
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "37478410ss",
+             "type": "image",
+             "name": "Foto",
+             "styles": {
+              "base": {
+               "width": "100%",
+               "borderRadius": "0",
+               "aspectRatio": "4 / 3",
+               "objectFit": "cover"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "src": "https://images.unsplash.com/photo-1558174685-430919a96c8d?w=1100&q=80&auto=format&fit=crop",
+              "alt": "Laptop with a web page open"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "35bf7396t1",
+         "type": "container",
+         "name": "Pestaña",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "06c6c6fcsv",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "After"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3b276dc2t0",
+           "type": "container",
+           "name": "Contenido",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "gap": "40px",
+             "alignItems": "center"
+            },
+            "mobile": {
+             "gridTemplateColumns": "1fr",
+             "gap": "24px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "ef3d0587sy",
+             "type": "container",
+             "name": "Textos",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "12px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "5f82a0bdsw",
+               "type": "heading",
+               "name": "Título",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+                 "fontWeight": "500",
+                 "fontSize": "22px",
+                 "lineHeight": "1.25",
+                 "letterSpacing": "-0.005em"
+                },
+                "mobile": {
+                 "fontSize": "20px"
+                }
+               },
+               "content": {
+                "text": "Maintenance",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "b38e166bsx",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "17px",
+                 "lineHeight": "1.6",
+                 "color": "#a3a09a"
+                },
+                "mobile": {
+                 "fontSize": "16px"
+                }
+               },
+               "content": {
+                "text": "Monthly changes and a visits report in your inbox."
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "3da961d9sz",
+             "type": "image",
+             "name": "Foto",
+             "styles": {
+              "base": {
+               "width": "100%",
+               "borderRadius": "0",
+               "aspectRatio": "4 / 3",
+               "objectFit": "cover"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "src": "https://images.unsplash.com/photo-1543269664-56d93c1b41a6?w=1100&q=80&auto=format&fit=crop",
+              "alt": "Client checking her website on a tablet"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "67d28e68uc",
+     "type": "section",
+     "name": "Precios",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "56px",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "pricing",
+       "forma": "tres",
+       "estilo": "editorial"
+      },
+      "anchor": "pricing"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "486cb329t4",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Plans",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "ec1f8e2bub",
+       "type": "container",
+       "name": "Grid",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
+         "gap": "24px",
+         "alignItems": "stretch"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1
+        }
+       },
+       "children": [
+        {
+         "id": "1e7244bdti",
+         "type": "container",
+         "name": "Plan",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 32px",
+           "borderRadius": "0",
+           "background": "#efece4",
+           "border": "1px solid #d9d6cf",
+           "gap": "16px",
+           "color": "#111111"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "918be316t5",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.4",
+             "letterSpacing": "0.18em",
+             "textTransform": "uppercase",
+             "fontWeight": "500",
+             "color": "#5f5c55"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Landing"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "6b08096bt6",
+           "type": "text",
+           "name": "Precio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "42px",
+             "lineHeight": "1.1",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {
+             "fontSize": "36px"
+            }
+           },
+           "content": {
+            "text": "₡390 000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3deb959ftg",
+           "type": "container",
+           "name": "Ventajas",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "10px",
+             "flex": "1",
+             "paddingTop": "8px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "b1e427e0t9",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "d6a19cf6t7",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "9c784702t8",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "1 page"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "7af17927tc",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "e3f81ea0ta",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "34c65640tb",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Domain for 1 year"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "6670bf5ctf",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "c49c7333td",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "5afd9492te",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "WhatsApp button"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "b9f15c8fth",
+           "type": "button",
+           "name": "Botón",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "padding": "12px 24px",
+             "fontSize": "16px",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "fontWeight": "500",
+             "letterSpacing": "0.02em",
+             "background": "transparent",
+             "color": "#111111",
+             "border": "1px solid #111111",
+             "textAlign": "center"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Choose",
+            "href": "#contact"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            }
+           },
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "9e3ed6f1tw",
+         "type": "container",
+         "name": "Plan",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 32px",
+           "borderRadius": "0",
+           "background": "#17171a",
+           "border": "1px solid #2c2c30",
+           "gap": "16px",
+           "color": "#f2efe8"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "675e4573tj",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.4",
+             "letterSpacing": "0.18em",
+             "textTransform": "uppercase",
+             "fontWeight": "500",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Shop"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "0b0a8606tk",
+           "type": "text",
+           "name": "Precio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "42px",
+             "lineHeight": "1.1",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {
+             "fontSize": "36px"
+            }
+           },
+           "content": {
+            "text": "₡690 000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "865212ddtu",
+           "type": "container",
+           "name": "Ventajas",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "10px",
+             "flex": "1",
+             "paddingTop": "8px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "2c0c50b7tn",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "39f139fbtl",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "2f373924tm",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#a3a09a"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Up to 40 products"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "e7bfe20atq",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "d67dead4to",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "5ef48d7atp",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#a3a09a"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Orders on WhatsApp"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b632e04att",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "ecd13b0dtr",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "4e587319ts",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#a3a09a"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Edited photos"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "b283b5dftv",
+           "type": "button",
+           "name": "Botón",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "padding": "12px 24px",
+             "fontSize": "16px",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "fontWeight": "500",
+             "letterSpacing": "0.02em",
+             "background": "#a68a56",
+             "color": "#0c0c0e",
+             "border": "1px solid #a68a56",
+             "textAlign": "center"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Choose",
+            "href": "#contact"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            }
+           },
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "16548e2eua",
+         "type": "container",
+         "name": "Plan",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "padding": "36px 32px",
+           "borderRadius": "0",
+           "background": "#efece4",
+           "border": "1px solid #d9d6cf",
+           "gap": "16px",
+           "color": "#111111"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "1a4e7b4dtx",
+           "type": "text",
+           "name": "Nombre",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.4",
+             "letterSpacing": "0.18em",
+             "textTransform": "uppercase",
+             "fontWeight": "500",
+             "color": "#5f5c55"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Monthly"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c8bc41a6ty",
+           "type": "text",
+           "name": "Precio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "42px",
+             "lineHeight": "1.1",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {
+             "fontSize": "36px"
+            }
+           },
+           "content": {
+            "text": "₡45 000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "7cd7768cu8",
+           "type": "container",
+           "name": "Ventajas",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "10px",
+             "flex": "1",
+             "paddingTop": "8px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "47995173u1",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "4e4bf3fftz",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "a143e27au0",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Monthly changes"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "9b6bbf4du4",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "604e2805u2",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "78d104b3u3",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Visits report"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "f141d70cu7",
+             "type": "container",
+             "name": "Ventaja",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "alignItems": "center",
+               "gap": "10px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "7d3aff81u5",
+               "type": "icon",
+               "name": "Icono",
+               "styles": {
+                "base": {
+                 "width": "18px",
+                 "height": "18px",
+                 "color": "#a68a56"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "name": "check"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "c0125af0u6",
+               "type": "text",
+               "name": "Texto",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "15px",
+                 "color": "#5f5c55"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Backups"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "a711b94cu9",
+           "type": "button",
+           "name": "Botón",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "padding": "12px 24px",
+             "fontSize": "16px",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "fontWeight": "500",
+             "letterSpacing": "0.02em",
+             "background": "transparent",
+             "color": "#111111",
+             "border": "1px solid #111111",
+             "textAlign": "center"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Choose",
+            "href": "#contact"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            }
+           },
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ee5a0ac3uf",
+     "type": "section",
+     "name": "Testimonio",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "gap": "28px",
+       "alignItems": "center",
+       "textAlign": "center",
+       "background": "#efece4",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "testimonials",
+       "forma": "cita",
+       "estilo": "editorial"
+      }
+     },
+     "animation": {
+      "appear": {
+       "effect": "fade",
+       "duration": 0.8
+      }
+     },
+     "children": [
+      {
+       "id": "8f7d2885ud",
+       "type": "text",
+       "name": "Cita",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "30px",
+         "lineHeight": "1.3",
+         "letterSpacing": "-0.01em",
+         "maxWidth": "24ch"
+        },
+        "mobile": {
+         "fontSize": "24px"
+        }
+       },
+       "content": {
+        "text": "“Since we launched the landing page, half of our appointments come in on WhatsApp.”"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "2b91fbc2ue",
+       "type": "text",
+       "name": "Autor",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.4",
+         "letterSpacing": "0.18em",
+         "textTransform": "uppercase",
+         "fontWeight": "500",
+         "color": "#5f5c55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Mónica Vargas · Sonríe dental clinic"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "fb915870ur",
+     "type": "section",
+     "name": "Preguntas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "padding": "80px max(32px, calc((100% - 760px) / 2))",
+       "gap": "40px",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "padding": "56px 20px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "faq",
+       "forma": "claro",
+       "estilo": "editorial"
+      },
+      "anchor": "faq"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "84d3ab8cuq",
+       "type": "heading",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+         "fontWeight": "500",
+         "fontSize": "38px",
+         "lineHeight": "1.15",
+         "letterSpacing": "-0.015em",
+         "textAlign": "center"
+        },
+        "mobile": {
+         "fontSize": "30px"
+        }
+       },
+       "content": {
+        "text": "Frequently asked questions",
+        "level": 2
+       },
+       "animation": {
+        "text": {
+         "mode": "words",
+         "effect": "fade",
+         "stagger": 0.06
+        }
+       },
+       "children": []
+      },
+      {
+       "id": "f7c859ebup",
+       "type": "container",
+       "name": "Preguntas",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "borderTop": "1px solid #d9d6cf"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "acordeon": {
+         "effect": "una",
+         "primera": "si",
+         "icono": "flecha",
+         "vel": "medio"
+        }
+       },
+       "children": [
+        {
+         "id": "5b98714dui",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "f75ff287ug",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "How long does it take?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9b37da03uh",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Two weeks from when you send us copy and photos."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "608ed719ul",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2c1471a9uj",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Is the domain mine?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "37df9312uk",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Yes, it is registered in your name and you get the logins."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "e14c8309uo",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "c166c1d7um",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "Can I change the copy later?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "2e87cc60un",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Yes: we show you how in 20 minutes or do it on the monthly plan."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "2d01b9c4us",
+         "type": "container",
+         "name": "Pregunta",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "10px",
+           "padding": "22px 0",
+           "borderBottom": "1px solid #d9d6cf"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "a0860a03ut",
+           "type": "heading",
+           "name": "Pregunta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+             "fontWeight": "500",
+             "fontSize": "22px",
+             "lineHeight": "1.25",
+             "letterSpacing": "-0.005em"
+            },
+            "mobile": {
+             "fontSize": "20px"
+            }
+           },
+           "content": {
+            "text": "How do I pay?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "5e57a547uu",
+           "type": "text",
+           "name": "Respuesta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.6",
+             "color": "#5f5c55"
+            },
+            "mobile": {
+             "fontSize": "16px"
+            }
+           },
+           "content": {
+            "text": "Half up front and half at launch, by bank transfer or SINPE."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "269b833dv9",
+     "type": "section",
+     "name": "Contacto",
+     "styles": {
+      "base": {
+       "display": "grid",
+       "gridTemplateColumns": "1fr 1fr",
+       "gap": "64px",
+       "alignItems": "center",
+       "padding": "80px max(32px, calc((100% - 1120px) / 2))",
+       "background": "#f7f5f0",
+       "color": "#111111"
+      },
+      "mobile": {
+       "gridTemplateColumns": "1fr",
+       "padding": "56px 20px",
+       "gap": "32px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "contact",
+       "forma": "dividido",
+       "estilo": "editorial"
+      },
+      "anchor": "contact"
+     },
+     "animation": {
+      "appear": {
+       "effect": "fade",
+       "duration": 0.8
+      }
+     },
+     "children": [
+      {
+       "id": "d3503538ux",
+       "type": "container",
+       "name": "Mensaje",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "20px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "4acea3dfuv",
+         "type": "heading",
+         "name": "Título",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "500",
+           "fontSize": "38px",
+           "lineHeight": "1.1",
+           "letterSpacing": "-0.015em"
+          },
+          "mobile": {
+           "fontSize": "30px"
+          }
+         },
+         "content": {
+          "text": "Tell us about your project",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "94d30970uw",
+         "type": "text",
+         "name": "Subtítulo",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "20px",
+           "lineHeight": "1.6",
+           "color": "#5f5c55"
+          },
+          "mobile": {
+           "fontSize": "17px"
+          }
+         },
+         "content": {
+          "text": "We send you a quote in under 24 hours."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "685cb00fv8",
+       "type": "container",
+       "name": "Datos",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "padding": "36px",
+         "borderRadius": "0",
+         "background": "#efece4",
+         "border": "1px solid #d9d6cf",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "9bfff33bv0",
+         "type": "container",
+         "name": "Teléfono",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "gap": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "d101d9e1uy",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "22px",
+             "height": "22px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "phone"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "6b2e961auz",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "color": "#111111"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "+506 0000 0000"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "cb836068v3",
+         "type": "container",
+         "name": "Correo",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "gap": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "833e2f66v1",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "22px",
+             "height": "22px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "mail"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3788b9eav2",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "color": "#111111"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "hola@trazo.cr"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "2d51acd5v6",
+         "type": "container",
+         "name": "Ubicación",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "gap": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "447fc97bv4",
+           "type": "icon",
+           "name": "Icono",
+           "styles": {
+            "base": {
+             "width": "22px",
+             "height": "22px",
+             "color": "#a68a56"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "name": "map-pin"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "ee8a758cv5",
+           "type": "text",
+           "name": "Texto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "color": "#111111"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Barrio Escalante, San José"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "52a430eav7",
+         "type": "button",
+         "name": "Botón WhatsApp",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "padding": "12px 24px",
+           "fontSize": "16px",
+           "borderRadius": "0",
+           "textDecoration": "none",
+           "fontWeight": "500",
+           "letterSpacing": "0.02em",
+           "background": "#111111",
+           "color": "#f7f5f0",
+           "border": "1px solid #111111",
+           "textAlign": "center",
+           "marginTop": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Message us on WhatsApp",
+          "href": "https://wa.me/50600000000"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "899aa4e7vm",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "display": "grid",
+       "gridTemplateColumns": "2fr 1fr 1fr",
+       "gap": "48px",
+       "padding": "72px max(32px, calc((100% - 1120px) / 2))",
+       "background": "#0c0c0e",
+       "color": "#f2efe8"
+      },
+      "mobile": {
+       "gridTemplateColumns": "1fr",
+       "padding": "48px 20px",
+       "gap": "32px"
+      }
+     },
+     "content": {
+      "bloque": {
+       "id": "footer",
+       "forma": "columnas",
+       "estilo": "editorial"
+      }
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "5ba25cacvc",
+       "type": "container",
+       "name": "Marca",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "12px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "e0252b7cva",
+         "type": "text",
+         "name": "Marca",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+           "fontWeight": "500",
+           "fontSize": "22px",
+           "letterSpacing": "-0.01em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Trazo"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "264eec3avb",
+         "type": "text",
+         "name": "Lema",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "17px",
+           "lineHeight": "1.6",
+           "color": "#a3a09a",
+           "maxWidth": "32ch"
+          },
+          "mobile": {
+           "fontSize": "16px"
+          }
+         },
+         "content": {
+          "text": "Web design studio in San José."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "2b748013vh",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "10px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1e061975vd",
+         "type": "text",
+         "name": "Título",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "12px",
+           "lineHeight": "1.4",
+           "letterSpacing": "0.18em",
+           "textTransform": "uppercase",
+           "fontWeight": "500",
+           "color": "#a68a56"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Site"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e6e4461eve",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.75",
+           "display": "inline-block",
+           "fontSize": "15px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Services",
+          "href": "#services"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "fe26d42fvf",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.75",
+           "display": "inline-block",
+           "fontSize": "15px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Pricing",
+          "href": "#pricing"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "f6b692cevg",
+         "type": "button",
+         "name": "Enlace",
+         "styles": {
+          "base": {
+           "color": "inherit",
+           "textDecoration": "none",
+           "opacity": "0.75",
+           "display": "inline-block",
+           "fontSize": "15px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contact",
+          "href": "#contact"
+         },
+         "animation": {
+          "hover": {
+           "effect": "tint"
+          }
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "22bd99abvl",
+       "type": "container",
+       "name": "Contacto",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "10px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "35024ffdvi",
+         "type": "text",
+         "name": "Título",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "12px",
+           "lineHeight": "1.4",
+           "letterSpacing": "0.18em",
+           "textTransform": "uppercase",
+           "fontWeight": "500",
+           "color": "#a68a56"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contact"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "41ed74fcvj",
+         "type": "text",
+         "name": "Correo",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "17px",
+           "lineHeight": "1.6",
+           "color": "#a3a09a"
+          },
+          "mobile": {
+           "fontSize": "16px"
+          }
+         },
+         "content": {
+          "text": "hola@trazo.cr"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "8f4773bfvk",
+         "type": "text",
+         "name": "Teléfono",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "17px",
+           "lineHeight": "1.6",
+           "color": "#a3a09a"
+          },
+          "mobile": {
+           "fontSize": "16px"
+          }
+         },
+         "content": {
+          "text": "+506 0000 0000"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

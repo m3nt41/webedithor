@@ -30,6 +30,7 @@ export const SVG_ARRIBA = icoN('<path d="M9 15V3.5M4.5 8 9 3.5 13.5 8"/>', 15);
 export const SVG_ABAJO = icoN('<path d="M9 3v11.5M4.5 10 9 14.5l4.5-4.5"/>', 15);
 export const SVG_DUPLICAR = SVG_COPIAR.replace('width="18" height="18"', 'width="15" height="15"');
 export const SVG_BASURA = icoN('<path d="M3 4.5h12M7 4.5V2.8h4v1.7M4.5 4.5l.8 11h7.4l.8-11M7.5 8v4.500M10.5 8v4.500"/>', 15);
+export const SVG_MARCADOR = icoN('<path d="M5 2.5h8v13l-4-3.2-4 3.2Z"/>', 15); // guardar en Mis secciones
 export const SVG_CERRAR = icoN('<path d="m4.5 4.500 9 9m0-9-9 9"/>', 12);
 /** Icono de cada tipo de nodo (Capas, cabecera del inspector y paleta de elementos). */
 export const SVG_TIPO = {

@@ -3,7 +3,8 @@
 // También registra los atajos Ctrl+Z / Ctrl+Y (o Ctrl+Shift+Z).
 
 import { t as tr, idioma, IDIOMAS, NOMBRES, guardarIdioma } from '../i18n/index.js';
-import { getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMode, replacePage, newPage, select } from '../core/store.js';
+import { getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMode, replacePage, select } from '../core/store.js';
+import { abrirGaleria, guardarComoPlantilla } from './galeria.js';
 import { exportHTML, descargar } from '../export/exporter.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { toast, copiarGuia, copiarInstruccion, abrirDialogoPlan } from './plania.js';
@@ -36,8 +37,10 @@ export function initToolbar(host) {
       <summary>${tr('barra.archivo')} ${SVG_FLECHA}</summary>
       <div class="menu-caja">
         <button id="btn-nuevo">${tr('barra.nuevo')}</button>
+        <button id="btn-plantillas">${tr('barra.plantillas')}</button>
         <button id="btn-abrir">${tr('barra.abrir')}</button>
         <button id="btn-guardar">${tr('barra.guardar')}</button>
+        <button id="btn-guardar-plantilla">${tr('barra.guardarPlantilla')}</button>
         <button id="btn-masa"${lotesDisponibles() ? '' : ' hidden'}>${tr('masa.menu')}</button>
         ${PAGINA_DEMO ? `<button id="btn-demo">${tr('barra.verDemo')}</button>` : ''}
         <hr>
@@ -90,9 +93,10 @@ export function initToolbar(host) {
   document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  $('#btn-nuevo').addEventListener('click', () => {
-    if (confirm(tr('barra.confirmaNueva'))) newPage();
-  });
+  // Página nueva = la galería (en blanco o una plantilla); Plantillas… además ofrece añadir sus secciones (ui/galeria.js)
+  $('#btn-nuevo').addEventListener('click', () => abrirGaleria('nueva'));
+  $('#btn-plantillas').addEventListener('click', () => abrirGaleria('plantillas'));
+  $('#btn-guardar-plantilla').addEventListener('click', guardarComoPlantilla);
 
   // Solo en la demo web: recupera la landing de muestra (reemplaza la página, se deshace con Ctrl+Z)
   $('#btn-demo')?.addEventListener('click', () => {

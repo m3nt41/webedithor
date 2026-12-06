@@ -15,6 +15,7 @@ import { toast } from './ui/plania.js';
 import { avisoQuitados } from './core/seguridad.js';
 import { instalarFuentesEditor } from './fuentes/index.js';
 import { pintarModo } from './core/modo.js';
+import { abrirGaleria, debeSalirSola } from './ui/galeria.js';
 
 // Letras propias (Instrument Serif del estilo Cálido): el editor las tiene siempre; el export, solo si la página las usa
 instalarFuentesEditor();
@@ -104,3 +105,7 @@ initToolbar(document.getElementById('toolbar'));
 initSidebar(document.getElementById('sidebar'));
 initPreview(document.getElementById('preview'));
 initInspector(document.getElementById('inspector'));
+
+// La primera vez que se abre el editor (nada guardado), sale la galería para elegir cómo empezar (ui/galeria.js).
+// Se cierra al elegir o con la X; después se abre desde Archivo → Página nueva / Plantillas… o desde el lienzo vacío.
+if (debeSalirSola()) abrirGaleria('nueva');

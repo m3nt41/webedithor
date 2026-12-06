@@ -60,8 +60,10 @@ try {
   // Nuevo y Ver demo viven en el menú Archivo
   const enMenu = async (css) => { await d.findElement(By.css('#menu-archivo > summary')).click(); await d.findElement(By.css(css)).click(); };
 
-  // 2. Nuevo = página vacía guardada; la demo no se vuelve a meter
-  await enMenu('#btn-nuevo'); await confirmar(true);
+  // 2. Página nueva → galería → En blanco = página vacía guardada; la demo no se vuelve a meter.
+  //    La landing de muestra sin tocar no es trabajo de nadie: no pregunta antes de cambiarla.
+  await enMenu('#btn-nuevo'); await esperar(400);
+  await d.findElement(By.css('#galeria [data-plantilla=blanco] .gal-elegir')).click(); await esperar(700);
   comprueba(await secciones() === 0 && (await guardado()) !== null, 'Nuevo deja la página vacía y la guarda');
   await d.navigate().refresh(); await esperar(900);
   comprueba(await secciones() === 0 && !(await hayDemo()), 'al recargar, la página vacía se respeta');

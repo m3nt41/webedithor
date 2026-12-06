@@ -698,3 +698,59 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
   #solo-pc strong { font-size: 24px; }
   #solo-pc p[lang="en"] { font-size: 14px; color: #a3a3b0; }
 }
+
+/* ---- Galería de plantillas (ui/galeria.js): Página nueva / Plantillas… ---- */
+#galeria { width: min(1120px, 94vw); max-height: 90vh; padding: 0; display: none; flex-direction: column; background: #16171b; color: #e8e8ee; border: 1px solid var(--borde); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+#galeria[open] { display: flex; }
+#galeria::backdrop { background: rgba(0,0,0,.65); }
+#galeria .gal-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 12px; }
+#galeria h2 { margin: 0; font-size: 19px; }
+#galeria .gal-sub { margin: 4px 0 0; color: #a5a6b2; font-size: 13px; }
+#galeria .gal-x { flex: none; width: 32px; height: 32px; display: grid; place-items: center; background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; }
+#galeria .gal-x:hover { border-color: var(--borde-2); }
+#galeria .gal-cuerpo { overflow: auto; padding: 4px 24px 20px; }
+#galeria h3 { margin: 14px 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9a9aa8; }
+#galeria .gal-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
+#galeria .gal-tarjeta { position: relative; }
+#galeria .gal-elegir { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; background: var(--panel-2); color: inherit; border: 1px solid var(--borde); border-radius: 10px; cursor: pointer; text-align: left; font: inherit; }
+#galeria .gal-elegir:hover, #galeria .gal-elegir:focus-visible { border-color: var(--acento); outline: none; }
+#galeria .gal-mini { display: block; aspect-ratio: 1280 / 820; background: #fff; border-bottom: 1px solid var(--borde); }
+#galeria .gal-blanco { display: grid; place-items: center; background: #1d1e23; color: #77787f; }
+#galeria .gal-blanco svg { width: 34px; height: 34px; }
+#galeria .gal-nombre { display: block; padding: 10px 12px 0; font-weight: 600; font-size: 14px; }
+#galeria .gal-desc { display: block; padding: 3px 12px 12px; color: #9a9aa8; font-size: 12px; line-height: 1.4; }
+#galeria .gal-nombre:last-child { padding-bottom: 12px; }
+#galeria .gal-quitar { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; background: rgba(14,15,18,.85); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; opacity: 0; }
+#galeria .gal-tarjeta:hover .gal-quitar, #galeria .gal-quitar:focus-visible { opacity: 1; }
+#galeria .gal-opciones { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px; background: rgba(14,15,18,.92); border: 1px solid var(--acento); border-radius: 10px; }
+#galeria .gal-opciones button { padding: 8px 12px; background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px; }
+#galeria .gal-opciones button.primario { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+#galeria .gal-opciones button.gal-no { background: none; border-color: transparent; color: #a5a6b2; }
+#galeria .gal-vacia { grid-column: 1 / -1; margin: 0; padding: 18px; color: #9a9aa8; font-size: 13px; border: 1px dashed var(--borde); border-radius: 10px; }
+#galeria .gal-pie { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--linea); }
+#galeria .gal-pie .espacio { flex: 1; }
+#galeria .gal-nota { color: #8a8b96; font-size: 12px; }
+#galeria .gal-pie button { background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; white-space: nowrap; }
+#galeria .gal-pie button:hover { border-color: var(--borde-2); }
+
+/* Aviso con "Deshacer" tras usar una plantilla */
+#toast-deshacer { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2001; display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; background: #24242c; border: 1px solid var(--borde); border-radius: 8px; color: #e8e8ee; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+#toast-deshacer[hidden] { display: none; }
+#toast-deshacer button { background: none; border: 0; padding: 4px 8px; color: var(--acento-claro); font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Lienzo vacío: botón "Empezar desde una plantilla" bajo el mensaje (solo con la página vacía) */
+.lienzo-plantilla { display: none; position: absolute; left: 50%; top: calc(28vh + 80px); transform: translateX(-50%); padding: 9px 16px; background: var(--boton); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; font: inherit; font-size: 14px; }
+.lienzo-plantilla:hover { border-color: var(--acento); }
+.stage:has(> [data-type=page]:empty) ~ .lienzo-plantilla { display: block; }
+
+/* Añadir → Mis secciones */
+#mis-secciones h2 { margin-top: 0; }
+#mis-secciones .mias-vacia { margin-bottom: 14px; }
+#mis-secciones .mis-secciones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+#mis-secciones .mia { position: relative; }
+#mis-secciones .mia-usar { display: block; width: 100%; padding: 0; overflow: hidden; background: var(--panel-2); color: inherit; border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; text-align: left; font: inherit; font-size: 12.5px; }
+#mis-secciones .mia-usar > span:last-child { display: block; padding: 6px 30px 6px 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#mis-secciones .mia-usar .mini-caja { display: block; min-height: 34px; background: #fff; }
+#mis-secciones .mia-usar:hover, #mis-secciones .mia-usar:focus-visible { border-color: var(--acento); background: var(--acento-suave); outline: none; }
+#mis-secciones .mia-quitar { position: absolute; right: 4px; bottom: 3px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0; background: none; color: #8a8b96; border: 0; border-radius: 6px; cursor: pointer; }
+#mis-secciones .mia-quitar:hover, #mis-secciones .mia-quitar:focus-visible { color: #ff9b9b; background: var(--hover); }

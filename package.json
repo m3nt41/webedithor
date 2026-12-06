@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "gen:lenis": "node tools/gen-lenis.mjs",
     "gen:fuentes": "node tools/gen-fuentes.mjs",
+    "gen:plantillas": "node tools/gen-plantillas.mjs",
     "test:firefox": "node tools/test-firefox.mjs",
     "test:todo": "node tools/test-todo.mjs",
     "test:cambios": "node tools/test-cambios.mjs",

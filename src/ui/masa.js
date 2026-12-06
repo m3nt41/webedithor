@@ -283,6 +283,7 @@ function pintarResumen(r) {
   const n = r?.paginas ?? 0;
   zip.textContent = tr('masa.descargar', { n });
   zip.disabled = !n;
+  zip.title = r && !n ? tr('masa.ningunaPagina') : '';
   capa.querySelector('#lt-bajar-csv').disabled = !r;
   capa.querySelector('#lt-ia').disabled = !r;
   capa.querySelector('#lt-subir').disabled = !r;

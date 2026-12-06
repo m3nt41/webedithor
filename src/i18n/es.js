@@ -347,7 +347,7 @@ export default {
   "masa.generando": "Generando…",
   "masa.salen": "{n} páginas",
   "masa.saleUna": "1 página",
-  "masa.ningunaPagina": "Aún no hay páginas",
+  "masa.ningunaPagina": "Rellena una fila para crear su página",
   "masa.conProblemas": "{n} con problemas",
   "masa.conAvisos": "{n} usan algo de la plantilla",
   "masa.todoBien": "todo cabe",

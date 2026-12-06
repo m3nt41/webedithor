@@ -345,7 +345,7 @@ export default {
   "masa.generando": "Generating…",
   "masa.salen": "{n} pages",
   "masa.saleUna": "1 page",
-  "masa.ningunaPagina": "No pages yet",
+  "masa.ningunaPagina": "Fill in a row to create its page",
   "masa.conProblemas": "{n} with problems",
   "masa.conAvisos": "{n} use something from the template",
   "masa.todoBien": "everything fits",

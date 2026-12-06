@@ -319,6 +319,12 @@ function enganchar(izq, cols) {
   });
   $('#lt-ia-cerrar')?.addEventListener('click', () => { iaAbierta = false; pintar(); });
   $('#lt-ia-ok')?.addEventListener('click', () => importar($('#lt-ia-resp').value, 'pegado'));
+  // el botón «Copiar a todas las filas» de la línea de abajo (se pinta y repinta con ella)
+  $('#lt-celda').addEventListener('mousedown', (e) => { if (e.target.closest('[data-copiar]')) e.preventDefault(); }); // que la celda no pierda el foco
+  $('#lt-celda').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copiar]');
+    if (b) copiarATodas(Number(b.dataset.copiar), b.dataset.copiarCol);
+  });
 
   // La línea de abajo cuenta la celda donde estás: columna, fila, caracteres y dónde sale en la página
   const contar = (inp) => {
@@ -330,7 +336,10 @@ function enganchar(izq, cols) {
     if (p && p.tipo !== 'larga') partes.push(`<span class="${p.tipo === 'vacia' ? 'aviso' : 'mal'}">${esc(mensajeProblema(p))}</span>`);
     if (c?.conectada) partes.push(tr('masa.salEn', { donde: esc(c.usos.join(' · ')) }));
     else if (c) partes.push(tr(c.tipo === 'archivo' ? 'masa.col_archivo' : 'masa.sinConectar'));
-    izq.querySelector('#lt-celda').innerHTML = partes.join(' — ');
+    // con algo escrito y más páginas, se ofrece ponerlo en todas
+    const otras = filas().some((f, j) => j !== i && !filaVacia(cols, f));
+    const boton = v && otras ? ` <button type="button" class="lt-copiar" data-copiar="${i}" data-copiar-col="${esc(k)}" title="${esc(tr('masa.copiarTodasTitulo'))}">${tr('masa.copiarTodas')}</button>` : '';
+    izq.querySelector('#lt-celda').innerHTML = partes.join(' — ') + boton;
   };
   izq.querySelectorAll('[data-f]').forEach((inp) => {
     inp.addEventListener('focus', () => {
@@ -366,24 +375,59 @@ function enganchar(izq, cols) {
       const abajo = izq.querySelector(`[data-f="${Number(inp.dataset.f) + (e.shiftKey ? -1 : 1)}"][data-c="${CSS.escape(inp.dataset.c)}"]`);
       abajo?.focus();
     });
-    // pegar varias celdas (copiadas de Excel o Google Sheets): se reparten desde esta celda hacia la derecha y abajo
+    // Ctrl+D = copiar la celda de arriba (como en Excel y Google Sheets)
+    inp.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 'd') return;
+      e.preventDefault();
+      const i = Number(inp.dataset.f);
+      if (i > 0) escribirCelda(inp, filas()[i - 1][inp.dataset.c] ?? '');
+    });
+    // pegar: lo copiado de Excel o Google Sheets (celdas separadas por tabuladores) se reparte desde esta celda hacia la
+    // derecha y abajo; una tabla con nombres de columnas (la respuesta de una IA) se importa. Cualquier otro texto, aunque
+    // traiga saltos de línea o comas, lo pega el navegador tal cual en la celda.
     inp.addEventListener('paste', (e) => {
-      const texto = e.clipboardData?.getData('text/plain') ?? '';
-      if (!/[\t\n]/.test(texto.replace(/\r?\n$/, ''))) return; // un solo valor: lo pega el navegador
+      const texto = (e.clipboardData?.getData('text/plain') ?? '').replace(/[\r\n]+$/, '');
+      const tabla = texto.includes('\t') || (texto.includes('\n') && pareceCabecera(texto.split(/\r?\n/, 1)[0]));
+      if (!tabla) return;
       e.preventDefault();
       pegarBloque(texto, Number(inp.dataset.f), inp.dataset.c, cols);
     });
   });
 }
 
-/** Pega un bloque de celdas. Si su primera fila son nombres de columnas (o parecidos: "Teléfono"), se importa como hoja;
- *  si no, se reparte por posición desde la celda donde se pegó. */
-function pegarBloque(texto, fila, col, cols) {
-  const celdas = celdasDe(texto);
-  if (!celdas.length) return;
-  const { mapa, sueltas } = emparejar(celdas[0], page());
+/** ¿Una línea parece la fila de títulos de una hoja nuestra? (al menos la mitad de sus celdas son columnas conocidas
+ *  o parecidas: "Teléfono" → whatsapp). Se parte por tabulador, punto y coma o coma. */
+function pareceCabecera(linea) {
+  const celdas = celdasDe(linea)[0] ?? [];
+  if (celdas.length < 2) return false;
+  const { mapa, sueltas } = emparejar(celdas, page());
   const casan = Object.keys(mapa).length - sueltas.length;
-  if (casan > 0 && casan >= celdas[0].length / 2) { importar(texto, 'pegado'); return; }
+  return casan > 0 && casan >= celdas.length / 2;
+}
+
+/** Escribe una celda como si se tecleara (se guarda, se revisa y se repinta lo que toca). */
+function escribirCelda(inp, valor) {
+  inp.value = valor;
+  inp.dispatchEvent(new Event('input'));
+}
+
+/** «Copiar a todas las filas»: el valor de una celda pasa a esa columna en todas las páginas (las filas con datos). */
+function copiarATodas(i, col) {
+  const cols = columnas();
+  const v = filas()[i]?.[col] ?? '';
+  let n = 0;
+  filas().forEach((f, j) => { if (j !== i && !filaVacia(cols, f)) { f[col] = v; n++; } });
+  guardar(); pintar();
+  toast(tr(n === 1 ? 'masa.copiadaUna' : 'masa.copiadas', { n }), false, 3500);
+  capa.querySelector(`[data-f="${i}"][data-c="${CSS.escape(col)}"]`)?.focus();
+}
+
+/** Pega un bloque de celdas. Si su primera fila son nombres de columnas (o parecidos: "Teléfono"), se importa como hoja;
+ *  si no, se reparte por posición (por tabuladores, nunca por comas) desde la celda donde se pegó. */
+function pegarBloque(texto, fila, col, cols) {
+  if (pareceCabecera(texto.split(/\r?\n/, 1)[0])) { importar(texto, 'pegado'); return; }
+  const celdas = celdasDe(texto, '\t');
+  if (!celdas.length) return;
   const nombres = cols.map((c) => c.col);
   const j0 = nombres.indexOf(col);
   celdas.forEach((filaC, r) => {

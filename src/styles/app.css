@@ -421,6 +421,7 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #lotes .lt-quitar button:hover { color: #ff9b9b; }
 #lotes #lt-fila-nueva { margin: 10px; }
 #lotes .lt-celda { flex: none; margin: 0; color: #9a9aa8; font-size: 12.5px; min-height: 18px; }
+#lotes .lt-copiar { margin-left: 8px; padding: 2px 9px !important; font-size: 12px; color: var(--acento-claro); }
 /* derecha: la página de la fila */
 #lotes .lt-der { flex: 1 1 45%; min-width: 380px; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-left: 1px solid var(--linea); background: var(--panel); }
 #lotes .lt-herr { display: flex; align-items: center; gap: 8px; flex: none; }

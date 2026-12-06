@@ -270,11 +270,12 @@ export function leerCSV(texto) {
   return { columnas: columnas.filter(Boolean), titulos, filas };
 }
 
-/** Las celdas de un texto separado (CSV o lo que se copia de una hoja de cálculo: tabuladores), sin filas vacías. */
-export function celdasDe(texto) {
+/** Las celdas de un texto separado (CSV o lo que se copia de una hoja de cálculo: tabuladores), sin filas vacías.
+ *  Sin separador dado, se adivina por la primera línea (el que más aparece). */
+export function celdasDe(texto, separador = null) {
   const tx = String(texto ?? '').replace(/^\uFEFF/, '');
   const primera = tx.split(/\r?\n/, 1)[0] ?? '';
-  const sep = ['\t', ';', ','].map((c) => [c, primera.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const sep = separador ?? ['\t', ';', ','].map((c) => [c, primera.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
   const celdas = [[]];
   let campo = '', comillas = false;
   for (let i = 0; i < tx.length; i++) {

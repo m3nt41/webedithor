@@ -17,6 +17,7 @@
 // abierto) y el exportador escapa textos y valida enlaces y fotos: una celda con "javascript:…" no sale.
 
 import { t } from '../i18n/index.js';
+import { nombreVisible } from '../i18n/nombres.js';
 import { normalizePage, walk } from './tree.js';
 import { numeroWa } from './waflotante.js';
 import { enlaceValido, srcValido } from './plan.js';
@@ -57,14 +58,15 @@ export function casillasDe(page) {
     // hermanos con el mismo nombre ("Enlace", "Enlace", "Enlace"): se numeran para distinguirlos ("Enlace 2")
     const nombreDe = (n, hermanos) => {
       const iguales = hermanos.filter((h) => h.name === n.name);
-      return iguales.length > 1 && !/\d$/.test(n.name) ? `${n.name} ${iguales.indexOf(n) + 1}` : n.name;
+      const visto = nombreVisible(n.name); // en el idioma del editor (la página guarda el de siempre)
+      return iguales.length > 1 && !/\d$/.test(n.name) ? `${visto} ${iguales.indexOf(n) + 1}` : visto;
     };
     // "Tarjeta 2 › Título": el contenedor con nombre más cercano ayuda a saber cuál es cuál en las listas
     const recorrer = (n, grupo, hermanos) => {
       const propio = nombreDe(n, hermanos);
       const nombre = grupo ? `${grupo} › ${propio}` : propio;
       const c = n.content ?? {};
-      const base = { id: n.id, seccion: sec.name, nombre };
+      const base = { id: n.id, seccion: nombreVisible(sec.name), nombre };
       if (n.type === 'container' && n.styles?.base?.fondoImagen) pon({ ...base, nombre: grupo ? `${nombre} › ${t('masa.fotoFondo')}` : `${propio} › ${t('masa.fotoFondo')}`, campo: 'fondoImagen', tipo: 'fondo', valor: String(n.styles.base.fondoImagen) });
       if (n.type === 'heading') pon({ ...base, campo: 'text', tipo: c.level === 1 ? 'h1' : 'h', valor: String(c.text ?? '') });
       else if (n.type === 'text' && !decorativo(c.text)) pon({ ...base, campo: 'text', tipo: 'texto', valor: String(c.text ?? '') });
@@ -78,7 +80,7 @@ export function casillasDe(page) {
       const sub = n.type === 'container' && (n.children ?? []).length ? propio : grupo;
       (n.children ?? []).forEach((h) => recorrer(h, sub, n.children));
     };
-    if (sec.styles?.base?.fondoImagen) pon({ id: sec.id, seccion: sec.name, nombre: t('masa.fotoFondo'), campo: 'fondoImagen', tipo: 'fondo', valor: String(sec.styles.base.fondoImagen) });
+    if (sec.styles?.base?.fondoImagen) pon({ id: sec.id, seccion: nombreVisible(sec.name), nombre: t('masa.fotoFondo'), campo: 'fondoImagen', tipo: 'fondo', valor: String(sec.styles.base.fondoImagen) });
     (sec.children ?? []).forEach((h) => recorrer(h, '', sec.children));
   }
   return lista;

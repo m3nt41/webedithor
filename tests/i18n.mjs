@@ -7,6 +7,10 @@ import { createPage } from '../src/core/tree.js';
 import { createBlock } from '../src/blocks/index.js';
 import { exportHTML } from '../src/export/exporter.js';
 import { fileURLToPath } from 'node:url';
+import { BLOCKS } from '../src/blocks/index.js';
+import { ELEMENTS, createElement } from '../src/blocks/elements.js';
+import { ESTILOS } from '../src/blocks/tema.js';
+import { nombreVisible, tieneTraduccion } from '../src/i18n/nombres.js';
 import { BASE, IDIOMAS, elegirIdioma, crearT, idioma, t as traducir, guardarIdioma } from '../src/i18n/index.js';
 
 let ok = 0;
@@ -108,6 +112,26 @@ t('el menú hamburguesa exportado habla el idioma de la página', () => {
     const html = exportHTML(pagina);
     assert.ok(html.includes('aria-label="Open menu"') && html.includes("'Close menu':'Open menu'") && !html.includes('menú\''), lang);
   }
+});
+
+// los nombres de las capas que ponen los bloques se ven en el idioma del editor (la página guarda el español)
+t('cada nombre de capa que crean los bloques, los elementos y la página tiene su traducción en cada idioma', () => {
+  const nombres = new Set();
+  const recorrer = (n) => { nombres.add(n.name); (n.children ?? []).forEach(recorrer); };
+  for (const estilo of Object.keys(ESTILOS)) for (const b of BLOCKS) for (const v of Object.keys(b.variants)) recorrer(createBlock(b.id, v, estilo));
+  for (const el of ELEMENTS) recorrer(createElement(el.id));
+  recorrer(createPage());
+  for (const lengua of Object.keys(IDIOMAS).filter((l) => l !== BASE)) {
+    const faltan = [...nombres].filter((x) => !tieneTraduccion(x, lengua));
+    assert.deepEqual(faltan, [], `nombres sin traducir al ${lengua} (añádelos en src/i18n/nombres.js): ${faltan.join(', ')}`);
+  }
+});
+t('nombres de capa: traduce también con número; lo que puso el usuario se queda tal cual', () => {
+  assert.equal(nombreVisible('Botón de acción', 'en'), 'Call to action');
+  assert.equal(nombreVisible('Foto 3', 'en'), 'Photo 3');
+  assert.equal(nombreVisible('Mi sección rara', 'en'), 'Mi sección rara');
+  assert.equal(nombreVisible('Título', 'es'), 'Título');
+  assert.equal(nombreVisible('Título'), 'Título'); // fuera del navegador, español
 });
 
 console.log(`\n${ok} comprobaciones OK`);

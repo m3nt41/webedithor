@@ -6,6 +6,7 @@
 // o en el centro de un contenedor/sección (= dentro). Funciona entre contenedores.
 
 import { t as tr } from '../i18n/index.js';
+import { nombreVisible } from '../i18n/nombres.js';
 import { getState, subscribe, select, addElement, removeNode, duplicateNode, moveNode, puedeMover } from '../core/store.js';
 import { findNode, findParent, canContain, walk } from '../core/tree.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
@@ -101,7 +102,7 @@ export function initSidebar(host) {
     let n = selectedId ? findNode(page, selectedId) : null;
     while (n && n.type !== 'page' && !canContain(n.type, 'text')) n = findParent(page, n.id);
     const destino = n && n.type !== 'page' ? n : null;
-    hint.textContent = destino ? tr('lateral.dentroDe', { nombre: destino.name }) : tr('lateral.alFinal');
+    hint.textContent = destino ? tr('lateral.dentroDe', { nombre: nombreVisible(destino.name) }) : tr('lateral.alFinal');
   }
 
   // ---- Bloques: acordeón de UN solo bloque abierto a la vez ----
@@ -250,7 +251,7 @@ export function initSidebar(host) {
     const plegar = document.createElement('button');
     plegar.className = 'plegar';
     plegar.textContent = nodo.children.length ? (plegados.has(nodo.id) ? '▸' : '▾') : '';
-    plegar.setAttribute('aria-label', tr('capa.plegar', { nombre: nodo.name }));
+    plegar.setAttribute('aria-label', tr('capa.plegar', { nombre: nombreVisible(nodo.name) }));
     plegar.setAttribute('aria-expanded', String(!plegados.has(nodo.id)));
     if (!nodo.children.length) plegar.disabled = true;
     plegar.addEventListener('click', (e) => {
@@ -262,8 +263,8 @@ export function initSidebar(host) {
     const icono = document.createElement('i');
     icono.innerHTML = nodo.type === 'icon' ? iconoSvg(nodo.content.name, 14) : SVG_TIPO[usaMarquesina(nodo) ? 'marquesina' : nodo.type]; // en un Icono se ve el elegido
     const nombre = document.createElement('span');
-    nombre.textContent = nodo.name;
-    nombre.title = nodo.name;
+    nombre.textContent = nombreVisible(nodo.name);
+    nombre.title = nombreVisible(nodo.name);
 
     const marcas = document.createElement('em');
     marcas.className = 'marcas';
@@ -273,7 +274,7 @@ export function initSidebar(host) {
       m.className = 'marca-capa';
       m.innerHTML = svg;
       m.title = titulo;
-      m.setAttribute('aria-label', `${titulo}: ${nodo.name}`);
+      m.setAttribute('aria-label', `${titulo}: ${nombreVisible(nodo.name)}`);
       m.addEventListener('click', (e) => { e.stopPropagation(); select(nodo.id); irAGrupo(grupo); });
       marcas.appendChild(m);
     }
@@ -282,13 +283,13 @@ export function initSidebar(host) {
     dup.innerHTML = SVG_DUPLICAR;
     dup.className = 'accion';
     dup.title = tr('comun.duplicar');
-    dup.setAttribute('aria-label', `${tr('comun.duplicar')}: ${nodo.name}`);
+    dup.setAttribute('aria-label', `${tr('comun.duplicar')}: ${nombreVisible(nodo.name)}`);
     dup.addEventListener('click', (e) => { e.stopPropagation(); duplicateNode(nodo.id); });
 
     const borrar = document.createElement('button');
     borrar.innerHTML = SVG_BASURA;
     borrar.title = tr('comun.borrar');
-    borrar.setAttribute('aria-label', `${tr('comun.borrar')}: ${nodo.name}`);
+    borrar.setAttribute('aria-label', `${tr('comun.borrar')}: ${nombreVisible(nodo.name)}`);
     borrar.className = 'accion borrar';
     borrar.addEventListener('click', (e) => { e.stopPropagation(); removeNode(nodo.id); });
 

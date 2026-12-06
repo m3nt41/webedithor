@@ -10,6 +10,7 @@
 //   select altere qué campos se muestran: ahí se fuerza).
 
 import { t as tr } from '../i18n/index.js';
+import { nombreVisible } from '../i18n/nombres.js';
 import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, setAnimationVarios, cambiarHistoria, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
 import { findNode, findParent, walk, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
 import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
@@ -268,8 +269,8 @@ function activos(nodo, estilos) {
 function heredados(page, nodo, viewMode) {
   const l = [];
   for (let p = findParent(page, nodo.id); p && p.type !== 'page'; p = findParent(page, p.id)) {
-    if (effectiveStyles(p, viewMode).position === 'sticky') l.push({ id: p.id, grupo: 'pegado', texto: tr('activo.dentroFijo', { nombre: p.name }), svg: SVG_FIJO });
-    if (p.animation?.scene?.steps) l.push({ id: p.id, grupo: 'scene', texto: tr('activo.dentroEscena', { nombre: p.name }), svg: SVG_ESCENA });
+    if (effectiveStyles(p, viewMode).position === 'sticky') l.push({ id: p.id, grupo: 'pegado', texto: tr('activo.dentroFijo', { nombre: nombreVisible(p.name) }), svg: SVG_FIJO });
+    if (p.animation?.scene?.steps) l.push({ id: p.id, grupo: 'scene', texto: tr('activo.dentroEscena', { nombre: nombreVisible(p.name) }), svg: SVG_ESCENA });
   }
   return l;
 }
@@ -285,7 +286,7 @@ function htmlActivos(page, nodo, estilos, viewMode) {
 function htmlRuta(page, nodo) {
   const padres = [];
   for (let p = findParent(page, nodo.id); p; p = findParent(page, p.id)) padres.unshift(p);
-  return padres.length ? `<nav class="ruta" aria-label="${tr('insp.ruta')}">${padres.map((p) => `<button type="button" data-sel="${p.id}" title="${tr('insp.irA', { nombre: esc(p.name) })}">${esc(p.type === 'page' ? tr('tipo.pagina') : p.name)}</button>`).join('<span aria-hidden="true">›</span>')}</nav>` : '';
+  return padres.length ? `<nav class="ruta" aria-label="${tr('insp.ruta')}">${padres.map((p) => `<button type="button" data-sel="${p.id}" title="${tr('insp.irA', { nombre: esc(nombreVisible(p.name)) })}">${esc(p.type === 'page' ? tr('tipo.pagina') : nombreVisible(p.name))}</button>`).join('<span aria-hidden="true">›</span>')}</nav>` : '';
 }
 
 /** Editor de los pasos de una escena, en la propia sección: una fila por hijo con en qué pasos se ve y qué hace. */
@@ -300,8 +301,8 @@ function htmlPasosEscena(nodo) {
     const sel = opciones.map(([v, txt]) => `<option value="${v}" ${v === ef ? 'selected' : ''}>${txt}</option>`).join('');
     // si el paso guardado no cabe en la escena se muestra igual (leer no escribe; el aviso del campo Paso lo explica)
     const pasos = Array.from({ length: Math.max(n, paso) }, (_, i) => `<option value="${i + 1}" ${i + 1 === paso ? 'selected' : ''}>${tr('escena.pasoN', { n: i + 1 })}</option>`).join('');
-    return `<div class="paso" data-hijo="${h.id}"><div class="paso-cab"><button type="button" class="paso-nom" data-sel="${h.id}" title="${tr('insp.irA', { nombre: esc(h.name) })}">${SVG_TIPO[h.type] ?? ''}<span>${esc(h.name)}</span></button><span class="paso-barras" aria-hidden="true">${barras}</span></div>
-      <div class="paso-ctl"><select data-hijo-k="effect" aria-label="${esc(h.name)}: ${tr('anim.que_hace')}">${sel}</select>${ef ? `<select data-hijo-k="step" aria-label="${esc(h.name)}: ${tr('anim.paso')}">${pasos}</select>` : ''}</div></div>`;
+    return `<div class="paso" data-hijo="${h.id}"><div class="paso-cab"><button type="button" class="paso-nom" data-sel="${h.id}" title="${tr('insp.irA', { nombre: esc(nombreVisible(h.name)) })}">${SVG_TIPO[h.type] ?? ''}<span>${esc(nombreVisible(h.name))}</span></button><span class="paso-barras" aria-hidden="true">${barras}</span></div>
+      <div class="paso-ctl"><select data-hijo-k="effect" aria-label="${esc(nombreVisible(h.name))}: ${tr('anim.que_hace')}">${sel}</select>${ef ? `<select data-hijo-k="step" aria-label="${esc(nombreVisible(h.name))}: ${tr('anim.paso')}">${pasos}</select>` : ''}</div></div>`;
   }).join('');
   return `<div class="pasos"><p class="modo">${tr('escena.pasosAyuda')}</p>${filas || `<p class="modo">${tr('escena.sinHijos')}</p>`}</div>`;
 }
@@ -316,12 +317,12 @@ function htmlGuia(page, viewMode) {
     if (x.type === 'image') imagenes.push({ x, src: x.content.src });
     else if (effectiveStyles(x, viewMode).fondoImagen) imagenes.push({ x, src: effectiveStyles(x, viewMode).fondoImagen, ir: 'fondoImagen' });
   });
-  const lista = (titulo, arr, svg, grupoIr) => (arr.length ? `<h3>${titulo}</h3><div class="guia-lista">${arr.slice(0, 12).map((x) => `<button type="button" data-sel="${x.id}"${grupoIr ? ` data-ir="${grupoIr}"` : ''}>${svg}<span>${esc(x.name)}</span></button>`).join('')}</div>` : '');
+  const lista = (titulo, arr, svg, grupoIr) => (arr.length ? `<h3>${titulo}</h3><div class="guia-lista">${arr.slice(0, 12).map((x) => `<button type="button" data-sel="${x.id}"${grupoIr ? ` data-ir="${grupoIr}"` : ''}>${svg}<span>${esc(nombreVisible(x.name))}</span></button>`).join('')}</div>` : '');
   return `<div class="guia">
     <h2>${tr('guia.titulo')}</h2>
     <ul class="guia-pasos"><li><b>${tr('guia.clic')}</b> ${tr('guia.clicQue')}</li><li><b>${tr('guia.doble')}</b> ${tr('guia.dobleQue')}</li><li><b>${tr('insp.movimiento')}</b> ${tr('guia.animarQue')}</li></ul>
     <div class="guia-acciones"><button type="button" data-guia="anadir">${SVG_MAS}${tr('guia.anadir')}</button><button type="button" data-guia="pagina">${SVG_PAGINA}${tr('lateral.ajustesPagina')}</button><button type="button" data-guia="previa">${SVG_OJO}${tr('guia.previa')}</button></div>
-    ${lista(tr('guia.fijos'), fijos, SVG_FIJO, 'pegado')}${lista(tr('guia.escenas'), escenas, SVG_ESCENA, 'scene')}${imagenes.length ? `<h3>${tr('guia.imagenes')}</h3><div class="guia-fotos">${imagenes.slice(0, 24).map(({ x, src, ir }) => `<button type="button" data-sel="${x.id}"${ir ? ` data-ir="${ir}"` : ''} title="${esc(x.name)}"><img src="${esc(srcSeguro(src))}" alt=""><span>${esc(ir ? tr('guia.fondoDe', { nombre: x.name }) : x.name)}</span></button>`).join('')}</div>` : ''}
+    ${lista(tr('guia.fijos'), fijos, SVG_FIJO, 'pegado')}${lista(tr('guia.escenas'), escenas, SVG_ESCENA, 'scene')}${imagenes.length ? `<h3>${tr('guia.imagenes')}</h3><div class="guia-fotos">${imagenes.slice(0, 24).map(({ x, src, ir }) => `<button type="button" data-sel="${x.id}"${ir ? ` data-ir="${ir}"` : ''} title="${esc(nombreVisible(x.name))}"><img src="${esc(srcSeguro(src))}" alt=""><span>${esc(ir ? tr('guia.fondoDe', { nombre: nombreVisible(x.name) }) : nombreVisible(x.name))}</span></button>`).join('')}</div>` : ''}
   </div>`;
 }
 
@@ -413,7 +414,7 @@ export function initInspector(host) {
       </div>`;
     }
     const cabecera = `<header class="insp-cab">${htmlRuta(page, nodo)}<div class="insp-fila"><span class="insp-ico" aria-hidden="true">${SVG_TIPO[mqDe ? 'marquesina' : nodo.type] ?? SVG_TIPO.section}</span>
-      <div class="insp-nom"><input data-name value="${esc(nodo.name)}" aria-label="${tr('insp.nombre')}" title="${tr('insp.nombre')}">
+      <div class="insp-nom"><input data-name value="${esc(nombreVisible(nodo.name))}" aria-label="${tr('insp.nombre')}" title="${tr('insp.nombre')}">
       <span class="insp-tipo">${mqDe ? tr('tipo.marquesina') : TIPO_ES[nodo.type] ?? nodo.type} · <b>${viewMode === 'mobile' ? tr('comun.movil') : tr('comun.escritorio')}</b></span></div>${acciones}</div>
       ${viewMode === 'mobile' ? `<p class="aviso-movil">${tr('insp.avisoMovil')}</p>` : ''}${htmlActivos(page, nodo, estilos, viewMode)}</header>`;
 

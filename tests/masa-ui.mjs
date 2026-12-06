@@ -208,6 +208,10 @@ try {
   await d.executeScript(`window.__err=[];addEventListener('error',e=>__err.push(e.message));document.querySelectorAll('.toast,#toast-ia').forEach(t=>t.remove())`);
   await $('#menu-archivo summary').click(); await $('#btn-masa').click(); await esperar(400);
   v((await columnasVistas()).join() === 'name,title,subtitle,photo,whatsapp', 'en inglés: ' + (await columnasVistas()).join(', '));
+  v(await d.executeScript(`const t=document.querySelector('#lotes .lt-hoja thead').textContent;return t.includes('Hero › Title')&&!t.includes('Título')`), 'en inglés, «dónde sale» también: Hero › Title');
+  await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(200);
+  v(await d.executeScript(`const n=[...document.querySelectorAll('#arbol span[title]')].map(s=>s.textContent);return n.includes('Questions')&&n.includes('Testimonials')&&n.includes('Navbar')&&!n.some(x=>/Preguntas|Testimonios|Galería|Título/.test(x))`), 'en inglés, Capas enseña los nombres en inglés');
+  v(await d.executeScript(`return JSON.parse(localStorage.getItem('editor-landings:pagina')).children.some(s=>JSON.stringify(s).includes('"name":"Título"'))`), 'y la página guardada no cambia (los nombres siguen igual por dentro)');
   v((await d.executeScript('return window.__err')).length === 0, 'sin errores de JavaScript');
   console.log(`\n${ok} comprobaciones OK`);
 } finally { await d.quit(); }

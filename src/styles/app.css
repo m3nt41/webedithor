@@ -466,6 +466,10 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #toast-ia { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2000; padding: 9px 14px; background: #1f2f22; border: 1px solid #3f8f55; border-radius: 8px; color: #d6ffe0; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
 #toast-ia.error { background: #4a1717; border-color: #d14b4b; color: #ffd6d6; }
 #toast-ia[hidden] { display: none; }
+/* la web pública es una demo: enlace discreto para pedir la versión completa */
+#lotes .lt-demo { margin-left: 4px; padding: 3px 10px; border: 1px solid #5a4a22; border-radius: 999px; color: #c9b48a; font-size: 12px; white-space: nowrap; }
+#lotes .lt-demo a { color: #f0c27a; font-weight: 600; text-decoration: none; }
+#lotes .lt-demo a:hover { text-decoration: underline; }
 #lotes .lt-deshacer { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2001; display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; background: #24242c; border: 1px solid var(--borde); border-radius: 8px; color: #e8e8ee; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
 #lotes .lt-deshacer[hidden] { display: none; }
 #lotes .lt-deshacer button { color: var(--acento-claro); font-weight: 600; }

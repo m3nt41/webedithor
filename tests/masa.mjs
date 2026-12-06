@@ -8,7 +8,7 @@ import { createPage, createNode, normalizePage, walk } from '../src/core/tree.js
 import {
   clave, casillasDe, ponerCasilla, limiteDe, sugerirColumna, columnasDe, columnasAuto, lotesDe, usaWhatsapp, emparejar,
   leerCSV, celdasDe, extraerCSV, escribirCSV, problemaCelda, revisarHoja, rellenar, filaLimpia, filaVacia,
-  nombresDeArchivo, paginaDeFila, generarPaginas, instruccionIA, crearZip, MAX_FILAS,
+  nombresDeArchivo, paginaDeFila, generarPaginas, instruccionIA, crearZip, MAX_FILAS, MAX_DEMO, esDemo, topeDescarga, indicesDePagina,
 } from '../src/core/masa.js';
 
 let ok = 0;
@@ -246,6 +246,14 @@ await t('nombres de archivo: número de fila delante; «archivo», si no «nombr
   const muchas = Array.from({ length: 120 }, (_, i) => ({ nombre: 'N' + i }));
   assert.equal(nombresDeArchivo(cols, muchas)[0], '001-n0.html');
   assert.equal(nombresDeArchivo(cols, [{ titulo: '¡!' }])[0], '01-pagina.html');
+});
+
+await t('la demo pública (build:demo) descarga solo las primeras páginas; el editor normal no tiene tope', () => {
+  assert.equal(esDemo(), false); // fuera de Vite (y en el build normal) no es la demo
+  assert.equal(topeDescarga(), MAX_FILAS);
+  assert.equal(topeDescarga(true), MAX_DEMO);
+  assert.equal(MAX_DEMO, 3);
+  assert.deepEqual(indicesDePagina(['01-a.html', null, '03-b.html', '04-c.html']), [0, null, 1, 2]);
 });
 
 await t('generarPaginas(): una por fila con datos, en orden', () => {

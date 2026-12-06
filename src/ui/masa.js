@@ -14,6 +14,7 @@ import { getState, subscribe, mutate } from '../core/store.js';
 import {
   casillasDe, columnasDe, columnasAuto, lotesDe, grupoDe, sugerirColumna, clave, emparejar,
   leerCSV, celdasDe, extraerCSV, escribirCSV, revisarHoja, filaVacia, nombresDeArchivo, paginaDeFila, generarPaginas,
+  esDemo, topeDescarga, indicesDePagina, MAX_DEMO, CONTACTO_EMPRESAS,
   crearZip, instruccionIA, MAX_FILAS,
 } from '../core/masa.js';
 import { descargar } from '../export/exporter.js';
@@ -112,6 +113,9 @@ export function abrirDialogoMasa() {
   capa.innerHTML = `
     <header class="lt-barra">
       <h2 id="lt-titulo">${tr('masa.titulo')} <span class="lt-beta">beta</span></h2>
+      ${esDemo() ? `<span class="lt-demo">${tr('masa.demoEmpresas')}
+        <a href="https://wa.me/${CONTACTO_EMPRESAS.whatsapp}?text=${encodeURIComponent(tr('masa.demoMensaje'))}" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a href="mailto:${CONTACTO_EMPRESAS.correo}?subject=${encodeURIComponent(tr('masa.demoAsunto'))}">${tr('masa.demoCorreo')}</a></span>` : ''}
       <span class="lt-acciones">
         <button type="button" id="lt-subir">${tr('masa.subir')}</button>
         <button type="button" id="lt-ia" aria-expanded="false">${tr('masa.pedirIA')}</button>
@@ -152,8 +156,9 @@ export function abrirDialogoMasa() {
   $('#lt-mov').addEventListener('click', () => { movil = true; pintarVista(); });
   $('#lt-una').addEventListener('click', () => {
     const cols = columnas();
-    const nombre = nombresDeArchivo(cols, filas())[filaVista];
-    if (nombre) descargar(nombre, paginaDeFila(page(), cols, filas()[filaVista]));
+    const nombres = nombresDeArchivo(cols, filas());
+    const nombre = nombres[filaVista];
+    if (nombre && indicesDePagina(nombres)[filaVista] < topeDescarga()) descargar(nombre, paginaDeFila(page(), cols, filas()[filaVista]));
   });
   $('#lt-archivo').addEventListener('change', async (e) => {
     const archivo = e.target.files[0];
@@ -281,9 +286,10 @@ function pintarResumen(r) {
   const el = capa.querySelector('#lt-resumen');
   const zip = capa.querySelector('#lt-zip');
   const n = r?.paginas ?? 0;
-  zip.textContent = tr('masa.descargar', { n });
+  const tope = topeDescarga(), corta = n > tope; // corta = la demo no las descarga todas
+  zip.textContent = corta ? tr('masa.descargarDemo', { n: tope, total: n }) : tr('masa.descargar', { n });
   zip.disabled = !n;
-  zip.title = r && !n ? tr('masa.ningunaPagina') : '';
+  zip.title = r && !n ? tr('masa.ningunaPagina') : corta ? tr('masa.demoTopeTitulo', { max: tope }) : '';
   capa.querySelector('#lt-bajar-csv').disabled = !r;
   capa.querySelector('#lt-ia').disabled = !r;
   capa.querySelector('#lt-subir').disabled = !r;
@@ -302,7 +308,9 @@ function pintarVista() {
   const f = filas()[filaVista] ?? {};
   const nombre = nombresDeArchivo(cols, filas())[filaVista];
   capa.querySelector('#lt-cual').innerHTML = nombre ? tr('masa.vistaFila', { n: filaVista + 1, archivo: `<code>${esc(nombre)}</code>` }) : tr('masa.vistaPlantilla');
-  capa.querySelector('#lt-una').disabled = !nombre;
+  const fuera = nombre && indicesDePagina(nombresDeArchivo(cols, filas()))[filaVista] >= topeDescarga(); // demo: pasa del tope
+  capa.querySelector('#lt-una').disabled = !nombre || fuera;
+  capa.querySelector('#lt-una').title = fuera ? tr('masa.demoTopeTitulo', { max: MAX_DEMO }) : '';
   capa.querySelector('#lt-esc').classList.toggle('activo', !movil);
   capa.querySelector('#lt-mov').classList.toggle('activo', movil);
   capa.querySelector('#lt-esc').setAttribute('aria-pressed', String(!movil));
@@ -549,7 +557,7 @@ async function bajarZip(e) {
   b.disabled = true; b.textContent = tr('masa.generando');
   await new Promise((res) => setTimeout(res, 30)); // que se pinte "Generando…" antes del trabajo pesado
   try {
-    const paginas = generarPaginas(page(), cols, filas());
+    const paginas = generarPaginas(page(), cols, filas()).slice(0, topeDescarga());
     const zip = await crearZip(paginas);
     const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
     const a = document.createElement('a');

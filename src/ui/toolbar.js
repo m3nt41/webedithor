@@ -8,6 +8,7 @@ import { exportHTML, descargar } from '../export/exporter.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { toast, copiarGuia, copiarInstruccion, abrirDialogoPlan } from './plania.js';
 import { abrirDialogoMasa } from './masa.js';
+import { lotesDisponibles } from '../core/masa.js';
 import { avisoQuitados } from '../core/seguridad.js';
 import { PAGINA_DEMO } from '../core/demo.js';
 
@@ -37,7 +38,7 @@ export function initToolbar(host) {
         <button id="btn-nuevo">${tr('barra.nuevo')}</button>
         <button id="btn-abrir">${tr('barra.abrir')}</button>
         <button id="btn-guardar">${tr('barra.guardar')}</button>
-        <button id="btn-masa">${tr('masa.menu')}</button>
+        <button id="btn-masa"${lotesDisponibles() ? '' : ' hidden'}>${tr('masa.menu')}</button>
         ${PAGINA_DEMO ? `<button id="btn-demo">${tr('barra.verDemo')}</button>` : ''}
         <hr>
         <span class="menu-titulo">${tr('ia.titulo')}</span>

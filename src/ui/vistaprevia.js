@@ -28,7 +28,7 @@ addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.
 var id='';try{id=decodeURIComponent(a.getAttribute('href').slice(1))}catch(x){}
 var d=id?document.getElementById(id):null;if(d)d.scrollIntoView();else if(!id)scrollTo(0,0)});
 <\/script>`;
-const conPuente = (html) => { const i = html.lastIndexOf('</body>'); return i < 0 ? html : html.slice(0, i) + PUENTE + html.slice(i); };
+export const conPuente = (html) => { const i = html.lastIndexOf('</body>'); return i < 0 ? html : html.slice(0, i) + PUENTE + html.slice(i); };
 
 export function vistaPreviaAbierta() { return !!capa; }
 

@@ -48,6 +48,8 @@ export const MAPA = {
   'src/blocks/manifiesto.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
   'src/blocks/carta.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
   'src/blocks/producto.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  // el hero «reserva» lleva la reserva por WhatsApp: su mensaje de muestra lo comprueba etapa-c (se escapó el 2026-12-07)
+  'src/blocks/hero.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'ronda7', 'etapa-c'],
   'src/blocks/locales.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
   'src/blocks/marquesina.js': ['funciones', 'marquesina', 'marquesina-ui', 'tema', 'plan-ia', 'plan-ia-ui'],
 

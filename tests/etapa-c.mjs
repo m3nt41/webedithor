@@ -78,7 +78,7 @@ t('reserva: se valida, y el export la vuelve un formulario con desplegables y el
   const roles = [...rolesReserva(p).values()].map((r) => r.rol);
   assert.deepEqual([roles.filter((r) => r === 'form').length, roles.filter((r) => r === 'campo').length, roles.filter((r) => r === 'opciones').length, roles.filter((r) => r === 'enviar').length], [1, 3, 3, 1]);
   const h = exportHTML(p);
-  assert.match(h, /<form class="n\d+" action="https:\/\/wa\.me\/50600000000" method="get" target="_blank" data-rsv="50600000000" data-msg="Hola, quiero reservar mesa:">/);
+  assert.match(h, /<form class="n\d+" action="https:\/\/wa\.me\/50600000000" method="get" target="_blank" data-rsv="50600000000" data-msg="Hola, quiero reservar:">/);
   assert.equal((h.match(/<select /g) || []).length, 3);
   assert.match(h, /<select class="n\d+" name="Día"><option>Hoy<\/option><option>Mañana<\/option>/);
   assert.match(h, /<button type="submit" class="n\d+">Reservar por WhatsApp<\/button>/);
@@ -102,7 +102,7 @@ try {
   await d.executeScript("const s=document.querySelectorAll('form[data-rsv] select'); s[0].value='Sábado'; s[1].value='11:00'; s[2].value='4'; document.querySelector('form[data-rsv] button').click()");
   const u = await d.executeScript('return window.__u');
   t('Firefox: el botón abre WhatsApp con el mensaje y lo elegido', () => {
-    assert.equal(decodeURIComponent(u), 'https://wa.me/50600000000?text=Hola, quiero reservar mesa: Día: Sábado, Hora: 11:00, Personas: 4');
+    assert.equal(decodeURIComponent(u), 'https://wa.me/50600000000?text=Hola, quiero reservar: Día: Sábado, Hora: 11:00, Personas: 4');
   });
   const est = await d.executeScript("const b=document.querySelector('form[data-rsv] button'); const c=getComputedStyle(b); return [c.color, c.backgroundColor, getComputedStyle(document.querySelector('.wa-flota')).display]");
   t('Firefox: el botón conserva su color (texto legible) y el flotante no sale en escritorio', () => {

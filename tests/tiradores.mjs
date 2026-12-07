@@ -114,6 +114,7 @@ try {
   const yAntes = await (await manija('arriba')).getRect();
   await d.executeScript(`document.querySelector('#inspector [data-s="padding"]').closest('details.avanzado').open = true`); // el texto CSS vive en "a mano" (arriba está la cruceta)
   const inp = await d.findElement(By.css('#inspector [data-s="padding"]'));
+  await d.executeScript(`arguments[0].scrollIntoView({block:'center',behavior:'instant'})`, inp); // Selenium lo dejaría en el borde de abajo del panel
   await inp.click(); await inp.sendKeys(Key.chord(Key.CONTROL, 'a'), Key.BACK_SPACE); await inp.sendKeys('60px 10px 90px 10px');
   await esperar(500);
   const yDespues = await (await manija('arriba')).getRect();

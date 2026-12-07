@@ -88,7 +88,7 @@ try {
   const elegir = async (id) => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(300); };
   igual([await css(d, `#preview [data-id="${ids.Fija}"]`, 'rotate'), await css(d, `#preview [data-id="${ids.S0}"]`, 'perspective'), await css(d, `#preview [data-id="${ids.Otra}"]`, 'rotate')], ['0.35 -1 0 16deg', '1200px', 'none'], 'lienzo: la fija se ve inclinada; la de "con el ratón" está quieta');
   await elegir(ids.Fija);
-  igual(await d.executeScript(`return [...document.querySelector('[data-a="tresd.effect"]').options].map(o=>o.value).join()`), ',fija,raton,scroll,entra', 'inspector: en una foto, los cuatro efectos');
+  igual(await d.executeScript(`return [...document.querySelector('[data-a="tresd.effect"]').options].map(o=>o.value).join()`), ',raton,fija,scroll,entra', 'inspector: en una foto, los cuatro efectos («con el ratón» primero; los otros, en «Más efectos»)');
   igual(await d.executeScript(`return [...document.querySelectorAll('[data-a^="tresd."]')].map(s=>s.dataset.a.slice(6)).join()`), 'effect,fuerza,lado', 'inspector: la fija tiene intensidad y lado');
   await elegir(ids.Raton);
   igual(await d.executeScript(`return [...document.querySelector('[data-a="tresd.effect"]').options].map(o=>o.value).join()`), ',raton', 'inspector: en una tarjeta, solo "con el ratón"');

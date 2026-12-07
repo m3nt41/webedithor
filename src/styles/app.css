@@ -64,8 +64,6 @@ body { font: 14px system-ui, sans-serif; background: var(--fondo); color: #e8e8e
 #toolbar button:hover:not(:disabled) { background: var(--acento-suave); }
 #toolbar button:disabled { opacity: .45; cursor: default; }
 /* Modo Esencial / Completo (core/modo.js): en Esencial se esconde lo que solo se ofrece en Completo. Lo que está en uso no lleva la clase. */
-body[data-modo="esencial"] .solo-completo { display: none !important; }
-#toolbar .modo-editor button.vista { padding: 0 10px; }
 #toolbar .grupo, #vista-previa .grupo { display: flex; gap: 2px; padding: 2px; background: var(--fondo); border: 1px solid var(--linea); border-radius: 10px; }
 /* Escritorio / Móvil: botones de texto (también en la Vista previa) */
 #toolbar .grupo button.vista, #vista-previa .grupo button.vista { height: 28px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #a2a3ad; font-size: 13px; }
@@ -346,7 +344,8 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector details.avanzado summary, #inspector details.json summary { cursor: pointer; padding: 4px 0; }
 #inspector details.avanzado[open] > summary { margin-bottom: 8px; }
 #inspector .efectos-acciones { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-#inspector .efectos-acciones button { font-size: 12px; }
+#inspector .efectos-acciones button { min-height: 28px; padding: 3px 10px; background: var(--boton); color: #d8d9e0; border: 1px solid var(--borde); border-radius: 7px; font: inherit; font-size: 12px; cursor: pointer; }
+#inspector .efectos-acciones button:hover { background: var(--acento-suave); color: #fff; }
 #inspector label.ov::before { content: '● '; color: var(--acento); }
 #inspector input.invalido { outline: 1px solid #e5484d; border-color: #e5484d; }
 #inspector .aviso-css { color: #ff8a8a; font-size: 11px; margin: -2px 0 6px calc(var(--eti) + 8px); }
@@ -518,18 +517,7 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector.movil .insp-tipo b { color: var(--acento); }
 #inspector .aviso-movil { margin: 8px 0 0; padding: 6px 10px; border-radius: 7px; background: var(--acento-suave); color: var(--acento-claro); font-size: 12px; line-height: 1.35; }
 /* "Activo aquí": una etiqueta por cosa encendida; las de un padre van en azul */
-#inspector .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-#inspector .chips-t { flex: 0 0 100%; color: #9a9aa8; font-size: 12px; }
-#inspector .chip { display: inline-flex; max-width: 100%; border: 1px solid #5d4f2c; border-radius: 999px; background: var(--acento-suave); color: var(--acento-claro); overflow: hidden; }
-#inspector .chip button { display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: 26px; padding: 2px 10px; background: none; border: 0; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
-#inspector .chip button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#inspector .chip svg { flex: none; }
-#inspector .chip .chip-x { padding: 2px 9px 2px 7px; border-left: 1px solid #5d4f2c; }
-#inspector .chip button:hover { background: var(--acento-medio); color: #fff; }
-#inspector .chip .chip-x:hover { background: #7a2a2a; }
-#inspector .chip.padre { border-color: #2c4a66; background: #14222f; color: #a9d4ff; }
-#inspector .chip.padre button:hover { background: #1d3347; }
-#inspector :is(.chip, .ruta, .insp-tabs, .paso, .guia, .acciones, .previa-aviso) button:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+#inspector :is(.contexto, .ruta, .insp-tabs, .paso, .guia, .acciones, .previa-aviso) button:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
 /* buscador + pestañas */
 #inspector .insp-barra { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 10px; border-bottom: 1px solid var(--linea); background: var(--panel); }
 #inspector .buscar { position: relative; display: block; flex: none; width: 32px; height: 32px; cursor: pointer; }
@@ -574,13 +562,40 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .previa-aviso { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: var(--panel-2); color: #b0b1bb; font-size: 12px; line-height: 1.35; }
 #inspector .previa-aviso button, #inspector .guia-acciones button { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 6px 10px; background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 7px; font: inherit; font-size: 12.5px; cursor: pointer; }
 #inspector :is(.previa-aviso, .guia-acciones) button:hover { background: var(--acento-suave); color: #fff; }
-#inspector .anim { padding: 10px 0; border-bottom: 1px solid var(--linea); }
-#inspector .anim-cab { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 10px; align-items: center; }
+/* Tarjeta de un efecto (pestaña Animación): una línea = título · efecto · ▶ · ×; puesta, el título la despliega */
+#inspector .anim { padding: 6px 0; border-bottom: 1px solid var(--linea); }
+#inspector .anim-cab { display: grid; grid-template-columns: var(--eti) minmax(0, 1fr); grid-auto-flow: column; grid-auto-columns: auto; gap: 0 6px; align-items: center; min-height: 32px; }
+#inspector .anim-cab > select { grid-column: 2; }
+#inspector .anim-tit { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; }
+#inspector button.anim-tit { cursor: pointer; }
+#inspector button.anim-tit:hover h3 { color: #fff; }
+#inspector button.anim-tit:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 4px; }
+#inspector .anim-tit h3 { font-size: 12.5px; line-height: 1.25; }
+#inspector .anim-tit svg { flex: none; margin-left: -3px; color: #8b8c96; transition: rotate .15s; }
+#inspector .anim.abierta .anim-tit svg { rotate: 90deg; }
+#inspector .anim-ver { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; background: var(--boton); color: var(--acento-claro); border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; }
+#inspector .anim-ver:hover { background: var(--acento-suave); color: #fff; }
+#inspector .anim-ver:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+#inspector .anim-cuerpo[hidden] { display: none; }
+#inspector details.finos { margin-top: 4px; }
+/* Atajos (recetas de un clic): chips arriba de la pestaña; solo rellenan las tarjetas de abajo */
+#inspector .atajos { margin: 12px 0 4px; }
+#inspector .atajos-t { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #fff; }
+#inspector .atajos-fila { display: flex; flex-wrap: wrap; gap: 6px; }
+#inspector .atajo { min-height: 28px; padding: 3px 10px; background: var(--boton); color: #d8d9e0; border: 1px solid var(--borde); border-radius: 999px; font: inherit; font-size: 12px; cursor: pointer; }
+#inspector .atajo:hover { background: var(--acento-suave); color: #fff; border-color: var(--acento); }
+#inspector .atajo.on { background: var(--acento-suave); color: var(--acento-claro); border-color: var(--acento); }
+#inspector .atajo:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+/* Nota de contexto: lo que le llega de arriba (un padre fijo, una escena), con un clic para ir */
+#inspector .contexto { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#inspector .contexto-ir { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 26px; padding: 2px 10px; background: #14222f; color: #a9d4ff; border: 1px solid #2c4a66; border-radius: 999px; font: inherit; font-size: 12px; cursor: pointer; }
+#inspector .contexto-ir span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#inspector .contexto-ir svg { flex: none; }
+#inspector .contexto-ir:hover { background: #1d3347; }
 #inspector .anim h3, #inspector details.grupo > summary h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--titulo-grupo); }
 #inspector .anim.on h3 { color: var(--acento-claro); }
 #inspector .anim.on .anim-cab select { border-color: var(--acento); color: var(--acento-claro); }
-#inspector .anim-que { margin: 2px 0 0; color: #9a9aa8; font-size: 11.5px; line-height: 1.3; }
-#inspector .anim-cuerpo { margin-top: 10px; padding: 10px 10px 4px; border-radius: 8px; background: var(--panel-2); }
+#inspector .anim-cuerpo { margin-top: 6px; padding: 10px 10px 4px; border-radius: 8px; background: var(--panel-2); }
 #inspector .anim-cuerpo input[type=color] { justify-self: start; }
 /* "Este bloque" (P2): tarjeta arriba de las pestañas al pinchar una sección; mismos campos que la tarjeta de su caja */
 #inspector .este-bloque { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--acento); border-radius: 10px; }
@@ -592,46 +607,6 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .este-pie button { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; background: var(--boton); color: #d8d9e0; border: 1px solid var(--borde); border-radius: 7px; font: inherit; font-size: 12px; cursor: pointer; }
 #inspector .este-pie button:hover { background: var(--acento-suave); color: #fff; }
 #inspector .este-pie button svg { width: 13px; height: 13px; }
-/* Recetas de un clic (ui/recetas.js): tarjeta con miniatura animada; ▶ la mueve a la vez que el lienzo */
-#inspector .receta { margin: 6px 0 4px; padding: 12px; border: 1px solid var(--linea); border-radius: 10px; }
-#inspector .receta.on { border-color: var(--acento); }
-#inspector .receta.on h3 { color: var(--acento-claro); }
-#inspector .receta-cab { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; }
-#inspector .receta-mini { position: relative; height: 44px; border-radius: 6px; background: var(--panel-2); overflow: clip; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 10px 6px; }
-#inspector .receta-mini i { display: block; border-radius: 3px; background: var(--acento); opacity: .85; }
-/* Cada miniatura imita su receta; se mueve al pulsar ▶ (clase .play) */
-@keyframes rc-fun { from { opacity: 0; } }
-@keyframes rc-lado-mov { from { translate: -100% 0; } }
-#inspector .m-lado.play i { animation: rc-lado-mov 1.08s cubic-bezier(.25,.8,.25,1) backwards, rc-fun 1.2s cubic-bezier(.33,1,.68,1) backwards; }
-#inspector .m-lado.play i:nth-child(2) { animation-delay: .12s; }
-#inspector .m-lado.play i:nth-child(1) { animation-delay: .24s; } /* en tren: sale primero la de delante */
-#inspector .m-suave { grid-template-columns: 1fr; padding: 10px 14px; }
-#inspector .m-suave.play i { animation: rc-fun .8s linear backwards; }
-#inspector .m-cascada.play i { animation: rc-fun .7s linear backwards; }
-#inspector .m-cascada.play i:nth-child(2) { animation-delay: .12s; }
-#inspector .m-cascada.play i:nth-child(3) { animation-delay: .24s; }
-#inspector .m-texto { grid-template-columns: 1fr; grid-auto-rows: 4px; gap: 5px; align-content: center; padding: 8px 10px; }
-#inspector .m-texto i:nth-child(3) { width: 60%; }
-#inspector .m-texto.play i { animation: rc-fun .7s linear backwards; }
-#inspector .m-texto.play i:nth-child(2) { animation-delay: .15s; }
-#inspector .m-texto.play i:nth-child(3) { animation-delay: .3s; }
-#inspector .m-boton { grid-template-columns: 1fr; padding: 13px 10px; }
-#inspector .m-boton i { border-radius: 999px; transition: filter .15s; }
-#inspector .m-boton.play i, #inspector .receta:hover .m-boton i { filter: brightness(1.25); }
-#inspector .m-tarjeta { grid-template-columns: 1fr; padding: 9px 14px; }
-#inspector .m-tarjeta i { transition: translate .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; }
-#inspector .m-tarjeta.play i, #inspector .receta:hover .m-tarjeta i { translate: 0 -3px; box-shadow: 0 5px 8px rgba(0,0,0,.45); }
-#inspector .receta-aviso { margin: 8px 0 0; font-size: 11.5px; color: #9a9aa8; }
-#inspector .receta-botones { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
-/* Ajuste con "Exacta…": el desplegable y, al lado, los segundos */
-#inspector .receta-valor { display: flex; gap: 6px; align-items: center; min-width: 0; }
-#inspector .receta-valor select { flex: 1 1 auto; min-width: 0; }
-#inspector .receta-seg { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; color: #9a9aa8; font-size: 12px; }
-#inspector .receta-seg[hidden] { display: none; }
-#inspector .receta-seg input { width: 64px; }
-/* "Más ajustes y efectos (modo Completo)": un enlace discreto al final de las recetas */
-#inspector .receta-todo { margin: 6px 0 12px; text-align: right; }
-#inspector .receta-todo .enlace { background: none; border: 0; padding: 2px 0; color: var(--acento-claro); font-size: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 #inspector details.ayuda { margin: 2px 0 8px; font-size: 12px; color: #9a9aa8; }
 #inspector details.ayuda summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--borde-2); list-style: none; }
 #inspector details.ayuda summary::-webkit-details-marker { display: none; }

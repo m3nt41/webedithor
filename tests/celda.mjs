@@ -40,7 +40,8 @@ try {
   const guardada = async () => { await esperar(500); return JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)); };
   const nodo = async (nombre) => { let r; walk(await guardada(), (x) => { if (x.name === nombre) r = x; }); return r; };
   const est = async (nombre, donde = 'base', ...k) => { const s = (await nodo(nombre)).styles[donde]; return k.map((x) => s[x]); };
-  const sel = async (nombre) => { await d.executeScript(`document.querySelector('#preview [data-id="${ids[nombre]}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(350); };
+  // «Celda de la cuadrícula» va plegada (fase 3 del panel): se abre al elegir
+  const sel = async (nombre) => { await d.executeScript(`document.querySelector('#preview [data-id="${ids[nombre]}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelectorAll('#inspector details.celda-det').forEach((x)=>{x.open=true})`); await esperar(350); };
   // celda que ocupa en el lienzo: [col0, fila0, col1, fila1]
   const donde = (nombre) => d.executeScript(`const g=document.querySelector('#preview [data-id="${ids.G}"]').getBoundingClientRect(),r=document.querySelector('#preview [data-id="${ids[nombre]}"]').getBoundingClientRect(),w=g.width/4;return [Math.round((r.left-g.left)/w)+1,Math.round((r.top-g.top)/60)+1,Math.round((r.right-g.left)/w),Math.round((r.bottom-g.top)/60)]`);
   const celda = async (k, f) => { const e = await d.findElement(By.css(`#inspector [data-celda="${k},${f}"]`)); await d.executeScript(`arguments[0].scrollIntoView({block:'center',behavior:'instant'})`, e); return e; };

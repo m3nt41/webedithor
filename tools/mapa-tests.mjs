@@ -54,20 +54,20 @@ export const MAPA = {
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
   'src/ui/fields.js': ['lienzo-quieto', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado'],
-  'src/ui/inspector.js': ['contexto', 'reparto', 'este-bloque', 'bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'modo-esencial'],
+  'src/ui/inspector.js': ['contexto', 'reparto', 'este-bloque', 'bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'panel-animacion'],
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   // Modo Esencial / Completo: qué se ofrece en el inspector y en Archivo
   // Contexto del inspector (P1, 2026-12-04): qué grupos se ofrecen según lo que ES la pieza
-  'src/core/contexto.js': ['contexto', 'reparto', 'este-bloque', 'inspector-inventario', 'modo-esencial', 'inspector', 'tareas-basicas', 'menu-movil', 'historias'],
+  'src/core/contexto.js': ['contexto', 'reparto', 'este-bloque', 'inspector-inventario', 'panel-animacion', 'inspector', 'tareas-basicas', 'menu-movil', 'historias'],
   'tests/contexto.mjs': ['contexto'],
   'tests/reparto.mjs': ['reparto'],
   'tests/este-bloque.mjs': ['este-bloque'],
   'tests/bloque.mjs': ['bloque'],
   'src/core/bloque.js': ['bloque', 'historias', 'este-bloque', 'plan-ia', 'validar'],
-  'src/ui/recetas.js': ['recetas', 'modo-esencial', 'inspector'],
-  'src/core/modo.js': ['recetas', 'modo-esencial', 'inspector', 'inspector-inventario', 'sombra-reposo', 'celda', 'tareas-basicas'],
-  'tests/modo-esencial.mjs': ['modo-esencial'],
+  'src/ui/recetas.js': ['recetas', 'panel-animacion', 'inspector'],
+  'src/core/orden.js': ['recetas', 'panel-animacion', 'inspector', 'inspector-inventario', 'sombra-reposo', 'celda', 'tareas-basicas'],
+  'tests/panel-animacion.mjs': ['panel-animacion'],
   'src/ui/efectos.js': ['copiar-efectos'],
   'src/animations/text.js': ['funciones', 'cascada-tope', 'texto-final-letras', 'texto-capas', 'export-igual-vista', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
   'src/animations/copiar.js': ['funciones', 'copiar-efectos', 'hover-crece', 'hover-texto-fijo', 'validar'],
@@ -82,7 +82,7 @@ export const MAPA = {
   'src/ui/espaciado.js': ['mover', 'tiradores', 'cruceta'],
   'src/ui/imagen.js': ['fondo', 'imagen-elemento'],
   'src/ui/iconos.js': ['inspector', 'vistaprevia', 'sidebar', 'iconos'],
-  'src/ui/toolbar.js': ['masa-ui', 'arreglos-auditoria', 'tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders', 'modo-esencial'],
+  'src/ui/toolbar.js': ['masa-ui', 'arreglos-auditoria', 'tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders', 'panel-animacion'],
   'src/ui/sidebar.js': ['arreglos-auditoria', 'tareas-basicas', 'sidebar', 'editor-file', 'fuga-estilos'],
   'src/ui/vistaprevia.js': ['vistaprevia', 'xss-import'],
 
@@ -96,7 +96,7 @@ export const MAPA = {
   'src/core/molde.js': ['plan-ia', 'plan-ia-ui', 'validar'], // listas del plan 2 (fase C)
   'src/core/plan2.js': ['plan-ia', 'plan-ia-ui', 'validar', 'historias'],
   'src/core/guiaia-ejemplos.js': ['plan-ia', 'plan-ia-ui'],
-  'src/ui/plania.js': ['plan-ia-ui'],
+  'src/ui/plania.js': ['plan-ia-ui', 'recetas'],
   // páginas en masa (plantilla + hoja CSV → ZIP)
   'src/core/masa.js': ['masa', 'masa-ui'],
   'src/ui/masa.js': ['masa-ui', 'i18n'],
@@ -126,7 +126,7 @@ export const MAPA = {
   'src/animations/parallax.js': ['funciones', 'parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7', 'validar'],
   'src/animations/scrollmotor.js': ['funciones', 'parallax-nativo', 'selenium', 'ronda7', 'validar'],
   'src/animations/index.js': ['funciones', 'arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos', 'validar'],
-  'src/animations/base.js': ['funciones', 'entrada-lado', 'cascada-tope', 'inspector-inventario', 'modo-esencial', 'hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/base.js': ['funciones', 'entrada-lado', 'cascada-tope', 'inspector-inventario', 'panel-animacion', 'hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/scene.js': ['funciones', 'escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'], // el inspector usa pasosEscena
   'src/animations/scenestep.js': ['funciones', 'escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial', 'validar'],
   'src/animations/variants.js': ['funciones', 'lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
@@ -147,7 +147,7 @@ export const MAPA = {
   'src/animations/appear.js': ['funciones', 'entrada-lado', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/stagger.js': ['funciones', 'entrada-lado', 'recetas', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/tren.js': ['funciones', 'entrada-lado', 'recetas', 'validar'],
-  'src/animations/recetas.js': ['funciones', 'recetas'],
+  'src/animations/recetas.js': ['funciones', 'recetas', 'panel-animacion'],
   'src/animations/press.js': ['funciones', 'lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/': ['funciones', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
 

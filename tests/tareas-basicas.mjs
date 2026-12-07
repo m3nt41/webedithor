@@ -67,14 +67,14 @@ try {
 
   // ---- 1. Quitar el navbar fijo, por tres caminos ----
   await pulsar(enLienzo(logo.id)); // lo natural: pulsar el logo (no "la sección")
-  v(/Navbar.*fijo/.test(await texto('#inspector .chips')), 'al pulsar el logo se avisa de que su Navbar está fijo');
-  await pulsar('#inspector .chip.padre [data-ir="pegado"]');
+  v(/Navbar.*fijo/.test(await texto('#inspector [data-contexto]')), 'al pulsar el logo se avisa de que su Navbar está fijo');
+  await pulsar('#inspector .contexto-ir[data-ir="pegado"]');
   await foto('1-navbar');
   v(await visible('#inspector [data-s="position"]') && await pestana() === 'contenido', 'la etiqueta lleva al navbar, con "¿Se queda fijo?" a la vista');
-  await pulsar('#inspector .chip-x[data-quitar="pegado"]');
+  await elegir('#inspector [data-s="position"]', '');
   v(!(await nodo(navbar.id)).styles.base.position, `navbar suelto en ${clics} clics desde el logo`);
   v(clics <= 3, 'tope: 3 clics');
-  v(!(await visible('#inspector .chip-x[data-quitar="pegado"]')), 'la etiqueta desaparece');
+  v(!(await visible('#inspector [data-s="top"]')), 'sus ajustes de fijo desaparecen');
   await foto('1-navbar-quitado');
   await pulsar('#btn-undo');
   v((await nodo(navbar.id)).styles.base.position === 'sticky', 'Deshacer lo devuelve (un solo paso)');
@@ -85,7 +85,7 @@ try {
   v(!(await nodo(navbar.id)).styles.base.position && clics <= 2, `por Capas: ${clics} clics`);
   await abrir();
   await pulsar(`.guia [data-sel="${navbar.id}"]`);
-  await pulsar('#inspector .chip-x[data-quitar="pegado"]');
+  await elegir('#inspector [data-s="position"]', '');
   v(!(await nodo(navbar.id)).styles.base.position && clics <= 2, `por la guía de inicio: ${clics} clics`);
 
   // ---- 2. Cambiar una imagen ----
@@ -118,7 +118,7 @@ try {
   v(await visible('#inspector [data-a="appear.effect"]') && await visible('#inspector [data-a="text.split"], #inspector [data-grupo="text"] .anim-cab select'), 'Animación: "Al aparecer" y "Animación de texto" a la vista sin hacer scroll');
   await elegir('#inspector [data-a="appear.effect"]', 'up');
   v((await nodo(tituloSinAnim.id)).animation?.appear?.effect === 'up' && clics <= 3, `título animado en ${clics} clics`);
-  v(await visible('#inspector [data-a="appear.duration"]') && /Al aparecer: Subir/.test(await texto('#inspector .chips')), 'aparecen sus ajustes y la etiqueta "Al aparecer: Subir"');
+  v(await visible('#inspector [data-grupo="appear"] [data-anim-t="appear.velocidad"]') && await js(`return document.querySelector('#inspector section.anim.on[data-grupo="appear"] [data-a="appear.effect"]')?.value`) === 'up', 'su tarjeta queda puesta en "Subir" y abierta, con la velocidad a la vista');
   v(await visible('#inspector .previa-aviso button'), 'y se dice dónde se ve el movimiento, con su botón');
   await foto('3-titulo-animado');
   await pulsar('#inspector .previa-aviso button'); await esperar(500);
@@ -129,8 +129,8 @@ try {
   await abrir();
   await js(`document.querySelector(arguments[0]).scrollIntoView({block:'center',behavior:'instant'})`, enLienzo(tituloEscena.id)); await esperar(200);
   await pulsar(enLienzo(tituloEscena.id)); // lo natural: pulsar un texto de la escena
-  v(/Parte de la escena/.test(await texto('#inspector .chips')), 'al pulsar un texto de la escena se dice que es parte de ella');
-  await pulsar('#inspector .chip.padre [data-ir="scene"]');
+  v(/Parte de la escena/.test(await texto('#inspector [data-contexto]')), 'al pulsar un texto de la escena se dice que es parte de ella');
+  await pulsar('#inspector .contexto-ir[data-ir="scene"]');
   await foto('4-escena');
   v(await visible('#inspector [data-a="scene.steps"]') && (await d.findElements(By.css('#inspector .paso'))).length === escena.children.length, 'se ve la escena con una fila por cada paso');
   const hijo = escena.children[1];
@@ -153,10 +153,15 @@ try {
   await pulsar('#insp-tab-todo');
   v(await js(`return [...document.querySelectorAll('#inspector .nivel')].every(n=>n.offsetParent)`) && await js(`return localStorage.getItem('editor-landings:pestana')`) === 'todo', '"Todo" las pone seguidas y se recuerda');
   await pulsar('#insp-tab-contenido');
-  const campo = await d.findElement(By.css('#inspector [data-buscar]'));
+  let campo = await d.findElement(By.css('#inspector [data-buscar]'));
   await pulsar('#inspector .buscar');
   await campo.sendKeys('sticky'); await esperar(250);
-  v(await js(`return [...document.querySelectorAll('#inspector [data-grupo]')].filter(g=>g.offsetParent).map(g=>g.dataset.grupo).join()`) === 'pegado', 'buscar "sticky" deja solo "Fijo al hacer scroll"');
+  // una escena no es una barra de arriba: "Fijo al hacer scroll" no está puesto, se añade con «+», y el buscador lo encuentra
+  v(await js(`return [...document.querySelectorAll('#inspector [data-grupo], #inspector [data-mas] [data-anadir]')].filter(g=>g.offsetParent).map(g=>g.dataset.grupo ?? g.dataset.anadir).join()`) === 'grupo.pegado', 'buscar "sticky" deja solo «+ Fijo al hacer scroll»');
+  await pulsar('#inspector [data-mas] [data-anadir="grupo.pegado"]');
+  v(await visible('#inspector [data-s="position"]') && !(await js(`return document.querySelector('#inspector [data-buscar]').value`)), 'y al pulsarlo sale "¿Se queda fijo?" (sin la búsqueda, que ya cumplió)');
+  campo = await d.findElement(By.css('#inspector [data-buscar]')); // el panel se redibujó
+  await pulsar('#inspector .buscar');
   await foto('5-buscador');
   await campo.sendKeys(Key.chord(Key.CONTROL, 'a')); await campo.sendKeys('zzzz'); await esperar(250);
   v(/zzzz/.test(await texto('#inspector .sin-resultados')), 'sin resultados se dice');

@@ -42,7 +42,7 @@ try {
   };
   const estado = () => d.executeScript(`return [...document.querySelectorAll('#inspector .nivel')].map(x=>x.dataset.nivel+':'+(x.offsetParent?1:0)).join(' ')`);
   const titulos = () => d.executeScript(`return [...document.querySelectorAll('#inspector h3')].map(h=>h.textContent)`);
-  const teclear = async (css, txt) => { const el = await d.findElement(By.css(css)); await el.click(); await el.sendKeys(Key.chord(Key.CONTROL, 'a'), Key.BACK_SPACE); await el.sendKeys(txt); };
+  const teclear = async (css, txt) => { const el = await d.findElement(By.css(css)); await d.executeScript(`arguments[0].scrollIntoView({block:'center',behavior:'instant'})`, el); await el.click(); await el.sendKeys(Key.chord(Key.CONTROL, 'a'), Key.BACK_SPACE); await el.sendKeys(txt); };
 
   // 1. De fábrica: solo Contenido a la vista; la cabecera dice nombre y tipo
   await seleccionar('Sec');

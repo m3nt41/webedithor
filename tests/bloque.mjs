@@ -95,7 +95,6 @@ const guardada = async () => JSON.parse(await d.executeScript(`return localStora
 const poner = (css, valor) => d.executeScript(`const s = document.querySelector(arguments[0]); s.value = arguments[1]; s.dispatchEvent(new Event('input', { bubbles: true }))`, css, valor);
 try {
   await abrirEditor(d, pagina);
-  await d.executeScript(`localStorage.setItem('editor-landings:modo', 'esencial')`); await d.navigate().refresh(); await esperar(1000);
   const antes = await guardada();
   await seleccionarNodo(d, pagina, hist);
   await poner('#inspector .este-bloque [data-a="historia.effect"]', 'apila'); await esperar(800);

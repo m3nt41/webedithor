@@ -234,12 +234,62 @@ export function reemplaza(n, r) {
 /** Grupos que escribe una receta puesta (Entra desde el lado: solo el de lo que entra). */
 const gruposPuestos = (n, r, puesta) => (r.id === 'lado' ? [GRUPO_QUE[puesta.que]] : r.grupos);
 
-/** Modo Esencial: ¿se esconde el desplegable suelto del grupo `g` porque ya lo maneja una receta? (m3nt41, 2026-12-04: dos mandos
- *  para lo mismo confunden). Se esconde si alguna receta ofrecida a `n` escribe ese grupo y el grupo está vacío o lo puso una
- *  receta. Si el grupo tiene algo a mano que ninguna receta lee, se ve (regla de oro: nunca se esconde lo que está en uso). */
-export function grupoEnReceta(n, g) {
-  const ofrecidas = recetasDe(n).filter((r) => r.grupos.includes(g));
-  if (!ofrecidas.length) return false;
-  if (!n.animation?.[g]) return true;
-  return recetasDe(n).some((r) => { const p = r.leer(n); return p && gruposPuestos(n, r, p).includes(g); });
+// ---- Mandos sencillos de tiempo en TODA tarjeta de animación (pestaña Animación, m3nt41 2026-12-07) ----
+// Los de las recetas (Velocidad, Empieza después, Separación) pasan a ser los mandos principales de cualquier efecto con
+// duración; los segundos exactos quedan en «Ajustes finos» (core/orden.js). Escriben los MISMOS campos de siempre
+// (duration, delay, step): el JSON y el export no cambian.
+
+/** Velocidades de los grupos que no tienen receta (sus "normal" = su duración por defecto). */
+const VEL_GRUPO = {
+  hover: { lenta: 0.4, normal: 0.2, rapida: 0.12 },
+  press: { lenta: 0.2, normal: 0.12, rapida: 0.08 },
+  focus: { lenta: 0.3, normal: 0.2, rapida: 0.12 },
+};
+/** Valores que también se leen como uno de la lista: 0,25 s es lo que ponen Relleno, Fondo que crece y Tarjeta que se levanta. */
+const IGUAL = { hover: { 0.25: 'normal' } };
+
+/** Tabla de velocidades del grupo (con sus datos: una entrada de todo su ancho usa la de "Entra desde el lado"), o null. */
+export function tablaVelocidad(gid, datos) {
+  if ((gid === 'appear' || gid === 'stagger') && datos?.recorrido === 'ancho') return VELOCIDADES;
+  return { appear: VEL_FUNDIDO, stagger: VEL_CASCADA, text: VEL_TEXTO }[gid] ?? VEL_GRUPO[gid] ?? null;
 }
+
+/** Los tres mandos: qué campo escriben, sus textos y su tabla de valores. */
+export const TIEMPOS = {
+  velocidad: { clave: 'duration', label: 'receta.velocidad', prefijo: 'receta.vel_', tabla: tablaVelocidad },
+  retraso: { clave: 'delay', label: 'receta.retraso', prefijo: 'receta.ret_', tabla: () => RETRASOS },
+  separacion: { clave: 'step', label: 'receta.separacion', prefijo: 'receta.sep_', tabla: () => SEPARACION },
+};
+
+/** Qué mandos de tiempo lleva la tarjeta del grupo `g` (GRUPOS_ANIM) con estos datos: los de los campos que el grupo enseña
+ *  ahora mismo (la duración no se enseña con un muelle de verdad: su tiempo es el que tarda en asentarse). */
+export function tiemposDe(g, datos, nodo) {
+  if (!datos) return [];
+  const ve = (k) => g.campos.some((f) => f.key === k && (!f.cuando || f.cuando(datos, datos.effect, nodo)));
+  return Object.keys(TIEMPOS).filter((que) => ve(TIEMPOS[que].clave) && TIEMPOS[que].tabla(g.id, datos));
+}
+
+/** Nombre del valor actual ('lenta', 'poco'…) o '' si es un valor a mano ("Otro": se ve en Ajustes finos). Nunca escribe. */
+export function leerTiempoGrupo(gid, que, datos, defectos = {}) {
+  const T = TIEMPOS[que];
+  const v = Number(datos?.[T.clave] ?? defectos[T.clave] ?? 0);
+  const tabla = T.tabla(gid, datos) ?? {};
+  const nombre = Object.entries(tabla).find(([, x]) => Math.abs(x - v) < 1e-6)?.[0];
+  return nombre ?? (que === 'velocidad' ? IGUAL[gid]?.[v] ?? '' : '');
+}
+
+/** Pone un tiempo con nombre en el grupo `gid` del nodo (llamar dentro de mutate). El texto por líneas o palabras cambia
+ *  también su ola, como la receta. Empieza después "Enseguida" borra el retraso (no deja delay: 0 en el JSON). */
+export function ponerTiempoGrupo(n, gid, que, nombre) {
+  const g = n.animation?.[gid];
+  const T = TIEMPOS[que];
+  const tabla = T?.tabla(gid, g);
+  if (!g || !tabla || !(nombre in tabla)) return;
+  if (que === 'retraso' && tabla[nombre] === 0) delete g.delay;
+  else g[T.clave] = tabla[nombre];
+  if (que === 'velocidad' && gid === 'text') {
+    const pasos = PASO_TEXTO[g.mode === 'words' ? 'palabras' : 'lineas'];
+    if (['linesm', 'lines', 'words'].includes(g.mode)) g.stagger = pasos[nombre];
+  }
+}
+

@@ -19,6 +19,8 @@ export const SVG_AVISO = '<svg class="ico-aviso" viewBox="0 0 18 18" width="14" 
 // ---- Iconos del rediseño de la interfaz (barra, panel izquierdo e inspector). Dibujo propio, mismo trazo. ----
 const icoN = (d, n = 16) => ico(d).replace('width="18" height="18"', `width="${n}" height="${n}"`);
 export const SVG_MAS = icoN('<path d="M9 3.5v11M3.5 9h11"/>');
+export const SVG_PLAY = icoN('<path d="M6 4.2v9.6L13.5 9Z" fill="currentColor"/>', 14); // ▶ Verlo aquí
+export const SVG_PLEGAR = icoN('<path d="M7 5l4 4-4 4"/>', 14); // ▸ de una tarjeta (gira al abrirse)
 export const SVG_CAPAS = icoN('<path d="M9 2.2 16 6 9 9.8 2 6Z"/><path d="M2.5 9.3 9 12.8l6.5-3.5M2.5 12.3 9 15.8l6.5-3.5"/>');
 export const SVG_PAGINA = icoN('<path d="M4 2h6.5L14 5.5V16H4Z"/><path d="M10.5 2v3.5H14"/><path d="M6.5 9h5M6.5 11.5h5"/>');
 export const SVG_FLECHA = icoN('<path d="M4.5 7 9 11.5 13.5 7"/>', 12);

@@ -11,7 +11,7 @@ import { SVG_AVISO } from './iconos.js';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Aviso breve abajo (se quita solo). */
-export function toast(texto, error = false, ms = 2600) {
+export function toast(texto, error = false, ms = 2600, accion = null) {
   let t = document.getElementById('toast-ia');
   if (!t) {
     t = document.createElement('div');
@@ -20,6 +20,14 @@ export function toast(texto, error = false, ms = 2600) {
     document.body.append(t);
   }
   t.textContent = texto;
+  // con `accion` ({ texto, fn }): un botón al final del aviso (por ejemplo Deshacer); al pulsarlo se cierra
+  if (accion) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = accion.texto;
+    b.addEventListener('click', () => { t.hidden = true; accion.fn(); });
+    t.append(' ', b);
+  }
   t.classList.toggle('error', error);
   t.hidden = false;
   clearTimeout(t._h);

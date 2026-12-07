@@ -11,7 +11,7 @@
 
 import { t as tr } from '../i18n/index.js';
 import { nombreVisible } from '../i18n/nombres.js';
-import { getState, subscribe, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, setAnimationVarios, cambiarHistoria, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
+import { getState, subscribe, mutate, gestoActivo, select, setStyle, setStyles, setPosicion, setContent, setName, setAnimation, setAnimationVarios, cambiarHistoria, moveBy, duplicateNode, removeNode, addVariant, removeVariant, moveVariant, setVariant, setVariantProp, verEstado, setIconSize, setMarquesina, setEstilosGesto } from '../core/store.js';
 import { findNode, findParent, walk, anchorValido, contarAncla, aspectoValido, capaValida } from '../core/tree.js';
 import { reducirImagen, prepararImagen, pesoMB, IMAGEN_AVISO } from './imagen.js';
 import { pasosEscena } from '../animations/scene.js';
@@ -20,7 +20,7 @@ import { modoSombra } from '../animations/base.js';
 import { effectiveStyles, TIPOS_TEXTO } from '../render/renderer.js';
 import { srcSeguro } from '../core/seguridad.js';
 import { GRUPOS } from './fields.js';
-import { SVG_AVISO, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR, SVG_MARCADOR } from './iconos.js';
+import { SVG_AVISO, SVG_PLAY, SVG_PLEGAR, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR, SVG_MARCADOR } from './iconos.js';
 import { copiarGuia, copiarInstruccion, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
 import { NOMBRES_ESTILO, estiloDe } from '../blocks/tema.js';
@@ -34,9 +34,9 @@ import { usaCarrusel } from '../animations/carrusel.js';
 import { usaFiltro, categorias } from '../animations/filtro.js';
 import { htmlCelda, initCelda } from './celda.js';
 import { leerBordes, valoresBordes, LADOS_BORDE, CLAVES_CELDA } from '../core/celda.js';
-import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo, esEsencial } from '../core/modo.js';
-import { htmlRecetas, initRecetas } from './recetas.js';
-import { grupoEnReceta } from '../animations/recetas.js';
+import { GRUPOS_MAS, opcionRara, campoFino } from '../core/orden.js';
+import { htmlAtajos, initRecetas, verGrupo, VISIBLES } from './recetas.js';
+import { TIEMPOS, tiemposDe, leerTiempoGrupo, ponerTiempoGrupo } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton, cabeEnFila, OTRO_LISTA } from './controles.js';
 import { guardarEnMisSecciones } from './galeria.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
@@ -183,18 +183,17 @@ function htmlSombra(f, v, modo, ov, tieneValor, nodo) {
     const on = p.k === 'ninguna' ? l.tipo === 'ninguna' && (!movil || ov || v !== '') : l.tipo === 'preset' && l.k === p.k;
     return `<option value="${esc(val)}"${on ? ' selected' : ''} title="${esc(p.ayuda)}">${p.txt}</option>`;
   }).join('')
-    // Modo Esencial: "Personalizada" solo se ofrece si ya la usa (core/modo.js)
-    + (l.tipo === 'custom' || !esEsencial() ? `<option value="${SOMBRA_LISTA_PERS}"${l.tipo === 'custom' ? ' selected' : ''} title="${tr('insp.sombraPersAyuda')}">${tr('insp.personalizada')}</option>` : '')
+    + `<option value="${SOMBRA_LISTA_PERS}"${l.tipo === 'custom' ? ' selected' : ''} title="${tr('insp.sombraPersAyuda')}">${tr('insp.personalizada')}</option>`
     + (l.tipo === 'otro' ? `<option value="" selected disabled>${tr('insp.otro')}</option>` : '');
   const quitar = tieneValor ? htmlQuitar('data-ctl="sombra" data-val=""', movil) : '';
   let h = `<div class="campo ctl">${etiqueta(f.label, ov)}<select data-sh-lista class="${movil && !ov ? 'heredado' : ''}" aria-label="${esc(f.label)}">${ops}</select>${quitar}</div>`;
   if (l.tipo === 'otro') return h + `<p class="modo">${tr('insp.sombraRara')}</p>`;
-  if (l.tipo === 'ninguna') return h;
+  if (l.tipo !== 'custom') return h; // los números (y su color) solo con "Personalizada": un preset es eso, un preset
   const c = l.capa, col = colorSombra(c.color);
   const px = (t) => Math.round(parseFloat(t) || 0);
   const anillo = px(c.x) === 0 && px(c.y) === 0 && px(c.blur) === 0;
   const campoNum = (k, txt, val, min, max) => `<label class="sh-n">${txt}<input type="number" data-sh="${k}" min="${min}" max="${max}" step="1" value="${val}"></label>`;
-  h += `<div class="sombra-ed ${claseCompleto(l.tipo === 'custom')}" data-sombra-ed>` +
+  h += `<div class="sombra-ed" data-sombra-ed>` +
     `<div class="fila" style="--n:${tecnica === false || anillo ? 4 : 3}">${campoNum('x', tr('insp.horizontal'), px(c.x), -200, 200)}${campoNum('y', tr('insp.vertical'), px(c.y), -200, 200)}${campoNum('blur', tr('insp.desenfoqueSombra'), px(c.blur), 0, 200)}${tecnica === false || anillo ? campoNum('spread', anillo && tecnica ? tr('campo.grosorBorde') : tr('insp.expansion'), px(c.spread), -100, 100) : ''}</div>` +
     `<div class="campo"><label>${tr('comun.color')}</label><span class="color"><input type="color" data-sh="hex" value="${col.hex}" aria-label="${tr('insp.colorSombra')}"></span></div>` +
     `<div class="campo rango"><label>${tr('comun.opacidad')}</label><span class="rango-fila"><input type="range" min="0" max="100" step="1" data-sh="alfa" value="${Math.round(col.alfa * 100)}"><output data-sh-out>${Math.round(col.alfa * 100)}%</output></span></div>` +
@@ -303,11 +302,11 @@ function heredados(page, nodo, viewMode) {
   return l;
 }
 
-/** Franja "Activo aquí" de la cabecera (vacía si no hay nada). */
-function htmlActivos(page, nodo, estilos, viewMode) {
-  const propios = activos(nodo, estilos).map((a) => `<span class="chip"><button type="button" data-ir="${a.grupo}" title="${tr('activo.ver')}">${a.svg}<span>${esc(a.texto)}</span></button>${a.quitar ? `<button type="button" class="chip-x" data-quitar="${a.grupo}" title="${tr('activo.quitar')}" aria-label="${tr('activo.quitar')}: ${esc(a.texto)}">${SVG_CERRAR}</button>` : ''}</span>`);
-  const padres = heredados(page, nodo, viewMode).map((a) => `<span class="chip padre"><button type="button" data-ir="${a.grupo}" data-sel="${a.id}" title="${tr('activo.irPadre')}">${a.svg}<span>${esc(a.texto)}</span></button></span>`);
-  return propios.length + padres.length ? `<div class="chips" aria-label="${tr('activo.titulo')}"><span class="chips-t">${tr('activo.titulo')}</span>${propios.join('')}${padres.join('')}</div>` : '';
+/** Nota de contexto de la cabecera (solo si hay algo): lo que le afecta desde arriba (un padre fijo, una escena), con un clic
+ *  para ir. Lo propio ya no se repite arriba: cada efecto puesto es su tarjeta, y la pestaña Animación lleva cuántos hay. */
+function htmlContexto(page, nodo, viewMode) {
+  const padres = heredados(page, nodo, viewMode).map((a) => `<button type="button" class="contexto-ir" data-ir="${a.grupo}" data-sel="${a.id}" title="${tr('activo.irPadre')}">${a.svg}<span>${esc(a.texto)}</span></button>`);
+  return padres.length ? `<div class="contexto" data-contexto>${padres.join('')}</div>` : '';
 }
 
 /** "en <padre>" de la línea de debajo del nombre: un clic sube a la caja madre (y otro, a la suya). La ruta entera ya está
@@ -359,29 +358,60 @@ function htmlGuia(page, viewMode) {
 /** Campos de una tarjeta de animación (el selector principal va aparte, en `sel`, para la cabecera). Lo usan las tarjetas de
  *  la pestaña Animación y la tarjeta "Este bloque" (P2), así los dos enseñan y escriben exactamente lo mismo. */
 function htmlCamposAnim(g, nodo, datos, page) {
-  let h = '', sel = '';
+  let h = '', sel = '', finos = '';
   for (const f of g.campos) {
     if (f.key !== g.principal && !datos) continue; // apagado: solo se ve el selector principal
     if (f.cuando && !f.cuando(datos, datos?.effect, nodo)) continue;
-    if (f.key !== g.principal && campoOculto(g.id, f.key, datos, g.defaults)) continue; // modo Esencial: duración, curva a mano…
     if (f.kind === 'nota') { h += `<p class="modo">${SVG_AVISO} ${esc(f.texto)}</p>`; continue; } // aviso corto del efecto elegido
     const v = datos?.[f.key] ?? g.defaults[f.key] ?? '';
     const a = `data-a="${g.id}.${f.key}"`;
+    let c = '';
     if (f.kind === 'select') {
       const vSel = f.key === g.principal ? (datos?.[f.key] ?? '') : v;
-      const opts = (f.opcionesNodo ? f.opcionesNodo(nodo) : f.options).filter(([val]) => !opcionOculta(g.id, f.key, val, vSel)).map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
-      if (f.key === g.principal) sel = `<select ${a} aria-label="${g.titulo}: ${f.label}">${opts}</select>`;
-      else h += `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
+      // lo raro (core/orden.js) no se esconde: va al final de la lista, en «Más efectos»
+      const op = ([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`;
+      const todas = f.opcionesNodo ? f.opcionesNodo(nodo) : f.options;
+      const raras = todas.filter(([val]) => opcionRara(g.id, f.key, val));
+      const opts = todas.filter((o) => !raras.includes(o)).map(op).join('') + (raras.length ? `<optgroup label="${tr('anim.masEfectos')}">${raras.map(op).join('')}</optgroup>` : '');
+      if (f.key === g.principal) { sel = `<select ${a} aria-label="${g.titulo}: ${f.label}">${opts}</select>`; continue; }
+      c = `<div class="campo"><label>${f.label}</label><select ${a}>${opts}</select></div>`;
     } else if (f.kind === 'color') {
-      h += `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
+      c = `<div class="campo"><label>${f.label}</label><input type="color" ${a} value="${aHex(v) ?? '#7c5cff'}"></div>`;
     } else if (f.kind === 'text') { // texto libre (p. ej. las categorías de la galería con filtro)
-      h += `<div class="campo"><label>${f.label}</label><input type="text" ${a} value="${esc(v)}" placeholder="${esc(f.placeholder ?? '')}"></div>`;
+      c = `<div class="campo"><label>${f.label}</label><input type="text" ${a} value="${esc(v)}" placeholder="${esc(f.placeholder ?? '')}"></div>`;
     } else {
-      h += `<div class="campo"><label>${f.label}</label><input type="number" ${a} data-num step="${f.step ?? 1}" min="${f.min ?? 0}"${f.max != null ? ` max="${f.max}"` : ''} value="${v}"></div>`;
-      if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); h += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }
+      c = `<div class="campo"><label>${f.label}</label><input type="number" ${a} data-num step="${f.step ?? 1}" min="${f.min ?? 0}"${f.max != null ? ` max="${f.max}"` : ''} value="${v}"></div>`;
+      if (g.id === 'scenestep' && f.key === 'step') { const av = avisoPaso(page, nodo, v); c += `<p class="modo" data-aviso-paso${av ? '' : ' hidden'}>${av}</p>`; }
     }
+    if (campoFino(g.id, f.key)) finos += c; else h += c; // segundos, curva, distancia…: en «Ajustes finos»
   }
-  return { h, sel };
+  return { h, sel, finos };
+}
+
+/** «Ajustes finos ▸» de una tarjeta de animación (plegado salvo que el usuario lo abriera o algo fino no sea el de fábrica). */
+function htmlFinos(g, datos, finos, abierto) {
+  if (!finos) return '';
+  const raro = ['ease', 'distance', 'angle', 'orden', 'textoFijo'].some((k) => datos && k in datos && String(datos[k]) !== String(g.defaults[k] ?? ''));
+  return `<details class="avanzado finos" data-g="anim.${g.id}"${abierto || raro ? ' open' : ''}><summary>${tr('anim.finos')}</summary>${finos}</details>`;
+}
+
+/** Un mando de tiempo (Velocidad, Empieza después, Separación) con la regla de siempre: botones si caben, lista si no; «Otro» (⋯)
+ *  abre «Ajustes finos» con el cursor en sus segundos. Leer nunca escribe: un valor a mano se ve como «Otro». */
+function htmlTiempo(g, que, datos) {
+  const T = TIEMPOS[que];
+  const tabla = T.tabla(g.id, datos);
+  const actual = leerTiempoGrupo(g.id, que, datos, g.defaults);
+  const ops = Object.keys(tabla).map((k) => ({ val: k, txt: tr(`${T.prefijo}${k}`), on: k === actual, seg: tabla[k] }));
+  const a = `${g.id}.${que}`, clave = `${g.id}.${T.clave}`;
+  const segs = (n) => `${String(n).replace('.', tr('comun.decimal'))} s`;
+  if (cabeEnFila(ops, { otro: true })) {
+    const bs = ops.map((o) => `<button type="button" data-anim-t="${a}" data-val="${o.val}" class="${o.on ? 'on' : ''}" title="${segs(o.seg)}">${o.txt}</button>`).join('');
+    return `<div class="campo ctl"><label>${tr(T.label)}</label><div class="botones">${bs}<button type="button" class="otro ${actual ? '' : 'on'}" data-anim-t-otro="${clave}" title="${tr('anim.exactoAyuda')}"><span class="sr">${tr('insp.otro')}</span></button></div></div>`;
+  }
+  const v = datos?.[T.clave] ?? g.defaults[T.clave] ?? 0;
+  const opts = ops.map((o) => `<option value="${o.val}"${o.on ? ' selected' : ''}>${o.txt} · ${segs(o.seg)}</option>`).join('')
+    + `<option value="${OTRO_LISTA}"${actual ? '' : ' selected'}>${actual ? `${tr('insp.otro')}…` : segs(v)}</option>`;
+  return `<div class="campo ctl"><label>${tr(T.label)}</label><select data-anim-t-lista="${a}" data-clave="${clave}">${opts}</select></div>`;
 }
 
 /** Tarjeta "Este bloque" (P2): al pinchar una sección, los mandos que la definen aunque vivan en una caja de dentro (la
@@ -391,13 +421,13 @@ function htmlEsteBloque(page, seccion) {
   return cajasDelBloque(seccion).map(({ caja, grupo: gid }) => {
     const g = GRUPOS_ANIM.find((x) => x.id === gid);
     if (!g) return '';
-    const { h, sel } = htmlCamposAnim(g, caja, caja.animation[gid], page);
+    const { h, sel, finos } = htmlCamposAnim(g, caja, caja.animation[gid], page);
     const hijos = caja.children ?? [];
     const ultimo = hijos[hijos.length - 1];
     const pie = `<div class="este-pie"><span>${tr('esteBloque.cuantos', { n: hijos.length })}</span>`
       + (ultimo ? `<button type="button" data-anadir-igual="${ultimo.id}">${SVG_MAS}${tr('esteBloque.anadir')}</button>` : '')
       + `<button type="button" data-sel="${caja.id}" data-ir="${gid}">${tr('esteBloque.irCaja')}</button></div>`;
-    return `<section class="este-bloque" data-destino="${caja.id}" data-grupo-bloque="${gid}"><p class="este-eti" title="${tr('esteBloque.que')}">${tr('esteBloque.titulo')}</p><div class="anim-cab"><div><h3>${g.titulo}</h3></div>${sel}</div><div class="anim-cuerpo">${h}${pie}</div></section>`;
+    return `<section class="este-bloque" data-destino="${caja.id}" data-grupo-bloque="${gid}"><p class="este-eti" title="${tr('esteBloque.que')}">${tr('esteBloque.titulo')}</p><div class="anim-cab"><div><h3>${g.titulo}</h3></div>${sel}</div><div class="anim-cuerpo">${h}${htmlFinos(g, caja.animation[gid], finos, false)}${pie}</div></section>`;
   }).join('');
 }
 
@@ -416,13 +446,14 @@ export function initInspector(host) {
   let contSliders = 0;
   const abiertos = new Set(); // grupos cuyo "Avanzado" el usuario abrió (se conservan al reconstruir el panel)
   const anadidos = new Set(); // campos opcionales a la vista ("grupo.clave"): los puestos y los que se añadieron con «+» (solo memoria)
+  const animAbiertas = new Set(); // tarjetas de animación desplegadas (por id de grupo; se borran al cambiar de elemento)
 
   function dibujar() {
     const { page, selectedId, viewMode } = getState();
     host.classList.toggle('movil', viewMode === 'mobile');
     const nodo = selectedId ? findNode(page, selectedId) : null;
     const idPrevio = idDibujado;
-    if ((nodo?.id ?? null) !== idDibujado) { abiertos.clear(); anadidos.clear(); buscando = ''; salto = null; }
+    if ((nodo?.id ?? null) !== idDibujado) { abiertos.clear(); anadidos.clear(); animAbiertas.clear(); buscando = ''; salto = null; }
     idDibujado = nodo?.id ?? null;
     if (!nodo) {
       host.innerHTML = `<div class="insp-cuerpo">${htmlGuia(page, viewMode)}</div>`;
@@ -449,7 +480,7 @@ export function initInspector(host) {
     const cabecera = `<header class="insp-cab"><div class="insp-fila"><span class="insp-ico" aria-hidden="true">${SVG_TIPO[mqDe ? 'marquesina' : nodo.type] ?? SVG_TIPO.section}</span>
       <div class="insp-nom"><input data-name value="${esc(nombreVisible(nodo.name))}" aria-label="${tr('insp.nombre')}" title="${tr('insp.nombre')}">
       <div class="insp-tipo">${mqDe ? tr('tipo.marquesina') : TIPO_ES[nodo.type] ?? nodo.type}${htmlPadre(page, nodo)}${viewMode === 'mobile' ? ` · <b>${tr('comun.movil')}</b>` : ''}</div></div>${acciones}</div>
-      ${viewMode === 'mobile' ? `<p class="aviso-movil">${tr('insp.avisoMovil')}</p>` : ''}${htmlActivos(page, nodo, estilos, viewMode)}</header>`;
+      ${viewMode === 'mobile' ? `<p class="aviso-movil">${tr('insp.avisoMovil')}</p>` : ''}${htmlContexto(page, nodo, viewMode)}</header>`;
 
     // ---- Las 3 pestañas (Contenido / Estilo / Animación): cada pieza se añade a la que le toca ----
     const N = { contenido: '', estilo: '', movimiento: '' };
@@ -462,8 +493,7 @@ export function initInspector(host) {
       // con una historia al hacer scroll, el scroll suave va solo (Automático) salvo que se elija Sí o No (animations/scrollsuave.js)
       const hayHistoria = paginaUsaHistoria(nodo);
       cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>`;
-      // Scroll suave: en modo Esencial solo se ofrece si ya está encendido (core/modo.js)
-      contAv += grupo('pagina', tr('tipo.pagina'), `<div class="${claseCompleto(c.smoothScroll !== undefined || hayHistoria)}"><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-tri>${hayHistoria ? `<option value="" ${c.smoothScroll === undefined ? 'selected' : ''}>${tr('pagina.scrollAuto')}</option>` : ''}<option value="no" ${c.smoothScroll === false || (!hayHistoria && !c.smoothScroll) ? 'selected' : ''}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll === true ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
+      contAv += grupo('pagina', tr('tipo.pagina'), `<div><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-tri>${hayHistoria ? `<option value="" ${c.smoothScroll === undefined ? 'selected' : ''}>${tr('pagina.scrollAuto')}</option>` : ''}<option value="no" ${c.smoothScroll === false || (!hayHistoria && !c.smoothScroll) ? 'selected' : ''}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll === true ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
         <p class="modo">${tr('pagina.notaScroll')}</p></div>
         <div class="campo"><label>${tr('pagina.estilo')}</label><select data-c="estilo">${NOMBRES_ESTILO.map((k) => `<option value="${k}" ${estiloDe(nodo) === k ? 'selected' : ''}>${tr(`estilo.${k}`)}</option>`).join('')}</select></div>
         <p class="modo">${tr('pagina.notaEstilo')}</p>
@@ -497,15 +527,18 @@ export function initInspector(host) {
         <div class="campo v"><label>${tr('insp.alt')}</label><input data-c="alt" value="${esc(c.alt)}"></div>`;
     }
     if (nodo.type === 'section' && nodo.animation?.scene?.steps) cima += `<button type="button" class="ir-escena" data-ir="scene">${SVG_ESCENA}${tr('escena.editar', { n: pasosEscena(nodo) })}</button>`;
-    // Ancla: en Esencial solo en secciones (o si ya tiene una); en Completo también en cajas (core/contexto.js)
-    if ((nodo.type === 'section' || nodo.type === 'container') && ofreceEstilo('ancla', nodo, { esencial: esEsencial(), enUso: !!c.anchor })) {
+    // Ancla: en secciones (o si ya tiene una); en cajas, al final de Contenido con «+ Ancla» (core/contexto.js)
+    const masChips = { contenido: [], estilo: [], movimiento: [] }; // «+ Nombre» de lo raro, al final de su pestaña
+    const ofertaAncla = (nodo.type === 'section' || nodo.type === 'container') && ofreceEstilo('ancla', nodo, { enUso: !!c.anchor });
+    if (ofertaAncla === 'mas' && !anadidos.has('grupo.ancla')) masChips.contenido.push(['grupo.ancla', tr('ancla.titulo')]);
+    else if (ofertaAncla) {
       anclaH = grupo('ancla', tr('ancla.titulo'), `<div class="campo"><label>${tr('ancla.id')}</label><input data-anchor value="${esc(c.anchor)}" placeholder="${tr('ancla.ejemplo')}"></div>
         <p class="modo" data-aviso-ancla>${avisoAncla(page, nodo, c.anchor ?? '')}</p>`);
     }
     let iaPage = '';
     if (nodo.type === 'page') {
       iaPage = grupo('ia', tr('ia.titulo'), `<p class="modo">${tr('ia.ayuda')}</p>
-        <div class="ia-botones"><button type="button" data-ia="copiar" class="${claseCompleto()}">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="enlace">${SVG_ENLACE} ${tr('ia.copiarEnlace')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
+        <div class="ia-botones"><button type="button" data-ia="copiar">${SVG_COPIAR} ${tr('ia.copiar')}</button><button type="button" data-ia="enlace">${SVG_ENLACE} ${tr('ia.copiarEnlace')}</button><button type="button" data-ia="pegar">${SVG_PEGAR} ${tr('ia.pegar')}</button></div>`);
     }
     // Menú hamburguesa en móvil: en cualquier sección que parezca una barra (por su forma o su nombre) o que ya lo tenga
     if (nodo.type === 'section' && (c.menuMovil === true || pareceBarra(nodo))) {
@@ -534,7 +567,13 @@ export function initInspector(host) {
       // Contexto (core/contexto.js): "Fijo" solo en la barra (Esencial) o en secciones y cajas (Completo); imagen de fondo en
       // secciones y tarjetas (Esencial). Lo que ya está puesto se ve siempre.
       const enUsoE = g.campos.some((f) => f.key && (f.key in nodo.styles.base || f.key in nodo.styles.mobile));
-      if (!ofreceEstilo(g.id, nodo, { padre: padreNodo, esencial: esEsencial(), enUso: enUsoE, arriba: page.children.indexOf(nodo) >= 0 && page.children.indexOf(nodo) < 2 })) continue;
+      const oferta = ofreceEstilo(g.id, nodo, { padre: padreNodo, enUso: enUsoE, arriba: page.children.indexOf(nodo) >= 0 && page.children.indexOf(nodo) < 2 });
+      if (!oferta) continue;
+      if (oferta === 'mas' && !anadidos.has(`grupo.${g.id}`) && !planoPage) {
+        const pest = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo';
+        masChips[pest].push([`grupo.${g.id}`, g.titulo]);
+        continue;
+      }
       const ofrecidos = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
       // Campos opcionales (fields.js): se ven si ya tienen valor o si se añadieron con «+»; los demás quedan como «+ Nombre» al final.
       // Una vez a la vista no se esconden mientras el elemento siga elegido (vaciar el campo no lo hace desaparecer bajo el cursor).
@@ -590,15 +629,15 @@ export function initInspector(host) {
           h = htmlControl(f, vC, viewMode, ovC, tieneValor);
           conControl.push({ f, v, ov: ovC, personalizado: modeloControl(f, vC, viewMode).personalizado, estilos });
         } else if (f.kind === 'mover') {
-          // Celda de la cuadrícula: en modo Esencial solo si ya tiene una celda propia (core/modo.js)
+          // Celda de la cuadrícula: plegada salvo que ya tenga una celda propia
           const celdaPropia = CLAVES_CELDA.some((k) => k in (viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base));
-          h = enApilado ? htmlPuntos(estilos) : enRejilla ? htmlPuntos(estilos, true) + `<div class="${claseCompleto(celdaPropia)}">${htmlCelda(nodo, estilos, padreNodo, viewMode === 'mobile')}</div>` : nodo.type === 'container' ? '' : htmlMover();
+          h = enApilado ? htmlPuntos(estilos) : enRejilla ? htmlPuntos(estilos, true) + `<details class="avanzado celda-det" data-g="celda"${celdaPropia || abiertos.has('celda') ? ' open' : ''}><summary>${tr('celda.plegado')}</summary>${htmlCelda(nodo, estilos, padreNodo, viewMode === 'mobile')}</details>` : nodo.type === 'container' ? '' : htmlMover();
         } else if (f.kind === 'bordes') {
           const { valor, lados } = leerBordes(estilos);
           const ovB = viewMode === 'mobile' && ['border', ...LADOS_BORDE].some((k) => k in nodo.styles.mobile);
           const nombres = ['comun.arriba', 'comun.derecha', 'comun.abajo', 'comun.izquierda'];
           h = htmlTexto(f.key, valor, f.placeholder, f.label, ovB)
-            + `<div class="campo campo-lados ${claseCompleto(lados.some((x) => !x))}"><label>${tr('campo.bordeLados')}</label><div class="botones" data-bordes="${lados.map(Number).join('')}">`
+            + `<div class="campo campo-lados"><label>${tr('campo.bordeLados')}</label><div class="botones" data-bordes="${lados.map(Number).join('')}">`
             + lados.map((on, i) => `<button type="button" data-borde-lado="${i}" class="lado l${i}${on ? ' on' : ''}" aria-pressed="${on}" title="${tr(nombres[i])}" aria-label="${tr('campo.borde')}: ${tr(nombres[i])}"><i></i></button>`).join('') + '</div></div>';
         } else if (f.kind === 'cruceta') {
           const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
@@ -641,8 +680,7 @@ export function initInspector(host) {
         const crudosDe = (c) => (c.f.crudos ?? [{ key: c.f.key, label: c.f.crudo ?? c.f.label, placeholder: c.f.placeholder }])
           .map((r) => ({ ...r, v: c.estilos[r.key] ?? '', ov: viewMode === 'mobile' && r.key in nodo.styles.mobile }));
         const abrir = abiertos.has(g.titulo) || conControl.some((c) => c.personalizado || crudosDe(c).some((r) => avisoCss(r.key, r.v)));
-        // "Escribir el valor a mano": en modo Esencial solo si ya hay un valor a mano o algo raro (core/modo.js)
-        G += `<details class="avanzado ${claseCompleto(abrir)}" data-g="${esc(g.titulo)}"${abrir ? ' open' : ''}><summary>${tr('insp.aMano')}</summary>` +
+        G += `<details class="avanzado" data-g="${esc(g.titulo)}"${abrir ? ' open' : ''}><summary>${tr('insp.aMano')}</summary>` +
           // botones: la cruceta vive aquí (arriba ya tienen Chico / Mediano / Grande)
           conControl.map((c) => (c.cruz ?? '') + (c.f.kind === 'tamanoBoton' ? `<div class="campo v campo-cruceta">${etiqueta(tr('campo.padding'), c.ov)}${htmlCruceta('padding', c.estilos, viewMode === 'mobile' && !c.ov)}</div>` : '') + crudosDe(c).map((r) => htmlTexto(r.key, r.v, r.placeholder, r.label, r.ov)).join('')).join('') + '</details>';
       }
@@ -655,22 +693,26 @@ export function initInspector(host) {
     }
 
     // ---- Animaciones (los grupos viven en src/animations/) ----
+    // Cada efecto, UNA tarjeta: puesta, se ve en una línea (título · efecto · ▶ · ×) y se despliega con un clic; dentro, sus
+    // mandos (Velocidad, Empieza después…) y «Ajustes finos ▸». Lo raro sin poner va al final como «+ Nombre» (core/orden.js).
     for (const g of GRUPOS_ANIM) {
       if (!g.tipos.includes(nodo.type)) continue;
       // "Paso de escena" solo se ofrece a hijos directos de una escena (o si ya lo tienen puesto)
       if (g.soloEnEscena && !nodo.animation?.[g.id] && !findParent(page, nodo.id)?.animation?.scene?.steps) continue;
       // "Categoría del filtro" solo dentro de una galería con filtro (o si ya la tiene puesta)
       if (g.soloEnFiltro && !nodo.animation?.[g.id] && !usaFiltro(findParent(page, nodo.id))) continue;
-      // Modo Esencial: los grupos que no ofrece se saltan, salvo que el elemento ya los use (core/modo.js)
       const enUsoG = Array.isArray(nodo.animation?.[g.id]) ? nodo.animation[g.id].length > 0 : !!nodo.animation?.[g.id];
-      if (grupoOculto(g.id, enUsoG)) continue;
       // Contexto (core/contexto.js): efectos de lista solo en cajas con una lista (y uno a la vez), la escena vieja solo si está
-      // puesta, y en Esencial nada de parallax en textos ni arrastrar un título. Lo puesto se ve siempre.
-      if (!enUsoG && !ofreceAnim(g.id, nodo, { padre: findParent(page, nodo.id), esencial: esEsencial() })) continue;
-      if (esEsencial() && grupoEnReceta(nodo, g.id)) continue; // lo maneja una receta: un solo mando para cada cosa
+      // puesta; parallax en un texto o arrastrar un título, al final. Lo puesto se ve siempre.
+      const oferta = enUsoG || ofreceAnim(g.id, nodo, { padre: findParent(page, nodo.id) });
+      if (!oferta) continue;
+      if (!enUsoG && (oferta === 'mas' || GRUPOS_MAS.has(g.id)) && !anadidos.has(`anim.${g.id}`)) {
+        masChips.movimiento.push([`anim.${g.id}`, g.propio ? tr('estados.titulo') : g.titulo]);
+        continue;
+      }
       if (g.propio) { tarjetas[g.id] = grupo(g.id, tr('estados.titulo'), htmlEstados(nodo, getState().verEstado)); continue; } // los estados tienen su propia sección
       let datos = nodo.animation?.[g.id]; // undefined = grupo apagado
-      let h = '', sel = ''; // sel = el selector principal, que va en la cabecera de la tarjeta
+      let h = ''; // lo que va dentro de la tarjeta antes de los campos
       // "Dónde": en una caja con una fila o lista de cosas iguales (enlaces, fotos, iconos, tarjetas), los efectos de ratón se
       // pueden poner en CADA uno (lo normal) o en la caja entera. Con "cada", la tarjeta lee y escribe los de los hijos.
       let reparto = '';
@@ -699,27 +741,40 @@ export function initInspector(host) {
       if (g.id === 'parallax' && datos?.effect && ancestrosConScroll(page, nodo.id, viewMode).length) {
         h += `<p class="modo aviso-parallax">${SVG_AVISO} ${tr('insp.notaParallax')}</p>`;
       }
-      const cf = htmlCamposAnim(g, nodo, datos, page); h += cf.h; sel = cf.sel;
-      if (g.id === 'scene' && datos) h += ayuda(tr('escena.nota'));
-      tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}" data-grupo="${g.id}"${reparto} data-kw="${esc(kw(g.id))}"><div class="anim-cab"><div><h3>${g.titulo}</h3><p class="anim-que">${tr(`que.${g.id}`)}</p></div>${sel}</div>${h ? `<div class="anim-cuerpo">${h}</div>` : ''}</section>`;
+      const cf = htmlCamposAnim(g, nodo, datos, page);
+      const cuerpo = h + cf.h + tiemposDe(g, datos, nodo).map((que) => htmlTiempo(g, que, datos)).join('')
+        + htmlFinos(g, datos, cf.finos, abiertos.has(`anim.${g.id}`)) + (g.id === 'scene' && datos ? ayuda(tr('escena.nota')) : '');
+      const abierta = !!datos && animAbiertas.has(g.id);
+      const que = esc(tr(`que.${g.id}`));
+      const titulo = datos && cuerpo
+        ? `<button type="button" class="anim-tit" data-plegar="${g.id}" aria-expanded="${abierta}" title="${que}">${SVG_PLEGAR}<h3>${g.titulo}</h3></button>`
+        : `<div class="anim-tit" title="${que}"><h3>${g.titulo}</h3></div>`;
+      const ver = datos && !reparto && VISIBLES.includes(g.id) ? `<button type="button" class="anim-ver" data-ver-anim="${g.id}" title="${tr('anim.verAqui')}" aria-label="${tr('anim.verAqui')}">${SVG_PLAY}</button>` : '';
+      const quitar = datos ? htmlQuitar(`data-quitar="${g.id}"`, false) : '';
+      tarjetas[g.id] = `<section class="anim${datos ? ' on' : ''}${abierta ? ' abierta' : ''}" data-grupo="${g.id}"${reparto} data-kw="${esc(kw(g.id))}"><div class="anim-cab">${titulo}${cf.sel}${ver}${quitar}</div>${cuerpo ? `<div class="anim-cuerpo"${datos && !abierta ? ' hidden' : ''}>${cuerpo}</div>` : ''}</section>`;
     }
-    // Recetas (animaciones de un clic): arriba de todo, solo en Esencial; en Completo se ven sus desplegables (ui/recetas.js)
-    if (esEsencial()) N.movimiento += htmlRecetas(nodo);
+    // Atajos (recetas de un clic): arriba de todo; solo rellenan las tarjetas de abajo (ui/recetas.js)
+    N.movimiento += htmlAtajos(nodo);
     for (const [cat, ids] of CATEGORIAS) {
       const dentro = ids.map((k) => tarjetas[k] ?? '').join('');
       if (dentro) N.movimiento += `<h4 class="cat">${tr(`cat.${cat}`)}</h4>${dentro}`;
     }
+    // lo raro sin poner: «+ Nombre» al final de cada pestaña (no escribe nada: solo enseña su tarjeta o su grupo)
+    // cada «+» lleva las palabras de su grupo: el buscador también lo encuentra ("sticky" → «+ Fijo al hacer scroll»)
+    const htmlMas = (l) => (l.length ? `<div class="anadir-campos mas-efectos" data-mas>${l.map(([k, txt]) => `<button type="button" data-anadir="${k}" data-kw="${esc(kw(k.replace(/^(grupo|anim)\./, '')))}">+ ${txt}</button>`).join('')}</div>` : '');
+    if (masChips.movimiento.length) N.movimiento += `<h4 class="cat">${tr('anim.masEfectos')}</h4>${htmlMas(masChips.movimiento)}`;
     if (nodo.type !== 'page') N.movimiento += grupo('efectos', tr('efectos.titulo'), '<div class="efectos-acciones">'
       + `<button type="button" data-efectos="copiar" title="Ctrl+Alt+C">${tr('efectos.copiar')}</button>`
       + `<button type="button" data-efectos="pegar" title="Ctrl+Alt+V">${tr('efectos.pegar')}</button>`
       + `<button type="button" data-efectos="hermanos" title="${tr('efectos.hermanosAyuda')}">${tr('efectos.hermanos')}</button>`
       + `${nodo.type === 'button' ? `<button type="button" data-efectos="recomendados" title="${tr('efectos.recomendadosAyuda')}">${tr('efectos.recomendados')}</button>` : ''}</div>`);
     if (N.movimiento) N.movimiento = `<div class="previa-aviso"><span>${tr('insp.animQuieta')}</span><button type="button" data-guia="previa">${SVG_OJO}${tr('comun.vistaPrevia')}</button></div>` + N.movimiento;
-    if (nodo.type !== 'page') N.contenido += (cima || cont ? `<div class="insp-cima grupo" data-grupo="principal">${cima}${cont}</div>` : '') + gruposCont + contAv + anclaH;
+    if (nodo.type !== 'page') N.contenido += (cima || cont ? `<div class="insp-cima grupo" data-grupo="principal">${cima}${cont}</div>` : '') + gruposCont + contAv + anclaH + htmlMas(masChips.contenido);
+    N.estilo += htmlMas(masChips.estilo);
 
     // JSON del nodo, plegado (útil para depurar); fuera de las pestañas, al final
     const { children, ...resto } = nodo;
-    const jsonNodo = `<details class="json ${claseCompleto()}"><summary>${tr('insp.json')}</summary><pre>${esc(JSON.stringify(resto, null, 2))}</pre></details>`;
+    const jsonNodo = `<details class="json"><summary>${tr('insp.json')}</summary><pre>${esc(JSON.stringify(resto, null, 2))}</pre></details>`;
 
     // ---- Montaje: buscador + pestañas (fijos) y una <section> por pestaña ----
     const buscador = `<label class="buscar">${SVG_LUPA}<input type="search" data-buscar placeholder="${tr('insp.buscar')}" aria-label="${tr('insp.buscar')}" value="${esc(buscando)}"></label>`;
@@ -779,6 +834,14 @@ export function initInspector(host) {
     const nivel = g.closest('[data-nivel]')?.dataset.nivel;
     if (nivel && !todo) { salto = { id: idDibujado, nivel }; mostrarPestana(); }
     if (g.tagName === 'DETAILS') g.open = true;
+    // una tarjeta de efecto plegada se despliega (y lo recuerda mientras siga elegido este elemento)
+    const plegado = g.matches('section.anim') && g.querySelector('.anim-cuerpo[hidden]');
+    if (plegado) {
+      plegado.hidden = false;
+      g.classList.add('abierta');
+      g.querySelector('[data-plegar]')?.setAttribute('aria-expanded', 'true');
+      animAbiertas.add(id);
+    }
     const cuerpo = host.querySelector('.insp-cuerpo');
     cuerpo.scrollTo({ top: cuerpo.scrollTop + g.getBoundingClientRect().top - cuerpo.getBoundingClientRect().top - 12, behavior: 'instant' });
     g.classList.remove('destello');
@@ -797,8 +860,15 @@ export function initInspector(host) {
       if (si) n++;
       if (si && q && g.tagName === 'DETAILS') g.open = true;
     });
+    // lo que aún no está puesto (los «+» de "Más efectos" y de cada pestaña) también se encuentra
+    host.querySelectorAll('[data-mas] [data-anadir]').forEach((b) => {
+      const si = !q || normal(b.textContent + ' ' + (b.dataset.kw ?? '')).includes(q);
+      b.hidden = !si;
+      if (si && q) n++;
+    });
+    host.querySelectorAll('[data-mas]').forEach((m) => { m.hidden = !!q && !m.querySelector('[data-anadir]:not([hidden])'); });
     host.querySelectorAll('.cat, .previa-aviso, .insp-pie').forEach((e) => { e.hidden = !!q; });
-    host.querySelectorAll('[data-nivel]').forEach((e) => { e.hidden = !!q && !e.querySelector('[data-grupo]:not([hidden])'); });
+    host.querySelectorAll('[data-nivel]').forEach((e) => { e.hidden = !!q && !e.querySelector('[data-grupo]:not([hidden]), [data-mas]:not([hidden])'); });
     let vacio = host.querySelector('.sin-resultados');
     if (!n && q) {
       if (!vacio) { vacio = document.createElement('p'); vacio.className = 'sin-resultados modo'; host.querySelector('.insp-cuerpo').prepend(vacio); }
@@ -815,6 +885,27 @@ export function initInspector(host) {
     if (g === 'pegado') setPosicion(id, viewMode === 'mobile' && nodo.styles.base.position === 'sticky' ? 'static' : '');
     else setAnimation(id, g, GRUPOS_ANIM.find((x) => x.id === g).principal, '');
     toast(tr(viewMode === 'mobile' && g !== 'pegado' ? 'activo.quitadoTodo' : 'activo.quitado'));
+  }
+
+  /** A quién escribe un mando de la tarjeta: los hijos ("Dónde: cada uno"), la caja de "Este bloque" o el elemento. */
+  const destinos = (el) => el.closest('section.anim[data-reparto]')?.dataset.reparto?.split(',')
+    ?? (el.closest('[data-destino]') ? [el.closest('[data-destino]').dataset.destino] : [idDibujado]);
+
+  /** Pone un tiempo con nombre (Lenta, Un poco, Poca…) en el grupo: un paso de Deshacer, también en varios hijos. */
+  function ponerTiempo(el, ref, nombre) {
+    const [gid, que] = ref.split('.');
+    const ids = destinos(el);
+    forzar = true;
+    mutate((page) => { for (const i of ids) { const n = findNode(page, i); if (n) ponerTiempoGrupo(n, gid, que, nombre); } });
+  }
+
+  /** «Otro» de un mando de tiempo: abre «Ajustes finos» de su tarjeta y deja el cursor en los segundos (no escribe nada). */
+  function abrirFino(ref) {
+    const [gid, clave] = ref.split('.');
+    abiertos.add(`anim.${gid}`);
+    const det = host.querySelector(`details[data-g="anim.${gid}"]`);
+    if (det) det.open = true;
+    det?.querySelector(`[data-a="${gid}.${clave}"]`)?.focus();
   }
 
   /** "Otro": abre "Escribir el valor a mano" y deja el cursor en el campo de texto de esa propiedad (no escribe nada).
@@ -918,8 +1009,12 @@ export function initInspector(host) {
     else if (t.dataset.donde) { // "Dónde" (la caja o cada uno): solo cambia lo que enseña la tarjeta; no escribe nada
       dondeElegido.set(`${id}:${t.dataset.donde}`, t.value);
       dibujar();
+    } else if (t.dataset.animTLista) { // mando de tiempo dibujado como lista
+      if (t.value === OTRO_LISTA) abrirFino(t.dataset.clave);
+      else ponerTiempo(t, t.dataset.animTLista, t.value);
     } else if (t.dataset.a) {
       const [grupo, key] = t.dataset.a.split('.');
+      if (t.value && key === GRUPOS_ANIM.find((g) => g.id === grupo)?.principal) animAbiertas.add(grupo); // al encenderlo, abierta
       const num = t.dataset.num !== undefined;
       const valor = num ? (t.value === '' ? '' : +t.value) : t.value;
       const enCada = t.closest('section.anim[data-reparto]')?.dataset.reparto; // "Dónde: cada uno" → en todos los hijos, un solo paso
@@ -968,7 +1063,7 @@ export function initInspector(host) {
   });
 
   initMover(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
-  initRecetas(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
+  initRecetas(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; }, alPoner: (grupos) => grupos.forEach((g) => animAbiertas.add(g)), irA: (g) => { animAbiertas.add(g); dibujar(); saltar(g); } });
   initCelda(host, { idActual: () => idDibujado, forzarDibujo: () => { forzar = true; } });
   initCruceta(host, { idActual: () => idDibujado, forzarDibujo: (si = true) => { forzar = si; } });
 
@@ -979,13 +1074,40 @@ export function initInspector(host) {
     // «+ Nombre»: muestra el campo opcional vacío y lleva el cursor a él. No escribe nada en la página.
     const an = e.target.closest('[data-anadir]');
     if (an) {
-      anadidos.add(an.dataset.anadir);
+      const k = an.dataset.anadir;
+      anadidos.add(k);
       dibujar();
-      const fila = host.querySelector(`[data-opc="${CSS.escape(an.dataset.anadir)}"]`);
-      fila?.scrollIntoView({ block: 'nearest' });
-      fila?.querySelector('input:not([type=color]), select, button:not(.quitar)')?.focus({ preventScroll: true });
+      const fila = host.querySelector(`[data-opc="${CSS.escape(k)}"]`);
+      if (fila) {
+        fila.scrollIntoView({ block: 'nearest' });
+        fila.querySelector('input:not([type=color]), select, button:not(.quitar)')?.focus({ preventScroll: true });
+      } else if (/^(anim|grupo)\./.test(k)) { // un efecto o un grupo raro: a su tarjeta, con el cursor en su primer mando
+        const gid = k.slice(k.indexOf('.') + 1);
+        saltar(gid);
+        host.querySelector(`[data-grupo="${CSS.escape(gid)}"]`)?.querySelector('select, input, button:not(.quitar)')?.focus({ preventScroll: true });
+      }
       return;
     }
+    // Tarjeta de animación: desplegar / plegar (no escribe nada; se recuerda mientras siga elegido el elemento)
+    const pl = e.target.closest('[data-plegar]');
+    if (pl) {
+      const gid = pl.dataset.plegar, sec = pl.closest('section.anim');
+      const abrir = !animAbiertas.has(gid);
+      if (abrir) animAbiertas.add(gid); else animAbiertas.delete(gid);
+      sec.classList.toggle('abierta', abrir);
+      pl.setAttribute('aria-expanded', String(abrir));
+      const cuerpo = sec.querySelector('.anim-cuerpo');
+      if (cuerpo) cuerpo.hidden = !abrir;
+      return;
+    }
+    // ▶ Verlo aquí: ese efecto, en el lienzo, una vez (no guarda nada)
+    const va = e.target.closest('[data-ver-anim]');
+    if (va && idDibujado) { const n = findNode(getState().page, idDibujado); if (n) verGrupo(n, va.dataset.verAnim); return; }
+    // Velocidad / Empieza después / Separación con nombre
+    const at = e.target.closest('[data-anim-t]');
+    if (at && idDibujado) { ponerTiempo(at, at.dataset.animT, at.dataset.val); return; }
+    const ao = e.target.closest('[data-anim-t-otro]');
+    if (ao) { abrirFino(ao.dataset.animTOtro); return; }
     const lb = e.target.closest('[data-borde-lado]'); // Borde: encender o apagar un lado (un paso de Undo)
     if (lb && idDibujado) {
       const nodo = findNode(getState().page, idDibujado), movil = getState().viewMode === 'mobile';
@@ -1047,6 +1169,8 @@ export function initInspector(host) {
     const tab = e.target.closest('[data-tab]');
     if (tab) return elegirPestana(tab.dataset.tab);
     const x = e.target.closest('[data-quitar]');
+    const enCadaX = x?.closest('section.anim[data-reparto]')?.dataset.reparto;
+    if (x && enCadaX) { forzar = true; setAnimationVarios(enCadaX.split(','), x.dataset.quitar, GRUPOS_ANIM.find((g) => g.id === x.dataset.quitar).principal, ''); return; }
     if (x && idDibujado) return quitarActivo(idDibujado, x.dataset.quitar);
     const igual = e.target.closest('[data-anadir-igual]');
     if (igual) { forzar = true; duplicateNode(igual.dataset.anadirIgual, { seleccionar: false, nombre: false }); return; } // "Este bloque": otro paso, pregunta…
@@ -1172,7 +1296,6 @@ export function initInspector(host) {
     }
   });
 
-  alCambiarModo(() => dibujar()); // Pro / Completo: cambia lo que se ofrece
 
   subscribe((state, cambio) => {
     if (cambio === 'selection' || cambio === 'view' || cambio === 'verestado' || cambio === 'efectos') return dibujar();

@@ -156,7 +156,7 @@ try {
   await poner('rebote', 'mucho');
   { let r; walk(JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)), (x) => { if (x.name === 'caja') r = x; }); igual([r.animation.drag.effect, r.animation.drag.rebote], ['iman', 'mucho'], 'inspector: se guarda'); }
   igual(await d.executeScript(`return !!document.querySelector('#preview [data-dg]')`), false, 'el lienzo no se arrastra');
-  v(await d.executeScript(`return document.querySelector('#inspector').innerText.includes('Arrastrar: Imán')`), 'sale en "Activo aquí"');
+  v(await d.executeScript(`return document.querySelector('#inspector section.anim.on[data-grupo="drag"] [data-a="drag.effect"]')?.value === 'iman'`), 'su tarjeta queda puesta en Imán');
 } finally { await d.quit(); }
 
 // Reducir movimiento

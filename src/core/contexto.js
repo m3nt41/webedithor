@@ -3,11 +3,12 @@
 // Antes cada grupo salía en todo lo de su tipo: "Fijo al hacer scroll" en 115 de 116 piezas, Carrusel/Mazo/Filtro/Acordeón/
 // Pestañas/Historia en las 49 cajas (solo 18 tienen una lista)…
 //
-// Dos niveles:
-//  - NO PINTA (los dos modos): lo que en esa pieza no hace nada útil (un carrusel en una tarjeta suelta, la escena vieja).
-//  - RARO (solo Esencial): funciona pero casi nunca se quiere (parallax en un botón, arrastrar un título, fijar un párrafo).
-// Regla de oro, como en core/modo.js: lo que ya está PUESTO se ve siempre (el que llama lo comprueba antes) y esconder no
-// escribe nada. Sin DOM: se prueba en Node (tests/contexto.mjs).
+// Tres respuestas: true (se ofrece), false (NO PINTA: en esa pieza no hace nada útil, como un carrusel en una tarjeta suelta o
+// la escena vieja) y 'mas' (RARO: funciona pero casi nunca se quiere, como parallax en un botón, arrastrar un título o fijar
+// una caja que no es la barra de arriba). Lo raro no se esconde: va al final del panel como «+ Nombre» (desde 2026-12-07 no
+// hay modo Esencial/Completo; antes lo raro solo salía en Completo).
+// Regla de oro: lo que ya está PUESTO se ve siempre (el que llama lo comprueba antes) y ofrecer o no ofrecer no escribe nada.
+// Sin DOM: se prueba en Node (tests/contexto.mjs).
 
 /** ¿La caja contiene una LISTA? (varias cosas parecidas: tarjetas, fotos, preguntas, pasos…) = dos o más cajas, o dos o más
  *  fotos, entre sus hijos (aunque se llamen distinto: "Logo" y "Web" también son dos tarjetas). Una tarjeta (título + texto)
@@ -44,9 +45,9 @@ const puesto = (nodo, id) => { const v = nodo?.animation?.[id]; return Array.isA
 
 /**
  * ¿Se ofrece el grupo de animación `id` en este nodo? (el que llama ya ha visto que el grupo admite el tipo y que no está
- * puesto: lo puesto se ve siempre). `padre` = su caja madre (o null); `esencial` = modo Esencial.
+ * puesto: lo puesto se ve siempre). `padre` = su caja madre (o null). Devuelve true, false o 'mas' (raro: al final, con «+»).
  */
-export function ofreceAnim(id, nodo, { padre = null, esencial = false } = {}) {
+export function ofreceAnim(id, nodo, { padre = null } = {}) {
   if (EFECTOS_LISTA.includes(id)) {
     if (!esLista(nodo)) return false; // una tarjeta suelta no es una lista
     if (EFECTOS_LISTA.some((o) => o !== id && puesto(nodo, o))) return false; // ya la organiza otro efecto
@@ -57,25 +58,23 @@ export function ofreceAnim(id, nodo, { padre = null, esencial = false } = {}) {
   // una caja que ya organiza su lista (carrusel, historia…) no se arrastra, ni se inclina, ni reacciona entera al ratón:
   // eso se pone en sus tarjetas o fotos
   if (['drag', 'press', 'hover', 'tresd'].includes(id) && EFECTOS_LISTA.some((o) => puesto(nodo, o))) return false;
-  if (!esencial) return true;
-  // ---- Raro: solo se esconde en Esencial ----
-  if (id === 'parallax') return nodo.type === 'image' || !!nodo.styles?.base?.fondoImagen;
-  if (id === 'drag' || id === 'press') return !['heading', 'text'].includes(nodo.type);
+  // ---- Raro: al final, con «+» ----
+  if (id === 'parallax') return nodo.type === 'image' || !!nodo.styles?.base?.fondoImagen || 'mas';
+  if (id === 'drag' || id === 'press') return !['heading', 'text'].includes(nodo.type) || 'mas';
   return true;
 }
 
 /**
  * ¿Se ofrece el grupo de estilo `id` (fields.js) en este nodo? Mismo contrato: lo puesto se ve siempre (enUso).
- * Fijo al hacer scroll: en Esencial solo en una barra de ARRIBA (`arriba` = es una de las dos primeras secciones: la franja de
- *   aviso y el navbar; el pie también parece una barra, pero no se fija); en Completo, en secciones y cajas.
- * Imagen de fondo: en Esencial, secciones y tarjetas. Ancla (id): en Esencial, secciones.
+ * Fijo al hacer scroll: en una barra de ARRIBA (`arriba` = es una de las dos primeras secciones: la franja de aviso y el
+ *   navbar; el pie también parece una barra, pero no se fija); en las demás secciones y cajas, 'mas'; en lo demás, nada.
+ * Imagen de fondo: secciones y tarjetas ('mas' en otras cajas). Ancla (id): secciones ('mas' en cajas).
  */
-export function ofreceEstilo(id, nodo, { padre = null, esencial = false, enUso = false, arriba = false } = {}) {
+export function ofreceEstilo(id, nodo, { padre = null, enUso = false, arriba = false } = {}) {
   if (enUso) return true;
-  if (id === 'pegado') return esencial ? nodo.type === 'section' && arriba && pareceBarra(nodo) : ['section', 'container'].includes(nodo.type);
-  if (!esencial) return true;
-  if (id === 'fondoImagen') return nodo.type === 'section' || pareceTarjeta(nodo, padre);
-  if (id === 'ancla') return nodo.type === 'section';
+  if (id === 'pegado') return !['section', 'container'].includes(nodo.type) ? false : (nodo.type === 'section' && arriba && pareceBarra(nodo)) || 'mas';
+  if (id === 'fondoImagen') return nodo.type === 'section' || pareceTarjeta(nodo, padre) || 'mas';
+  if (id === 'ancla') return nodo.type === 'section' || 'mas';
   return true;
 }
 

@@ -36,7 +36,6 @@ const tarjeta = () => d.executeScript(`const c = document.querySelector('#inspec
 const seleccionado = () => d.executeScript(`return document.querySelector('#inspector [data-name]')?.value`);
 try {
   await abrirEditor(d, pagina);
-  await d.executeScript(`localStorage.setItem('editor-landings:modo', 'esencial')`); await d.navigate().refresh(); await esperar(1000);
 
   await seleccionarNodo(d, pagina, hist);
   let t = await tarjeta();

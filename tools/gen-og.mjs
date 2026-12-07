@@ -18,8 +18,8 @@ try {
   // 1. El editor con la demo, a tamaño de escritorio
   await d.manage().window().setRect({ width: 1600, height: 1085 });
   await d.get(pathToFileURL(DEMO).href);
-  await d.executeScript(`localStorage.clear(); localStorage.setItem('editor-landings:modo', 'esencial')`); // lo que ve quien entra por primera vez await d.navigate().refresh(); await esperar(2500);
-  await d.executeScript(`document.querySelector('#toolbar .modo-editor button').click()`); // modo Esencial (el primero)
+  await d.executeScript(`localStorage.clear()`); // lo que ve quien entra por primera vez
+  await d.navigate().refresh(); await esperar(2500);
   await d.executeScript(`document.querySelectorAll('#toast-ia, .toast').forEach((t) => t.remove())`); await esperar(300);
   const captura = await d.takeScreenshot();
 

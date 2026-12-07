@@ -50,9 +50,9 @@ try {
   const rA = razon(rgb(a.texto), rgb(a.fondo)), rB = razon(rgb(b.texto), rgb(b.fondo)), rBarra = razon(rgb(a.barra), rgb(fondoPanel));
   console.log(`  contraste: elegida ${rA.toFixed(2)}:1 · otra ${rB.toFixed(2)}:1 · barra ${rBarra.toFixed(2)}:1`);
   assert.ok(rA >= 4.5 && rB >= 4.5 && rBarra >= 3, 'contraste de las pestañas');
-  // y de los textos pequeños del panel: etiquetas, ayudas y "Activo aquí"
+  // y de los textos pequeños del panel: etiquetas, ayudas y títulos de los efectos
   await d.executeScript("document.querySelector('#insp-tab-todo').click()"); await esperar(150);
-  for (const css of ['.campo label', '.anim-que', '.modo', '.insp-tipo', '.ruta button', '.cat', 'details.grupo > summary h3']) {
+  for (const css of ['.campo label', '.anim-tit', '.atajos-t', '.insp-tipo', '.ruta button', '.cat', 'details.grupo > summary h3']) {
     const c = await d.executeScript(`const e=document.querySelector('#inspector ' + arguments[0]); if(!e) return null; let f=getComputedStyle(e).backgroundColor,x=e; while(/rgba\\(.*, 0\\)|transparent/.test(f)&&x.parentElement){x=x.parentElement;f=getComputedStyle(x).backgroundColor} return [getComputedStyle(e).color,f]`, css);
     assert.ok(c, 'no existe ' + css);
     const r = razon(rgb(c[0]), rgb(c[1]));

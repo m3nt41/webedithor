@@ -24,7 +24,8 @@ try {
   await d.executeScript(`localStorage.setItem('editor-landings:pestana','todo');localStorage.setItem('${LS}',arguments[0])`, JSON.stringify(pagina));
   await d.get(url); await esperar(700);
   await d.executeScript(`window.__err=[];addEventListener('error',e=>__err.push(e.message));`);
-  const elegir = async () => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(300); };
+  // la tarjeta del paso, ya puesta, nace plegada en una línea: se despliega para teclear (fase 3 del panel)
+  const elegir = async () => { await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#insp-tab-movimiento')?.click();document.querySelector('#inspector [data-plegar="scenestep"][aria-expanded="false"]')?.click()`); await esperar(300); };
   const aviso = () => d.executeScript(`const p=document.querySelector('#inspector [data-aviso-paso]'); return p && !p.hidden ? p.textContent : ''`);
   const campo = () => d.findElement(By.css('#inspector [data-a="scenestep.step"]'));
   const teclear = async (v) => { const c = await campo(); await c.clear(); await c.sendKeys(v); await esperar(500); };

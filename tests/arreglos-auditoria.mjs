@@ -57,15 +57,15 @@ try {
   { const p = conNav('Zona 1', { menuMovil: true }); await cargar(p); await sel(p.children[0].id); await js(`const s=document.querySelector('[data-c="menuMovil"]');s.value='no';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(150); await sel(p.children[1].id); v(!(await hay('[data-c="menuMovil"]')), 'F8: un hero no la ofrece'); await sel(p.children[0].id); v(await hay('[data-c="menuMovil"]'), 'F8: apagarla no hace desaparecer el control'); }
 
   // ---- F9: × en móvil ----
-  await cargar(p0); await $('#vista-mobile').click(); await esperar(200); await sel(boton.id); await js(`document.querySelector('.chip-x[data-quitar="hover"]').click()`); await esperar(150);
+  await cargar(p0); await $('#vista-mobile').click(); await esperar(200); await sel(boton.id); await js(`document.querySelector('#inspector [data-quitar="hover"]').click()`); await esperar(150);
   v(/escritorio/.test(await js('return document.querySelector("#toast-ia").textContent')), 'F9: quitar una animación en móvil avisa de que también se quita en escritorio');
-  await sel(p0.children[0].id); await js(`document.querySelector('.chip-x[data-quitar="pegado"]').click()`); await esperar(150);
-  v(!/escritorio/.test(await js('return document.querySelector("#toast-ia").textContent')) && (await guardada()).children[0].styles.base.position === 'sticky', 'F9: quitar lo fijo en móvil es solo de móvil y no lo dice');
+  await sel(p0.children[0].id); await js(`const s=document.querySelector('#inspector [data-s="position"]');s.value='static';s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))`); await esperar(150);
+  { const g = await guardada(); v(g.children[0].styles.base.position === 'sticky' && g.children[0].styles.mobile.position === 'static', 'F9: quitar lo fijo en móvil es solo de móvil'); }
 
   // ---- F10: pasos sueltos ----
   await cargar(p0); const esc = p0.children[4], hijo = esc.children[1]; await sel(hijo.id); await js(`document.querySelector('#insp-tab-movimiento').click()`);
   v(!/ya no es una escena/.test(await js(`return document.querySelector('[data-grupo="scenestep"]').textContent`)), 'F10: dentro de una escena no hay aviso');
-  await sel(esc.id); await js(`document.querySelector('.chip-x[data-quitar="scene"]').click()`); await esperar(200); await sel(hijo.id);
+  await sel(esc.id); await js(`document.querySelector('#inspector [data-quitar="scene"]').click()`); await esperar(200); await sel(hijo.id);
   v(/ya no es una escena/.test(await js(`return document.querySelector('[data-grupo="scenestep"]').textContent`)), 'F10: al quitar la escena, el paso avisa de que no hace nada');
   v(!(await js(`return [...document.querySelectorAll('#arbol li[data-id="${hijo.id}"] .marca-capa')].some(b=>/Paso/.test(b.title))`)), 'F10: y Capas ya no lo marca como paso');
   v((await guardada()).children[4].children[1].animation.scenestep.effect === hijo.animation.scenestep.effect, 'F10: no se borra nada: si vuelve la escena, vuelven los pasos');

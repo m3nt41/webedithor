@@ -188,7 +188,6 @@ const d3 = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesF
 try {
   const pe = normalizePage({ ...createPage(), children: [createBlock('scene', 'fija')] });
   await abrirEditor(d3, pe);
-  await d3.executeScript(`localStorage.setItem('editor-landings:modo', 'esencial')`); await d3.navigate().refresh(); await new Promise((r) => setTimeout(r, 1000));
   await seleccionarNodo(d3, pe, cajaDe(pe.children[0]));
   await d3.executeScript(`document.querySelector('#inspector [data-tab="movimiento"]').click()`); await new Promise((r) => setTimeout(r, 200));
   const r = await d3.executeScript(`const g = document.querySelector('#inspector section.anim[data-grupo="historia"]');

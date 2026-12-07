@@ -24,7 +24,6 @@ const hoverDe = (pg) => { const r = {}; walk(pg, (n) => { if (n.id === enlaces.i
 const poner = (css, valor) => d.executeScript(`const s = document.querySelector(arguments[0]); s.value = arguments[1]; s.dispatchEvent(new Event('input', { bubbles: true }))`, css, valor);
 try {
   await abrirEditor(d, pagina);
-  await d.executeScript(`localStorage.setItem('editor-landings:modo', 'esencial')`); await d.navigate().refresh(); await esperar(1000);
   await seleccionarNodo(d, pagina, enlaces);
   await d.executeScript(`document.querySelector('#inspector [data-tab="movimiento"]').click()`); await esperar(200);
   const panel = await d.executeScript(`const c = document.querySelector('#inspector section.anim[data-grupo="hover"]'); const s = c?.querySelector('[data-donde]');

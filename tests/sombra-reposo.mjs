@@ -261,19 +261,21 @@ try {
   for (const k of ['suave', 'media', 'elevada', 'contorno']) {
     await elegir(P[k]);
     v((await lee('caja-sin')) === P[k], `inspector: preset ${k} escribe su valor`);
-    v(await js('return !!document.querySelector(\'#inspector [data-sombra-ed]\')'), `inspector: con ${k} salen los números y el color`);
+    // un preset es eso, un preset: los números y el color solo salen con «Personalizada» (fase 3 del panel, 2026-12-07)
+    v(!(await js('return !!document.querySelector(\'#inspector [data-sombra-ed]\')')), `inspector: con ${k} no salen los números`);
   }
-  await js('document.querySelector(\'#inspector [data-sh="blur"]\').value="33";document.querySelector(\'#inspector [data-sh="blur"]\').dispatchEvent(new Event("input",{bubbles:true}))'); await esperar(350);
-  v(/^0px 0px 33px 2px #7c5cff$/.test(await lee('caja-sin')), `inspector: cambiar el desfoque reescribe la sombra (${await lee('caja-sin')})`);
-  await js('document.querySelector(\'#inspector [data-sh="alfa"]\').value="40";document.querySelector(\'#inspector [data-sh="alfa"]\').dispatchEvent(new Event("input",{bubbles:true}))'); await esperar(350);
-  v(/rgba\(124,92,255,0\.4\)$/.test(await lee('caja-sin')), `inspector: la opacidad del color (${await lee('caja-sin')})`);
-  await js('document.querySelector(arguments[0]).click()', '#inspector button.quitar[data-ctl="sombra"]'); await esperar(450);
-  v((await lee('caja-sin')) == null, `inspector: quitar borra la sombra (${await lee('caja-sin')})`);
   await elegir('__pers');
   v(/^0px 4px 14px 0px rgba\(0,0,0,0\.25\)$/.test(await lee('caja-sin')) || (await lee('caja-sin')) === '0 4px 14px 0 rgba(0,0,0,0.25)', `inspector: Personalizada parte de un valor sano (${await lee('caja-sin')})`);
+  v(await js('return !!document.querySelector(\'#inspector [data-sombra-ed]\')'), 'inspector: con Personalizada salen los números y el color');
+  await js('document.querySelector(\'#inspector [data-sh="blur"]\').value="33";document.querySelector(\'#inspector [data-sh="blur"]\').dispatchEvent(new Event("input",{bubbles:true}))'); await esperar(350);
+  v(/^0px 4px 33px 0px rgba\(0,0,0,0\.25\)$/.test(await lee('caja-sin')), `inspector: cambiar el desfoque reescribe la sombra (${await lee('caja-sin')})`);
+  await js('document.querySelector(\'#inspector [data-sh="alfa"]\').value="40";document.querySelector(\'#inspector [data-sh="alfa"]\').dispatchEvent(new Event("input",{bubbles:true}))'); await esperar(350);
+  v(/rgba\(0,0,0,0\.4\)$/.test(await lee('caja-sin')), `inspector: la opacidad del color (${await lee('caja-sin')})`);
+  await js('document.querySelector(arguments[0]).click()', '#inspector button.quitar[data-ctl="sombra"]'); await esperar(450);
+  v((await lee('caja-sin')) == null, `inspector: quitar borra la sombra (${await lee('caja-sin')})`);
   // texto sin caja: no ofrece "Expansión" salvo en el contorno
   await ver('texto-sin');
-  await elegir(P.media);
+  await elegir('__pers');
   v(!(await js('return !!document.querySelector(\'#inspector [data-sh="spread"]\')')), 'inspector: en texto sin caja no hay "Expansión" (no aplica)');
   await ver('caja-sin');
   // móvil: Ninguna escribe 'none' solo en mobile; quitar = igual que escritorio
@@ -287,7 +289,7 @@ try {
   await js('document.querySelector("#vista-desktop").click()'); await esperar(400);
   // captura del inspector con la sombra elegida
   await ver('caja-sin');
-  await elegir(P.elevada);
+  await elegir('__pers');
   await js('document.querySelector(\'#inspector [data-sh="x"]\')?.scrollIntoView({block:"center"})'); await esperar(200);
   writeFileSync('tests/out/sombra-inspector.png', await (await d.findElement(By.css('#inspector'))).takeScreenshot(), 'base64');
 } finally { await d.quit(); }

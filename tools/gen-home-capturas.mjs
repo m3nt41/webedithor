@@ -35,7 +35,7 @@ for (const idioma of ['en', 'es']) {
     const [dw, dh] = await d.executeScript('return [outerWidth - innerWidth, outerHeight - innerHeight]');
     await d.manage().window().setRect({ width: 1440 + dw, height: 860 + dh });
     await d.get(pathToFileURL(DEMO).href);
-    await d.executeScript(`localStorage.clear(); localStorage.setItem('editor-landings:modo', 'esencial')`);
+    await d.executeScript(`localStorage.clear()`);
     await d.navigate().refresh(); await esperar(4000);
     await d.executeScript(`document.querySelectorAll('#toast-ia, .toast').forEach((t) => t.remove())`);
 

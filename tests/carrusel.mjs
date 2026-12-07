@@ -130,7 +130,7 @@ try {
   igual(await d.executeScript(`return !!document.querySelector('#inspector [data-rejilla]')`), false, 'sus tarjetas no piden celda de cuadrícula');
   await sel('E3');
   await sel('C'); igual(await d.executeScript(`return document.querySelector('[data-grupo="carrusel"]').innerText.includes('Se ven todas')`), false, 'panel: con 7 tarjetas no avisa');
-  await sel('C'); v(await d.executeScript(`return document.querySelector('#inspector').innerText.includes('Carrusel: Se para en cada tarjeta')`), 'sale en "Activo aquí"');
+  await sel('C'); v(await d.executeScript(`return document.querySelector('#inspector section.anim.on[data-grupo="carrusel"] [data-a="carrusel.effect"]')?.value === 'tarjeta'`), 'su tarjeta queda puesta en "Se para en cada tarjeta"');
   { let r; walk(JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)), (x) => { if (x.name === 'C') r = x; }); igual([r.animation.carrusel.ver, r.styles.base.display], ['2', 'grid'], 'se guarda sin tocar su disposición'); }
   await poner('effect', ''); igual((await lienzo())[0], 'grid', 'al quitarlo vuelve su cuadrícula');
   // con 3 tarjetas: nace viendo 2 (algo que pasar); si se ponen 3, avisa

@@ -2,7 +2,8 @@
 //  1) Cada grupo de animación tiene su intro y cada opción su ficha (cuándo pega). Lo mismo cada bloque y cada variante.
 //  2) Cada extra tiene ficha y muestra, y cada clave propia de estilo del editor (apilar, sombra, textoCurvo…) aparece
 //     en el JSON de algún extra (si el editor gana una, el catálogo tiene que enseñarla).
-//  3) public/funciones es exactamente lo que genera el código de hoy (si no: npm run gen:funciones).
+//  3) public/funciones es exactamente lo que genera el código de hoy (si no: npm run gen:funciones). Sin contar los
+//     finales de línea (Git en Windows los pasa a CRLF al sacar los archivos).
 //  4) Las muestras se normalizan sin perder nada (lo que enseñan es lo que el editor guarda).
 // Ejecutar: node tests/funciones.mjs
 import assert from 'node:assert/strict';
@@ -43,7 +44,11 @@ v(!sinEnsenar.length, `cada clave propia de estilo sale en algún extra${sinEnse
 
 // 3) al día
 const { archivos } = construirCatalogo();
-const viejos = [...archivos].filter(([ruta, c]) => !existsSync(`public/funciones/${ruta}`) || readFileSync(`public/funciones/${ruta}`, 'utf8') !== c).map(([r]) => r);
+const viejos = [...archivos].filter(([ruta, c]) => !existsSync(`public/funciones/${ruta}`) || readFileSync(`public/funciones/${ruta}`, 'utf8').replace(/
+/g, '
+') !== c.replace(/
+/g, '
+')).map(([r]) => r);
 const colgados = readdirSync('public/funciones/demos').filter((f) => !archivos.has(`demos/${f}`));
 v(!viejos.length && !colgados.length, `public/funciones está al día (${archivos.size} archivos)${viejos.length || colgados.length ? ': corre npm run gen:funciones (' + [...viejos, ...colgados].slice(0, 5).join(', ') + ')' : ''}`);
 const index = archivos.get('index.html');

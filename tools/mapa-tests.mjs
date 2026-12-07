@@ -26,30 +26,30 @@ export const MAPA = {
   'src/core/sombra.js': ['sombra-reposo', 'xss-import', 'hover'],
   'src/core/seo.js': ['seo-pagina', 'xss-import', 'export-igual-vista'],
   // etapa C de versatilidad: botón flotante de WhatsApp, texto en círculo y reserva rápida
-  'src/core/waflotante.js': ['etapa-c', 'xss-import', 'validar'],
-  'src/core/curva.js': ['etapa-c', 'xss-import', 'fondo', 'validar'],
-  'src/core/reserva.js': ['etapa-c', 'xss-import', 'validar', 'plan-ia'],
+  'src/core/waflotante.js': ['funciones', 'etapa-c', 'xss-import', 'validar'],
+  'src/core/curva.js': ['funciones', 'etapa-c', 'xss-import', 'fondo', 'validar'],
+  'src/core/reserva.js': ['funciones', 'etapa-c', 'xss-import', 'validar', 'plan-ia'],
   'tests/etapa-c.mjs': ['etapa-c'],
 
   // ---- Traducción de la interfaz ----
-  'src/i18n/': ['i18n', 'i18n-ui', 'inspector', 'inspector-inventario', 'plan-ia-ui'],
+  'src/i18n/': ['funciones', 'i18n', 'i18n-ui', 'inspector', 'inspector-inventario', 'plan-ia-ui'],
   'tools/png.mjs': ['sombra-reposo'],
 
   // ---- Menú hamburguesa del navbar ----
-  'src/core/menumovil.js': ['menu-movil', 'menu-scroll'],
-  'src/blocks/navbar.js': ['menu-movil', 'menu-scroll', 'tema', 'plan-ia', 'plan-ia-ui'],
+  'src/core/menumovil.js': ['funciones', 'menu-movil', 'menu-scroll'],
+  'src/blocks/navbar.js': ['funciones', 'menu-movil', 'menu-scroll', 'tema', 'plan-ia', 'plan-ia-ui'],
 
   // ---- Marquesina (ticker) ----
-  'src/core/marquesina.js': ['marquesina', 'marquesina-ui'],
-  'src/blocks/faq.js': ['acordeon', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
-  'src/blocks/tabs.js': ['pestanas', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
+  'src/core/marquesina.js': ['funciones', 'marquesina', 'marquesina-ui'],
+  'src/blocks/faq.js': ['funciones', 'acordeon', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
+  'src/blocks/tabs.js': ['funciones', 'pestanas', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import'],
   // bloques de la etapa B de versatilidad (2026-12-03): sin motor propio, se prueban como los demás bloques
-  'src/blocks/aviso.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
-  'src/blocks/manifiesto.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
-  'src/blocks/carta.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
-  'src/blocks/producto.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
-  'src/blocks/locales.js': ['tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
-  'src/blocks/marquesina.js': ['marquesina', 'marquesina-ui', 'tema', 'plan-ia', 'plan-ia-ui'],
+  'src/blocks/aviso.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/manifiesto.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/carta.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/producto.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/locales.js': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'xss-import', 'sidebar'],
+  'src/blocks/marquesina.js': ['funciones', 'marquesina', 'marquesina-ui', 'tema', 'plan-ia', 'plan-ia-ui'],
 
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
@@ -69,14 +69,14 @@ export const MAPA = {
   'src/core/modo.js': ['recetas', 'modo-esencial', 'inspector', 'inspector-inventario', 'sombra-reposo', 'celda', 'tareas-basicas'],
   'tests/modo-esencial.mjs': ['modo-esencial'],
   'src/ui/efectos.js': ['copiar-efectos'],
-  'src/animations/text.js': ['cascada-tope', 'texto-final-letras', 'texto-capas', 'export-igual-vista', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
-  'src/animations/copiar.js': ['copiar-efectos', 'hover-crece', 'hover-texto-fijo', 'validar'],
-  'src/animations/capa.js': ['hover-texto-fijo', 'hover-crece', 'hover', 'xss-import', 'export-igual-vista', 'sombra-reposo', 'validar'],
-  'src/animations/recomendados.js': ['recomendados', 'validar'],
-  'src/animations/estados.js': ['recomendados', 'lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'sombra-reposo', 'export-igual-vista', 'selenium', 'ronda7', 'validar'],
-  'src/core/celda.js': ['celda'],
+  'src/animations/text.js': ['funciones', 'cascada-tope', 'texto-final-letras', 'texto-capas', 'export-igual-vista', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
+  'src/animations/copiar.js': ['funciones', 'copiar-efectos', 'hover-crece', 'hover-texto-fijo', 'validar'],
+  'src/animations/capa.js': ['funciones', 'hover-texto-fijo', 'hover-crece', 'hover', 'xss-import', 'export-igual-vista', 'sombra-reposo', 'validar'],
+  'src/animations/recomendados.js': ['funciones', 'recomendados', 'validar'],
+  'src/animations/estados.js': ['funciones', 'recomendados', 'lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'sombra-reposo', 'export-igual-vista', 'selenium', 'ronda7', 'validar'],
+  'src/core/celda.js': ['funciones', 'celda'],
   'src/ui/celda.js': ['celda', 'inspector-inventario'],
-  'src/core/apilar.js': ['apilar', 'xss-import', 'export-igual-vista'],
+  'src/core/apilar.js': ['funciones', 'apilar', 'xss-import', 'export-igual-vista'],
   'src/ui/mover.js': ['apilar', 'mover', 'inspector', 'inspector-inventario'],
   'src/ui/cruceta.js': ['mover', 'cruceta', 'inspector', 'inspector-niveles', 'tiradores'],
   'src/ui/espaciado.js': ['mover', 'tiradores', 'cruceta'],
@@ -109,47 +109,47 @@ export const MAPA = {
   'tests/plantillas-ui.mjs': ['plantillas-ui'],
 
   // ---- Iconos ----
-  'src/core/icono.js': ['iconos', 'ronda7'],
-  'src/blocks/iconos-data.js': ['iconos', 'tema'],
-  'src/blocks/elements.js': ['elementos-sueltos', 'i18n-ui', 'tareas-basicas', 'iconos', 'tema', 'plan-ia'],
+  'src/core/icono.js': ['funciones', 'iconos', 'ronda7'],
+  'src/blocks/iconos-data.js': ['funciones', 'iconos', 'tema'],
+  'src/blocks/elements.js': ['funciones', 'elementos-sueltos', 'i18n-ui', 'tareas-basicas', 'iconos', 'tema', 'plan-ia'],
 
   // ---- Bloques y tema ----
   // tema.js lo usan todos los bloques: además de `tema` se rozan los tests que miran valores de bloques (inspector, fondo).
-  'src/blocks/tema.js': ['tema', 'controles', 'inspector', 'fondo', 'plan-ia', 'validar'],
+  'src/blocks/tema.js': ['funciones', 'tema', 'controles', 'inspector', 'fondo', 'plan-ia', 'validar'],
   // letras propias (Instrument Serif): el export las incrusta solo si se usan (tema), y el editor las instala al arrancar
-  'src/fuentes/': ['tema', 'editor-file'],
-  'src/blocks/': ['tema', 'plan-ia', 'plan-ia-ui', 'ronda7'], // cualquier otro bloque (hero, services, gallery, index.js, util.js...)
+  'src/fuentes/': ['funciones', 'tema', 'editor-file'],
+  'src/blocks/': ['funciones', 'tema', 'plan-ia', 'plan-ia-ui', 'ronda7'], // cualquier otro bloque (hero, services, gallery, index.js, util.js...)
 
   // ---- Animaciones (CSS exportado, validación y su panel) ----
-  'src/animations/hover.js': ['recomendados', 'lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'export-igual-vista', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'validar'],
-  'src/animations/focus.js': ['lienzo-quieto', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'validar'],
-  'src/animations/parallax.js': ['parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7', 'validar'],
-  'src/animations/scrollmotor.js': ['parallax-nativo', 'selenium', 'ronda7', 'validar'],
-  'src/animations/index.js': ['arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos', 'validar'],
-  'src/animations/base.js': ['entrada-lado', 'cascada-tope', 'inspector-inventario', 'modo-esencial', 'hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/scene.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'], // el inspector usa pasosEscena
-  'src/animations/scenestep.js': ['escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial', 'validar'],
-  'src/animations/variants.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/mazo.js': ['mazo', 'inspector-inventario', 'validar'],
-  'src/animations/filtro.js': ['filtro', 'inspector-inventario', 'validar'],
-  'src/animations/viaje.js': ['filtro', 'validar'],
-  'src/animations/acordeon.js': ['acordeon', 'inspector-inventario', 'validar'],
-  'src/animations/pestanas.js': ['pestanas', 'inspector-inventario', 'validar'],
+  'src/animations/hover.js': ['funciones', 'recomendados', 'lienzo-quieto', 'hover-texto-fijo', 'hover-crece', 'export-igual-vista', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'validar'],
+  'src/animations/focus.js': ['funciones', 'lienzo-quieto', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'validar'],
+  'src/animations/parallax.js': ['funciones', 'parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7', 'validar'],
+  'src/animations/scrollmotor.js': ['funciones', 'parallax-nativo', 'selenium', 'ronda7', 'validar'],
+  'src/animations/index.js': ['funciones', 'arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos', 'validar'],
+  'src/animations/base.js': ['funciones', 'entrada-lado', 'cascada-tope', 'inspector-inventario', 'modo-esencial', 'hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/scene.js': ['funciones', 'escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'], // el inspector usa pasosEscena
+  'src/animations/scenestep.js': ['funciones', 'escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial', 'validar'],
+  'src/animations/variants.js': ['funciones', 'lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/mazo.js': ['funciones', 'mazo', 'inspector-inventario', 'validar'],
+  'src/animations/filtro.js': ['funciones', 'filtro', 'inspector-inventario', 'validar'],
+  'src/animations/viaje.js': ['funciones', 'filtro', 'validar'],
+  'src/animations/acordeon.js': ['funciones', 'acordeon', 'inspector-inventario', 'validar'],
+  'src/animations/pestanas.js': ['funciones', 'pestanas', 'inspector-inventario', 'validar'],
   // historias al hacer scroll (2026-12-04): se apilan, foto fija y se destapa
-  'src/animations/historia.js': ['historias', 'inspector-inventario', 'plan-ia', 'validar', 'xss-import'],
-  'src/animations/scrollsuave.js': ['historias', 'lienzo-vw', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
-  'src/blocks/scene.js': ['historias', 'escena-paso', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'ronda7', 'demo-inicial'],
+  'src/animations/historia.js': ['funciones', 'historias', 'inspector-inventario', 'plan-ia', 'validar', 'xss-import'],
+  'src/animations/scrollsuave.js': ['funciones', 'historias', 'lienzo-vw', 'selenium', 'ronda7', 'vistaprevia', 'validar'],
+  'src/blocks/scene.js': ['funciones', 'historias', 'escena-paso', 'tema', 'plan-ia', 'plan-ia-ui', 'validar', 'ronda7', 'demo-inicial'],
   'tests/historias.mjs': ['historias'],
-  'src/animations/tresd.js': ['tresd', 'inspector-inventario', 'validar'],
-  'src/animations/carrusel.js': ['mazo', 'carrusel', 'inspector-inventario', 'export-igual-vista', 'validar'],
-  'src/animations/arrastre.js': ['mazo', 'arrastrar', 'validar'],
-  'src/animations/drag.js': ['arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos', 'validar'],
-  'src/animations/appear.js': ['entrada-lado', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/stagger.js': ['entrada-lado', 'recetas', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/tren.js': ['entrada-lado', 'recetas', 'validar'],
-  'src/animations/recetas.js': ['recetas'],
-  'src/animations/press.js': ['lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
-  'src/animations/': ['selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/tresd.js': ['funciones', 'tresd', 'inspector-inventario', 'validar'],
+  'src/animations/carrusel.js': ['funciones', 'mazo', 'carrusel', 'inspector-inventario', 'export-igual-vista', 'validar'],
+  'src/animations/arrastre.js': ['funciones', 'mazo', 'arrastrar', 'validar'],
+  'src/animations/drag.js': ['funciones', 'arrastrar', 'inspector-inventario', 'xss-import', 'copiar-efectos', 'validar'],
+  'src/animations/appear.js': ['funciones', 'entrada-lado', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/stagger.js': ['funciones', 'entrada-lado', 'recetas', 'cascada-tope', 'inspector-inventario', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/tren.js': ['funciones', 'entrada-lado', 'recetas', 'validar'],
+  'src/animations/recetas.js': ['funciones', 'recetas'],
+  'src/animations/press.js': ['funciones', 'lienzo-quieto', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
+  'src/animations/': ['funciones', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
 
   // ---- Tests (cada archivo de tests/ corre su propio test; ver también `testDeArchivo` en test-cambios.mjs) ----
   'tests/generar.mjs': ['selenium', 'firefox'],
@@ -191,6 +191,10 @@ export const MAPA = {
   '.github/': NINGUNO,       // plantillas de issues y PR
   '.gitignore': NINGUNO,
   'LICENSE': NINGUNO,
+  'tools/gen-funciones.mjs': ['funciones'],   // catálogo de funciones (public/funciones)
+  'tools/funciones-demos.mjs': ['funciones'],
+  'tools/funciones-fichas.mjs': ['funciones'],
+  'public/funciones/': ['funciones'],
   'vercel.json': NINGUNO,    // solo configura el despliegue de la demo (webedithor.m3nt41.com); no cambia el editor
 
   // ---- Datos generados que algún test lee ----

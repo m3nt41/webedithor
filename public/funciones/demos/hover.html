@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al pasar el mouse · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111}
+.n2{margin:0;font-size:14px;line-height:1.5;color:#5f5c55}
+.n3{display:grid;flex-direction:column;grid-template-columns:repeat(4, minmax(0, 1fr));gap:28px;width:100%}
+.n4{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n5{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n6{display:inline-block;width:fit-content;padding:13px 26px;font-size:15px;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n7{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n8{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n9{display:flex;flex-direction:column;gap:10px;padding:24px;background:#efece4;border:1px solid #d9d6cf}
+.n10{display:inline-flex;flex:none;width:40px;height:40px}
+.n11{margin:0;font-weight:400;font-size:22px;line-height:1.2}
+.n12{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n13{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n14{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n15{width:100%;display:block;object-fit:cover;aspect-ratio:4 / 3}
+.n16{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n17{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n18{width:100%;display:block;object-fit:cover;aspect-ratio:4 / 3}
+.n19{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n20{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n21{display:flex;flex-direction:column;gap:10px;padding:24px;background:#efece4;border:1px solid #d9d6cf}
+.n22{display:inline-flex;flex:none;width:40px;height:40px}
+.n23{margin:0;font-weight:400;font-size:22px;line-height:1.2}
+.n24{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n25{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n26{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n27{display:flex;flex-direction:column;gap:10px;padding:24px;background:#efece4;border:1px solid #d9d6cf}
+.n28{display:inline-flex;flex:none;width:40px;height:40px}
+.n29{margin:0;font-weight:400;font-size:22px;line-height:1.2}
+.n30{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n31{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n32{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n33{width:100%;display:block;object-fit:cover;aspect-ratio:4 / 3}
+.n34{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n35{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n36{width:fit-content;font-size:18px;color:#111111;text-decoration:none}
+.n37{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n38{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n39{width:fit-content;font-size:18px;color:#111111;text-decoration:none}
+.n40{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n41{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n42{display:inline-block;width:fit-content;padding:13px 26px;font-size:15px;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n43{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n44{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n45{display:inline-block;width:fit-content;padding:13px 26px;font-size:15px;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n46{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n47{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n48{display:inline-block;width:fit-content;padding:13px 26px;font-size:15px;text-decoration:none;background:#111111;color:#f7f5f0;border:1px solid #111111}
+@media (max-width:768px){
+.n1{padding:36px 20px}
+.n3{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+}
+.n6{position:relative;isolation:isolate}
+.n6::after{content:'';position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border-radius:inherit;background:currentColor;opacity:0;z-index:-1;pointer-events:none;transition:opacity 0.2s cubic-bezier(.22,1,.36,1),transform 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n6:hover::after{opacity:.16}
+}
+.n9{position:relative;transition:transform 0.2s cubic-bezier(.22,1,.36,1),box-shadow 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n9:hover::after{content:'';position:absolute;top:100%;left:0;right:0;height:4px}
+.n9:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 16px rgba(0,0,0,.1),0 20px 32px -8px rgba(0,0,0,.18)}
+}
+.n15{transition:transform 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n15:hover{transform:scale(1.03)}
+}
+.n18{transition:transform 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n18:hover{transform:scale(.97)}
+}
+.n21{position:relative;transition:transform 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n21:hover::after{content:'';position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}
+.n21:hover{transform:rotate(-1deg)}
+}
+.n27{transition:box-shadow 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n27:hover{box-shadow:0 0 0 1px color-mix(in srgb,#7c5cff 45%,transparent),0 6px 28px color-mix(in srgb,#7c5cff 55%,transparent)}
+}
+.n33{transition:filter 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n33:hover{filter:brightness(1.12)}
+}
+.n36{position:relative}
+.n36::before{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 0.2s cubic-bezier(.22,1,.36,1);pointer-events:none}
+@media (hover:hover){
+.n36:hover::before{transform:scaleX(1)}
+}
+.n39{transition:color 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n39:hover{color:#7c5cff!important}
+}
+.n42{position:relative;isolation:isolate}
+.n42::before{content:'';position:absolute;top:-.2em;right:-.5em;bottom:-.2em;left:-.5em;border-radius:.4em;background:#7c5cff;opacity:0;z-index:-1;transition:opacity 0.2s cubic-bezier(.22,1,.36,1);pointer-events:none}
+@media (hover:hover){
+.n42:hover::before{opacity:.2}
+}
+.n45{transition:background-color 0.2s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n45:hover{background-color:#7c5cff!important}
+}
+.n48{position:relative;isolation:isolate}
+.n48::before{content:'';position:absolute;inset:0;border-radius:inherit;background:#7c5cff;opacity:0;transform:scale(.85);z-index:-1;pointer-events:none;transition:transform 0.25s cubic-bezier(.22,1,.36,1),opacity 0.25s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){
+.n48:hover::before{opacity:1;transform:scale(1.06)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <p class="n2">Pasa el ratón por encima de cada uno.</p>
+        <div class="n3">
+          <div class="n4">
+            <p class="n5">Tinte</p>
+            <a class="n6" href="#">Reservar</a>
+          </div>
+          <div class="n7">
+            <p class="n8">Elevar</p>
+            <div class="n9">
+              <span class="n10"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              <h3 class="n11">Tarjeta</h3>
+              <p class="n12">Pasa el ratón por encima.</p>
+            </div>
+          </div>
+          <div class="n13">
+            <p class="n14">Agrandar</p>
+            <img class="n15" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          </div>
+          <div class="n16">
+            <p class="n17">Encoger</p>
+            <img class="n18" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          </div>
+          <div class="n19">
+            <p class="n20">Inclinar</p>
+            <div class="n21">
+              <span class="n22"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+              <h3 class="n23">Tarjeta</h3>
+              <p class="n24">Pasa el ratón por encima.</p>
+            </div>
+          </div>
+          <div class="n25">
+            <p class="n26">Resplandor</p>
+            <div class="n27">
+              <span class="n28"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+              <h3 class="n29">Tarjeta</h3>
+              <p class="n30">Pasa el ratón por encima.</p>
+            </div>
+          </div>
+          <div class="n31">
+            <p class="n32">Aclarar</p>
+            <img class="n33" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          </div>
+          <div class="n34">
+            <p class="n35">Subrayado</p>
+            <a class="n36" href="#">Ver la carta</a>
+          </div>
+          <div class="n37">
+            <p class="n38">Color</p>
+            <a class="n39" href="#">Ver la carta</a>
+          </div>
+          <div class="n40">
+            <p class="n41">Fondo suave</p>
+            <a class="n42" href="#">Reservar</a>
+          </div>
+          <div class="n43">
+            <p class="n44">Relleno</p>
+            <a class="n45" href="#">Reservar</a>
+          </div>
+          <div class="n46">
+            <p class="n47">Fondo que crece</p>
+            <a class="n48" href="#">Reservar</a>
+          </div>
+        </div>
+      </section>
+    </div>
+</body>
+</html>

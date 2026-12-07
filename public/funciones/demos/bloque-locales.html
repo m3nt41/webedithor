@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locales y horario · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:56px;padding:80px max(32px, calc((100% - 1120px) / 2));background:#f7f5f0;color:#111111}
+.n2{display:flex;flex-direction:column;gap:14px}
+.n3{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n4{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em}
+.n5{display:grid;grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));gap:24px}
+.n6{display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;border-radius:0;background:#efece4;border:1px solid #d9d6cf}
+.n7{width:100%;border-radius:0;height:100%;min-height:240px;object-fit:cover}
+.n8{display:flex;flex-direction:column;gap:0;padding:28px}
+.n9{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:32px;line-height:1.1;color:#111111}
+.n10{margin:6px 0 18px;font-size:15px;line-height:1.5;color:#5f5c55}
+.n11{display:flex;flex-direction:column;gap:0;margin-bottom:22px}
+.n12{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d9d6cf;font-size:14px}
+.n13{margin:0;color:#111111}
+.n14{margin:0;color:#111111;text-align:right}
+.n15{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d9d6cf;font-size:14px}
+.n16{margin:0;color:#111111}
+.n17{margin:0;color:#111111;text-align:right}
+.n18{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d9d6cf;font-size:14px}
+.n19{margin:0;color:#111111}
+.n20{margin:0;color:#111111;text-align:right}
+.n21{display:flex;gap:8px;flex-wrap:wrap}
+.n22{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n23{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#111111;border:1px solid #111111}
+.n24{display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;border-radius:0;background:#efece4;border:1px solid #d9d6cf}
+.n25{width:100%;border-radius:0;height:100%;min-height:240px;object-fit:cover}
+.n26{display:flex;flex-direction:column;gap:0;padding:28px}
+.n27{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:32px;line-height:1.1;color:#111111}
+.n28{margin:6px 0 18px;font-size:15px;line-height:1.5;color:#5f5c55}
+.n29{display:flex;flex-direction:column;gap:0;margin-bottom:22px}
+.n30{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d9d6cf;font-size:14px}
+.n31{margin:0;color:#111111}
+.n32{margin:0;color:#111111;text-align:right}
+.n33{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d9d6cf;font-size:14px}
+.n34{margin:0;color:#111111}
+.n35{margin:0;color:#111111;text-align:right}
+.n36{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #d9d6cf;font-size:14px}
+.n37{margin:0;color:#111111}
+.n38{margin:0;color:#111111;text-align:right}
+.n39{display:flex;gap:8px;flex-wrap:wrap}
+.n40{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n41{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#111111;border:1px solid #111111}
+.n42{display:flex;flex-direction:column;gap:56px;padding:80px max(32px, calc((100% - 1120px) / 2));background:#0c0c0e;color:#f2efe8}
+.n43{display:flex;flex-direction:column;gap:14px}
+.n44{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n45{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em}
+.n46{display:grid;grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));gap:24px}
+.n47{display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;border-radius:0;background:#17171a;border:1px solid #2c2c30}
+.n48{width:100%;border-radius:0;height:100%;min-height:240px;object-fit:cover}
+.n49{display:flex;flex-direction:column;gap:0;padding:28px}
+.n50{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:32px;line-height:1.1;color:#f2efe8}
+.n51{margin:6px 0 18px;font-size:15px;line-height:1.5;color:#a3a09a}
+.n52{display:flex;flex-direction:column;gap:0;margin-bottom:22px}
+.n53{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2c2c30;font-size:14px}
+.n54{margin:0;color:#f2efe8}
+.n55{margin:0;color:#f2efe8;text-align:right}
+.n56{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2c2c30;font-size:14px}
+.n57{margin:0;color:#f2efe8}
+.n58{margin:0;color:#f2efe8;text-align:right}
+.n59{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2c2c30;font-size:14px}
+.n60{margin:0;color:#f2efe8}
+.n61{margin:0;color:#f2efe8;text-align:right}
+.n62{display:flex;gap:8px;flex-wrap:wrap}
+.n63{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#a68a56;color:#0c0c0e;border:1px solid #a68a56}
+.n64{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#f2efe8;border:1px solid #f2efe8}
+.n65{display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;border-radius:0;background:#17171a;border:1px solid #2c2c30}
+.n66{width:100%;border-radius:0;height:100%;min-height:240px;object-fit:cover}
+.n67{display:flex;flex-direction:column;gap:0;padding:28px}
+.n68{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:32px;line-height:1.1;color:#f2efe8}
+.n69{margin:6px 0 18px;font-size:15px;line-height:1.5;color:#a3a09a}
+.n70{display:flex;flex-direction:column;gap:0;margin-bottom:22px}
+.n71{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2c2c30;font-size:14px}
+.n72{margin:0;color:#f2efe8}
+.n73{margin:0;color:#f2efe8;text-align:right}
+.n74{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2c2c30;font-size:14px}
+.n75{margin:0;color:#f2efe8}
+.n76{margin:0;color:#f2efe8;text-align:right}
+.n77{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2c2c30;font-size:14px}
+.n78{margin:0;color:#f2efe8}
+.n79{margin:0;color:#f2efe8;text-align:right}
+.n80{display:flex;gap:8px;flex-wrap:wrap}
+.n81{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#a68a56;color:#0c0c0e;border:1px solid #a68a56}
+.n82{display:inline-block;padding:8px 16px;font-size:14px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#f2efe8;border:1px solid #f2efe8}
+@media (max-width:768px){
+.n1{gap:36px;padding:56px 20px}
+.n4{font-size:30px}
+.n5{grid-template-columns:1fr}
+.n6{grid-template-columns:1fr}
+.n9{font-size:28px}
+.n24{grid-template-columns:1fr}
+.n27{font-size:28px}
+.n42{gap:36px;padding:56px 20px}
+.n45{font-size:30px}
+.n46{grid-template-columns:1fr}
+.n47{grid-template-columns:1fr}
+.n50{font-size:28px}
+.n65{grid-template-columns:1fr}
+.n68{font-size:28px}
+}
+
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1" id="locales">
+        <div class="n2">
+          <p class="n3">Dónde estamos</p>
+          <h2 class="n4">Dos locales en San José</h2>
+        </div>
+        <div class="n5">
+          <div class="n6">
+            <img class="n7" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Local de Escalante">
+            <div class="n8">
+              <p class="n9">Escalante</p>
+              <p class="n10">Calle 33, frente al parque, San José</p>
+              <div class="n11">
+                <div class="n12">
+                  <p class="n13">Lunes a viernes</p>
+                  <p class="n14">7:00 – 19:00</p>
+                </div>
+                <div class="n15">
+                  <p class="n16">Sábado</p>
+                  <p class="n17">8:00 – 19:00</p>
+                </div>
+                <div class="n18">
+                  <p class="n19">Domingo</p>
+                  <p class="n20">8:00 – 14:00</p>
+                </div>
+              </div>
+              <div class="n21">
+                <a class="n22" href="https://www.google.com/maps/search/?api=1&amp;query=Escalante%20Calle%2033%2C%20frente%20al%20parque%2C%20San%20Jos%C3%A9">Cómo llegar</a>
+                <a class="n23" href="https://wa.me/50600000000">Escribir</a>
+              </div>
+            </div>
+          </div>
+          <div class="n24">
+            <img class="n25" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Local de Santa Ana">
+            <div class="n26">
+              <p class="n27">Santa Ana</p>
+              <p class="n28">Centro comercial Río Oro, local 4</p>
+              <div class="n29">
+                <div class="n30">
+                  <p class="n31">Lunes a viernes</p>
+                  <p class="n32">7:30 – 18:00</p>
+                </div>
+                <div class="n33">
+                  <p class="n34">Sábado</p>
+                  <p class="n35">8:00 – 18:00</p>
+                </div>
+                <div class="n36">
+                  <p class="n37">Domingo</p>
+                  <p class="n38">Cerrado</p>
+                </div>
+              </div>
+              <div class="n39">
+                <a class="n40" href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Ana%20Centro%20comercial%20R%C3%ADo%20Oro%2C%20local%204">Cómo llegar</a>
+                <a class="n41" href="https://wa.me/50600000000">Escribir</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="n42" id="locales">
+        <div class="n43">
+          <p class="n44">Dónde estamos</p>
+          <h2 class="n45">Dos locales en San José</h2>
+        </div>
+        <div class="n46">
+          <div class="n47">
+            <img class="n48" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Local de Escalante">
+            <div class="n49">
+              <p class="n50">Escalante</p>
+              <p class="n51">Calle 33, frente al parque, San José</p>
+              <div class="n52">
+                <div class="n53">
+                  <p class="n54">Lunes a viernes</p>
+                  <p class="n55">7:00 – 19:00</p>
+                </div>
+                <div class="n56">
+                  <p class="n57">Sábado</p>
+                  <p class="n58">8:00 – 19:00</p>
+                </div>
+                <div class="n59">
+                  <p class="n60">Domingo</p>
+                  <p class="n61">8:00 – 14:00</p>
+                </div>
+              </div>
+              <div class="n62">
+                <a class="n63" href="https://www.google.com/maps/search/?api=1&amp;query=Escalante%20Calle%2033%2C%20frente%20al%20parque%2C%20San%20Jos%C3%A9">Cómo llegar</a>
+                <a class="n64" href="https://wa.me/50600000000">Escribir</a>
+              </div>
+            </div>
+          </div>
+          <div class="n65">
+            <img class="n66" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Local de Santa Ana">
+            <div class="n67">
+              <p class="n68">Santa Ana</p>
+              <p class="n69">Centro comercial Río Oro, local 4</p>
+              <div class="n70">
+                <div class="n71">
+                  <p class="n72">Lunes a viernes</p>
+                  <p class="n73">7:30 – 18:00</p>
+                </div>
+                <div class="n74">
+                  <p class="n75">Sábado</p>
+                  <p class="n76">8:00 – 18:00</p>
+                </div>
+                <div class="n77">
+                  <p class="n78">Domingo</p>
+                  <p class="n79">Cerrado</p>
+                </div>
+              </div>
+              <div class="n80">
+                <a class="n81" href="https://www.google.com/maps/search/?api=1&amp;query=Santa%20Ana%20Centro%20comercial%20R%C3%ADo%20Oro%2C%20local%204">Cómo llegar</a>
+                <a class="n82" href="https://wa.me/50600000000">Escribir</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+</body>
+</html>

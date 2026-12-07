@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ligado al scroll · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111;min-height:50vh;justify-content:flex-end}
+.n2{margin:0;font-size:14px;line-height:1.5;color:#5f5c55}
+.n3{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111;min-height:70vh;justify-content:center}
+.n4{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:420px}
+.n5{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n6{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n7{display:inline-flex;flex:none;width:44px;height:44px}
+.n8{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#efece4;color:#111111;min-height:70vh;justify-content:center}
+.n9{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:420px}
+.n10{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n11{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n12{display:inline-flex;flex:none;width:44px;height:44px}
+.n13{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111;min-height:70vh;justify-content:center}
+.n14{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:420px}
+.n15{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n16{width:100%;display:block;object-fit:cover;aspect-ratio:4 / 3;max-width:420px}
+.n17{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#efece4;color:#111111;min-height:70vh;justify-content:center}
+.n18{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:420px}
+.n19{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n20{width:100%;display:block;object-fit:cover;aspect-ratio:4 / 3;max-width:420px}
+.n21{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111;min-height:70vh;justify-content:center}
+.n22{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:420px}
+.n23{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n24{width:100%;display:block;object-fit:cover;aspect-ratio:4 / 3;max-width:420px}
+.n25{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111;min-height:60vh}
+@media (max-width:768px){
+.n1{padding:36px 20px}
+.n3{padding:36px 20px}
+.n8{padding:36px 20px}
+.n13{padding:36px 20px}
+.n17{padding:36px 20px}
+.n21{padding:36px 20px}
+.n25{padding:36px 20px}
+}
+.sc .n6{--q:clamp(0,calc((var(--sp,0) - 0) / 0.6),1);opacity:var(--q)}
+.sc .n11{--q:clamp(0,calc((var(--sp,0) - 0) / 0.6),1);opacity:calc(1 - var(--q))}
+.sc .n16{--q:clamp(0,calc((var(--sp,0) - 0) / 0.6),1);scale:calc(0.8 + 0.2 * var(--q))}
+.sc .n20{--q:clamp(0,calc((var(--sp,0) - 0) / 0.6),1);scale:calc(1 - 0.2 * var(--q))}
+.sc .n24{--q:clamp(0,calc((var(--sp,0) - 0) / 0.6),1);rotate:calc(20deg * (1 - var(--q)))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <p class="n2">Baja con el scroll: cada uno avanza según cuánto has bajado (y retrocede al subir).</p>
+      </section>
+      <section class="n3">
+        <div class="n4">
+          <p class="n5">Aparecer (opacidad 0 → 1)</p>
+          <div class="n6" data-sc>
+            <span class="n7"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+          </div>
+        </div>
+      </section>
+      <section class="n8">
+        <div class="n9">
+          <p class="n10">Desaparecer (opacidad 1 → 0)</p>
+          <div class="n11" data-sc>
+            <span class="n12"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          </div>
+        </div>
+      </section>
+      <section class="n13">
+        <div class="n14">
+          <p class="n15">Crecer hasta su tamaño</p>
+          <img class="n16" data-sc src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+        </div>
+      </section>
+      <section class="n17">
+        <div class="n18">
+          <p class="n19">Encoger</p>
+          <img class="n20" data-sc src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+        </div>
+      </section>
+      <section class="n21">
+        <div class="n22">
+          <p class="n23">Girar hasta enderezarse</p>
+          <img class="n24" data-sc src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+        </div>
+      </section>
+      <section class="n25">
+
+      </section>
+    </div>
+<script>
+const motorScroll=function motorScroll(vista, raiz, marca) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return () => {};
+  const ventana = vista === window;
+  // data-sc = lo mueve siempre el motor; data-sp = parallax: si el navegador tiene animation-timeline lo hace el CSS
+  // (nativo) y el motor ni lo mira (ni escribe --sp ni lo mete en el listener); si no, es el respaldo.
+  const nativo = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()'));
+  const els = [...raiz.querySelectorAll('[data-sc],[data-ew]' + (nativo ? '' : ',[data-sp]'))]; // data-ew = contenedor alto de una escena
+  const esc = (el) => el.hasAttribute('data-ew');
+  const prop = (el) => (esc(el) ? '--ep' : '--sp'); // escena: progreso de la escena; el resto: progreso al cruzar la ventana
+  if (!els.length) return () => {};
+  const vis = new Set();
+  let raf = 0;
+  let yAntes = 0;
+  const abs = (n) => { let t = 0; while (n) { t += n.offsetTop; n = n.offsetParent; } return t; };
+  const calcular = () => {
+    raf = 0;
+    const alto = ventana ? innerHeight : vista.clientHeight;
+    const y = ventana ? scrollY : vista.scrollTop;
+    const base = ventana ? 0 : abs(vista);
+    const res = [];
+    vis.forEach((el) => { // primero se lee todo...
+      if (esc(el)) { // escena: cuánto se ha corrido la capa pegada dentro del contenedor alto (0..1)
+        const capa = el.firstElementChild;
+        const rango = el.offsetHeight - capa.offsetHeight;
+        res.push([el, rango > 0 ? Math.min(1, Math.max(0, (capa.getBoundingClientRect().top - el.getBoundingClientRect().top) / rango)) : 0]);
+      } else res.push([el, Math.min(1, Math.max(0, (alto - (abs(el) - base - y)) / (alto + el.offsetHeight)))]);
+    });
+    // Salto grande (enlace de ancla, volver arriba): los de fuera pudieron cruzar la pantalla sin
+    // avisar; se recolocan en su extremo (0 = quedó debajo, 1 = quedó arriba). Con scroll normal no se tocan.
+    if (Math.abs(y - yAntes) > alto) {
+      els.forEach((el) => { if (!vis.has(el)) res.push([el, abs(el) - base - y > alto / 2 ? 0 : 1]); });
+    }
+    yAntes = y;
+    res.forEach(([el, p]) => el.style.setProperty(prop(el), p.toFixed(4))); // ...y luego se escribe
+  };
+  // Escenas: la capa pegada deja libre arriba el alto de un navbar pegado (los que tengan data-nav), medido aquí.
+  const navs = [...raiz.querySelectorAll('[data-nav]')];
+  const medirNav = () => {
+    // solo cuenta un navbar que de verdad esté pegado ahora (en móvil puede ser "Normal" = static)
+    const h = Math.max(0, ...navs.filter((n) => getComputedStyle(n).position === 'sticky').map((n) => n.offsetHeight + (parseFloat(getComputedStyle(n).top) || 0)));
+    els.forEach((el) => { if (esc(el) && el.hasAttribute('data-auto')) el.style.setProperty('--arr', h + 'px'); });
+  };
+  const tick = () => { if (!raf) raf = requestAnimationFrame(calcular); };
+  const alCambiar = () => { medirNav(); tick(); };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (e.isIntersecting) vis.add(e.target);
+      else { // se fue: lo deja en su extremo (0 si quedó debajo, 1 si quedó arriba)
+        vis.delete(e.target);
+        // (se compara con el centro de la zona observada, que no depende del margen ni de iframes)
+        if (e.rootBounds) e.target.style.setProperty(prop(e.target), e.boundingClientRect.top > (e.rootBounds.top + e.rootBounds.bottom) / 2 ? 0 : 1);
+      }
+    });
+    tick();
+  }, { root: ventana ? null : vista, rootMargin: '50% 0px' });
+  els.forEach((el) => io.observe(el));
+  vista.addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', alCambiar, { passive: true });
+  addEventListener('load', alCambiar);
+  marca.classList.add('sc');
+  medirNav();
+  tick();
+  return () => {
+    io.disconnect();
+    cancelAnimationFrame(raf);
+    vista.removeEventListener('scroll', tick);
+    removeEventListener('resize', alCambiar);
+    removeEventListener('load', alCambiar);
+    marca.classList.remove('sc');
+  };
+};motorScroll(window,document,document.documentElement);
+</script>
+</body>
+</html>

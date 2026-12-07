@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fijo · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}[id]{scroll-margin-top:90px}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:20px max(32px, calc((100% - 1120px) / 2));background:#f7f5f0;color:#111111;border-bottom:1px solid #d9d6cf;position:sticky;top:0;z-index:50}
+.n2{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:22px;letter-spacing:-0.01em}
+.n3{display:flex;align-items:center;gap:32px}
+.n4{color:inherit;text-decoration:none;opacity:0.8;display:inline-block;font-size:15px;font-weight:400;letter-spacing:0.02em}
+.n5{color:inherit;text-decoration:none;opacity:0.8;display:inline-block;font-size:15px;font-weight:400;letter-spacing:0.02em}
+.n6{color:inherit;text-decoration:none;opacity:0.8;display:inline-block;font-size:15px;font-weight:400;letter-spacing:0.02em}
+.n7{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n1>.mm-chk,.n1>.mm-btn{display:none}
+.n1>.mm-pn{display:contents}
+@keyframes mm-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.n8{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111;min-height:60vh}
+.n9{margin:0;font-weight:400;font-size:34px;line-height:1.2}
+.n10{margin:0;font-size:14px;line-height:1.5;color:#5f5c55}
+.n11{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#efece4;color:#111111;min-height:80vh}
+@media (max-width:768px){
+.n1{padding:10px 20px;gap:10px 16px}
+.n3{order:3;width:100%;justify-content:center;gap:18px;flex-wrap:wrap}
+.n1>.mm-chk{display:block;position:fixed;top:0;left:0;width:1px;height:1px;margin:-1px;opacity:0;overflow:hidden}
+.n1{flex-direction:row;flex-wrap:wrap;align-items:center;row-gap:0;--mm-linea:#d9d6cf;--mm-fondo:#f7f5f0;--mm-pl:20px;--mm-pr:20px}
+.n1>.mm-btn{display:flex;position:relative;flex:0 0 44px;width:44px;height:44px;margin-left:auto;cursor:pointer;color:inherit}
+.n1>.mm-btn::before,.n1>.mm-btn::after{content:"";position:absolute;left:12px;width:20px;height:2px;background:currentColor;transition:transform .18s ease}
+.n1>.mm-btn::before{top:17px}
+.n1>.mm-btn::after{top:25px}
+.n1>.mm-pn{display:none}
+.n1>.mm-chk:checked~.mm-pn{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;z-index:50;box-sizing:border-box;padding:0 var(--mm-pr,16px) 0 var(--mm-pl,16px);background:var(--mm-fondo,#fff);border-bottom:1px solid var(--mm-linea);box-shadow:none;max-height:calc(var(--mm-vh,100dvh) - var(--mm-h,64px));overflow-y:auto;animation:mm-in .18s ease-out}
+.n1>.mm-pn>:where(:not(.mm-btn)){display:block;width:100%;order:0;flex:none}
+.n1>.mm-pn>div{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;justify-content:flex-start;gap:0}
+.n1>.mm-pn>div>*{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:0;border-top:1px solid var(--mm-linea)}
+.n1>.mm-pn>a{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:12px 0 6px;text-align:center}
+.n1>.mm-chk:checked+.mm-btn::before{transform:translateY(4px) rotate(45deg)}
+.n1>.mm-chk:checked+.mm-btn::after{transform:translateY(-4px) rotate(-45deg)}
+.n1>.mm-chk:focus-visible+.mm-btn{outline:2px solid currentColor;outline-offset:-4px}
+.n8{padding:36px 20px}
+.n11{padding:36px 20px}
+}
+@media (prefers-reduced-motion:reduce){.n1>.mm-btn::before,.n1>.mm-btn::after{transition:none}.n1>.mm-chk:checked~.mm-pn{animation:none}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <p class="n2">Mi Marca</p>
+        <input type="checkbox" class="mm-chk" id="n1-mm" aria-label="Abrir menú" aria-expanded="false">
+        <label class="mm-btn" for="n1-mm" aria-hidden="true"></label>
+        <div class="mm-pn">
+        <div class="n3">
+          <a class="n4" href="#servicios">Servicios</a>
+          <a class="n5" href="#precios">Precios</a>
+          <a class="n6" href="#contacto">Contacto</a>
+        </div>
+        <a class="n7" href="#contacto">Cotizar ahora</a>
+        </div>
+      </section>
+      <section class="n8">
+        <h2 class="n9">Fijo al hacer scroll</h2>
+        <p class="n10">Baja dentro de la muestra: la barra de arriba se queda pegada.</p>
+      </section>
+      <section class="n11">
+
+      </section>
+    </div>
+<script>
+(function(){
+var ks=document.querySelectorAll('.mm-chk');
+function s(k){k.setAttribute('aria-expanded',k.checked?'true':'false');k.setAttribute('aria-label',k.checked?'Cerrar menú':'Abrir menú');if(k.checked)k.parentNode.style.setProperty('--mm-h',k.parentNode.offsetHeight+'px')}
+ks.forEach(function(k){
+var p=k.parentNode;
+k.addEventListener('change',function(){s(k)});
+k.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();k.click()}});
+p.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(a&&k.checked&&!p.firstElementChild.contains(a)){k.checked=false;s(k)}});
+});
+document.addEventListener('click',function(e){ks.forEach(function(k){if(k.checked&&!k.parentNode.contains(e.target)){k.checked=false;s(k)}})});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;ks.forEach(function(k){if(k.checked){k.checked=false;s(k);k.focus()}})});
+})();
+</script>
+</body>
+</html>

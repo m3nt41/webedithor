@@ -4,9 +4,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/", "destination": "/home/index.html" },
-    { "source": "/editor", "destination": "/editor.html" }
+    { "source": "/editor", "destination": "/editor.html" },
+    { "source": "/funciones", "destination": "/funciones/index.html" }
   ],
   "headers": [
+    {
+      "source": "/funciones/demos/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
     {
       "source": "/home/barva.html",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]

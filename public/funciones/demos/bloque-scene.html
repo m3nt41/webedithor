@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escena · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;padding:80px max(32px, calc((100% - 1120px) / 2));background:#efece4;color:#111111}
+.n2{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;margin-bottom:56px}
+.n3{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n4{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;max-width:18ch}
+.n5{display:flex;flex-direction:column;gap:12vh;max-width:1000px;margin:0 auto;width:100%}
+.n6{padding:0;border-radius:0;background:#f7f5f0;border:1px solid #d9d6cf;display:grid;grid-template-columns:1fr 1fr;min-height:68vh;overflow:hidden}
+.n7{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;min-height:320px;order:2}
+.n8{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:48px}
+.n9{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n10{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n11{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n12{padding:0;border-radius:0;background:#f7f5f0;border:1px solid #d9d6cf;display:grid;grid-template-columns:1fr 1fr;min-height:68vh;overflow:hidden}
+.n13{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;min-height:320px;order:2}
+.n14{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:48px}
+.n15{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n16{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n17{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n18{padding:0;border-radius:0;background:#f7f5f0;border:1px solid #d9d6cf;display:grid;grid-template-columns:1fr 1fr;min-height:68vh;overflow:hidden}
+.n19{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;min-height:320px;order:2}
+.n20{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:48px}
+.n21{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n22{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n23{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n24{padding:0;border-radius:0;background:#f7f5f0;border:1px solid #d9d6cf;display:grid;grid-template-columns:1fr 1fr;min-height:68vh;overflow:hidden}
+.n25{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;min-height:320px;order:2}
+.n26{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:48px}
+.n27{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n28{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n29{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n30{display:flex;flex-direction:column;padding:80px max(32px, calc((100% - 1120px) / 2));background:#f7f5f0;color:#111111}
+.n31{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;margin-bottom:56px}
+.n32{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n33{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;max-width:18ch}
+.n34{display:flex;flex-direction:column;gap:64px;width:100%}
+.n35{display:flex;flex-direction:column;gap:20px}
+.n36{width:100%;border-radius:0;object-fit:cover;display:block;aspect-ratio:4 / 3}
+.n37{display:flex;flex-direction:column;gap:12px}
+.n38{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n39{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n40{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n41{display:flex;flex-direction:column;gap:20px}
+.n42{width:100%;border-radius:0;object-fit:cover;display:block;aspect-ratio:4 / 3}
+.n43{display:flex;flex-direction:column;gap:12px}
+.n44{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n45{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n46{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n47{display:flex;flex-direction:column;gap:20px}
+.n48{width:100%;border-radius:0;object-fit:cover;display:block;aspect-ratio:4 / 3}
+.n49{display:flex;flex-direction:column;gap:12px}
+.n50{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n51{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n52{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n53{display:flex;flex-direction:column;gap:20px}
+.n54{width:100%;border-radius:0;object-fit:cover;display:block;aspect-ratio:4 / 3}
+.n55{display:flex;flex-direction:column;gap:12px}
+.n56{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n57{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n58{margin:0;font-size:17px;line-height:1.6;color:#5f5c55;max-width:38ch}
+.n59{display:flex;flex-direction:column;padding:80px 0 0;background:#0c0c0e;color:#f2efe8}
+.n60{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;margin-bottom:56px}
+.n61{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n62{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;max-width:18ch}
+.n63{display:flex;flex-direction:column;width:100%}
+.n64{min-height:80vh;background:#0c0c0e;color:#f2efe8}
+.n64{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+:where(.n64>*){grid-area:1/1;min-width:0}
+.n65{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;align-self:stretch;justify-self:stretch}
+.n66{display:flex;flex-direction:column;gap:12px;align-self:end;justify-self:start;margin:0 0 48px 48px;padding:32px;max-width:460px;background:#0c0c0e;border-radius:0}
+.n67{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n68{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n69{margin:0;font-size:17px;line-height:1.6;color:#a3a09a;max-width:38ch}
+.n70{min-height:80vh;background:#0c0c0e;color:#f2efe8}
+.n70{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+:where(.n70>*){grid-area:1/1;min-width:0}
+.n71{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;align-self:stretch;justify-self:stretch}
+.n72{display:flex;flex-direction:column;gap:12px;align-self:end;justify-self:start;margin:0 0 48px 48px;padding:32px;max-width:460px;background:#0c0c0e;border-radius:0}
+.n73{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n74{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n75{margin:0;font-size:17px;line-height:1.6;color:#a3a09a;max-width:38ch}
+.n76{min-height:80vh;background:#0c0c0e;color:#f2efe8}
+.n76{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+:where(.n76>*){grid-area:1/1;min-width:0}
+.n77{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;align-self:stretch;justify-self:stretch}
+.n78{display:flex;flex-direction:column;gap:12px;align-self:end;justify-self:start;margin:0 0 48px 48px;padding:32px;max-width:460px;background:#0c0c0e;border-radius:0}
+.n79{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n80{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n81{margin:0;font-size:17px;line-height:1.6;color:#a3a09a;max-width:38ch}
+.n82{min-height:80vh;background:#0c0c0e;color:#f2efe8}
+.n82{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+:where(.n82>*){grid-area:1/1;min-width:0}
+.n83{width:100%;border-radius:0;object-fit:cover;display:block;height:100%;align-self:stretch;justify-self:stretch}
+.n84{display:flex;flex-direction:column;gap:12px;align-self:end;justify-self:start;margin:0 0 48px 48px;padding:32px;max-width:460px;background:#0c0c0e;border-radius:0}
+.n85{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n86{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:34px;line-height:1.25;letter-spacing:-0.005em}
+.n87{margin:0;font-size:17px;line-height:1.6;color:#a3a09a;max-width:38ch}
+.n88{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 32px;background:#0c0c0e;color:#f2efe8}
+.n89{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:44px;line-height:1.15;letter-spacing:-0.015em;max-width:16ch}
+.n90{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:44px;line-height:1.15;letter-spacing:-0.015em;max-width:16ch}
+.n91{display:flex;flex-direction:column;align-items:center;gap:24px}
+.n92{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:44px;line-height:1.15;letter-spacing:-0.015em;max-width:16ch}
+.n93{display:inline-block;padding:16px 32px;font-size:18px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#a68a56;color:#0c0c0e;border:1px solid #a68a56}
+.n94{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 32px;background:#efece4;color:#111111}
+.n95{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:30px;line-height:1.3;letter-spacing:-0.01em;max-width:18ch}
+.n96{width:100%;border-radius:0;max-width:560px}
+.n97{width:100%;border-radius:0;max-width:560px}
+@media (max-width:768px){
+.n1{padding:56px 20px}
+.n4{font-size:30px}
+.n6{grid-template-columns:1fr;min-height:0}
+.n7{height:240px;min-height:0;order:0}
+.n8{padding:28px}
+.n10{font-size:26px}
+.n11{font-size:16px}
+.n12{grid-template-columns:1fr;min-height:0}
+.n13{height:240px;min-height:0;order:0}
+.n14{padding:28px}
+.n16{font-size:26px}
+.n17{font-size:16px}
+.n18{grid-template-columns:1fr;min-height:0}
+.n19{height:240px;min-height:0;order:0}
+.n20{padding:28px}
+.n22{font-size:26px}
+.n23{font-size:16px}
+.n24{grid-template-columns:1fr;min-height:0}
+.n25{height:240px;min-height:0;order:0}
+.n26{padding:28px}
+.n28{font-size:26px}
+.n29{font-size:16px}
+.n30{padding:56px 20px}
+.n33{font-size:30px}
+.n39{font-size:26px}
+.n40{font-size:16px}
+.n45{font-size:26px}
+.n46{font-size:16px}
+.n51{font-size:26px}
+.n52{font-size:16px}
+.n57{font-size:26px}
+.n58{font-size:16px}
+.n59{padding:56px 0 0}
+.n62{font-size:30px}
+.n64{min-height:70vh}
+.n64{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+.n66{margin:0 16px 24px 16px;padding:24px}
+.n68{font-size:26px}
+.n69{font-size:16px}
+.n70{min-height:70vh}
+.n70{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+.n72{margin:0 16px 24px 16px;padding:24px}
+.n74{font-size:26px}
+.n75{font-size:16px}
+.n76{min-height:70vh}
+.n76{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+.n78{margin:0 16px 24px 16px;padding:24px}
+.n80{font-size:26px}
+.n81{font-size:16px}
+.n82{min-height:70vh}
+.n82{display:grid;grid-template-columns:minmax(0, 1fr);grid-template-rows:minmax(0, 1fr);justify-items:start;align-items:start;justify-content:stretch;align-content:stretch}
+.n84{margin:0 16px 24px 16px;padding:24px}
+.n86{font-size:26px}
+.n87{font-size:16px}
+.n88{padding:32px 20px}
+.n89{font-size:32px}
+.n90{font-size:32px}
+.n92{font-size:32px}
+.n94{padding:32px 20px}
+.n95{font-size:24px}
+}
+[data-ew]{display:contents}
+.sc [data-ew]{display:block;height:calc(var(--len,3) * var(--alto-v,100svh))}
+.sc [data-es]{position:sticky!important;top:var(--arr,0px)!important;height:calc(var(--alto-v,100svh) - var(--arr,0px))!important;min-height:0!important;box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;gap:0!important;overflow:hidden}
+.sc [data-es]>*{grid-area:1/1!important;min-width:0}
+:where(.n5>*){background-color:var(--hs-fondo,Canvas)}.n5>*{position:sticky;top:calc(var(--hs-arr,0px) + 8vh + var(--hs-k,0) * 22px)}.n5>:nth-child(1){--hs-k:0}.n5>:nth-child(2){--hs-k:1}.n5>:nth-child(3){--hs-k:2}.n5>:nth-child(4){--hs-k:3}
+@media (min-width:769px){.n34{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-rows:repeat(4,auto)!important;column-gap:clamp(32px,5vw,72px)!important;row-gap:0!important;align-items:start!important;flex-direction:initial!important}.n34>*{display:contents!important}.n34>*>:first-child{grid-column:2!important;grid-row:1/-1!important;position:sticky!important;top:calc(var(--hs-arr,0px) + 12vh)!important;height:calc(76vh - var(--hs-arr,0px))!important;width:100%!important;max-width:none!important;margin:0!important;align-self:start!important;object-fit:cover;opacity:0;scale:1.06;transition:opacity .7s ease,scale 1.2s cubic-bezier(.22,1,.36,1)}.n34>*>:nth-child(n+2){grid-column:1!important;min-height:100vh;display:flex!important;flex-direction:column!important;justify-content:center!important;opacity:.25;transition:opacity .5s ease}.n34>:nth-child(1)>:nth-child(n+2){grid-row:1!important}.n34>:nth-child(2)>:nth-child(n+2){grid-row:2!important}.n34>:nth-child(3)>:nth-child(n+2){grid-row:3!important}.n34>:nth-child(4)>:nth-child(n+2){grid-row:4!important}.n34>.on>:first-child,.n34:not(.hs-js)>:first-child>:first-child{opacity:1;scale:1}.n34>.on>:nth-child(n+2),.n34:not(.hs-js)>:first-child>:nth-child(n+2){opacity:1}}@media (prefers-reduced-motion:reduce){.n34>*>*{transition:none!important}}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){.n63{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;gap:0!important;height:calc(4 * 100svh)!important;flex-direction:initial!important}.n63>*{grid-area:1/1!important;position:sticky!important;top:var(--hs-arr,0px)!important;height:calc(100svh - var(--hs-arr,0px))!important;min-height:0!important;align-self:start!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box}.n63>:not(:first-child){clip-path:inset(100% 0 0 0)}:where(.n63>*){background-color:var(--hs-fondo,Canvas)}}
+.sc .n88{justify-items:center!important;align-items:center!important}
+.sc [data-es] > .n89{--qi:1;--qo:clamp(0,calc((var(--ep,0) * var(--n,3) - 1) * 5),1);opacity:calc(var(--qi) * (1 - var(--qo)))!important;translate:0 calc((1 - var(--qi)) * 40px - var(--qo) * 40px)}
+.sc [data-es] > .n90{--qi:clamp(0,calc((var(--ep,0) * var(--n,3) - 1) * 5 - 1),1);--qo:clamp(0,calc((var(--ep,0) * var(--n,3) - 2) * 5),1);opacity:calc(var(--qi) * (1 - var(--qo)))!important;translate:0 calc((1 - var(--qi)) * 40px - var(--qo) * 40px)}
+.sc [data-es] > .n91{--qi:clamp(0,calc((var(--ep,0) * var(--n,3) - 2) * 5 - 1),1);--qo:0;opacity:calc(var(--qi) * (1 - var(--qo)))!important;translate:0 calc((1 - var(--qi)) * 40px - var(--qo) * 40px)}
+.sc .n94{justify-items:center!important;align-items:center!important}
+.sc [data-es] > .n95{--qi:1;--qo:clamp(0,calc((var(--ep,0) * var(--n,3) - 1) * 5),1);opacity:calc(var(--qi) * (1 - var(--qo)))!important;translate:0 calc((1 - var(--qi)) * 40px - var(--qo) * 40px)}
+.sc [data-es] > .n96{--qi:clamp(0,calc((var(--ep,0) * var(--n,3) - 1) * 5 - 1),1);--qo:clamp(0,calc((var(--ep,0) * var(--n,3) - 2) * 5),1);opacity:calc(var(--qi) * (1 - var(--qo)))!important;scale:calc((1 - (1 - var(--qi)) * 0.4) * (1 + var(--qo) * 0.4))}
+.sc [data-es] > .n97{--qi:clamp(0,calc((var(--ep,0) * var(--n,3) - 2) * 5 - 1),1);--qo:0;opacity:calc(var(--qi) * (1 - var(--qo)))!important;scale:calc((1 - (1 - var(--qi)) * 0.4) * (1 + var(--qo) * 0.4))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <div class="n2">
+          <p class="n3">Del grano a tu taza</p>
+          <h2 class="n4">Así llega el café a tu casa</h2>
+        </div>
+        <div class="n5" data-hs="apila|no">
+          <div class="n6">
+            <img class="n7" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 1">
+            <div class="n8">
+              <p class="n9">01</p>
+              <h3 class="n10">Compramos el grano</h3>
+              <p class="n11">Directo a seis fincas de Tarrazú y Naranjo, sin intermediarios.</p>
+            </div>
+          </div>
+          <div class="n12">
+            <img class="n13" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 2">
+            <div class="n14">
+              <p class="n15">02</p>
+              <h3 class="n16">Tostamos los martes</h3>
+              <p class="n17">En tandas de 12 kilos, para que te llegue con menos de una semana.</p>
+            </div>
+          </div>
+          <div class="n18">
+            <img class="n19" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 3">
+            <div class="n20">
+              <p class="n21">03</p>
+              <h3 class="n22">Molemos al pedirlo</h3>
+              <p class="n23">Para espresso, prensa francesa o goteo: dinos cómo lo preparas.</p>
+            </div>
+          </div>
+          <div class="n24">
+            <img class="n25" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 4">
+            <div class="n26">
+              <p class="n27">04</p>
+              <h3 class="n28">Te llega a casa</h3>
+              <p class="n29">Envío en San José el mismo día si pides antes de las 11.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="n30">
+        <div class="n31">
+          <p class="n32">Del grano a tu taza</p>
+          <h2 class="n33">Así llega el café a tu casa</h2>
+        </div>
+        <div class="n34" data-hs="fija|si">
+          <div class="n35">
+            <img class="n36" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 1">
+            <div class="n37">
+              <p class="n38">01</p>
+              <h3 class="n39">Compramos el grano</h3>
+              <p class="n40">Directo a seis fincas de Tarrazú y Naranjo, sin intermediarios.</p>
+            </div>
+          </div>
+          <div class="n41">
+            <img class="n42" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 2">
+            <div class="n43">
+              <p class="n44">02</p>
+              <h3 class="n45">Tostamos los martes</h3>
+              <p class="n46">En tandas de 12 kilos, para que te llegue con menos de una semana.</p>
+            </div>
+          </div>
+          <div class="n47">
+            <img class="n48" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 3">
+            <div class="n49">
+              <p class="n50">03</p>
+              <h3 class="n51">Molemos al pedirlo</h3>
+              <p class="n52">Para espresso, prensa francesa o goteo: dinos cómo lo preparas.</p>
+            </div>
+          </div>
+          <div class="n53">
+            <img class="n54" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 4">
+            <div class="n55">
+              <p class="n56">04</p>
+              <h3 class="n57">Te llega a casa</h3>
+              <p class="n58">Envío en San José el mismo día si pides antes de las 11.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="n59">
+        <div class="n60">
+          <p class="n61">Del grano a tu taza</p>
+          <h2 class="n62">Así llega el café a tu casa</h2>
+        </div>
+        <div class="n63" data-hs="destapa|no">
+          <div class="n64">
+            <img class="n65" src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 1">
+            <div class="n66">
+              <p class="n67">01</p>
+              <h3 class="n68">Compramos el grano</h3>
+              <p class="n69">Directo a seis fincas de Tarrazú y Naranjo, sin intermediarios.</p>
+            </div>
+          </div>
+          <div class="n70">
+            <img class="n71" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 2">
+            <div class="n72">
+              <p class="n73">02</p>
+              <h3 class="n74">Tostamos los martes</h3>
+              <p class="n75">En tandas de 12 kilos, para que te llegue con menos de una semana.</p>
+            </div>
+          </div>
+          <div class="n76">
+            <img class="n77" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 3">
+            <div class="n78">
+              <p class="n79">03</p>
+              <h3 class="n80">Molemos al pedirlo</h3>
+              <p class="n81">Para espresso, prensa francesa o goteo: dinos cómo lo preparas.</p>
+            </div>
+          </div>
+          <div class="n82">
+            <img class="n83" src="https://images.unsplash.com/photo-1536520002442-39764a41e987?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 4">
+            <div class="n84">
+              <p class="n85">04</p>
+              <h3 class="n86">Te llega a casa</h3>
+              <p class="n87">Envío en San José el mismo día si pides antes de las 11.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div data-ew data-auto style="--len:4;--n:3">
+      <section class="n88" data-es>
+        <h2 class="n89">Primero, una idea</h2>
+        <h2 class="n90">Luego, el diseño</h2>
+        <div class="n91">
+          <h2 class="n92">Y al final, tu landing</h2>
+          <a class="n93" href="#contacto">Hablemos</a>
+        </div>
+      </section>
+      </div>
+      <div data-ew data-auto style="--len:4;--n:3">
+      <section class="n94" data-es>
+        <p class="n95">Mira cómo cambia mientras bajas</p>
+        <img class="n96" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 2">
+        <img class="n97" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Paso 3">
+      </section>
+      </div>
+    </div>
+<script>
+const motorScroll=function motorScroll(vista, raiz, marca) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return () => {};
+  const ventana = vista === window;
+  // data-sc = lo mueve siempre el motor; data-sp = parallax: si el navegador tiene animation-timeline lo hace el CSS
+  // (nativo) y el motor ni lo mira (ni escribe --sp ni lo mete en el listener); si no, es el respaldo.
+  const nativo = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline', 'view()'));
+  const els = [...raiz.querySelectorAll('[data-sc],[data-ew]' + (nativo ? '' : ',[data-sp]'))]; // data-ew = contenedor alto de una escena
+  const esc = (el) => el.hasAttribute('data-ew');
+  const prop = (el) => (esc(el) ? '--ep' : '--sp'); // escena: progreso de la escena; el resto: progreso al cruzar la ventana
+  if (!els.length) return () => {};
+  const vis = new Set();
+  let raf = 0;
+  let yAntes = 0;
+  const abs = (n) => { let t = 0; while (n) { t += n.offsetTop; n = n.offsetParent; } return t; };
+  const calcular = () => {
+    raf = 0;
+    const alto = ventana ? innerHeight : vista.clientHeight;
+    const y = ventana ? scrollY : vista.scrollTop;
+    const base = ventana ? 0 : abs(vista);
+    const res = [];
+    vis.forEach((el) => { // primero se lee todo...
+      if (esc(el)) { // escena: cuánto se ha corrido la capa pegada dentro del contenedor alto (0..1)
+        const capa = el.firstElementChild;
+        const rango = el.offsetHeight - capa.offsetHeight;
+        res.push([el, rango > 0 ? Math.min(1, Math.max(0, (capa.getBoundingClientRect().top - el.getBoundingClientRect().top) / rango)) : 0]);
+      } else res.push([el, Math.min(1, Math.max(0, (alto - (abs(el) - base - y)) / (alto + el.offsetHeight)))]);
+    });
+    // Salto grande (enlace de ancla, volver arriba): los de fuera pudieron cruzar la pantalla sin
+    // avisar; se recolocan en su extremo (0 = quedó debajo, 1 = quedó arriba). Con scroll normal no se tocan.
+    if (Math.abs(y - yAntes) > alto) {
+      els.forEach((el) => { if (!vis.has(el)) res.push([el, abs(el) - base - y > alto / 2 ? 0 : 1]); });
+    }
+    yAntes = y;
+    res.forEach(([el, p]) => el.style.setProperty(prop(el), p.toFixed(4))); // ...y luego se escribe
+  };
+  // Escenas: la capa pegada deja libre arriba el alto de un navbar pegado (los que tengan data-nav), medido aquí.
+  const navs = [...raiz.querySelectorAll('[data-nav]')];
+  const medirNav = () => {
+    // solo cuenta un navbar que de verdad esté pegado ahora (en móvil puede ser "Normal" = static)
+    const h = Math.max(0, ...navs.filter((n) => getComputedStyle(n).position === 'sticky').map((n) => n.offsetHeight + (parseFloat(getComputedStyle(n).top) || 0)));
+    els.forEach((el) => { if (esc(el) && el.hasAttribute('data-auto')) el.style.setProperty('--arr', h + 'px'); });
+  };
+  const tick = () => { if (!raf) raf = requestAnimationFrame(calcular); };
+  const alCambiar = () => { medirNav(); tick(); };
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (e.isIntersecting) vis.add(e.target);
+      else { // se fue: lo deja en su extremo (0 si quedó debajo, 1 si quedó arriba)
+        vis.delete(e.target);
+        // (se compara con el centro de la zona observada, que no depende del margen ni de iframes)
+        if (e.rootBounds) e.target.style.setProperty(prop(e.target), e.boundingClientRect.top > (e.rootBounds.top + e.rootBounds.bottom) / 2 ? 0 : 1);
+      }
+    });
+    tick();
+  }, { root: ventana ? null : vista, rootMargin: '50% 0px' });
+  els.forEach((el) => io.observe(el));
+  vista.addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', alCambiar, { passive: true });
+  addEventListener('load', alCambiar);
+  marca.classList.add('sc');
+  medirNav();
+  tick();
+  return () => {
+    io.disconnect();
+    cancelAnimationFrame(raf);
+    vista.removeEventListener('scroll', tick);
+    removeEventListener('resize', alCambiar);
+    removeEventListener('load', alCambiar);
+    marca.classList.remove('sc');
+  };
+};motorScroll(window,document,document.documentElement);
+(function(){var e=`1.3.27`;function t(e,t,n){return Math.max(e,Math.min(t,n))}function n(e,t,n){return(1-n)*e+n*t}function r(e,t,r,i){return n(e,t,1-Math.exp(-r*i))}function i(e,t){return(e%t+t)%t}var a=class{isRunning=!1;value=0;from=0;to=0;currentTime=0;lerp;duration;easing;onUpdate;advance(e){if(!this.isRunning)return;let n=!1;if(this.duration&&this.easing){this.currentTime+=e;let r=t(0,this.currentTime/this.duration,1);n=r>=1;let i=n?1:this.easing(r);this.value=this.from+(this.to-this.from)*i}else this.lerp?(this.value=r(this.value,this.to,this.lerp*60,e),Math.round(this.value)===Math.round(this.to)&&(this.value=this.to,n=!0)):(this.value=this.to,n=!0);n&&this.stop(),this.onUpdate?.(this.value,n)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:n,duration:r,easing:i,onStart:a,onUpdate:o}){this.from=this.value=e,this.to=t,this.lerp=n,this.duration=r,this.easing=i,this.currentTime=0,this.isRunning=!0,a?.(),this.onUpdate=o}};function o(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>{n=void 0,e.apply(this,r)},t)}}var s=class{width=0;height=0;scrollHeight=0;scrollWidth=0;debouncedResize;wrapperResizeObserver;contentResizeObserver;constructor(e,t,{autoResize:n=!0,debounce:r=250}={}){this.wrapper=e,this.content=t,n&&(this.debouncedResize=o(this.resize,r),this.wrapper instanceof Window?window.addEventListener(`resize`,this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener(`resize`,this.debouncedResize)}resize=()=>{this.onWrapperResize(),this.onContentResize()};onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)};onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)};get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},c=class{events={};emit(e,...t){let n=this.events[e]||[];for(let e=0,r=n.length;e<r;e++)n[e]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(e=>t!==e)}}off(e,t){this.events[e]=this.events[e]?.filter(e=>t!==e)}destroy(){this.events={}}};let l={passive:!1};function u(e,t){return e===1?16.666666666666668:e===2?t:1}var d=class{touchStart={x:0,y:0};lastDelta={x:0,y:0};window={width:0,height:0};emitter=new c;constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=t,window.addEventListener(`resize`,this.onWindowResize),this.onWindowResize(),this.element.addEventListener(`wheel`,this.onWheel,l),this.element.addEventListener(`touchstart`,this.onTouchStart,l),this.element.addEventListener(`touchmove`,this.onTouchMove,l),this.element.addEventListener(`touchend`,this.onTouchEnd,l)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener(`resize`,this.onWindowResize),this.element.removeEventListener(`wheel`,this.onWheel,l),this.element.removeEventListener(`touchstart`,this.onTouchStart,l),this.element.removeEventListener(`touchmove`,this.onTouchMove,l),this.element.removeEventListener(`touchend`,this.onTouchEnd,l)}onTouchStart=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:0,y:0},this.emitter.emit(`scroll`,{deltaX:0,deltaY:0,event:e})};onTouchMove=e=>{let{clientX:t,clientY:n}=e.targetTouches?e.targetTouches[0]:e,r=-(t-this.touchStart.x)*this.options.touchMultiplier,i=-(n-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=n,this.lastDelta={x:r,y:i},this.emitter.emit(`scroll`,{deltaX:r,deltaY:i,event:e})};onTouchEnd=e=>{this.emitter.emit(`scroll`,{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})};onWheel=e=>{let{deltaX:t,deltaY:n,deltaMode:r}=e,i=u(r,this.window.width),a=u(r,this.window.height);t*=i,n*=a,t*=this.options.wheelMultiplier,n*=this.options.wheelMultiplier,this.emitter.emit(`scroll`,{deltaX:t,deltaY:n,event:e})};onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}}};let f=e=>Math.min(1,1.001-2**(-10*e));var p=class{_isScrolling=!1;_isStopped=!1;_isLocked=!1;_preventNextNativeScrollEvent=!1;_resetVelocityTimeout=null;_rafId=null;_isDraggingSelection=!1;reducedMotionMediaQuery=window.matchMedia(`(prefers-reduced-motion: reduce)`);isTouching;isIos;time=0;userData={};lastVelocity=0;velocity=0;direction=0;options;targetScroll;animatedScroll;animate=new a;emitter=new c;dimensions;virtualScroll;constructor({wrapper:t=window,content:n=document.documentElement,eventsTarget:r=t,smoothWheel:i=!0,syncTouch:a=!1,syncTouchLerp:o=.075,touchInertiaExponent:c=1.7,duration:l,easing:u,lerp:p=.1,infinite:m=!1,orientation:h=`vertical`,gestureOrientation:g=h===`horizontal`?`both`:`vertical`,touchMultiplier:_=1,wheelMultiplier:v=1,autoResize:y=!0,prevent:b,virtualScroll:x,overscroll:S=!0,autoRaf:C=!1,anchors:w=!1,autoToggle:T=!1,allowNestedScroll:E=!1,__experimental__naiveDimensions:D=!1,naiveDimensions:O=D,stopInertiaOnNavigate:k=!1,respectReducedMotion:A=!0}={}){window.lenisVersion=e,window.lenis||(window.lenis={}),window.lenis.version=e,h===`horizontal`&&(window.lenis.horizontal=!0),a===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),(!t||t===document.documentElement)&&(t=window),typeof l==`number`&&typeof u!=`function`?u=f:typeof u==`function`&&typeof l!=`number`&&(l=1),this.options={wrapper:t,content:n,eventsTarget:r,smoothWheel:i,syncTouch:a,syncTouchLerp:o,touchInertiaExponent:c,duration:l,easing:u,lerp:p,infinite:m,gestureOrientation:g,orientation:h,touchMultiplier:_,wheelMultiplier:v,autoResize:y,prevent:b,virtualScroll:x,overscroll:S,autoRaf:C,anchors:w,autoToggle:T,allowNestedScroll:E,naiveDimensions:O,stopInertiaOnNavigate:k,respectReducedMotion:A},this.dimensions=new s(t,n,{autoResize:y}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.addEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener(`click`,this.onClick),this.options.wrapper.addEventListener(`pointerdown`,this.onPointerDown),this.virtualScroll=new d(r,{touchMultiplier:_,wheelMultiplier:v}),this.virtualScroll.on(`scroll`,this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener(`transitionend`,this.onTransitionEnd)),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))}destroy(){this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener(`scroll`,this.onNativeScroll),this.options.wrapper.removeEventListener(`scrollend`,this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener(`pointerdown`,this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener(`click`,this.onClick),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(e,t){return this.emitter.on(e,t)}off(e,t){return this.emitter.off(e,t)}onScrollEnd=e=>{e instanceof CustomEvent||(this.isScrolling===`smooth`||this.isScrolling===!1)&&e.stopPropagation()};dispatchScrollendEvent=()=>{this.options.wrapper.dispatchEvent(new CustomEvent(`scrollend`,{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))};get overflow(){let e=this.isHorizontal?`overflow-x`:`overflow-y`;return getComputedStyle(this.rootElement)[e]}checkOverflow(){[`hidden`,`clip`].includes(this.overflow)?this.internalStop():this.internalStart()}onTransitionEnd=e=>{e.propertyName?.includes(`overflow`)&&e.target===this.rootElement&&this.checkOverflow()};setScroll(e){this.isHorizontal?this.options.wrapper.scrollTo({left:e,behavior:`instant`}):this.options.wrapper.scrollTo({top:e,behavior:`instant`})}onClick=e=>{let t=e.composedPath().filter(e=>e instanceof HTMLAnchorElement&&e.href).map(e=>new URL(e.href)),n=new URL(window.location.href);if(this.options.anchors){let e=t.find(e=>n.host===e.host&&n.pathname===e.pathname&&e.hash);if(e){let t=typeof this.options.anchors==`object`&&this.options.anchors?this.options.anchors:void 0,n=decodeURIComponent(e.hash);this.scrollTo(n,t);return}}if(this.options.stopInertiaOnNavigate&&t.some(e=>n.host===e.host&&n.pathname!==e.pathname)){this.reset();return}};onPointerDown=e=>{e.button===1&&this.reset()};isTouchOnSelectionHandle(e){let t=window.getSelection();if(!t||t.isCollapsed||t.rangeCount===0)return!1;let n=e.targetTouches[0]??e.changedTouches[0];if(!n)return!1;let r=t.getRangeAt(0).getClientRects();if(r.length===0)return!1;let i=r[0],a=r[r.length-1],o=Math.hypot(n.clientX-i.left,n.clientY-i.top)<=40,s=Math.hypot(n.clientX-a.right,n.clientY-a.bottom)<=40;return o||s}onVirtualScroll=e=>{if(typeof this.options.virtualScroll==`function`&&this.options.virtualScroll(e)===!1)return;let{deltaX:t,deltaY:n,event:r}=e;if(this.emitter.emit(`virtual-scroll`,{deltaX:t,deltaY:n,event:r}),r.ctrlKey||r.lenisStopPropagation)return;let i=r.type.includes(`touch`),a=r.type.includes(`wheel`);if(i&&this.isIos&&(r.type===`touchstart`&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(r)),this._isDraggingSelection)){r.type===`touchend`&&(this._isDraggingSelection=!1);return}this.isTouching=r.type===`touchstart`||r.type===`touchmove`;let o=t===0&&n===0;if(this.options.syncTouch&&i&&r.type===`touchstart`&&o&&!this.isStopped&&!this.isLocked){this.reset();return}let s=this.options.gestureOrientation===`vertical`&&n===0||this.options.gestureOrientation===`horizontal`&&t===0;if(o||s)return;let c=r.composedPath();c=c.slice(0,c.indexOf(this.rootElement));let l=this.options.prevent,u=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`;if(c.find(e=>e instanceof HTMLElement&&(typeof l==`function`&&l?.(e)||e.hasAttribute?.(`data-lenis-prevent`)||u===`vertical`&&e.hasAttribute?.(`data-lenis-prevent-vertical`)||u===`horizontal`&&e.hasAttribute?.(`data-lenis-prevent-horizontal`)||i&&e.hasAttribute?.(`data-lenis-prevent-touch`)||a&&e.hasAttribute?.(`data-lenis-prevent-wheel`)||this.options.allowNestedScroll&&this.hasNestedScroll(e,{deltaX:t,deltaY:n}))))return;if(this.isStopped||this.isLocked){r.cancelable&&r.preventDefault();return}if(!(this.options.syncTouch&&i||this.options.smoothWheel&&a)){this.isScrolling=`native`,this.animate.stop(),r.lenisStopPropagation=!0;return}let d=n;this.options.gestureOrientation===`both`?d=Math.abs(n)>Math.abs(t)?n:t:this.options.gestureOrientation===`horizontal`&&(d=t),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&n>0||this.animatedScroll===this.limit&&n<0))&&(r.lenisStopPropagation=!0),r.cancelable&&r.preventDefault();let f=i&&this.options.syncTouch,p=i&&r.type===`touchend`;p&&(d=Math.sign(d)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+d,{programmatic:!1,...f?{lerp:p?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})};resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit(`scroll`,this)}onNativeScroll=()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling===`native`){let e=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-e,this.direction=Math.sign(this.animatedScroll-e),this.isStopped||(this.isScrolling=`native`),this.emit(),this.velocity!==0&&(this._resetVelocityTimeout=setTimeout(()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()},400))}};reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){if(this.isStopped){if(this.options.autoToggle){this.rootElement.style.removeProperty(`overflow`);return}this.internalStart()}}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){if(!this.isStopped){if(this.options.autoToggle){this.rootElement.style.setProperty(`overflow`,`clip`);return}this.internalStop()}}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}raf=e=>{let t=e-(this.time||e);this.time=e,this.animate.advance(t*.001),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))};scrollTo(e,{offset:n=0,immediate:r=!1,lock:i=!1,programmatic:a=!0,lerp:o=a?this.options.lerp:void 0,duration:s=a?this.options.duration:void 0,easing:c=a?this.options.easing:void 0,onStart:l,onComplete:u,force:d=!1,userData:p}={}){if(this.prefersReducedMotion&&(a?r=!0:(o=1,s=void 0,c=void 0)),(this.isStopped||this.isLocked)&&!d)return;let m=e,h=n;if(typeof m==`string`&&[`top`,`left`,`start`,`#`].includes(m))m=0;else if(typeof m==`string`&&[`bottom`,`right`,`end`].includes(m))m=this.limit;else{let e=null;if(typeof m==`string`?(e=m.startsWith(`#`)?document.getElementById(m.slice(1)):document.querySelector(m),e||(m===`#top`?m=0:console.warn(`Lenis: Target not found`,m))):m instanceof Element&&(e=m),e){if(this.options.wrapper!==window){let e=this.rootElement.getBoundingClientRect();h-=this.isHorizontal?e.left:e.top}let t=e.getBoundingClientRect(),n=getComputedStyle(e),r=this.isHorizontal?Number.parseFloat(n.scrollMarginLeft):Number.parseFloat(n.scrollMarginTop),i=getComputedStyle(this.rootElement),a=this.isHorizontal?Number.parseFloat(i.scrollPaddingLeft):Number.parseFloat(i.scrollPaddingTop);m=(this.isHorizontal?t.left:t.top)+this.animatedScroll-(Number.isNaN(r)?0:r)-(Number.isNaN(a)?0:a)}}if(typeof m==`number`){if(m+=h,this.options.infinite){if(a){this.targetScroll=this.animatedScroll=this.scroll;let e=m-this.animatedScroll;e>this.limit/2?m-=this.limit:e<-this.limit/2&&(m+=this.limit)}}else m=t(0,m,this.limit);if(m===this.targetScroll){l?.(this),u?.(this);return}if(this.userData=p??{},r){this.animatedScroll=this.targetScroll=m,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()});return}a||(this.targetScroll=m),typeof s==`number`&&typeof c!=`function`?c=f:typeof c==`function`&&typeof s!=`number`&&(s=1),this.animate.fromTo(this.animatedScroll,m,{duration:s,easing:c,lerp:o,onStart:()=>{i&&(this.isLocked=!0),this.isScrolling=`smooth`,l?.(this)},onUpdate:(e,t)=>{this.isScrolling=`smooth`,this.lastVelocity=this.velocity,this.velocity=e-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=e,this.setScroll(this.scroll),a&&(this.targetScroll=e),t||this.emit(),t&&(this.reset(),this.emit(),u?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}})}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}hasNestedScroll(e,{deltaX:t,deltaY:n}){let r=Date.now();e._lenis||={};let i=e._lenis,a,o,s,c,l,u,d,f,p,m;if(r-(i.time??0)>2e3){i.time=Date.now();let t=window.getComputedStyle(e);if(i.computedStyle=t,a=[`auto`,`overlay`,`scroll`].includes(t.overflowX),o=[`auto`,`overlay`,`scroll`].includes(t.overflowY),l=[`auto`].includes(t.overscrollBehaviorX),u=[`auto`].includes(t.overscrollBehaviorY),i.hasOverflowX=a,i.hasOverflowY=o,!(a||o))return!1;d=e.scrollWidth,f=e.scrollHeight,p=e.clientWidth,m=e.clientHeight,s=d>p,c=f>m,i.isScrollableX=s,i.isScrollableY=c,i.scrollWidth=d,i.scrollHeight=f,i.clientWidth=p,i.clientHeight=m,i.hasOverscrollBehaviorX=l,i.hasOverscrollBehaviorY=u}else s=i.isScrollableX,c=i.isScrollableY,a=i.hasOverflowX,o=i.hasOverflowY,d=i.scrollWidth,f=i.scrollHeight,p=i.clientWidth,m=i.clientHeight,l=i.hasOverscrollBehaviorX,u=i.hasOverscrollBehaviorY;if(!(a&&s||o&&c))return!1;let h=Math.abs(t)>=Math.abs(n)?`horizontal`:`vertical`,g,_,v,y,b,x;if(h===`horizontal`)g=Math.round(e.scrollLeft),_=d-p,v=t,y=a,b=s,x=l;else if(h===`vertical`)g=Math.round(e.scrollTop),_=f-m,v=n,y=o,b=c,x=u;else return!1;return!x&&(g>=_||g<=0)?!0:(v>0?g<_:g>0)&&y&&b}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?`x`:`y`]}get isHorizontal(){return this.options.orientation===`horizontal`}get actualScroll(){let e=this.options.wrapper;return this.isHorizontal?e.scrollX??e.scrollLeft:e.scrollY??e.scrollTop}get scroll(){return this.options.infinite?i(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(e){this._isScrolling!==e&&(this._isScrolling=e,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(e){this._isStopped!==e&&(this._isStopped=e,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(e){this._isLocked!==e&&(this._isLocked=e,this.updateClassName())}get isSmooth(){return this.isScrolling===`smooth`}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let e=`lenis`;return this.options.autoToggle&&(e+=` lenis-autoToggle`),this.isStopped&&(e+=` lenis-stopped`),this.isLocked&&(e+=` lenis-locked`),this.isScrolling&&(e+=` lenis-scrolling`),this.isScrolling===`smooth`&&(e+=` lenis-smooth`),e}updateClassName(){this.cleanUpClassName(),this.className.split(` `).forEach(e=>{this.rootElement.classList.add(e)})}cleanUpClassName(){for(let e of Array.from(this.rootElement.classList))(e===`lenis`||e.startsWith(`lenis-`))&&this.rootElement.classList.remove(e)}};globalThis.Lenis=p,globalThis.Lenis.prototype=p.prototype})();
+const scrollSuave=function scrollSuave(cfg) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return; // solo escritorio con mouse
+  if (typeof Lenis === 'undefined') return;
+  // CSS mínimo de lenis.css (altura automática y scroll interno aislado)
+  const st = document.createElement('style');
+  st.textContent = 'html.lenis,html.lenis body{height:auto}.lenis [data-lenis-prevent]{overscroll-behavior:contain}';
+  document.head.appendChild(st);
+  const lenis = new Lenis({
+    lerp: cfg.lerp,
+    wheelMultiplier: cfg.wheelMultiplier,
+    smoothWheel: true,
+    syncTouch: false,        // táctil: nativo
+    anchors: false,          // anclas nativas (respetan scroll-margin-top)
+    allowNestedScroll: true, // elementos con scroll propio siguen nativos
+  });
+  // Teclado, barra de scroll (mousedown) y anclas: manda el navegador. Lenis se pausa para no tirar de vuelta
+  // hacia su destino viejo, y se reanuda (re-leyendo el scroll real) en la siguiente rueda.
+  const ceder = () => { if (!lenis.isStopped) lenis.stop(); };
+  addEventListener('keydown', ceder, true);
+  addEventListener('mousedown', ceder, true);
+  addEventListener('hashchange', ceder);
+  addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) ceder(); }, true);
+  addEventListener('wheel', () => { if (lenis.isStopped) lenis.start(); }, { capture: true, passive: true });
+  window.__lenis = lenis; // el imán de las historias (historia.js) termina el recorrido con el mismo Lenis
+  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+};scrollSuave({"lerp":0.1,"wheelMultiplier":1});
+(function historia() {
+  const cajas = [...document.querySelectorAll('[data-hs]')];
+  if (!cajas.length) return;
+  const reducir = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const tipo = (c) => c.dataset.hs.split('|')[0];
+  const conIman = (c) => c.dataset.hs.split('|')[1] === 'si';
+  const ancho = () => innerWidth > 768;
+
+  // Alto del navbar pegado (los que tengan data-nav): las historias dejan ese hueco arriba
+  const navs = [...document.querySelectorAll('[data-nav]')];
+  const medir = () => {
+    const h = Math.max(0, ...navs.filter((n) => getComputedStyle(n).position === 'sticky').map((n) => n.offsetHeight + (parseFloat(getComputedStyle(n).top) || 0)));
+    cajas.forEach((c) => c.style.setProperty('--hs-arr', h + 'px'));
+  };
+  medir();
+  addEventListener('resize', medir);
+
+  // Fondo de los pasos que se tapan unos a otros (apila, destapa): el primer fondo opaco de sus antepasados (la sección, la
+  // página…). Solo se usa si el paso no trae fondo propio (el CSS lo pone con especificidad 0).
+  cajas.filter((c) => tipo(c) !== 'fija').forEach((c) => {
+    let e = c.parentElement, bg = '';
+    while (e && !bg) {
+      const b = getComputedStyle(e).backgroundColor;
+      if (b && b !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(b)) bg = b;
+      e = e.parentElement;
+    }
+    c.style.setProperty('--hs-fondo', bg || '#fff');
+  });
+
+  // Foto fija: se enciende el paso cuyo texto cruza el centro de la pantalla (y con él, su foto)
+  cajas.filter((c) => tipo(c) === 'fija').forEach((c) => {
+    const pasos = [...c.children];
+    const encender = (i) => pasos.forEach((p, k) => p.classList.toggle('on', k === i));
+    // Se mide con el scroll (no con IntersectionObserver + rootMargin): dentro de un iframe aislado, como la Vista previa,
+    // el navegador ignora el rootMargin y se encendía el paso que apenas asomaba por abajo (m3nt41, 2026-12-04).
+    let actual = -1;
+    const elegir = () => {
+      const centro = innerHeight / 2;
+      let mejor = 0, dist = Infinity;
+      pasos.forEach((p, k) => {
+        const tx = p.children[1]; if (!tx) return;
+        const r = tx.getBoundingClientRect();
+        const d = r.top <= centro && r.bottom >= centro ? 0 : Math.min(Math.abs(r.top - centro), Math.abs(r.bottom - centro));
+        if (d < dist) { dist = d; mejor = k; }
+      });
+      if (mejor !== actual) { actual = mejor; encender(mejor); }
+    };
+    let pend = false;
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; elegir(); }); } }, { passive: true });
+    addEventListener('resize', elegir);
+    elegir();
+    c.classList.add('hs-js');
+  });
+
+  // Foto que se destapa: progreso dentro del contenedor (0 … nº de pasos − 1); el paso i se destapa en el tramo i
+  const destapa = reducir ? [] : cajas.filter((c) => tipo(c) === 'destapa');
+  const pintar = () => {
+    destapa.forEach((c) => {
+      const pasos = [...c.children];
+      const rec = c.offsetHeight - innerHeight;
+      if (rec <= 0) return;
+      const p = Math.min(1, Math.max(0, -c.getBoundingClientRect().top / rec)) * (pasos.length - 1);
+      pasos.forEach((e, i) => {
+        if (!i) return;
+        const t = Math.min(1, Math.max(0, p - (i - 1)));
+        e.style.clipPath = t >= 1 ? 'none' : `inset(${((1 - t) * 100).toFixed(2)}% 0 0 0)`;
+      });
+    });
+  };
+  let pendiente = false;
+  if (destapa.length) {
+    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; pintar(); }); } }, { passive: true });
+    addEventListener('resize', pintar);
+    pintar();
+  }
+
+  // Imán: al parar entre dos pasos, termina de llevarte al más cercano (fuera de la historia, solo a menos de un tercio de
+  // pantalla del primero o del último). Solo con ratón.
+  const imanes = cajas.filter(conIman);
+  if (!imanes.length || reducir || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const arriba = (e) => e.getBoundingClientRect().top + scrollY;
+  const puntos = () => {
+    const p = [];
+    imanes.forEach((c) => {
+      const pasos = [...c.children];
+      const tp = tipo(c);
+      if (tp === 'fija') { if (ancho()) pasos.forEach((x) => { const tx = x.children[1]; if (tx) p.push(arriba(tx) + tx.offsetHeight / 2 - innerHeight / 2); }); }
+      else if (tp === 'destapa') { const rec = c.offsetHeight - innerHeight; pasos.forEach((_, i) => p.push(arriba(c) + (rec * i) / Math.max(1, pasos.length - 1))); }
+      else { // apila: dónde queda cada tarjeta sin pegar, menos su "top" de pegado
+        const cs = getComputedStyle(c);
+        const gap = parseFloat(cs.rowGap) || 0;
+        let y = arriba(c) + (parseFloat(cs.paddingTop) || 0);
+        pasos.forEach((x) => { p.push(y - (parseFloat(getComputedStyle(x).top) || 0)); y += x.offsetHeight + gap; });
+      }
+    });
+    return p;
+  };
+  let espera = null;
+  let asentando = false;
+  const asentar = () => {
+    const l = window.__lenis;
+    if (l && l.isScrolling === 'smooth' && Math.abs(l.velocity) > 0.5) { espera = setTimeout(asentar, 90); return; } // aún se desliza
+    const y = scrollY;
+    // Dentro de una historia (entre su primer y su último paso) siempre va al paso más cercano: con una pantalla por paso, el
+    // "menos de un tercio de pantalla" dejaba sin imán el tramo del medio (m3nt41, 2026-12-04: "a veces no funciona").
+    // Fuera (antes del primero o después del último) solo si está a menos de un tercio de pantalla, para no secuestrar la página.
+    let mejor = null;
+    const pts = puntos().sort((a, b) => a - b);
+    for (const q of pts) if (mejor === null || Math.abs(q - y) < Math.abs(mejor - y)) mejor = q;
+    if (mejor === null) return;
+    // entre dos pasos seguidos de la misma historia (no más de pantalla y media entre ellos)
+    const dentro = pts.some((q, i) => i && pts[i - 1] <= y && y <= q && q - pts[i - 1] < innerHeight * 1.6);
+    if (!dentro && Math.abs(mejor - y) >= innerHeight / 3) return;
+    if (Math.abs(mejor - y) < 2) return;
+    asentando = true;
+    clearTimeout(seguro); seguro = setTimeout(listo, 1200); // por si el recorrido se corta y nadie avisa
+    if (l && !l.isStopped) l.scrollTo(mejor, { duration: 0.8, easing: (x) => 1 - Math.pow(1 - x, 3), onComplete: listo });
+    else { scrollTo({ top: mejor, behavior: 'smooth' }); }
+  };
+  let seguro = null;
+  const listo = () => { asentando = false; clearTimeout(seguro); };
+  // Si la rueda interrumpe el recorrido del imán, Lenis lo cancela sin avisar (no llama a onComplete): sin esto el imán
+  // se quedaba "asentando" para siempre y ya no volvía a funcionar en toda la página.
+  addEventListener('wheel', () => { if (asentando) listo(); }, { passive: true, capture: true });
+  addEventListener('scroll', () => { if (asentando) return; clearTimeout(espera); espera = setTimeout(asentar, 150); }, { passive: true });
+})();
+</script>
+</body>
+</html>

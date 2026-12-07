@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cascada de hijos · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111}
+.n2{margin:0;font-size:14px;line-height:1.5;color:#5f5c55}
+.n3{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;width:100%}
+.n4{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n5{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n6{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n7{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n8{display:inline-flex;flex:none;width:44px;height:44px}
+.n9{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n10{display:inline-flex;flex:none;width:44px;height:44px}
+.n11{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#d9d6cf;color:#111}
+.n12{display:inline-flex;flex:none;width:44px;height:44px}
+.n13{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#5f5c55;color:#f2efe8}
+.n14{display:inline-flex;flex:none;width:44px;height:44px}
+.n15{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n16{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n17{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n18{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n19{display:inline-flex;flex:none;width:44px;height:44px}
+.n20{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n21{display:inline-flex;flex:none;width:44px;height:44px}
+.n22{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#d9d6cf;color:#111}
+.n23{display:inline-flex;flex:none;width:44px;height:44px}
+.n24{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#5f5c55;color:#f2efe8}
+.n25{display:inline-flex;flex:none;width:44px;height:44px}
+.n26{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n27{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n28{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n29{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n30{display:inline-flex;flex:none;width:44px;height:44px}
+.n31{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n32{display:inline-flex;flex:none;width:44px;height:44px}
+.n33{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#d9d6cf;color:#111}
+.n34{display:inline-flex;flex:none;width:44px;height:44px}
+.n35{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#5f5c55;color:#f2efe8}
+.n36{display:inline-flex;flex:none;width:44px;height:44px}
+.n37{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n38{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n39{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n40{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n41{display:inline-flex;flex:none;width:44px;height:44px}
+.n42{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n43{display:inline-flex;flex:none;width:44px;height:44px}
+.n44{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#d9d6cf;color:#111}
+.n45{display:inline-flex;flex:none;width:44px;height:44px}
+.n46{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#5f5c55;color:#f2efe8}
+.n47{display:inline-flex;flex:none;width:44px;height:44px}
+.n48{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n49{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n50{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n51{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n52{display:inline-flex;flex:none;width:44px;height:44px}
+.n53{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n54{display:inline-flex;flex:none;width:44px;height:44px}
+.n55{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#d9d6cf;color:#111}
+.n56{display:inline-flex;flex:none;width:44px;height:44px}
+.n57{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#5f5c55;color:#f2efe8}
+.n58{display:inline-flex;flex:none;width:44px;height:44px}
+.n59{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n60{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n61{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n62{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n63{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n64{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n65{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n66{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n67{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n68{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n69{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#a68a56;color:#f2efe8}
+.n70{display:inline-flex;flex:none;width:44px;height:44px}
+.n71{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#17171a;color:#f2efe8}
+.n72{display:inline-flex;flex:none;width:44px;height:44px}
+.n73{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#d9d6cf;color:#111}
+.n74{display:inline-flex;flex:none;width:44px;height:44px}
+.n75{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:4 / 3;background:#5f5c55;color:#f2efe8}
+.n76{display:inline-flex;flex:none;width:44px;height:44px}
+.n77{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n78{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n79{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n80{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n81{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n82{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n83{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n84{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n85{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n86{display:grid;flex-direction:column;grid-template-columns:1fr 1fr;gap:8px}
+.n87{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n88{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n89{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n90{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+@media (max-width:768px){
+.n1{padding:36px 20px}
+.n3{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+}
+@keyframes a-fade{from{opacity:0}}
+@keyframes a-up{from{translate:0 var(--ad,40px)}}
+@keyframes a-down{from{translate:0 calc(var(--ad,40px)*-1)}}
+@keyframes a-left{from{translate:calc(var(--ad,40px)*-1) 0}}
+@keyframes a-right{from{translate:var(--ad,40px) 0}}
+@keyframes a-zoom{from{scale:.8}}
+@keyframes a-blur{from{filter:blur(12px)}}
+@keyframes a-flip{from{transform:perspective(600px) rotateX(-70deg)}}
+@keyframes a-rotate{from{rotate:var(--ar,-90deg)}}
+@keyframes a-subir{from{translate:0 var(--ad,40px)}}
+@keyframes a-bajar{from{translate:0 calc(var(--ad,40px)*-1)}}
+.n6 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-fade 0.7s cubic-bezier(.22,1,.36,1) calc(0s + 0*0.15s) backwards}
+.n6 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-fade 0.7s cubic-bezier(.22,1,.36,1) calc(0s + 1*0.15s) backwards}
+.n6 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-fade 0.7s cubic-bezier(.22,1,.36,1) calc(0s + 2*0.15s) backwards}
+.n6 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-fade 0.7s cubic-bezier(.22,1,.36,1) calc(0s + 3*0.15s) backwards}
+.n17 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-up 0.35s cubic-bezier(.22,1,.36,1) calc(0.3s + 0*0.15s) backwards,a-fade 0.7s linear calc(0.3s + 0*0.15s) backwards}
+.n17 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-up 0.35s cubic-bezier(.22,1,.36,1) calc(0.3s + 1*0.15s) backwards,a-fade 0.7s linear calc(0.3s + 1*0.15s) backwards}
+.n17 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-up 0.35s cubic-bezier(.22,1,.36,1) calc(0.3s + 2*0.15s) backwards,a-fade 0.7s linear calc(0.3s + 2*0.15s) backwards}
+.n17 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-up 0.35s cubic-bezier(.22,1,.36,1) calc(0.3s + 3*0.15s) backwards,a-fade 0.7s linear calc(0.3s + 3*0.15s) backwards}
+.n28 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-down 0.35s cubic-bezier(.22,1,.36,1) calc(0.6s + 0*0.15s) backwards,a-fade 0.7s linear calc(0.6s + 0*0.15s) backwards}
+.n28 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-down 0.35s cubic-bezier(.22,1,.36,1) calc(0.6s + 1*0.15s) backwards,a-fade 0.7s linear calc(0.6s + 1*0.15s) backwards}
+.n28 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-down 0.35s cubic-bezier(.22,1,.36,1) calc(0.6s + 2*0.15s) backwards,a-fade 0.7s linear calc(0.6s + 2*0.15s) backwards}
+.n28 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-down 0.35s cubic-bezier(.22,1,.36,1) calc(0.6s + 3*0.15s) backwards,a-fade 0.7s linear calc(0.6s + 3*0.15s) backwards}
+.n39 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-left 0.35s cubic-bezier(.22,1,.36,1) calc(0.8999999999999999s + 0*0.15s) backwards,a-fade 0.7s linear calc(0.8999999999999999s + 0*0.15s) backwards}
+.n39 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-left 0.35s cubic-bezier(.22,1,.36,1) calc(0.8999999999999999s + 1*0.15s) backwards,a-fade 0.7s linear calc(0.8999999999999999s + 1*0.15s) backwards}
+.n39 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-left 0.35s cubic-bezier(.22,1,.36,1) calc(0.8999999999999999s + 2*0.15s) backwards,a-fade 0.7s linear calc(0.8999999999999999s + 2*0.15s) backwards}
+.n39 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-left 0.35s cubic-bezier(.22,1,.36,1) calc(0.8999999999999999s + 3*0.15s) backwards,a-fade 0.7s linear calc(0.8999999999999999s + 3*0.15s) backwards}
+.n50 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-right 0.35s cubic-bezier(.22,1,.36,1) calc(1.2s + 0*0.15s) backwards,a-fade 0.7s linear calc(1.2s + 0*0.15s) backwards}
+.n50 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-right 0.35s cubic-bezier(.22,1,.36,1) calc(1.2s + 1*0.15s) backwards,a-fade 0.7s linear calc(1.2s + 1*0.15s) backwards}
+.n50 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-right 0.35s cubic-bezier(.22,1,.36,1) calc(1.2s + 2*0.15s) backwards,a-fade 0.7s linear calc(1.2s + 2*0.15s) backwards}
+.n50 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-right 0.35s cubic-bezier(.22,1,.36,1) calc(1.2s + 3*0.15s) backwards,a-fade 0.7s linear calc(1.2s + 3*0.15s) backwards}
+.n61 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-zoom 0.35s cubic-bezier(.22,1,.36,1) calc(1.5s + 0*0.15s) backwards,a-fade 0.7s linear calc(1.5s + 0*0.15s) backwards}
+.n61 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-zoom 0.35s cubic-bezier(.22,1,.36,1) calc(1.5s + 1*0.15s) backwards,a-fade 0.7s linear calc(1.5s + 1*0.15s) backwards}
+.n61 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-zoom 0.35s cubic-bezier(.22,1,.36,1) calc(1.5s + 2*0.15s) backwards,a-fade 0.7s linear calc(1.5s + 2*0.15s) backwards}
+.n61 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-zoom 0.35s cubic-bezier(.22,1,.36,1) calc(1.5s + 3*0.15s) backwards,a-fade 0.7s linear calc(1.5s + 3*0.15s) backwards}
+.n68 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-blur 0.35s cubic-bezier(.22,1,.36,1) calc(1.7999999999999998s + 0*0.15s) backwards,a-fade 0.7s linear calc(1.7999999999999998s + 0*0.15s) backwards}
+.n68 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-blur 0.35s cubic-bezier(.22,1,.36,1) calc(1.7999999999999998s + 1*0.15s) backwards,a-fade 0.7s linear calc(1.7999999999999998s + 1*0.15s) backwards}
+.n68 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-blur 0.35s cubic-bezier(.22,1,.36,1) calc(1.7999999999999998s + 2*0.15s) backwards,a-fade 0.7s linear calc(1.7999999999999998s + 2*0.15s) backwards}
+.n68 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-blur 0.35s cubic-bezier(.22,1,.36,1) calc(1.7999999999999998s + 3*0.15s) backwards,a-fade 0.7s linear calc(1.7999999999999998s + 3*0.15s) backwards}
+.n79 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-flip 0.35s cubic-bezier(.22,1,.36,1) calc(2.1s + 0*0.15s) backwards,a-fade 0.7s linear calc(2.1s + 0*0.15s) backwards}
+.n79 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-flip 0.35s cubic-bezier(.22,1,.36,1) calc(2.1s + 1*0.15s) backwards,a-fade 0.7s linear calc(2.1s + 1*0.15s) backwards}
+.n79 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-flip 0.35s cubic-bezier(.22,1,.36,1) calc(2.1s + 2*0.15s) backwards,a-fade 0.7s linear calc(2.1s + 2*0.15s) backwards}
+.n79 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-flip 0.35s cubic-bezier(.22,1,.36,1) calc(2.1s + 3*0.15s) backwards,a-fade 0.7s linear calc(2.1s + 3*0.15s) backwards}
+.n86 > :nth-child(1){--ad:40px;--ar:-90deg;animation:a-rotate 0.35s cubic-bezier(.22,1,.36,1) calc(2.4s + 0*0.15s) backwards,a-fade 0.7s linear calc(2.4s + 0*0.15s) backwards}
+.n86 > :nth-child(2){--ad:40px;--ar:-90deg;animation:a-rotate 0.35s cubic-bezier(.22,1,.36,1) calc(2.4s + 1*0.15s) backwards,a-fade 0.7s linear calc(2.4s + 1*0.15s) backwards}
+.n86 > :nth-child(3){--ad:40px;--ar:-90deg;animation:a-rotate 0.35s cubic-bezier(.22,1,.36,1) calc(2.4s + 2*0.15s) backwards,a-fade 0.7s linear calc(2.4s + 2*0.15s) backwards}
+.n86 > :nth-child(4){--ad:40px;--ar:-90deg;animation:a-rotate 0.35s cubic-bezier(.22,1,.36,1) calc(2.4s + 3*0.15s) backwards,a-fade 0.7s linear calc(2.4s + 3*0.15s) backwards}
+@media (prefers-reduced-motion:reduce){[data-rv],[data-ld],[data-rv] .w,[data-ld] .w,[data-rv] .tw,[data-ld] .tw,[data-rv]>*,[data-ld]>*,[data-rv]::before,[data-ld]::before{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <p class="n2">Cascada: los hijos de una caja entran uno tras otro con el mismo efecto.</p>
+        <div class="n3">
+          <div class="n4">
+            <p class="n5">Aparecer (fade)</p>
+            <div class="n6" data-ld>
+              <div class="n7">
+                <span class="n8"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+              </div>
+              <div class="n9">
+                <span class="n10"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+              <div class="n11">
+                <span class="n12"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span>
+              </div>
+              <div class="n13">
+                <span class="n14"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="n15">
+            <p class="n16">Subir</p>
+            <div class="n17" data-ld>
+              <div class="n18">
+                <span class="n19"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+              </div>
+              <div class="n20">
+                <span class="n21"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+              <div class="n22">
+                <span class="n23"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span>
+              </div>
+              <div class="n24">
+                <span class="n25"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="n26">
+            <p class="n27">Bajar</p>
+            <div class="n28" data-ld>
+              <div class="n29">
+                <span class="n30"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+              </div>
+              <div class="n31">
+                <span class="n32"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+              <div class="n33">
+                <span class="n34"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span>
+              </div>
+              <div class="n35">
+                <span class="n36"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="n37">
+            <p class="n38">Desde la izquierda</p>
+            <div class="n39" data-ld>
+              <div class="n40">
+                <span class="n41"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+              </div>
+              <div class="n42">
+                <span class="n43"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+              <div class="n44">
+                <span class="n45"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span>
+              </div>
+              <div class="n46">
+                <span class="n47"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="n48">
+            <p class="n49">Desde la derecha</p>
+            <div class="n50" data-ld>
+              <div class="n51">
+                <span class="n52"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+              </div>
+              <div class="n53">
+                <span class="n54"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+              <div class="n55">
+                <span class="n56"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span>
+              </div>
+              <div class="n57">
+                <span class="n58"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="n59">
+            <p class="n60">Zoom</p>
+            <div class="n61" data-ld>
+              <img class="n62" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n63" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n64" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n65" src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+            </div>
+          </div>
+          <div class="n66">
+            <p class="n67">Desenfoque</p>
+            <div class="n68" data-ld>
+              <div class="n69">
+                <span class="n70"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>
+              </div>
+              <div class="n71">
+                <span class="n72"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+              </div>
+              <div class="n73">
+                <span class="n74"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg></span>
+              </div>
+              <div class="n75">
+                <span class="n76"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <div class="n77">
+            <p class="n78">Voltear</p>
+            <div class="n79" data-ld>
+              <img class="n80" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n81" src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n82" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n83" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+            </div>
+          </div>
+          <div class="n84">
+            <p class="n85">Rotar</p>
+            <div class="n86" data-ld>
+              <img class="n87" src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n88" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n89" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+              <img class="n90" src="https://images.unsplash.com/photo-1536520002442-39764a41e987?w=300&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+</body>
+</html>

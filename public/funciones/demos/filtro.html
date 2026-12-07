@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería con filtro · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111}
+.n2{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n3{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
+.n4{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n5{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n6{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n7{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n8{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n9{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n10{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#efece4;color:#111111}
+.n11{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n12{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
+.n13{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n14{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n15{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n16{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n17{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n18{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+@media (max-width:768px){
+.n1{padding:36px 20px}
+.n10{padding:36px 20px}
+}
+.fl-b{grid-column:1/-1;flex:0 0 100%;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
+.fl-b label{display:block;cursor:pointer}
+.fl-b input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.fl-o{display:block;padding:8px 18px;border-radius:999px;border:2px solid color-mix(in srgb,currentColor 25%,transparent);font-size:15px;line-height:1.2;transition:background-color .2s,border-color .2s}
+.fl-b label:hover .fl-o{border-color:color-mix(in srgb,currentColor 55%,transparent)}
+.fl-b input:checked+.fl-o,.fl-o.on{border-color:currentColor;background:color-mix(in srgb,currentColor 14%,transparent);font-weight:600}
+.fl-b input:focus-visible+.fl-o{outline:3px solid currentColor;outline-offset:3px}
+.fl-no{display:none!important}
+.n3:not(.fl-js):has(>.fl-b input[value="c1"]:checked)>:not(.fl-b):not([data-fc~="c1"]){display:none}
+.n3:not(.fl-js):has(>.fl-b input[value="c2"]:checked)>:not(.fl-b):not([data-fc~="c2"]){display:none}
+.n3:not(.fl-js):has(>.fl-b input[value="c3"]:checked)>:not(.fl-b):not([data-fc~="c3"]){display:none}
+.n12:not(.fl-js):has(>.fl-b input[value="c1"]:checked)>:not(.fl-b):not([data-fc~="c1"]){display:none}
+.n12:not(.fl-js):has(>.fl-b input[value="c2"]:checked)>:not(.fl-b):not([data-fc~="c2"]){display:none}
+.n12:not(.fl-js):has(>.fl-b input[value="c3"]:checked)>:not(.fl-b):not([data-fc~="c3"]){display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <p class="n2">Se funden</p>
+        <div class="n3" data-fl="fundido|medio|suave">
+          <div class="fl-b" role="radiogroup" aria-label="Filtrar"><label><input type="radio" name="n3-f" value="" checked><span class="fl-o">Todo</span></label><label><input type="radio" name="n3-f" value="c1"><span class="fl-o">Café</span></label><label><input type="radio" name="n3-f" value="c2"><span class="fl-o">Pan</span></label><label><input type="radio" name="n3-f" value="c3"><span class="fl-o">Postres</span></label></div>
+          <img class="n4" data-fc="c1" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n5" data-fc="c2" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n6" data-fc="c1" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n7" data-fc="c3" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n8" data-fc="c2" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n9" data-fc="c1" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+        </div>
+      </section>
+      <section class="n10">
+        <p class="n11">Se funden y suben</p>
+        <div class="n12" data-fl="sube|medio|suave">
+          <div class="fl-b" role="radiogroup" aria-label="Filtrar"><label><input type="radio" name="n12-f" value="" checked><span class="fl-o">Todo</span></label><label><input type="radio" name="n12-f" value="c1"><span class="fl-o">Café</span></label><label><input type="radio" name="n12-f" value="c2"><span class="fl-o">Pan</span></label><label><input type="radio" name="n12-f" value="c3"><span class="fl-o">Postres</span></label></div>
+          <img class="n13" data-fc="c1" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n14" data-fc="c2" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n15" data-fc="c1" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n16" data-fc="c3" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n17" data-fc="c2" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n18" data-fc="c1" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+        </div>
+      </section>
+    </div>
+<script>
+(function filtro(viaje) {
+  const MS = { rapido: 300, medio: 450, lento: 650 };
+  const CURVA = { suave: 'cubic-bezier(.22,1,.36,1)', medio: 'cubic-bezier(.3,1.25,.5,1)', mucho: 'cubic-bezier(.3,1.6,.45,1)' };
+  document.querySelectorAll('[data-fl]').forEach((caja) => {
+    const [entra, vel, rebote] = caja.dataset.fl.split('|');
+    /** Deja visibles solo los de la categoría marcada (vacía = Todos). */
+    const aplica = () => {
+      const v = (caja.querySelector(':scope>.fl-b input:checked') || {}).value || '';
+      [...caja.children].forEach((el) => {
+        if (!el.classList.contains('fl-b')) el.classList.toggle('fl-no', Boolean(v) && !(el.dataset.fc || '').split(' ').includes(v));
+      });
+    };
+    caja.classList.add('fl-js');
+    aplica(); // de golpe: el navegador puede recordar el botón marcado al volver atrás
+    caja.addEventListener('change', (e) => {
+      if (e.target.parentNode.parentNode.parentNode !== caja) return; // un filtro de otra galería metida dentro
+      viaje(caja, aplica, { ms: MS[vel] || 450, curva: CURVA[rebote], entra, salvo: '.fl-b' });
+    });
+  });
+})(function viaje(caja, cambio, op) {
+  const hijos = () => [...caja.children].filter((el) => !(op.salvo && el.matches(op.salvo)));
+  const oculto = (el) => getComputedStyle(el).display === 'none';
+  /** Quita lo que el motor le puso a un hijo (animaciones y el "me estoy yendo"). */
+  const soltar = (el) => {
+    (el.vjAn || []).forEach((a) => a.cancel());
+    el.vjAn = null;
+    if (el.vjCss != null) { el.style.cssText = el.vjCss; el.vjCss = null; }
+  };
+  const anima = (el, kf, o) => {
+    const a = el.animate(kf, o);
+    (el.vjAn || (el.vjAn = [])).push(a);
+    return a;
+  };
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || !op.ms) {
+    hijos().forEach(soltar);
+    if (caja.vjH) { caja.vjH.cancel(); caja.vjH = null; }
+    cambio();
+    return;
+  }
+
+  // ---- First: dónde se ve cada uno AHORA (a medio viaje incluido: getBoundingClientRect cuenta las animaciones) ----
+  const c0 = caja.getBoundingClientRect();
+  const antes = new Map();
+  hijos().forEach((el) => {
+    if (oculto(el)) return;
+    const cs = getComputedStyle(el);
+    antes.set(el, { r: el.getBoundingClientRect(), o: +cs.opacity, d: cs.display });
+  });
+  const mbAhora = parseFloat(getComputedStyle(caja).marginBottom) || 0; // con el margen animado de un viaje a medias
+  hijos().forEach(soltar);
+  if (caja.vjH) { caja.vjH.cancel(); caja.vjH = null; }
+  const mb = parseFloat(getComputedStyle(caja).marginBottom) || 0;
+
+  // ---- El cambio de verdad ----
+  cambio();
+
+  // ---- Last + Invert + Play ----
+  if (getComputedStyle(caja).position === 'static') caja.style.position = 'relative'; // para colocar a los que se van
+  const bordeX = c0.left + caja.clientLeft, bordeY = c0.top + caja.clientTop;
+  const salen = [], quedan = [], entran = [];
+  hijos().forEach((el) => {
+    const a = antes.get(el), ve = !oculto(el);
+    if (a && ve) quedan.push(el); else if (a) salen.push(el); else if (ve) entran.push(el);
+  });
+  // Los que se van: fuera del flujo (absolute), en el sitio exacto donde se les veía, mientras se funden
+  salen.forEach((el) => {
+    const { r, d } = antes.get(el);
+    el.vjCss = el.style.cssText;
+    const s = el.style;
+    s.setProperty('display', d, 'important'); // gana a la clase que lo oculta
+    Object.assign(s, { position: 'absolute', left: r.left - bordeX + 'px', top: r.top - bordeY + 'px', width: r.width + 'px', height: r.height + 'px', margin: '0', pointerEvents: 'none' });
+  });
+  const ms = op.ms, curva = op.curva || 'cubic-bezier(.22,1,.36,1)', sube = op.entra === 'sube';
+  quedan.forEach((el) => {
+    const { r: r0, o } = antes.get(el), r1 = el.getBoundingClientRect();
+    if (!r1.width || !r1.height) return;
+    // viaja su esquina de arriba a la izquierda (sin escalar: ya tiene su tamaño nuevo)
+    const dx = r0.left - r1.left, dy = r0.top - r1.top, oFin = +getComputedStyle(el).opacity;
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) anima(el, [{ translate: dx + 'px ' + dy + 'px' }, { translate: '0px 0px' }], { duration: ms, easing: curva });
+    // si creció, un recorte lo destapa desde su tamaño de antes (el texto ya está en su sitio, nítido, desde el principio)
+    const masAncho = Math.max(0, r1.width - r0.width), masAlto = Math.max(0, r1.height - r0.height);
+    if (masAncho > 0.5 || masAlto > 0.5) {
+      const radio = getComputedStyle(el).borderTopLeftRadius || '0px';
+      anima(el, [{ clipPath: `inset(0px ${masAncho}px ${masAlto}px 0px round ${radio})` }, { clipPath: `inset(0px 0px 0px 0px round ${radio})` }], { duration: ms, easing: curva });
+    }
+    if (Math.abs(o - oFin) > 0.01) anima(el, [{ opacity: o }, { opacity: oFin }], { duration: ms * 0.6, easing: 'ease-out' }); // volvía a entrar a medias
+  });
+  entran.forEach((el) => {
+    const oFin = +getComputedStyle(el).opacity;
+    anima(el, sube ? [{ opacity: 0, translate: '0px 14px' }, { opacity: oFin, translate: '0px 0px' }] : [{ opacity: 0 }, { opacity: oFin }],
+      { duration: ms * 0.8, delay: ms * 0.2, easing: 'ease-out', fill: 'backwards' });
+  });
+  salen.forEach((el) => {
+    const { o } = antes.get(el);
+    const a = anima(el, [{ opacity: o }, { opacity: 0 }], { duration: ms * 0.4, easing: 'ease-out', fill: 'forwards' }); // rápido: que no pise lo de debajo cuando sube
+    a.onfinish = () => { if (el.vjCss != null) soltar(el); };
+  });
+  // La caja cambia de alto suave: lo que hay debajo baja o sube sin saltar. Se anima un margin-bottom de más (o de menos)
+  // y no el height: en una cuadrícula, un height mayor que el contenido estiraría las filas mientras dura.
+  const h0 = c0.height + mbAhora - mb, h1 = caja.getBoundingClientRect().height;
+  if (Math.abs(h0 - h1) > 1) {
+    // al encoger espera a que los que se van estén casi fundidos; si no, lo de debajo sube por encima de ellos.
+    // al crecer abre el hueco con la MISMA curva que los que viajan: si no, bajan antes de que haya sitio y pisan lo de debajo
+    const encoge = h1 < h0;
+    caja.vjH = caja.animate([{ marginBottom: mb + h0 - h1 + 'px' }, { marginBottom: mb + 'px' }],
+      { duration: ms, delay: encoge ? ms * 0.3 : 0, easing: encoge ? 'cubic-bezier(.45,0,.2,1)' : curva, fill: 'backwards' });
+    caja.vjH.onfinish = () => { caja.vjH = null; };
+  }
+});
+</script>
+</body>
+</html>

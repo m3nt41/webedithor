@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta (menú) · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;align-items:start;padding:80px max(32px, calc((100% - 1120px) / 2));background:#efece4;color:#111111}
+.n2{width:100%;border-radius:0;aspect-ratio:4 / 5;object-fit:cover;position:sticky;top:112px}
+.n3{display:flex;flex-direction:column;gap:40px}
+.n4{display:flex;flex-direction:column;gap:14px}
+.n5{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n6{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em}
+.n7{display:flex;flex-direction:column;gap:32px}
+.n8{display:flex;flex-direction:column;gap:0}
+.n9{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55;padding-bottom:10px;border-bottom:1px solid #d9d6cf}
+.n10{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d9d6cf}
+.n11{display:flex;flex-direction:column;gap:2px}
+.n12{margin:0;font-weight:600;color:#111111}
+.n13{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n14{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#111111}
+.n15{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d9d6cf}
+.n16{display:flex;flex-direction:column;gap:2px}
+.n17{margin:0;font-weight:600;color:#111111}
+.n18{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n19{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#111111}
+.n20{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d9d6cf}
+.n21{display:flex;flex-direction:column;gap:2px}
+.n22{margin:0;font-weight:600;color:#111111}
+.n23{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n24{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#111111}
+.n25{display:flex;flex-direction:column;gap:0}
+.n26{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55;padding-bottom:10px;border-bottom:1px solid #d9d6cf}
+.n27{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d9d6cf}
+.n28{display:flex;flex-direction:column;gap:2px}
+.n29{margin:0;font-weight:600;color:#111111}
+.n30{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n31{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#111111}
+.n32{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d9d6cf}
+.n33{display:flex;flex-direction:column;gap:2px}
+.n34{margin:0;font-weight:600;color:#111111}
+.n35{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n36{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#111111}
+.n37{display:flex;gap:12px;flex-wrap:wrap}
+.n38{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#111111;color:#f7f5f0;border:1px solid #111111}
+.n39{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#111111;border:1px solid #111111}
+.n40{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;align-items:start;padding:80px max(32px, calc((100% - 1120px) / 2));background:#0c0c0e;color:#f2efe8}
+.n41{width:100%;border-radius:0;aspect-ratio:4 / 5;object-fit:cover;position:sticky;top:112px}
+.n42{display:flex;flex-direction:column;gap:40px}
+.n43{display:flex;flex-direction:column;gap:14px}
+.n44{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n45{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em}
+.n46{display:flex;flex-direction:column;gap:32px}
+.n47{display:flex;flex-direction:column;gap:0}
+.n48{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a3a09a;padding-bottom:10px;border-bottom:1px solid #2c2c30}
+.n49{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2c2c30}
+.n50{display:flex;flex-direction:column;gap:2px}
+.n51{margin:0;font-weight:600;color:#f2efe8}
+.n52{margin:0;font-size:15px;line-height:1.5;color:#a3a09a}
+.n53{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#f2efe8}
+.n54{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2c2c30}
+.n55{display:flex;flex-direction:column;gap:2px}
+.n56{margin:0;font-weight:600;color:#f2efe8}
+.n57{margin:0;font-size:15px;line-height:1.5;color:#a3a09a}
+.n58{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#f2efe8}
+.n59{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2c2c30}
+.n60{display:flex;flex-direction:column;gap:2px}
+.n61{margin:0;font-weight:600;color:#f2efe8}
+.n62{margin:0;font-size:15px;line-height:1.5;color:#a3a09a}
+.n63{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#f2efe8}
+.n64{display:flex;flex-direction:column;gap:0}
+.n65{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a3a09a;padding-bottom:10px;border-bottom:1px solid #2c2c30}
+.n66{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2c2c30}
+.n67{display:flex;flex-direction:column;gap:2px}
+.n68{margin:0;font-weight:600;color:#f2efe8}
+.n69{margin:0;font-size:15px;line-height:1.5;color:#a3a09a}
+.n70{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#f2efe8}
+.n71{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #2c2c30}
+.n72{display:flex;flex-direction:column;gap:2px}
+.n73{margin:0;font-weight:600;color:#f2efe8}
+.n74{margin:0;font-size:15px;line-height:1.5;color:#a3a09a}
+.n75{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:400;font-size:22px;white-space:nowrap;color:#f2efe8}
+.n76{display:flex;gap:12px;flex-wrap:wrap}
+.n77{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#a68a56;color:#0c0c0e;border:1px solid #a68a56}
+.n78{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#f2efe8;border:1px solid #f2efe8}
+@media (max-width:768px){
+.n1{grid-template-columns:1fr;gap:40px;padding:56px 20px}
+.n2{position:static}
+.n6{font-size:30px}
+.n40{grid-template-columns:1fr;gap:40px;padding:56px 20px}
+.n41{position:static}
+.n45{font-size:30px}
+}
+
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1" id="carta">
+        <img class="n2" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Foto de la carta">
+        <div class="n3">
+          <div class="n4">
+            <p class="n5">La carta</p>
+            <h2 class="n6">Café, desayunos y pan</h2>
+          </div>
+          <div class="n7">
+            <div class="n8">
+              <p class="n9">Café</p>
+              <div class="n10">
+                <div class="n11">
+                  <p class="n12">Espresso de la casa</p>
+                  <p class="n13">Tarrazú, notas de cacao y naranja</p>
+                </div>
+                <p class="n14">₡1 400</p>
+              </div>
+              <div class="n15">
+                <div class="n16">
+                  <p class="n17">Flat white</p>
+                  <p class="n18">Doble ristretto y leche texturizada</p>
+                </div>
+                <p class="n19">₡2 300</p>
+              </div>
+              <div class="n20">
+                <div class="n21">
+                  <p class="n22">Filtrado V60</p>
+                  <p class="n23">El origen de la semana, al momento</p>
+                </div>
+                <p class="n24">₡2 600</p>
+              </div>
+            </div>
+            <div class="n25">
+              <p class="n26">Para comer</p>
+              <div class="n27">
+                <div class="n28">
+                  <p class="n29">Tostada de masa madre</p>
+                  <p class="n30">Aguacate, huevo pochado y chile de la casa</p>
+                </div>
+                <p class="n31">₡4 200</p>
+              </div>
+              <div class="n32">
+                <div class="n33">
+                  <p class="n34">Croissant de almendra</p>
+                  <p class="n35">Horneado cada mañana</p>
+                </div>
+                <p class="n36">₡2 100</p>
+              </div>
+            </div>
+          </div>
+          <div class="n37">
+            <a class="n38" href="#contacto">Reservar mesa</a>
+            <a class="n39" href="#">Descargar la carta</a>
+          </div>
+        </div>
+      </section>
+      <section class="n40" id="carta">
+        <img class="n41" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Foto de la carta">
+        <div class="n42">
+          <div class="n43">
+            <p class="n44">La carta</p>
+            <h2 class="n45">Café, desayunos y pan</h2>
+          </div>
+          <div class="n46">
+            <div class="n47">
+              <p class="n48">Café</p>
+              <div class="n49">
+                <div class="n50">
+                  <p class="n51">Espresso de la casa</p>
+                  <p class="n52">Tarrazú, notas de cacao y naranja</p>
+                </div>
+                <p class="n53">₡1 400</p>
+              </div>
+              <div class="n54">
+                <div class="n55">
+                  <p class="n56">Flat white</p>
+                  <p class="n57">Doble ristretto y leche texturizada</p>
+                </div>
+                <p class="n58">₡2 300</p>
+              </div>
+              <div class="n59">
+                <div class="n60">
+                  <p class="n61">Filtrado V60</p>
+                  <p class="n62">El origen de la semana, al momento</p>
+                </div>
+                <p class="n63">₡2 600</p>
+              </div>
+            </div>
+            <div class="n64">
+              <p class="n65">Para comer</p>
+              <div class="n66">
+                <div class="n67">
+                  <p class="n68">Tostada de masa madre</p>
+                  <p class="n69">Aguacate, huevo pochado y chile de la casa</p>
+                </div>
+                <p class="n70">₡4 200</p>
+              </div>
+              <div class="n71">
+                <div class="n72">
+                  <p class="n73">Croissant de almendra</p>
+                  <p class="n74">Horneado cada mañana</p>
+                </div>
+                <p class="n75">₡2 100</p>
+              </div>
+            </div>
+          </div>
+          <div class="n76">
+            <a class="n77" href="#contacto">Reservar mesa</a>
+            <a class="n78" href="#">Descargar la carta</a>
+          </div>
+        </div>
+      </section>
+    </div>
+</body>
+</html>

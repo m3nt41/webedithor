@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;padding:80px max(32px, calc((100% - 1120px) / 2));gap:56px;background:#f7f5f0;color:#111111}
+.n2{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;text-align:center}
+.n3{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:24px;align-items:stretch}
+.n4{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#efece4;border:1px solid #d9d6cf;gap:16px;color:#111111}
+.n5{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n6{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n7{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n8{display:flex;align-items:center;gap:10px}
+.n9{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n10{margin:0;font-size:15px;color:#5f5c55}
+.n11{display:flex;align-items:center;gap:10px}
+.n12{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n13{margin:0;font-size:15px;color:#5f5c55}
+.n14{display:flex;align-items:center;gap:10px}
+.n15{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n16{margin:0;font-size:15px;color:#5f5c55}
+.n17{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#111111;border:1px solid #111111;text-align:center}
+.n18{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#17171a;border:1px solid #2c2c30;gap:16px;color:#f2efe8}
+.n19{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n20{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n21{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n22{display:flex;align-items:center;gap:10px}
+.n23{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n24{margin:0;font-size:15px;color:#a3a09a}
+.n25{display:flex;align-items:center;gap:10px}
+.n26{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n27{margin:0;font-size:15px;color:#a3a09a}
+.n28{display:flex;align-items:center;gap:10px}
+.n29{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n30{margin:0;font-size:15px;color:#a3a09a}
+.n31{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#a68a56;color:#0c0c0e;border:1px solid #a68a56;text-align:center}
+.n32{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#efece4;border:1px solid #d9d6cf;gap:16px;color:#111111}
+.n33{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n34{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n35{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n36{display:flex;align-items:center;gap:10px}
+.n37{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n38{margin:0;font-size:15px;color:#5f5c55}
+.n39{display:flex;align-items:center;gap:10px}
+.n40{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n41{margin:0;font-size:15px;color:#5f5c55}
+.n42{display:flex;align-items:center;gap:10px}
+.n43{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n44{margin:0;font-size:15px;color:#5f5c55}
+.n45{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#111111;border:1px solid #111111;text-align:center}
+.n46{display:flex;flex-direction:column;padding:80px max(32px, calc((100% - 1120px) / 2));gap:56px;background:#efece4;color:#111111}
+.n47{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;text-align:center}
+.n48{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:24px;align-items:stretch;max-width:760px;margin:0 auto;width:100%}
+.n49{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#f7f5f0;border:1px solid #d9d6cf;gap:16px;color:#111111}
+.n50{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n51{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n52{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n53{display:flex;align-items:center;gap:10px}
+.n54{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n55{margin:0;font-size:15px;color:#5f5c55}
+.n56{display:flex;align-items:center;gap:10px}
+.n57{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n58{margin:0;font-size:15px;color:#5f5c55}
+.n59{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#111111;border:1px solid #111111;text-align:center}
+.n60{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#17171a;border:1px solid #2c2c30;gap:16px;color:#f2efe8}
+.n61{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n62{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n63{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n64{display:flex;align-items:center;gap:10px}
+.n65{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n66{margin:0;font-size:15px;color:#a3a09a}
+.n67{display:flex;align-items:center;gap:10px}
+.n68{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n69{margin:0;font-size:15px;color:#a3a09a}
+.n70{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#a68a56;color:#0c0c0e;border:1px solid #a68a56;text-align:center}
+.n71{display:flex;flex-direction:column;padding:80px max(32px, calc((100% - 1120px) / 2));gap:56px;background:#0c0c0e;color:#f2efe8}
+.n72{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;text-align:center}
+.n73{display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:24px;align-items:stretch}
+.n74{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#17171a;border:1px solid #2c2c30;gap:16px;color:#f2efe8}
+.n75{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n76{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n77{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n78{display:flex;align-items:center;gap:10px}
+.n79{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n80{margin:0;font-size:15px;color:#a3a09a}
+.n81{display:flex;align-items:center;gap:10px}
+.n82{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n83{margin:0;font-size:15px;color:#a3a09a}
+.n84{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#f2efe8;border:1px solid #f2efe8;text-align:center}
+.n85{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#efece4;border:1px solid #d9d6cf;gap:16px;color:#111111}
+.n86{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#5f5c55}
+.n87{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n88{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n89{display:flex;align-items:center;gap:10px}
+.n90{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n91{margin:0;font-size:15px;color:#5f5c55}
+.n92{display:flex;align-items:center;gap:10px}
+.n93{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n94{margin:0;font-size:15px;color:#5f5c55}
+.n95{display:flex;align-items:center;gap:10px}
+.n96{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n97{margin:0;font-size:15px;color:#5f5c55}
+.n98{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:#111111;color:#f7f5f0;border:1px solid #111111;text-align:center}
+.n99{display:flex;flex-direction:column;padding:36px 32px;border-radius:0;background:#17171a;border:1px solid #2c2c30;gap:16px;color:#f2efe8}
+.n100{margin:0;font-size:12px;line-height:1.4;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;color:#a68a56}
+.n101{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:42px;line-height:1.1;letter-spacing:-0.02em}
+.n102{display:flex;flex-direction:column;gap:10px;flex:1;padding-top:8px}
+.n103{display:flex;align-items:center;gap:10px}
+.n104{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n105{margin:0;font-size:15px;color:#a3a09a}
+.n106{display:flex;align-items:center;gap:10px}
+.n107{display:inline-flex;flex:none;width:18px;height:18px;color:#a68a56}
+.n108{margin:0;font-size:15px;color:#a3a09a}
+.n109{display:inline-block;padding:12px 24px;font-size:16px;border-radius:0;text-decoration:none;font-weight:500;letter-spacing:0.02em;background:transparent;color:#f2efe8;border:1px solid #f2efe8;text-align:center}
+.n110{display:flex;flex-direction:column;padding:80px max(32px, calc((100% - 760px) / 2));gap:8px;background:#f7f5f0;color:#111111}
+.n111{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:38px;line-height:1.15;letter-spacing:-0.015em;text-align:center}
+.n112{height:24px}
+.n113{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid #d9d6cf}
+.n114{display:flex;flex-direction:column;gap:4px}
+.n115{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-0.005em}
+.n116{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n117{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-0.02em;color:#111111;white-space:nowrap}
+.n118{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid #d9d6cf}
+.n119{display:flex;flex-direction:column;gap:4px}
+.n120{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-0.005em}
+.n121{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n122{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-0.02em;color:#111111;white-space:nowrap}
+.n123{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid #d9d6cf}
+.n124{display:flex;flex-direction:column;gap:4px}
+.n125{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:22px;line-height:1.25;letter-spacing:-0.005em}
+.n126{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n127{margin:0;font-family:"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;font-weight:500;font-size:28px;line-height:1.1;letter-spacing:-0.02em;color:#111111;white-space:nowrap}
+@media (max-width:768px){
+.n1{padding:56px 20px}
+.n2{font-size:30px}
+.n6{font-size:36px}
+.n20{font-size:36px}
+.n34{font-size:36px}
+.n46{padding:56px 20px}
+.n47{font-size:30px}
+.n51{font-size:36px}
+.n62{font-size:36px}
+.n71{padding:56px 20px}
+.n72{font-size:30px}
+.n76{font-size:36px}
+.n87{font-size:36px}
+.n101{font-size:36px}
+.n110{padding:56px 20px}
+.n111{font-size:30px}
+.n115{font-size:20px}
+.n117{font-size:24px}
+.n120{font-size:20px}
+.n122{font-size:24px}
+.n125{font-size:20px}
+.n127{font-size:24px}
+}
+
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1" id="precios">
+        <h2 class="n2">Planes y precios</h2>
+        <div class="n3">
+          <div class="n4">
+            <p class="n5">Básico</p>
+            <p class="n6">$99</p>
+            <div class="n7">
+              <div class="n8">
+                <span class="n9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n10">1 sección</p>
+              </div>
+              <div class="n11">
+                <span class="n12"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n13">Diseño limpio</p>
+              </div>
+              <div class="n14">
+                <span class="n15"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n16">Entrega en 3 días</p>
+              </div>
+            </div>
+            <a class="n17" href="#contacto">Elegir</a>
+          </div>
+          <div class="n18">
+            <p class="n19">Pro</p>
+            <p class="n20">$249</p>
+            <div class="n21">
+              <div class="n22">
+                <span class="n23"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n24">Hasta 5 secciones</p>
+              </div>
+              <div class="n25">
+                <span class="n26"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n27">Animaciones</p>
+              </div>
+              <div class="n28">
+                <span class="n29"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n30">Entrega en 5 días</p>
+              </div>
+            </div>
+            <a class="n31" href="#contacto">Elegir</a>
+          </div>
+          <div class="n32">
+            <p class="n33">Total</p>
+            <p class="n34">$499</p>
+            <div class="n35">
+              <div class="n36">
+                <span class="n37"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n38">Página completa</p>
+              </div>
+              <div class="n39">
+                <span class="n40"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n41">Animaciones avanzadas</p>
+              </div>
+              <div class="n42">
+                <span class="n43"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n44">Soporte 30 días</p>
+              </div>
+            </div>
+            <a class="n45" href="#contacto">Elegir</a>
+          </div>
+        </div>
+      </section>
+      <section class="n46" id="precios">
+        <h2 class="n47">Elige tu plan</h2>
+        <div class="n48">
+          <div class="n49">
+            <p class="n50">Mensual</p>
+            <p class="n51">$29/mes</p>
+            <div class="n52">
+              <div class="n53">
+                <span class="n54"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n55">Todo incluido</p>
+              </div>
+              <div class="n56">
+                <span class="n57"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n58">Cancela cuando quieras</p>
+              </div>
+            </div>
+            <a class="n59" href="#contacto">Elegir</a>
+          </div>
+          <div class="n60">
+            <p class="n61">Anual</p>
+            <p class="n62">$249/año</p>
+            <div class="n63">
+              <div class="n64">
+                <span class="n65"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n66">Todo incluido</p>
+              </div>
+              <div class="n67">
+                <span class="n68"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n69">2 meses gratis</p>
+              </div>
+            </div>
+            <a class="n70" href="#contacto">Elegir</a>
+          </div>
+        </div>
+      </section>
+      <section class="n71" id="precios">
+        <h2 class="n72">Precios</h2>
+        <div class="n73">
+          <div class="n74">
+            <p class="n75">Starter</p>
+            <p class="n76">$79</p>
+            <div class="n77">
+              <div class="n78">
+                <span class="n79"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n80">1 página</p>
+              </div>
+              <div class="n81">
+                <span class="n82"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n83">Hosting incluido</p>
+              </div>
+            </div>
+            <a class="n84" href="#contacto">Elegir</a>
+          </div>
+          <div class="n85">
+            <p class="n86">Business</p>
+            <p class="n87">$199</p>
+            <div class="n88">
+              <div class="n89">
+                <span class="n90"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n91">3 páginas</p>
+              </div>
+              <div class="n92">
+                <span class="n93"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n94">Animaciones</p>
+              </div>
+              <div class="n95">
+                <span class="n96"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n97">Dominio propio</p>
+              </div>
+            </div>
+            <a class="n98" href="#contacto">Elegir</a>
+          </div>
+          <div class="n99">
+            <p class="n100">Studio</p>
+            <p class="n101">$399</p>
+            <div class="n102">
+              <div class="n103">
+                <span class="n104"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n105">Páginas ilimitadas</p>
+              </div>
+              <div class="n106">
+                <span class="n107"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <p class="n108">Soporte prioritario</p>
+              </div>
+            </div>
+            <a class="n109" href="#contacto">Elegir</a>
+          </div>
+        </div>
+      </section>
+      <section class="n110" id="precios">
+        <h2 class="n111">Tarifas</h2>
+        <div class="n112">
+
+        </div>
+        <div class="n113">
+          <div class="n114">
+            <h3 class="n115">Consulta</h3>
+            <p class="n116">Una charla para conocer tu proyecto</p>
+          </div>
+          <p class="n117">Gratis</p>
+        </div>
+        <div class="n118">
+          <div class="n119">
+            <h3 class="n120">Landing</h3>
+            <p class="n121">Una página completa y animada</p>
+          </div>
+          <p class="n122">$250</p>
+        </div>
+        <div class="n123">
+          <div class="n124">
+            <h3 class="n125">Mantenimiento</h3>
+            <p class="n126">Cambios y ajustes mensuales</p>
+          </div>
+          <p class="n127">$40</p>
+        </div>
+      </section>
+    </div>
+</body>
+</html>

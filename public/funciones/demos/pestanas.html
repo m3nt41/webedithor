@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pestañas · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111}
+.n2{display:grid;flex-direction:column;grid-template-columns:repeat(2, minmax(0, 1fr));gap:28px;width:100%}
+.n3{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n4{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n5{display:flex;flex-direction:column}
+.n6{display:flex;flex-direction:column;gap:12px}
+.n7{margin:0;font-size:15px;line-height:1.5}
+.n8{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.n9{width:100%;display:block;object-fit:cover;aspect-ratio:16 / 9}
+.n10{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n11{display:flex;flex-direction:column;gap:12px}
+.n12{margin:0;font-size:15px;line-height:1.5}
+.n13{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.n14{width:100%;display:block;object-fit:cover;aspect-ratio:16 / 9}
+.n15{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n16{display:flex;flex-direction:column;gap:12px}
+.n17{margin:0;font-size:15px;line-height:1.5}
+.n18{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.n19{width:100%;display:block;object-fit:cover;aspect-ratio:16 / 9}
+.n20{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n21{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n22{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n23{display:flex;flex-direction:column}
+.n24{display:flex;flex-direction:column;gap:12px}
+.n25{margin:0;font-size:15px;line-height:1.5}
+.n26{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.n27{width:100%;display:block;object-fit:cover;aspect-ratio:16 / 9}
+.n28{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n29{display:flex;flex-direction:column;gap:12px}
+.n30{margin:0;font-size:15px;line-height:1.5}
+.n31{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.n32{width:100%;display:block;object-fit:cover;aspect-ratio:16 / 9}
+.n33{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+.n34{display:flex;flex-direction:column;gap:12px}
+.n35{margin:0;font-size:15px;line-height:1.5}
+.n36{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.n37{width:100%;display:block;object-fit:cover;aspect-ratio:16 / 9}
+.n38{margin:0;font-size:15px;line-height:1.5;color:#5f5c55}
+@media (max-width:768px){
+.n1{padding:36px 20px}
+.n2{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+}
+.tb-b{display:flex;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;flex:none}.tb-b::-webkit-scrollbar{display:none}
+.tb-b:not(.pi){background:linear-gradient(color-mix(in srgb,currentColor 18%,transparent),color-mix(in srgb,currentColor 18%,transparent)) left bottom/100% 1px no-repeat}
+.tb-o{all:unset;box-sizing:border-box;position:relative;padding:10px 16px;cursor:pointer;white-space:nowrap;font:inherit;color:inherit;opacity:.6;transition:opacity .2s,background-color .2s,border-color .2s}
+.tb-o:hover,.tb-o.on{opacity:1}
+.tb-o:focus-visible{outline:3px solid currentColor;outline-offset:-3px;border-radius:8px}
+.tb-b:not(.pi) .tb-o.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform-origin:0 0}
+.tb-b.pi{gap:8px}.tb-b.pi .tb-o{border-radius:999px;border:2px solid color-mix(in srgb,currentColor 25%,transparent)}
+.tb-b.pi .tb-o.on{border-color:currentColor;background:color-mix(in srgb,currentColor 14%,transparent)}
+@media (scripting:none){.tb-b{display:none}}
+@media (scripting:enabled){[data-tb]:not(.tb-js)>[data-tp]:not([data-tp=a]){display:none!important}[data-tb]>[data-tp]>:first-child{display:none!important}}
+.tb-x{display:none!important}
+[data-tb] [role=tabpanel]:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.tb-o{transition:none}}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <div class="n2">
+          <div class="n3">
+            <p class="n4">Con rayita debajo</p>
+            <div class="n5" data-tb="linea|medio">
+              <div class="tb-b"><button type="button" class="tb-o on">Corte</button><button type="button" class="tb-o">Barba</button><button type="button" class="tb-o">Niños</button></div>
+              <div class="n6" data-tp="a">
+                <p class="n7">Corte</p>
+                <div class="n8">
+                  <img class="n9" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+                  <p class="n10">Tijera y máquina, con lavado.</p>
+                </div>
+              </div>
+              <div class="n11" data-tp>
+                <p class="n12">Barba</p>
+                <div class="n13">
+                  <img class="n14" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+                  <p class="n15">Perfilado con navaja y toalla caliente.</p>
+                </div>
+              </div>
+              <div class="n16" data-tp>
+                <p class="n17">Niños</p>
+                <div class="n18">
+                  <img class="n19" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+                  <p class="n20">Hasta 12 años, sábados por la mañana.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="n21">
+            <p class="n22">Píldoras</p>
+            <div class="n23" data-tb="pildoras|medio">
+              <div class="tb-b pi"><button type="button" class="tb-o on">Corte</button><button type="button" class="tb-o">Barba</button><button type="button" class="tb-o">Niños</button></div>
+              <div class="n24" data-tp="a">
+                <p class="n25">Corte</p>
+                <div class="n26">
+                  <img class="n27" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+                  <p class="n28">Tijera y máquina, con lavado.</p>
+                </div>
+              </div>
+              <div class="n29" data-tp>
+                <p class="n30">Barba</p>
+                <div class="n31">
+                  <img class="n32" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+                  <p class="n33">Perfilado con navaja y toalla caliente.</p>
+                </div>
+              </div>
+              <div class="n34" data-tp>
+                <p class="n35">Niños</p>
+                <div class="n36">
+                  <img class="n37" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+                  <p class="n38">Hasta 12 años, sábados por la mañana.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+<script>
+(function pestanas() {
+  const MS = { rapido: 200, medio: 300, lento: 450 };
+  const CURVA = 'cubic-bezier(.22,1,.36,1)';
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  let n = 0;
+  document.querySelectorAll('[data-tb]').forEach((caja) => {
+    const [estilo, vel] = caja.dataset.tb.split('|');
+    const ms = MS[vel] || 300;
+    const barra = caja.querySelector(':scope>.tb-b');
+    const botones = barra ? [...barra.querySelectorAll('.tb-o')] : [];
+    const paneles = [...caja.querySelectorAll(':scope>[data-tp]')];
+    if (!botones.length || botones.length !== paneles.length) return;
+    // roles y enlaces entre botón y pestaña (no cambian nada de cómo se ve)
+    barra.setAttribute('role', 'tablist');
+    botones.forEach((b, i) => {
+      const id = 'tb' + (++n), p = paneles[i];
+      b.id = id; b.setAttribute('role', 'tab');
+      if (!p.id) p.id = id + 'p';
+      b.setAttribute('aria-controls', p.id);
+      p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', id); p.tabIndex = 0;
+    });
+    let act = Math.max(0, paneles.findIndex((p) => p.dataset.tp === 'a'));
+    const pon = (i, anima) => {
+      const h0 = caja.getBoundingClientRect().height, r0 = botones[act].getBoundingClientRect();
+      if (caja.tbAn) { caja.tbAn.cancel(); caja.tbAn = null; }
+      (caja.tbRs || []).forEach((a) => a.cancel()); caja.tbRs = null;
+      paneles.forEach((p, k) => p.classList.toggle('tb-x', k !== i));
+      botones.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+      act = i;
+      if (!anima || quieto.matches) { if (caja.tbOv) { caja.style.cssText = caja.tbOv[0]; caja.tbOv = null; } return; }
+      const h1 = caja.getBoundingClientRect().height;
+      // la caja cambia de alto (recortando, y sin que una cuadrícula estire sus filas mientras tanto)
+      if (Math.abs(h1 - h0) > 1) {
+        if (!caja.tbOv) caja.tbOv = [caja.style.cssText];
+        caja.style.overflow = 'clip'; caja.style.alignContent = 'start';
+        caja.tbAn = caja.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: ms, easing: CURVA });
+        caja.tbAn.onfinish = () => { caja.tbAn = null; if (caja.tbOv) { caja.style.cssText = caja.tbOv[0]; caja.tbOv = null; } };
+      }
+      // el contenido nuevo aparece con un fundido: ni se escala ni se mueve
+      const p = paneles[i], oFin = +getComputedStyle(p).opacity;
+      caja.tbRs = [p.animate([{ opacity: 0 }, { opacity: oFin }],
+        { duration: ms, delay: ms * 0.1, easing: 'ease-out', fill: 'backwards' })];
+      // la rayita viaja desde el botón de antes (es una línea: estirarla no afecta a ningún texto)
+      if (estilo === 'linea') {
+        const r1 = botones[i].getBoundingClientRect();
+        caja.tbRs.push(botones[i].animate([{ translate: r0.left - r1.left + 'px 0px', scale: r0.width / r1.width + ' 1' }, { translate: '0px 0px', scale: '1 1' }],
+          { duration: ms, easing: CURVA, pseudoElement: '::after' }));
+      }
+    };
+    // con teclado el foco va al botón nuevo; con un clic ya lo tiene (forzarlo mostraba el marco de teclado tras un clic de ratón)
+    const ir = (i, teclado) => { if (i !== act) pon(i, true); if (teclado) botones[i].focus(); botones[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
+    botones.forEach((b, i) => b.addEventListener('click', () => ir(i, false)));
+    barra.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: act + 1, ArrowLeft: act - 1, Home: 0, End: botones.length - 1 }[e.key];
+      if (k == null) return;
+      e.preventDefault();
+      ir((k + botones.length) % botones.length, true);
+    });
+    // un enlace a algo de dentro de una pestaña (#ancla) la abre
+    const abrirAncla = (anima) => {
+      const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const k = el ? paneles.findIndex((p) => p.contains(el)) : -1;
+      if (k >= 0 && k !== act) pon(k, anima);
+    };
+    pon(act, false);
+    caja.classList.add('tb-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
+    abrirAncla(false);
+    addEventListener('hashchange', () => abrirAncla(true));
+  });
+})();
+</script>
+</body>
+</html>

@@ -84,12 +84,9 @@ const page = () => getState().page;
 const columnas = () => columnasDe(page(), estado.hoja.columnas);
 const filas = () => estado.hoja.filas;
 const vacia = () => !(page().children ?? []).length;
-/** Siempre queda UNA fila vacía al final para escribir la siguiente página (como la fila libre de una hoja de cálculo).
- *  Si sobran vacías al final (hojas guardadas antes, cuando «+ Añadir fila» metía otra), se quitan: no crean páginas
- *  y la de más no tenía ×, que despistaba. */
+/** Siempre queda una fila vacía al final para escribir la siguiente página (como la fila libre de una hoja de cálculo). */
 function filaLibreAlFinal(cols) {
   const fs = filas();
-  while (fs.length > 1 && filaVacia(cols, fs.at(-1)) && filaVacia(cols, fs.at(-2))) fs.pop();
   if (!fs.length || !filaVacia(cols, fs.at(-1))) fs.push({});
 }
 
@@ -236,7 +233,10 @@ function pintar() {
   }).join('');
   // la × de quitar la fila vive en el número (aparece al pasar el ratón o al estar en la fila): nunca hay que deslizar para llegar
   const ultima = filas().length - 1;
-  const cuerpo = filas().slice(0, MAX_FILAS + 1).map((f, i) => `<tr class="${i === filaVista ? 'activa' : ''}${r.estado[i] ? '' : ' vacia'}"><td class="lt-n" title="${r.estado[i] ? '' : tr('masa.filaVacia')}"><span class="lt-punto ${r.estado[i] ?? ''}" aria-hidden="true"></span>${i + 1}${i === ultima && !r.estado[i] ? '' : `<button type="button" class="lt-x" data-quitar="${i}" title="${tr('masa.quitarFila')}" aria-label="${tr('masa.quitarFila')} ${i + 1}">×</button>`}</td>${cols.map((c) => {
+  // sin ×: solo la fila libre automática (la última, vacía, con la de encima escrita o sola). Las vacías que añade
+  // «+ Añadir fila» sí la llevan: si no, la que acababas de añadir no se podía quitar
+  const libre = (i) => i === ultima && !r.estado[i] && (i === 0 || !!r.estado[i - 1]);
+  const cuerpo = filas().slice(0, MAX_FILAS + 1).map((f, i) => `<tr class="${i === filaVista ? 'activa' : ''}${r.estado[i] ? '' : ' vacia'}"><td class="lt-n" title="${r.estado[i] ? '' : tr('masa.filaVacia')}"><span class="lt-punto ${r.estado[i] ?? ''}" aria-hidden="true"></span>${i + 1}${libre(i) ? '' : `<button type="button" class="lt-x" data-quitar="${i}" title="${tr('masa.quitarFila')}" aria-label="${tr('masa.quitarFila')} ${i + 1}">×</button>`}</td>${cols.map((c) => {
     const p = r.problemas.get(`${i}:${c.col}`);
     const mal = p && p.tipo !== 'vacia';
     const ph = c.conectada ? corto(c.ejemplo, 48) : '';
@@ -371,8 +371,9 @@ function enganchar(izq, cols) {
   $('#lt-col-nueva').addEventListener('click', (e) => abrirPop(null, e.currentTarget));
   izq.querySelectorAll('[data-pop]').forEach((b) => b.addEventListener('click', () => abrirPop(b.dataset.pop, b)));
   izq.querySelectorAll('[data-quitarcol]').forEach((b) => b.addEventListener('click', () => quitarColumna(b.dataset.quitarcol)));
-  // «+ Añadir fila» lleva a la fila libre del final (siempre hay una): no mete otra vacía detrás, que salía sin ×
   $('#lt-fila-nueva').addEventListener('click', () => {
+    filas().push({});
+    guardar(); pintar();
     const ult = izq.querySelectorAll('tbody tr');
     ult[ult.length - 1]?.querySelector('input')?.focus();
   });

@@ -1,108 +1,123 @@
-# FEATURES — lista oficial de animaciones
+# FEATURES — lista oficial de lo que hace el editor
 
-Esta es la lista oficial de lo que el editor debe poder hacer (estilo Framer). **No se recorta ni se cambia sin preguntar a m3nt41.**
+Lista oficial de lo que el editor sabe hacer (animaciones primero, estilo Framer; luego elementos, estilo y herramientas). **No se recorta ni se cambia sin preguntar a m3nt41.** Al día: **2026-12-07** (puesta al día completa con su permiso: sin notas viejas; el historial de cada cosa está en `docs/historial.md` y en git).
+
 `[x]` = hecho · `[ ]` = pendiente · `→ Etapa N` = dónde está planificado (ver `CLAUDE.md`).
-Motion vs CSS puro: m3nt41 ya decidió la opción (a), CSS puro donde se pueda y Motion solo en lo que obliga (análisis en `docs/historial.md`, sección "Decisión tomada").
 
-## Appear
-- [x] Fade (Etapa 4)
-- [x] Slide: subir, bajar, izquierda, derecha (Etapa 4)
-- [x] Zoom (Etapa 4)
-- [x] Blur / desenfoque (Etapa 4)
-- [x] Rotación (rotar al entrar, con ángulo editable; también en texto por letra/palabra) (Etapa 6)
-- [x] Al entrar en pantalla (Etapa 4)
-- [x] Al cargar la página (selector "Se dispara" en Al aparecer y en Animación de texto; CSS puro, sin script) (Etapa 6)
+**Cómo se hace todo:** CSS puro donde se pueda; un script propio y pequeño solo si la página lo usa (Motion está instalado y sin usar: decisión (a) de m3nt41). Sin JS, la página queda en su estado final y legible; todo respeta «reducir movimiento». El lienzo del editor está quieto: el movimiento se ve en 👁 Vista previa (con ↻ Reiniciar), en ▶ «Verlo aquí» de cada efecto y en el `.html` exportado.
+
+**Regla del texto (m3nt41, 2026-12-03):** en lo nuevo, el texto nunca se escala ni se gira (solo posición, opacidad y recortes), y el texto suelto (párrafos, títulos) aparece solo con fundido. Única excepción aprobada: 3D «Se inclina hacia el ratón» en tarjetas con texto. Lo que ya existía y escala o gira texto se queda tal cual (ver «Heredado» al final).
+
+## Al aparecer (Appear)
+- [x] Fundido, Subir, Bajar, Desde la izquierda, Desde la derecha (Etapa 4)
+- [x] Zoom y Desenfoque (Etapa 4) · Voltear y Rotar, con ángulo editable (Etapa 6)
+- [x] Recorrido «Corto (la distancia)» o «Todo su ancho» al entrar desde un lado (solo cajas y fotos; la sección recorta en horizontal mientras dura) (2026-12-04)
+- [x] Se dispara: al entrar en pantalla o al cargar la página (CSS puro) (Etapas 4 y 6)
+- [x] Mandos principales: Velocidad (Lenta / Normal / Rápida o exacta) y Empieza después; duración, retraso, curva, distancia y ángulo en «Ajustes finos» (2026-12-07)
 
 ## Scroll
-- [x] Parallax (vertical u horizontal, recorrido en px; CSS nativo `animation-timeline: view()` sin script, con el motor JS mínimo solo como respaldo en navegadores sin soporte o si el nodo ya usa otra animación de entrada; un contenedor que recorta lo exporta como `overflow:clip` para no romperlo; no corre con "reducir movimiento") (Etapa 7)
-- [x] Scroll-linked (opacidad, escala o giro ligados al progreso del scroll del elemento, con rango empieza/termina; mismo script mínimo) (Etapa 7)
-- [x] Sticky (grupo "Posición" en cualquier elemento menos la página: pegar arriba y/o abajo con distancia y z-index; CSS puro, sin script; se pega mientras su contenedor siga a la vista) (Etapa 7)
-- [x] Escenas por scroll (grupo "Escena por scroll" en una sección: 2–4 pasos, duración en pantallas de scroll; la sección se pega (sticky) y sus hijos directos, con "Paso de escena", aparecen/se van por pasos con fundido + subir/bajar/izquierda/derecha/zoom; hijos apilados con grid; usa el motor de scroll, solo viaja si se usa; bloque "Escena" con 2 variantes de 3 pasos) (Etapa 7)
+- [x] Parallax vertical u horizontal, recorrido en px (CSS nativo `animation-timeline: view()`, con motor JS mínimo de respaldo; no corre con «reducir movimiento») (Etapa 7)
+- [x] Ligado al scroll: Aparecer, Desaparecer, Crecer hasta su tamaño, Encoger, Girar hasta enderezarse; intensidad y rango Empieza / Termina (Etapa 7)
+- [x] Fijo al hacer scroll (sticky): pegar arriba y/o abajo con distancia y capa; CSS puro (Etapa 7)
+- [x] Historia al hacer scroll (cajas con una lista de pasos): Tarjetas que se apilan, Foto fija y pasos, Foto que se destapa; opción «Se asienta en cada paso» (imán); una pantalla por paso; enciende el scroll suave en Automático (2026-12-04)
+- [x] Escena por scroll (secciones; 2–4 pasos con «Paso de escena»: aparece, se va o aparece y se va, con fundido, subir, bajar, izquierda, derecha o zoom). Es la escena vieja: sus variantes de bloque están retiradas y el panel solo la ofrece si ya está puesta; lo nuevo es la Historia (Etapa 7)
 
-## Hover / press / focus
-- [x] Hover con transición: elevar, agrandar, encoger, inclinar, resplandor, aclarar (Etapa 4)
-- [x] Hover para texto y botones sin caja, sin mover las letras: subrayado (dirección elegible: desde la izquierda por defecto, derecha, centro o de lado a lado; grosor 1–4 px y separación 0–8 px), color y fondo suave (CSS puro; mini-etapa 2026-11-15)
-- [x] Hover "Relleno" para botones y texto con caja: modo Fundido (background-color) o Barrido (desde izquierda, derecha, arriba o abajo, recortado por el border-radius), con color de relleno y color de texto al pasar opcional (CSS puro; mini-etapa 2026-11-15)
-- [x] Hover "Fondo que crece" para botones y texto (con o sin caja): un fondo de color crece detrás del texto (de escala .85 a 1.06 y de transparente a opaco) mientras el texto y la caja no cambian de tamaño; color de relleno y color del texto al pasar opcionales (CSS puro; técnica V6 del banco de comparación, mini-etapa 2026-11-16). "Agrandar" se queda como está, con un aviso en el inspector (en Firefox el texto puede verse raro al agrandarse)
-- [x] Hover "Tinte" (sugerido en botones con caja): una capa del color del texto aparece bajo el texto, solo opacidad (mini-etapa 2026-11-30). Intensidad: Automática (8 % con texto oscuro, 16 % con texto claro) / Suave 8 % / Media 16 % / Fuerte 24 % (2026-12-01)
-- [x] Botón "Recomendados" en los botones (pestaña Animación): pone de una vez hover + presionar + foco discretos (mini-etapa 2026-11-30)
-- [x] Opción "Texto fijo" en los hovers Agrandar, Encoger e Inclinar: el fondo y el borde del botón se mueven en un ::before y el texto no cambia de tamaño ni se transforma (CSS puro; técnica (b) del banco, mini-etapa 2026-11-16). Desde 2026-11-30 en Automático: activada en botones y textos con caja, apagada en contenedores, y se puede forzar Sí o No; sin fondo ni borde el inspector avisa "Necesita fondo o borde"
-- [x] Press (al mantener clic/tocar) con transición (Etapa 6)
-- [x] Focus (`:focus-visible`) con transición, solo en botones/enlaces (Etapa 6)
+## Al pasar el mouse, al presionar y al enfocar
+- [x] Hover con transición: Elevar, Agrandar, Encoger, Inclinar, Resplandor, Aclarar (Etapa 4)
+- [x] Hover que no mueve las letras: Tinte (capa del color del texto, intensidad Automática / Suave / Media / Fuerte), Subrayado (desde la izquierda, la derecha, el centro o de lado a lado; grosor y separación), Color y Fondo suave (2026-11-15 / 2026-11-30)
+- [x] Hover Relleno (Fundido o Barrido desde cualquier lado) y Fondo que crece, con color del texto al pasar opcional (2026-11-15 / 2026-11-16)
+- [x] «Texto fijo» en Agrandar, Encoger e Inclinar: se mueven el fondo y el borde, el texto no (Automático en botones y textos con caja) (2026-11-16)
+- [x] Al presionar: Encoger, Hundir, Agrandar, Oscurecer, Aclarar (Etapa 6)
+- [x] Al enfocar con el teclado (`:focus-visible`, solo botones y enlaces): Anillo, Resplandor, Agrandar, Aclarar (Etapa 6)
+- [x] «Dónde: cada uno / la caja entera» en una caja con una fila de cosas iguales (botones, fotos, iconos, tarjetas): el efecto se pone en todas a la vez, en un solo paso de deshacer (2026-12-04)
 
-## Variants
-- [x] Estados con nombre por elemento (sección "Estados (variants)": lista de estados con nombre; cada uno cambia opacidad, mover X/Y, escala, rotación, desenfoque, brillo, color de texto/fondo/borde, radio y sombra; si coinciden gana el de más abajo entre los interactivos (los de cargar/entrar siempre pierden contra uno interactivo que toque lo mismo); botón "Ver" para fijarlo en el preview) (Etapa 6)
-- [x] Animación entre estados y qué la dispara: pasar el mouse, presionar, enfocar (botones), clic (alterna; único caso con script, de unas líneas y solo si se usa), al cargar y al entrar en pantalla; con duración, retraso y curva (bezier/spring). Limitación: ver docs/historial.md (Etapa 6, bloque 4) (Etapa 6)
+## Estados (variants)
+- [x] Estados con nombre por elemento: cada uno cambia opacidad, mover X/Y, escala, rotación, desenfoque, brillo, colores de texto/fondo/borde, esquinas y sombra; se pueden fijar en el lienzo para verlos (Etapa 6)
+- [x] Qué los dispara: pasar el mouse, presionar, enfocar, clic (alterna; único caso con script, de unas líneas), al cargar y al entrar en pantalla; con duración, retraso y curva. Limitación: `docs/historial.md` (Etapa 6, bloque 4) (Etapa 6)
 
-## Transiciones
-- [x] Spring real con rigidez, amortiguación y masa editables (curva calculada en el editor y exportada como `linear()`; la duración sale de la física; no es interrumpible como un spring de Motion) (Etapa 6)
-- [x] Tween con cubic-bezier editable (x1, y1, x2, y2; las y pueden pasarse de 0–1 para rebote) (Etapa 6)
-- [x] Inercia (va con Drag: "Resbala" Nada / Poco / Medio / Mucho) (Etapa 8, tanda 1)
-- [x] Delay (Etapa 4)
-- [x] Stagger entre letras/palabras del mismo texto (Etapa 4)
-- [x] Texto por letras o palabras sin redibujado al terminar (mini-etapa 2026-11-16, técnicas V10/V11 del banco de comparación): Subir y Bajar los hace UN contenedor y cada pieza solo se funde en cascada; Izquierda, Derecha, Zoom, Voltear y Rotar declaran `will-change` solo con lo que animan, y pasadas 200 piezas se sustituyen por un fundido simple
-- [x] Stagger entre hijos (grupo "Cascada de hijos" en secciones/contenedores; CSS puro con `:nth-child`; los hijos con su propia animación de entrada quedan fuera) (Etapa 6)
+## Transiciones y curvas
+- [x] Curvas: Suave, Deslizar (largo y parejo), Rebote, Rápido al inicio, Lineal (Etapa 4 / 2026-12-04)
+- [x] Spring real con rigidez, amortiguación y masa (exportado como `linear()`; la duración sale de la física) (Etapa 6)
+- [x] Cubic-bezier editable (las y pueden pasarse de 0–1 para rebote) (Etapa 6)
+- [x] Inercia (con Arrastrar: Resbala Nada / Poco / Medio / Mucho) (Etapa 8)
+- [x] Retraso (Etapa 4)
+- [x] Cascada entre letras / palabras del mismo texto (Etapa 4)
+- [x] Cascada de hijos (secciones y cajas; CSS puro); orden «En tren (sin pisarse)», fila por fila, al entrar desde un lado con todo su ancho; los hijos con su propia entrada quedan fuera (Etapa 6 / 2026-12-04)
 
 ## Texto
 - [x] Revelado por letra (Etapa 4)
 - [x] Revelado por palabra (Etapa 4)
-- [x] Revelado por línea: "Por línea (mis saltos)" (CSS puro, cada línea escrita con Enter) y "Por línea (medida)" (script de medición solo si se usa; re-mide al redimensionar y al cargar las fuentes) (Etapa 6)
+- [x] Letras y palabras sin redibujado al terminar (Subir y Bajar los hace un contenedor y cada pieza solo se funde) (2026-11-16)
+- [x] Revelado por línea: «mis saltos» (CSS puro) o «medida» (script de medición solo si se usa) (Etapa 6)
 
-## Layout animations
-- [x] Elementos que se mueven suave al cambiar de lugar o tamaño (motor propio `viaje.js`, sin librerías; nada escala el texto: viaja, se funde o se destapa). Incluye Galería con filtro (botones por categoría; filtra sin JS), Acordeón / FAQ y Pestañas, los tres sin saltos al cargar y con teclado. La Tarjeta que se agranda se probó y se archivó (rama `archivo/tarjeta-agrandar`) (Etapa 8, tanda 4, 2026-12-03)
+## Animaciones de layout y listas
+- [x] Motor propio `viaje.js`: lo que cambia de sitio o tamaño viaja, se funde o se destapa; nada escala el texto (Etapa 8)
+- [x] Galería con filtro: botones por categoría (con botón de «todos»), los elementos se funden o se funden y suben; velocidad y rebote; filtra sin JS (Etapa 8)
+- [x] Acordeón / preguntas: una o varias abiertas, la primera abierta o todas cerradas, icono flecha o más/menos, velocidad (Etapa 8)
+- [x] Pestañas: botones con rayita o píldoras, velocidad (Etapa 8)
+- [x] Carrusel: se para en cada tarjeta o libre; cuántas se ven (también en el teléfono), asoma la siguiente, flechas y puntos; scroll nativo del navegador (Etapa 8)
+- [x] Mazo de cartas: asoman por abajo, por un lado o en abanico; ancho de las cartas, rebote y botones (Etapa 8)
 
-## Drag
-- [x] Drag con límites ("Arrastrar" Libre: toda su sección o su contenedor; script propio de unos 7 KB, solo si se usa; con el dedo automático, sí o no) (Etapa 8, tanda 1)
-- [x] Rebote (spring al soltar: "Arrastrar" Imán; al chocar con el límite: Libre; Suave / Medio / Mucho) (Etapa 8, tanda 1)
+## Arrastrar (drag)
+- [x] Libre (resbala y rebota) dentro de su sección o de su contenedor; con el dedo Automático / Sí / No; script de unos 7 KB solo si se usa (Etapa 8)
+- [x] Imán (vuelve a su sitio con rebote Suave / Medio / Mucho) (Etapa 8)
 
-- [x] Mazo de cartas (contenedores): se apilan y se pasan lanzando la de arriba o con botones; Asoman por abajo / por un lado / Abanico (Etapa 8, tanda 3, 2026-12-01)
-- [x] Carrusel (contenedores): se lanza con el ratón o el dedo y se para en cada tarjeta, o libre; flechas y puntos; scroll nativo del navegador (Etapa 8, tanda 2, 2026-12-01)
-
-## 3D transforms
-- [x] Perspectiva (la lleva la caja que contiene al elemento, sola: no hay nada que configurar) (Etapa 8, 2026-12-03)
-- [x] Rotación X / Y (estática y animada): grupo "3D" con Inclinada fija, Se inclina hacia el ratón, Se endereza con el scroll y Entra girando, con intensidad. Fotos e iconos: los cuatro; tarjetas con texto: solo "con el ratón" (girar texto lo deja blando; decisión de m3nt41 tras `docs/prueba-3d.html`) (Etapa 8, 2026-12-03)
+## 3D
+- [x] Perspectiva automática (la pone la caja que contiene al elemento) (Etapa 8)
+- [x] Inclinada fija, Se inclina hacia el ratón, Se endereza con el scroll y Entra girando; intensidad y lado. Fotos e iconos: los cuatro; tarjetas con texto: solo «hacia el ratón» (Etapa 8)
 
 ## Extras
-- [x] Marquee / ticker (elemento "+ Marquesina" y bloque de 6 variantes; CSS puro con bucle exacto, pausa al pasar el mouse, respeta "reducir movimiento"; la pista se ve quieta en el editor y se anima en 👁 Vista previa y en el export) (Etapa 9)
+- [x] Marquesina (ticker): elemento «+ Marquesina» y bloque con 6 variantes; bucle exacto en CSS puro, dirección, velocidad, separación, pausa al pasar el mouse (Etapa 9)
+- [x] Scroll suave (Ajustes de la página: Automático / No / Sí; solo la rueda del mouse en escritorio; lo demás queda nativo) (Etapa 7)
 - [ ] Cursor personalizado → Etapa 9
-- [x] Scroll suave (interruptor "Scroll suave" en Ajustes de la página, apagado por defecto; script propio aislado en `animations/scrollsuave.js`, solo viaja si está activado; solo rueda de mouse en escritorio con inercia; táctil, teclado, barra, anclas, trackpad y scroll interno quedan nativos; no corre con "reducir movimiento") (Etapa 7)
-- [ ] Page transitions → Etapa 9
+- [ ] Transiciones entre páginas → Etapa 9
 
-> Nota (2026-11-13): se quitó el botón "▶ Reproducir" del editor; las animaciones se siguen viendo, ahora en 👁 Vista previa (con ↻ Reiniciar para verlas de nuevo). La lista de funciones no cambió.
+## Elementos
+- [x] Tipos: sección, caja (contenedor), título, texto, botón, imagen e icono (Etapas 1 y 5)
+- [x] Icono: 41 iconos de línea (Lucide, ISC); tamaño y color, también en móvil; admite todas las animaciones (2026-11-14)
+- [x] Superponer: los hijos de una caja comparten el mismo hueco (grid de una celda, sin posiciones absolutas); cada uno se coloca con los 9 puntos (2026-12-01)
+- [x] Texto en círculo: una frase corta en arco sobre una caja redonda, como un sello (dibujo SVG de fondo, quieto) (2026-12-03)
+- [x] Celda de la cuadrícula: un hijo elige en qué columna y fila va y cuántas ocupa (clic o arrastre en un cuadrito) (2026-12-01)
 
-> Nota (2026-11-13): ajustes de imagen en el inspector: campo "Proporción" (aspect-ratio) en imágenes y "Proporción de los hijos" en contenedores grid (CSS puro `:where(.cls>img)`); la Galería nace con ella. La lista de funciones no cambió.
-> Nota (2026-11-13): imagen de fondo para secciones y contenedores (grupo "Fondo e imagen": subir o pegar URL, Cubrir/Contener, posición y capa oscura 0–80 %; CSS puro en el export) y hero "Con fondo". La lista de funciones no cambió.
+## Estilo
+- [x] Estilos de los bloques: **Editorial** (el de siempre) y **Cálido** (crema, terracota, Instrument Serif, redondeado); la página guarda el suyo y viste lo que se añade desde entonces (2026-12-03)
+- [x] Letras propias dentro del export solo si la página las usa (hoy Instrument Serif, normal y cursiva, OFL) (2026-12-03)
+- [x] Estilo del botón: Relleno / Contorno / Suave en un clic (escribe fondo, color y borde juntos; también en móvil) (2026-11-14)
+- [x] Esquinas Recto / Suave / Redondo / Pastilla y tamaño de botón Pequeño / Mediano / Grande (2026-11-14)
+- [x] Sombra en reposo: Ninguna / Suave / Media / Elevada / Contorno o Personalizada (desplazamiento, desenfoque, expansión si aplica, color y opacidad); la técnica CSS la elige el editor (texto, silueta o caja); el hover la reemplaza y vuelve (2026-11-16)
+- [x] Imagen de fondo en secciones y cajas (subir o enlazar, Cubrir / Contener, posición y capa oscura) y proporción de fotos (también la de los hijos de una cuadrícula) (2026-11-13)
+- [x] Borde por lado (cada lado se enciende o apaga por separado) (2026-12-01)
+- [x] Móvil: todo estilo se puede cambiar solo para el teléfono (Etapa 3)
 
-> Nota (2026-11-14): inspector con controles visuales de Forma (redondeo) y Tamaño de botón (padding + tamaño de fuente en un clic); escriben el mismo CSS de siempre. La lista de funciones no cambió.
-> Nota (2026-11-15): rediseño del inspector: cabecera fija (icono, nombre, tipo) y campos en 3 niveles plegables (Esencial / Estilo / Avanzado) por tipo de nodo; Esencial abierto y lo que el usuario abre se recuerda. Sin funciones nuevas ni quitadas; la lista no cambió.
+## Bloques
+- [x] 17 bloques y 62 variantes en uso: aviso, navbar, hero, manifiesto, servicios, carta, producto, galería, opiniones, precios, pestañas, preguntas, locales, escena (historias), marquesina, contacto y pie (2 escenas viejas retiradas siguen funcionando en las páginas que las tengan) (Etapa 5 y siguientes)
+- [x] Menú hamburguesa en móvil del navbar: el logo se queda y lo demás va a un panel; CSS puro con un script mínimo (Esc, cerrar al pulsar un enlace) solo si se usa (mini-etapa menú móvil)
 
-> Nota (2026-11-15): tiradores de espaciado en el preview: con un nodo seleccionado se arrastra su padding (secciones y contenedores) o su margen (títulos, textos, botones, imágenes e iconos) directamente en el lienzo; Shift = lado opuesto, Alt = 4 lados, Ctrl = múltiplos de 8; escribe en escritorio o móvil según la vista y es un solo paso de Undo. Es una herramienta del editor (no se exporta); la lista de funciones no cambió.
+## Para el negocio
+- [x] Reserva rápida por WhatsApp: formulario con desplegables (día, hora, personas…) que abre el chat con el mensaje escrito (2026-12-03)
+- [x] WhatsApp flotante (Ajustes de la página: número y dónde se ve, solo en el teléfono o siempre) (2026-12-03)
+- [x] Buscadores y redes: descripción, imagen para compartir e idioma de la página (2026-11-25)
+- [x] Anclas en las secciones (el navbar y los botones saltan a ellas)
 
-> Nota (2026-11-16): los tiradores de espaciado se pueden apagar con el botón "Tiradores" de la barra superior o con la tecla T (se recuerda entre sesiones; apagados no hay ninguno en el DOM y el espaciado se edita igual desde el inspector); en elementos chicos salen hacia afuera del borde para no taparse ni tapar el contenido. Herramienta del editor (no se exporta); la lista de funciones no cambió.
+## Crear con IA (sin servidor)
+- [x] Guía para IA generada del código (español e inglés) y «Copiar instrucción con enlace» a la guía publicada (2026-12-03)
+- [x] Plan 2: bloques, variantes, textos, listas de largo libre (1–12) y efectos por nombre (carrusel, mazo, filtro, arrastrar, 3D, aparecer); «Pegar plan o JSON» con avisos claros, tolerante a lo que copian los chats (2026-12-03)
+- [x] Validador que explica (en el editor y en la CLI `webedithor check`), referencia del formato generada (`docs/referencia-json.md`) y `AGENTS.md` para agentes de código (2026-12-03)
 
-> Nota (2026-11-16): el inspector se reorganiza por tarea: 3 acordeones Contenido / Estilo / Movimiento (cada grupo entero en uno), texto y enlace fijos arriba, nombres sin jerga CSS, acordeón abierto resaltado y "en uso" con el foco dentro. Solo presentación (mismo JSON, export y animaciones). Sin funciones nuevas ni quitadas; la lista no cambió.
-> Nota (2026-11-15): copiar y pegar efectos entre elementos (botones "Copiar efectos", "Pegar efectos" y "Pegar en hermanos del mismo tipo" en el inspector; atajos Ctrl+Alt+C / Ctrl+Alt+V): copia solo la configuración de animación, pega copias independientes, omite con aviso lo que el destino no admite y es un solo paso de Undo. Herramienta del editor; la lista de funciones no cambió.
+## Producción
+- [x] Plantillas de fábrica (cafetería, barbería, agencia, yoga) y Mis plantillas / Mis secciones, exportables (2026-12-06)
+- [x] Páginas en masa: la página es la plantilla y una hoja trae una fila por página → un ZIP con un `.html` por fila (2026-12-06)
+- [x] Interfaz en español e inglés; los bloques nacen en el idioma del editor (2026-11-28)
+- [x] Exporta un solo `.html`; guardar y abrir `.json`; deshacer y rehacer (Etapas 2 y 3)
 
-## Elementos (añadido 2026-11-14, mini-etapa iconos)
-- [x] Icono: elemento propio (tipo `icon`) con SVG de línea de una biblioteca de 41 iconos (Lucide, ISC); tamaño y color editables (también en móvil); sin emoticonos en bloques ni en la interfaz; las animaciones existentes (al aparecer, hover, press, scroll, estados) funcionan sobre él
+## Herramientas del editor (no se exportan)
+- [x] Panel derecho: cabecera de una línea; pestañas Contenido / Estilo / Animación / Todo (Animación lleva cuántos efectos hay puestos) y un buscador que también encuentra lo que se añade con «+»; una sola forma de fila; botones si caben en la fila y lista si no. Regla: **lo puesto se ve; lo demás se añade con «+»** (2026-12-07)
+- [x] Animación: atajos de un clic arriba (Aparece suave, Uno tras otro, Entra desde el lado, Texto que aparece por líneas, Botón con vida, Tarjeta que se levanta), que solo rellenan efectos normales y avisan con Deshacer si cambian algo puesto; cada efecto es una tarjeta que puesta se pliega a una línea, con ▶ «Verlo aquí» y ×; lo poco común al final, en «Más efectos» (2026-12-07)
+- [x] Nota de contexto: si algo le afecta desde arriba (dentro de una barra fija, parte de una escena), con un clic para ir (2026-12-07)
+- [x] «Este bloque»: al elegir una sección, los ajustes de su lista con efecto (historia, preguntas, pestañas, galería, carrusel, mazo) y «Añadir otro igual» (2026-12-04)
+- [x] Copiar y pegar efectos (también en hermanos del mismo tipo; Ctrl+Alt+C / Ctrl+Alt+V) y «Recomendados» en botones (2026-11-15 / 2026-11-30)
+- [x] Tiradores de espaciado en el lienzo (Shift, Alt, Ctrl; se apagan con T) y la cruceta y los 9 puntos para colocar (2026-11-15 / 2026-11-16)
+- [x] Catálogo de funciones en la web (`/funciones`), generado del código (2026-12-06)
 
-- [x] Marquesina: se añade desde Elem. ("+ Marquesina") o como bloque; ver "Marquee / ticker" en Extras (mini-etapa marquesina)
-
-## Botones (añadido 2026-11-14)
-- [x] Estilo del botón: Relleno / Contorno / Suave en un clic (escribe fondo, color y borde juntos; también en móvil)
-- [x] Forma y Tamaño de botón: Forma Recto / Suave / Redondo / Pastilla y Tamaño Pequeño / Mediano / Grande (escriben el mismo CSS de siempre)
-
-## Estilo de los bloques
-- [x] Estilo base elegante para todos los bloques: tema único `src/blocks/tema.js` (editorial minimalista + moderno oscuro, un solo acento, todo recto, sin sombras ni degradados) y landing de muestra `docs/demo-estilo.json` (mini-etapa estética)
-- [x] Sombra en reposo (estilo permanente del elemento, no la del hover): campo "Sombra" en el inspector (Estilo > Fondo, borde y esquinas) con presets Ninguna / Suave / Media / Elevada / Contorno y modo Personalizada (desplazamiento X/Y, desfoque, expansión si aplica, color con opacidad); la técnica CSS la elige el editor según el elemento (texto sin caja: text-shadow · icono o imagen sin caja: drop-shadow, una imagen con transparencia sigue su silueta · con caja: box-shadow); el hover/focus la REEMPLAZA y vuelve a ella al salir; se puede cambiar o quitar en móvil; validada de forma estricta al importar (mini-etapa 2026-11-16)
-
-## Navbar en móvil
-- [x] Menú hamburguesa opcional en el Navbar (`content.menuMovil`, activo de fábrica en las 4 variantes; interruptor "Menú hamburguesa en móvil" en el inspector): el primer hijo (logo) queda visible y el resto va a un panel desplegable; en el export es CSS puro (checkbox + label, sin nodos nuevos) con un script mínimo solo si se usa (Esc, cerrar al pulsar un enlace, Enter, aria-expanded); en el editor móvil el panel empieza cerrado (se abre con la hamburguesa o al seleccionar un hijo del panel) y se superpone al contenido, igual que en el export (mini-etapa menú móvil)
-
-## Landing con IA (camino 1, sin servidor)
-- [x] "Copiar guía para IA" y "Pegar plan o JSON" en Ajustes de la página: la guía se genera sola del código (bloques, variantes y huecos numerados; también en `docs/guia-ia.md`); el formato compacto "plan" (`{"plan":1,"titulo":…,"secciones":[{"bloque","variante","valores"}]}`) o el JSON completo de una página se carga con Reemplazar o Añadir al final, en un solo paso de Undo, con errores/avisos en lenguaje claro y tolerando ``` y texto alrededor (mini-etapa IA camino 1). Los caminos 2 (clave de API propia) y 3 (servidor público) quedan como ideas en `PROGRESS.md`
-- [x] Mejora de la guía y del importador del plan: ejemplos completos y coherentes (cafetería y estudio de masajes) probados con el importador, reglas nuevas (todos los huecos, enlaces navbar/footer, cantidades fijas, WhatsApp), etiqueta de tono claro/oscuro/acento por variante, `"fondo"` opcional por sección (solo http(s) o ruta), avisos de enlaces #ancla rotos al importar y guía ~31 % más corta (mini-etapa IA camino 1)
-
-> Nota (2026-12-04): interruptor **Esencial / Completo** en la barra (`core/modo.js`; los dos gratis): en Esencial el inspector no ofrece lo que m3nt41 marcó como escondido en `docs/inventario-2.0-resultado.md` (siguen en Completo); lo que un elemento ya usa se sigue viendo siempre. Solo cambia lo que se ofrece: la página, el JSON y el export son iguales en los dos modos. Sin funciones nuevas ni quitadas; la lista no cambió.
-
-> Nota (2026-11-16): diagnóstico de animaciones de texto y hovers de texto (`docs/diagnostico-animaciones-texto.md`): solo medición, sin cambios de código; la lista de funciones no cambió (no se quitó ni se añadió nada).
+## Heredado (escala o gira texto: no se toca sin preguntar a m3nt41)
+Al aparecer Zoom / Voltear / Rotar sobre texto (también en Animación de texto y en Cascada) · Estados con escala o rotación · Ligado al scroll Crecer / Encoger / Girar · Paso de escena Zoom · Mazo de cartas · Hover Agrandar (con aviso en Firefox).

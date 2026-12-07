@@ -101,15 +101,33 @@ export function tresd() {
     const [efecto, grados] = el.getAttribute('data-3d').split('|');
     const max = +grados || 10;
     if (efecto === 'raton' && raton) {
-      // se inclina hacia donde está el ratón: el eje de giro es perpendicular a la dirección del ratón desde el centro
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      // se inclina hacia donde está el ratón: el eje de giro es perpendicular a la dirección del ratón desde el centro.
+      // La caja de referencia es la de REPOSO, medida al entrar (en coordenadas de la página, por si hay scroll) y se
+      // sigue al ratón por toda la página. Antes se usaba la caja girada y el "salir" del propio elemento: al inclinarse,
+      // el borde bajo el ratón se aleja, el ratón "salía", la tarjeta volvía recta, "entraba" otra vez… y parpadeaba.
+      let caja = null;
+      const soltar = () => {
+        if (!caja) return;
+        caja = null; el.classList.remove('t3-m'); el.style.rotate = '';
+        removeEventListener('pointermove', mover);
+      };
+      const mover = (e) => {
+        const x = (e.pageX - caja.x) / caja.w - 0.5, y = (e.pageY - caja.y) / caja.h - 0.5;
+        if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) return soltar(); // fuera de la caja de reposo: vuelve recta
         const fuerza = Math.min(1, Math.hypot(x, y) * 2);
         el.classList.add('t3-m');
         el.style.rotate = fuerza < 0.01 ? '' : `${-y} ${x} 0 ${(fuerza * max).toFixed(2)}deg`;
+      };
+      el.addEventListener('pointerenter', (e) => {
+        if (caja) return;
+        const r = el.getBoundingClientRect();
+        caja = { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height };
+        addEventListener('pointermove', mover, { passive: true });
+        mover(e);
       });
-      el.addEventListener('pointerleave', () => { el.classList.remove('t3-m'); el.style.rotate = ''; });
+      // el ratón sale de la ventana (o del marco que la contiene) o cambia el tamaño: recta
+      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) soltar(); });
+      addEventListener('resize', soltar);
     }
     if (efecto === 'scroll') scroll.push(el);
     if (efecto === 'entra') io.observe(el);

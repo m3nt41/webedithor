@@ -3,12 +3,15 @@
 // enseña exactamente lo que sale del editor, no una imitación. Una muestra por grupo de animación (todas sus opciones
 // lado a lado), una por bloque (todas sus variantes) y una por cada extra (marquesina, texto en círculo, Superponer…).
 // Regla del texto (CLAUDE.md): lo que escala o gira se enseña en fotos, iconos o cajas sin texto; el texto suelto, con fundido.
+// Aspecto: se arma con Editorial y al final cada muestra se viste como un negocio distinto (tools/funciones-aspectos.mjs):
+// el catálogo enseña funciones, no un estilo. Los textos de muestra (T) también son los de ese negocio.
 
 import { createNode as n, createPage } from '../src/core/tree.js';
 import { conEstilo, ESTILOS } from '../src/blocks/tema.js';
 import { BLOCKS, createBlock } from '../src/blocks/index.js';
 import { ICONOS } from '../src/blocks/iconos-data.js';
 import { GRUPOS_ANIM } from '../src/animations/index.js';
+import { ASPECTOS, vestir, fotosDe } from './funciones-aspectos.mjs';
 
 const E = ESTILOS.editorial;
 const MC = E.MODOS.claro, MO = E.MODOS.oscuro;
@@ -18,6 +21,11 @@ export const FOTOS = ['1509042239860-f550ce710b93', '1503951914875-452162b0f3f1'
   '1585747860715-2ba37e788b70', '1552196563-55cd4e45efb3', '1511920170033-f8396924c348', '1621605815971-fbc98d665033', '1556740758-90de374c12ad',
   '1447933601403-0c6688de566e', '1599351431202-1e0f0137899a', '1536520002442-39764a41e987'];
 const F = (i, w) => foto(FOTOS[i % FOTOS.length], w);
+
+// aspecto y textos de la muestra que se está armando (los pone muestraAnim / muestraBloque / muestraExtra)
+let A = ASPECTOS[0];
+let T = A.textos;
+const icono = (i) => [...A.iconos, ...Object.keys(ICONOS).filter((k) => !A.iconos.includes(k))][i % Object.keys(ICONOS).length];
 
 /** Opciones del campo principal de un grupo: [[valor, etiqueta], …] sin la vacía. */
 export function opcionesDe(grupo) {
@@ -29,7 +37,7 @@ export function opcionesDe(grupo) {
 
 // ---------- atajos (editorial, como los bloques) ----------
 const txt = (text, extra = {}, name = 'Texto') => n('text', { name, content: { text }, styles: { margin: '0', fontSize: '15px', lineHeight: '1.5', ...extra } });
-const tit = (text, level = 3, extra = {}) => n('heading', { name: 'Título', content: { text, level }, styles: { margin: '0', fontFamily: E.FUENTE.titulos, fontWeight: '400', fontSize: level === 2 ? '34px' : '22px', lineHeight: '1.2', ...extra } });
+const tit = (text, level = 3, extra = {}) => n('heading', { name: 'Título', content: { text, level }, styles: { margin: '0', fontFamily: E.FUENTE.titulo, fontWeight: '400', fontSize: level === 2 ? '34px' : '22px', lineHeight: '1.2', ...extra } });
 const caja = (name, styles, children = [], mobile = {}) => n('container', { name, styles: { display: 'flex', flexDirection: 'column', ...styles }, mobile, children });
 const img = (i, extra = {}, w = 700) => n('image', { name: 'Foto', content: { src: F(i, w), alt: '' }, styles: { width: '100%', display: 'block', objectFit: 'cover', aspectRatio: '4 / 3', ...extra } });
 const ico = (name, extra = {}) => n('icon', { name: 'Icono', content: { name }, styles: { width: '40px', height: '40px', ...extra } });
@@ -43,7 +51,7 @@ const sec = (children, m = MC, extra = {}) => n('section', { name: 'Muestra', st
 const aviso = (text, m = MC) => txt(text, { color: m.sec, fontSize: '14px' }, 'Nota');
 const anim = (nodo, a) => { nodo.animation = { ...(nodo.animation ?? {}), ...a }; return nodo; };
 /** Caja de color con icono (sin texto: se puede mover, escalar o girar sin romper la regla del texto). */
-const bloqueColor = (i, icono = 'star') => caja('Caja', { alignItems: 'center', justifyContent: 'center', aspectRatio: '4 / 3', background: ['#a68a56', '#17171a', '#d9d6cf', '#5f5c55'][i % 4], color: i % 4 === 2 ? '#111' : '#f2efe8' }, [ico(icono, { width: '44px', height: '44px' })]);
+const bloqueColor = (i, icono = 'star') => caja('Caja', { alignItems: 'center', justifyContent: 'center', aspectRatio: '4 / 3', background: ['#a68a56', '#17171a', '#d9d6cf', '#5f5c55'][i % 4], color: ['#0c0c0e', '#f2efe8', '#111', '#f2efe8'][i % 4] }, [ico(icono, { width: '44px', height: '44px' })]);
 
 /** Cambia los huecos de foto de los bloques (SVG gris con texto) por fotos reales: el catálogo enseña páginas, no huecos. */
 function conFotos(nodos) {
@@ -57,11 +65,12 @@ function conFotos(nodos) {
   return nodos;
 }
 
-function pagina(titulo, secciones, extraContent = {}) {
+function pagina(titulo, secciones, extraContent = {}, { vestida = true, radios = true } = {}) {
   const p = createPage();
   Object.assign(p.content, { title: `${titulo} · WebEdiThor`, lang: 'es', estilo: 'editorial', ...extraContent });
   Object.assign(p.styles.base, { fontFamily: E.FUENTE.cuerpo, color: MC.fg, background: MC.bg, minHeight: '100vh' });
   p.children = conFotos(secciones);
+  if (vestida) { vestir([p], A, { radios }); fotosDe(p.children, A); }
   // ids fijos (el exportador los usa en algunos nombres de animación): así el catálogo sale idéntico en cada pasada y el
   // test puede comprobar que public/funciones está al día
   let k = 0;
@@ -71,22 +80,21 @@ function pagina(titulo, secciones, extraContent = {}) {
 }
 
 // ---------- una muestra por grupo de animación ----------
-const ICONOS_DEMO = ['star', 'heart', 'coffee', 'scissors', 'leaf', 'sun', 'camera', 'map-pin', 'clock'].filter((x) => ICONOS[x]).concat(Object.keys(ICONOS));
 
 const ANIM = {
   appear: () => {
     const ops = opcionesDe('appear');
     return [sec([aviso('Entran al cargar, uno tras otro (en una página entran al llegar con el scroll). Botón ↻ para repetir.'),
-      rejilla(ops.map(([v, l], i) => celda(l, anim(['zoom', 'flip', 'rotate'].includes(v) ? img(i) : bloqueColor(i, ICONOS_DEMO[i]), { appear: { effect: v, trigger: 'load', delay: 0.15 * i, duration: 0.9 } }))))])];
+      rejilla(ops.map(([v, l], i) => celda(l, anim(['zoom', 'flip', 'rotate'].includes(v) ? img(i) : bloqueColor(i, icono(i)), { appear: { effect: v, trigger: 'load', delay: 0.15 * i, duration: 0.9 } }))))])];
   },
   stagger: () => {
     const ops = opcionesDe('stagger');
     return [sec([aviso('Cascada: los hijos de una caja entran uno tras otro con el mismo efecto.'),
-      rejilla(ops.map(([v, l], i) => celda(l, anim(caja('Grupo', { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }, [0, 1, 2, 3].map((k) => (['zoom', 'flip', 'rotate'].includes(v) ? img(i + k, { aspectRatio: '1 / 1' }, 300) : bloqueColor(k, ICONOS_DEMO[k])))), { stagger: { effect: v, trigger: 'load', step: 0.15, delay: 0.3 * i } }))))])];
+      rejilla(ops.map(([v, l], i) => celda(l, anim(caja('Grupo', { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }, [0, 1, 2, 3].map((k) => (['zoom', 'flip', 'rotate'].includes(v) ? img(i + k, { aspectRatio: '1 / 1' }, 300) : bloqueColor(k, icono(k))))), { stagger: { effect: v, trigger: 'load', step: 0.15, delay: 0.3 * i } }))))])];
   },
   text: () => {
     const ops = opcionesDe('text');
-    const frase = { words: 'Corte clásico y barba con navaja', chars: 'Barbería Navaja', lines: 'Café de especialidad\ntostado cada martes', linesm: 'Una frase larga que el navegador parte en líneas según el ancho de la pantalla' };
+    const frase = { ...T.frase, linesm: 'Una frase larga que el navegador parte en líneas según el ancho de la pantalla' };
     return [sec([aviso('El título se parte en piezas que aparecen una tras otra (con fundido: el texto no se mueve ni se escala).'),
       rejilla(ops.map(([v, l], i) => celda(l, anim(tit(frase[v] ?? 'Texto que aparece', 2), { text: { mode: v, effect: 'fade', trigger: 'load', delay: 0.4 * i, stagger: v === 'chars' ? 0.04 : 0.12 } }))), 2)])];
   },
@@ -94,33 +102,36 @@ const ANIM = {
     const ops = opcionesDe('hover');
     const sujeto = (v, i) => {
       if (['grow', 'shrink', 'bright'].includes(v)) return img(i);
-      if (['lift', 'glow', 'tilt'].includes(v)) return tarjeta([ico(ICONOS_DEMO[i]), tit('Tarjeta', 3), txt('Pasa el ratón por encima.', { color: MC.sec })]);
-      if (v === 'underline' || v === 'color') return n('button', { name: 'Enlace', content: { text: 'Ver la carta', href: '#' }, styles: { width: 'fit-content', fontSize: '18px', color: MC.fg, textDecoration: 'none' } });
-      return btn('Reservar');
+      if (['lift', 'glow', 'tilt'].includes(v)) return tarjeta([ico(icono(i)), tit('Tarjeta', 3), txt('Pasa el ratón por encima.', { color: MC.sec })]);
+      if (v === 'underline' || v === 'color') return n('button', { name: 'Enlace', content: { text: T.enlace, href: '#' }, styles: { width: 'fit-content', fontSize: '18px', color: MC.fg, textDecoration: 'none' } });
+      return btn(T.boton);
     };
     return [sec([aviso('Pasa el ratón por encima de cada uno.'), rejilla(ops.map(([v, l], i) => celda(l, anim(sujeto(v, i), { hover: { effect: v } }))), 4)])];
   },
-  press: () => [sec([aviso('Haz clic y mantén pulsado.'), rejilla(opcionesDe('press').map(([v, l]) => celda(l, anim(btn('Reservar'), { press: { effect: v, duration: 0.15 } }))), 5)])],
-  focus: () => [sec([aviso('Pulsa Tab para ir de un botón a otro con el teclado (lo que ve quien navega sin ratón).'), rejilla(opcionesDe('focus').map(([v, l]) => celda(l, anim(btn('Reservar'), { focus: { effect: v, color: '#a68a56' } }))), 4)])],
+  press: () => [sec([aviso('Haz clic y mantén pulsado.'), rejilla(opcionesDe('press').map(([v, l]) => celda(l, anim(btn(T.boton), { press: { effect: v, duration: 0.15 } }))), 5)])],
+  focus: () => [sec([aviso('Pulsa Tab para ir de un botón a otro con el teclado (lo que ve quien navega sin ratón).'), rejilla(opcionesDe('focus').map(([v, l]) => celda(l, anim(btn(T.boton), { focus: { effect: v, color: '#a68a56' } }))), 4)])],
   drag: () => [sec([aviso('Arrástralos con el ratón o con el dedo.'), rejilla(opcionesDe('drag').map(([v, l], i) => celda(l, anim(img(i, { maxWidth: '260px' }), { drag: { effect: v, movil: 'si' } }), { alignItems: 'center', minHeight: '320px' })), 2)])],
   carrusel: () => opcionesDe('carrusel').map(([v, l], k) => sec([txt(l, { fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: MC.sec }),
-    anim(caja('Carrusel', { display: 'flex', flexDirection: 'row', gap: '20px' }, [0, 1, 2, 3, 4, 5].map((i) => caja('Tarjeta', { gap: '10px' }, [img(i + k, {}, 500), tit(['Espresso', 'Flat white', 'Filtrado', 'Cold brew', 'Cortado', 'Mocha'][i], 3)]))), { carrusel: { effect: v, ver: '3', asoma: 'si', flechas: 'si', puntos: 'si' } })], k % 2 ? MC : E.MODOS.claro2)),
+    anim(caja('Carrusel', { display: 'flex', flexDirection: 'row', gap: '20px' }, [0, 1, 2, 3, 4, 5].map((i) => caja('Tarjeta', { gap: '10px' }, [img(i + k, {}, 500), tit(T.items[i], 3)]))), { carrusel: { effect: v, ver: '3', asoma: 'si', flechas: 'si', puntos: 'si' } })], k % 2 ? MC : E.MODOS.claro2)),
   mazo: () => [sec([aviso('Lanza la carta de arriba (o usa los botones).'), rejilla(opcionesDe('mazo').map(([v, l], k) => celda(l, anim(caja('Mazo', {}, [0, 1, 2, 3].map((i) => img(i + k * 2, { aspectRatio: '3 / 4' }, 500))), { mazo: { effect: v, ancho: '260', botones: 'si' } }), { alignItems: 'center' })), 3)])],
   filtro: () => opcionesDe('filtro').map(([v, l], k) => {
-    const cats = ['Café', 'Pan', 'Café', 'Postres', 'Pan', 'Café'];
+    const cats = [0, 1, 0, 2, 1, 0].map((j) => T.cats[j]);
     return sec([txt(l, { fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: MC.sec }),
       anim(caja('Galería', { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '14px' }, cats.map((c, i) => anim(img(i + k, { aspectRatio: '1 / 1' }, 500), { filtroitem: { cats: c } }))), { filtro: { effect: v, todos: 'Todo' } })], k ? E.MODOS.claro2 : MC);
   }),
-  acordeon: () => [sec([rejilla(opcionesDe('acordeon').map(([v, l]) => celda(l, anim(caja('Acordeón', {}, [['¿Abren los domingos?', 'Sí, de 8:00 a 14:00.'], ['¿Hay que reservar?', 'Entre semana no; los sábados, mejor sí.'], ['¿Tienen leche vegetal?', 'Avena y almendra, sin costo extra.']].map(([q, r]) => caja('Pregunta', { gap: '8px', padding: '16px 0', borderBottom: `1px solid ${MC.linea}` }, [tit(q, 3, { fontSize: '19px' }), txt(r, { color: MC.sec })]))), { acordeon: { effect: v, primera: 'si', icono: v === 'una' ? 'flecha' : 'mas' } }))), 2)])],
-  pestanas: () => [sec([rejilla(opcionesDe('pestanas').map(([v, l], k) => celda(l, anim(caja('Pestañas', {}, [['Corte', 'Tijera y máquina, con lavado.'], ['Barba', 'Perfilado con navaja y toalla caliente.'], ['Niños', 'Hasta 12 años, sábados por la mañana.']].map(([nom, t2], i) => caja('Pestaña', { gap: '12px' }, [txt(nom), caja('Contenido', { gap: '10px', paddingTop: '8px' }, [img(i + k * 3, { aspectRatio: '16 / 9' }, 600), txt(t2, { color: MC.sec })])]))), { pestanas: { effect: v } }))), 2)])],
-  tresd: () => [sec([aviso('Mueve el ratón encima, o baja con el scroll.'), rejilla(opcionesDe('tresd').map(([v, l], i) => celda(l, anim(img(i, { aspectRatio: '3 / 4' }), { tresd: { effect: v, fuerza: 'media' } }))), 4), aviso('Única excepción de la regla del texto: «Se inclina hacia el ratón» en una tarjeta con texto.'),
-    caja('Fila', { alignItems: 'flex-start' }, [anim(tarjeta([ico('star'), tit('Tarjeta con texto', 3), txt('Se inclina hacia el ratón.', { color: MC.sec })], { maxWidth: '320px' }), { tresd: { effect: 'raton', fuerza: 'suave' } })])], MC, { paddingBottom: '80px' }), sec([], E.MODOS.claro2, { minHeight: '70vh' })],
+  acordeon: () => [sec([rejilla(opcionesDe('acordeon').map(([v, l]) => celda(l, anim(caja('Acordeón', {}, T.preguntas.map(([q, r]) => caja('Pregunta', { gap: '8px', padding: '16px 0', borderBottom: `1px solid ${MC.linea}` }, [tit(q, 3, { fontSize: '19px' }), txt(r, { color: MC.sec })]))), { acordeon: { effect: v, primera: 'si', icono: v === 'una' ? 'flecha' : 'mas' } }))), 2)])],
+  pestanas: () => [sec([rejilla(opcionesDe('pestanas').map(([v, l], k) => celda(l, anim(caja('Pestañas', {}, T.pestanas.map(([nom, t2], i) => caja('Pestaña', { gap: '12px' }, [txt(nom), caja('Contenido', { gap: '10px', paddingTop: '8px' }, [img(i + k * 3, { aspectRatio: '16 / 9' }, 600), txt(t2, { color: MC.sec })])]))), { pestanas: { effect: v } }))), 2)])],
+  // sin franjas vacías: debajo, tarjetas con texto (la excepción de la regla) y fotos que se enderezan al bajar
+  tresd: () => [sec([aviso('Mueve el ratón encima de las fotos.'), rejilla(opcionesDe('tresd').map(([v, l], i) => celda(l, anim(img(i, { aspectRatio: '3 / 4' }), { tresd: { effect: v, fuerza: 'media' } }))), 4)]),
+    sec([aviso('Única excepción de la regla del texto: «Se inclina hacia el ratón» en tarjetas con texto.', MO),
+      rejilla([0, 1, 2].map((i) => anim(tarjeta([ico(icono(i)), tit(T.items[i], 3), txt(T.pestanas[i][1], { color: MO.sec })], {}, MO), { tresd: { effect: 'raton', fuerza: 'suave' } })), 3)], MO),
+    sec([aviso('Baja dentro de la muestra: estas se enderezan al entrar.'), rejilla([0, 1, 2].map((i) => anim(img(i + 4, { aspectRatio: '4 / 3' }), { tresd: { effect: 'scroll', fuerza: 'media' } })), 3)], E.MODOS.claro2, { paddingBottom: '160px' })],
   parallax: () => {
     const cel = opcionesDe('parallax').map(([v, l], i) => celda(l, caja('Marco', { overflow: 'hidden', height: '320px' }, [anim(img(i + 3, { height: '420px', aspectRatio: 'auto' }), { parallax: { effect: v, amount: v === 'x' ? 80 : 100 } })])));
     return [sec([aviso('Baja con el scroll dentro de la muestra: la foto se desplaza más despacio que la página.')], MC, { minHeight: '60vh', justifyContent: 'flex-end' }), sec([rejilla(cel, 2)]), sec([], E.MODOS.claro2, { minHeight: '90vh' })];
   },
   scrolllink: () => [sec([aviso('Baja con el scroll: cada uno avanza según cuánto has bajado (y retrocede al subir).')], MC, { minHeight: '50vh', justifyContent: 'flex-end' }),
-    ...opcionesDe('scrolllink').map(([v, l], i) => sec([celda(l, anim(['zoom-in', 'zoom-out', 'rotate'].includes(v) ? img(i, { maxWidth: '420px' }) : bloqueColor(i, ICONOS_DEMO[i]), { scrolllink: { effect: v, start: 0, end: 60 } }), { maxWidth: '420px' })], i % 2 ? E.MODOS.claro2 : MC, { minHeight: '70vh', justifyContent: 'center' })),
+    ...opcionesDe('scrolllink').map(([v, l], i) => sec([celda(l, anim(['zoom-in', 'zoom-out', 'rotate'].includes(v) ? img(i, { maxWidth: '420px' }) : bloqueColor(i, icono(i)), { scrolllink: { effect: v, start: 0, end: 60 } }), { maxWidth: '420px' })], i % 2 ? E.MODOS.claro2 : MC, { minHeight: '70vh', justifyContent: 'center' })),
     sec([], MC, { minHeight: '60vh' })],
   // historias y escena clásica: los bloques del editor ya las traen bien armadas (fotos, pasos, alturas)
   historia: () => ['apiladas', 'fija', 'destapa'].flatMap((v, k) => [sec([aviso(`${opcionesDe('historia')[k][1]}: baja con el scroll dentro de la muestra.`)], E.MODOS.claro2, { padding: '28px 40px' }), createBlock('scene', v, 'editorial')]).concat([sec([], E.MODOS.claro2, { minHeight: '40vh' })]),
@@ -144,29 +155,40 @@ const ANIM = {
 export const COMPARTE = { filtroitem: 'filtro', scenestep: 'scene' };
 export function muestraAnim(id) {
   const fn = ANIM[id];
-  return fn ? pagina(GRUPOS_ANIM.find((g) => g.id === id)?.titulo ?? id, conEstilo('editorial', fn)) : null;
+  if (!fn) return null;
+  ponerAspecto(`a:${id}`);
+  return pagina(GRUPOS_ANIM.find((g) => g.id === id)?.titulo ?? id, conEstilo('editorial', fn));
 }
 export const GRUPOS_CON_MUESTRA = Object.keys(ANIM);
 
 // ---------- una muestra por bloque: todas sus variantes, una debajo de otra ----------
 export function muestraBloque(id, estilo = 'editorial') {
   const b = BLOCKS.find((x) => x.id === id);
+  ponerAspecto(`b:${id}`);
   return pagina(b.label ?? id, Object.keys(b.variants).map((v) => createBlock(id, v, estilo)), { estilo });
 }
 
 // ---------- extras: lo que no es animación ni bloque ----------
 const EXTRAS = {
-  estilos: () => ['editorial', 'calido'].flatMap((e) => [createBlock('hero', 'claro', e), createBlock('services', 'tarjetas', e)]),
+  // los dos estilos de verdad y, debajo, el MISMO bloque vestido a mano para tres negocios: los estilos son el punto de
+  // partida de lo que se añade, no el aspecto final de una página
+  estilos: () => [
+    sec([aviso('"estilo": "editorial" (punto de partida)')], E.MODOS.claro2, { padding: '20px 40px' }), createBlock('hero', 'claro', 'editorial'),
+    sec([aviso('"estilo": "calido" (punto de partida)')], E.MODOS.claro2, { padding: '20px 40px' }), createBlock('hero', 'claro', 'calido'),
+    ...['software', 'obra', 'veterinaria'].flatMap((id) => {
+      const X = ASPECTOS.find((a) => a.id === id);
+      return [sec([aviso(`El mismo bloque Editorial, cambiado a mano en Estilo: ${X.nombre.toLowerCase()}`)], E.MODOS.claro2, { padding: '20px 40px' }), fotosDe(vestir([createBlock('hero', 'claro', 'editorial')], X), X)[0]];
+    })],
   superponer: () => [sec([aviso('Superponer (apilar): los hijos van en la misma celda; aquí el texto encima de la foto, colocado con los 9 puntos.'),
     caja('Foto con texto', { apilar: 'si', maxWidth: '760px' }, [img(0, { aspectRatio: '16 / 9' }, 1200),
-      caja('Texto encima', { alignSelf: 'end', justifySelf: 'start', margin: '24px', padding: '18px 22px', background: 'rgba(12,12,14,.78)', color: MO.fg, gap: '4px' }, [tit('Abierto hasta las 19:00', 3), txt('Calle 33, frente al parque', { color: MO.sec })])])])],
+      caja('Texto encima', { alignSelf: 'end', justifySelf: 'start', margin: '24px', padding: '18px 22px', background: 'rgba(12,12,14,.78)', color: MO.fg, gap: '4px' }, [tit(T.encima[0], 3), txt(T.encima[1], { color: MO.sec })])])])],
   celda: () => [sec([aviso('Celda de la cuadrícula: cada hijo elige qué columnas y filas ocupa (aquí una foto grande de 2 × 2).'),
     caja('Cuadrícula', { display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gridAutoRows: '170px', gap: '12px', width: '100%' }, [
       img(0, { gridColumn: '1 / 3', gridRow: '1 / 3', height: '100%', aspectRatio: 'auto' }), ...[1, 2, 3, 4].map((i) => img(i, { height: '100%', aspectRatio: 'auto' }))])])],
   textoCurvo: () => [sec([aviso('Texto en círculo: una frase corta en arco sobre una caja redonda (sin JS, quieto).'),
     caja('Fila', { flexDirection: 'row', gap: '40px', flexWrap: 'wrap', alignItems: 'center' }, [
-      caja('Sello', { width: '200px', height: '200px', borderRadius: '50%', background: '#a68a56', color: '#0c0c0e', textoCurvo: 'Tostado en San José · desde 2015', alignItems: 'center', justifyContent: 'center' }, [ico('coffee', { width: '56px', height: '56px' })]),
-      caja('Sello 2', { width: '200px', height: '200px', borderRadius: '50%', background: '#17171a', color: '#f2efe8', textoCurvo: 'Reserva por WhatsApp', alignItems: 'center', justifyContent: 'center' }, [ico('scissors', { width: '56px', height: '56px' })])])])],
+      caja('Sello', { width: '200px', height: '200px', borderRadius: '50%', background: '#a68a56', color: '#0c0c0e', textoCurvo: T.sellos[0], alignItems: 'center', justifyContent: 'center' }, [ico(icono(0), { width: '56px', height: '56px' })]),
+      caja('Sello 2', { width: '200px', height: '200px', borderRadius: '50%', background: '#17171a', color: '#f2efe8', textoCurvo: T.sellos[1], alignItems: 'center', justifyContent: 'center' }, [ico(icono(1), { width: '56px', height: '56px' })])])])],
   fondo: () => {
     const s = (capa, txt1) => { const x = sec([tit(txt1, 2, { color: '#fff' }), txt(`fondoCapa: ${capa} %`, { color: 'rgba(255,255,255,.8)' })], MO, { minHeight: '300px', justifyContent: 'flex-end', fondoImagen: F(1, 1600), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: capa }); return x; };
     return [s(20, 'Foto de fondo con capa suave'), s(60, 'Con capa fuerte, el texto se lee mejor')];
@@ -176,9 +198,9 @@ const EXTRAS = {
     const tam = [['Pequeño', '9px 18px', '14px'], ['Mediano', '13px 26px', '15px'], ['Grande', '17px 34px', '17px']];
     return [sec([aviso('Botones: aspecto (relleno, contorno, enlace), forma (recto, redondeado, píldora) y tamaño.'),
       rejilla([
-        celda('Relleno', btn('Reservar')), celda('Contorno', btn('Reservar', { background: 'transparent', color: MC.fg, border: `1px solid ${MC.fg}` })), celda('Enlace', btn('Ver la carta →', { background: 'transparent', color: MC.fg, border: '0', padding: '0' })),
-        celda('Recto', btn('Reservar')), celda('Redondeado', btn('Reservar', { borderRadius: '10px' })), celda('Píldora', btn('Reservar', { borderRadius: '999px' })),
-        ...tam.map(([l, p, f]) => celda(l, btn('Reservar', { padding: p, fontSize: f }))),
+        celda('Relleno', btn(T.boton)), celda('Contorno', btn(T.boton, { background: 'transparent', color: MC.fg, border: `1px solid ${MC.fg}` })), celda('Enlace', btn(`${T.enlace} →`, { background: 'transparent', color: MC.fg, border: '0', padding: '0' })),
+        celda('Recto', btn(T.boton)), celda('Redondeado', btn(T.boton, { borderRadius: '10px' })), celda('Píldora', btn(T.boton, { borderRadius: '999px' })),
+        ...tam.map(([l, p, f]) => celda(l, btn(T.boton, { padding: p, fontSize: f }))),
       ], 3)])];
   },
   iconos: () => [sec([aviso(`Los ${Object.keys(ICONOS).length} iconos de línea de la biblioteca (toman el color del texto).`),
@@ -198,5 +220,15 @@ const EXTRAS = {
 export const EXTRAS_IDS = Object.keys(EXTRAS);
 export function muestraExtra(id) {
   const extra = { waFlotante: { waFlotante: '50600000000', waFlotanteDonde: 'siempre' }, scrollSuave: { smoothScroll: true } }[id] ?? {};
-  return pagina(id, conEstilo('editorial', EXTRAS[id]), extra);
+  ponerAspecto(`e:${id}`);
+  // estilos y letras enseñan el aspecto de fábrica (es su función); botones enseña las formas (sin cambiar esquinas)
+  return pagina(id, conEstilo('editorial', EXTRAS[id]), extra, { vestida: !['estilos', 'letras'].includes(id), radios: id !== 'botones' });
+}
+
+// ---------- qué aspecto lleva cada muestra ----------
+// En el orden del catálogo (animaciones, extras, bloques), uno tras otro: dos muestras seguidas nunca se visten igual.
+function ponerAspecto(clave) {
+  const orden = [...GRUPOS_ANIM.filter((g) => ANIM[g.id]).map((g) => `a:${g.id}`), ...EXTRAS_IDS.map((x) => `e:${x}`), ...BLOCKS.map((b) => `b:${b.id}`)];
+  A = ASPECTOS[Math.max(0, orden.indexOf(clave)) % ASPECTOS.length];
+  T = A.textos;
 }

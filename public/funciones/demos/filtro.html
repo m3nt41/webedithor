@@ -6,25 +6,25 @@
 <title>Galería con filtro · WebEdiThor</title>
 <style>
 *{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
-.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#111111;background:#f7f5f0;min-height:100vh}
-.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f7f5f0;color:#111111}
-.n2{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#22195c;background:#f3f7ff;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#f3f7ff;color:#22195c}
+.n2{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#554d8a}
 .n3{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
-.n4{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n5{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n6{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n7{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n8{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n9{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n10{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#efece4;color:#111111}
-.n11{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#5f5c55}
+.n4{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n5{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n6{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n7{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n8{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n9{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n10{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#e2ebff;color:#22195c}
+.n11{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#554d8a}
 .n12{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:14px}
-.n13{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n14{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n15{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n16{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n17{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
-.n18{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1}
+.n13{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n14{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n15{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n16{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n17{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
+.n18{width:100%;display:block;object-fit:cover;aspect-ratio:1 / 1;border-radius:24px}
 @media (max-width:768px){
 .n1{padding:36px 20px}
 .n10{padding:36px 20px}
@@ -51,25 +51,25 @@
       <section class="n1">
         <p class="n2">Se funden</p>
         <div class="n3" data-fl="fundido|medio|suave">
-          <div class="fl-b" role="radiogroup" aria-label="Filtrar"><label><input type="radio" name="n3-f" value="" checked><span class="fl-o">Todo</span></label><label><input type="radio" name="n3-f" value="c1"><span class="fl-o">Café</span></label><label><input type="radio" name="n3-f" value="c2"><span class="fl-o">Pan</span></label><label><input type="radio" name="n3-f" value="c3"><span class="fl-o">Postres</span></label></div>
-          <img class="n4" data-fc="c1" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n5" data-fc="c2" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n6" data-fc="c1" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n7" data-fc="c3" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n8" data-fc="c2" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n9" data-fc="c1" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div class="fl-b" role="radiogroup" aria-label="Filtrar"><label><input type="radio" name="n3-f" value="" checked><span class="fl-o">Todo</span></label><label><input type="radio" name="n3-f" value="c1"><span class="fl-o">2 a 3 años</span></label><label><input type="radio" name="n3-f" value="c2"><span class="fl-o">4 años</span></label><label><input type="radio" name="n3-f" value="c3"><span class="fl-o">5 años</span></label></div>
+          <img class="n4" data-fc="c1" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n5" data-fc="c2" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n6" data-fc="c1" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n7" data-fc="c3" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n8" data-fc="c2" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n9" data-fc="c1" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
         </div>
       </section>
       <section class="n10">
         <p class="n11">Se funden y suben</p>
         <div class="n12" data-fl="sube|medio|suave">
-          <div class="fl-b" role="radiogroup" aria-label="Filtrar"><label><input type="radio" name="n12-f" value="" checked><span class="fl-o">Todo</span></label><label><input type="radio" name="n12-f" value="c1"><span class="fl-o">Café</span></label><label><input type="radio" name="n12-f" value="c2"><span class="fl-o">Pan</span></label><label><input type="radio" name="n12-f" value="c3"><span class="fl-o">Postres</span></label></div>
-          <img class="n13" data-fc="c1" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n14" data-fc="c2" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n15" data-fc="c1" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n16" data-fc="c3" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n17" data-fc="c2" src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
-          <img class="n18" data-fc="c1" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <div class="fl-b" role="radiogroup" aria-label="Filtrar"><label><input type="radio" name="n12-f" value="" checked><span class="fl-o">Todo</span></label><label><input type="radio" name="n12-f" value="c1"><span class="fl-o">2 a 3 años</span></label><label><input type="radio" name="n12-f" value="c2"><span class="fl-o">4 años</span></label><label><input type="radio" name="n12-f" value="c3"><span class="fl-o">5 años</span></label></div>
+          <img class="n13" data-fc="c1" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n14" data-fc="c2" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n15" data-fc="c1" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n16" data-fc="c3" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n17" data-fc="c2" src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
+          <img class="n18" data-fc="c1" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=500&amp;q=80&amp;auto=format&amp;fit=crop" alt="">
         </div>
       </section>
     </div>

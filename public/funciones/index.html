@@ -4,28 +4,28 @@
 <meta name="description" content="Cada animación, bloque y función del editor de landings WebEdiThor, con su muestra viva, cuándo usarla y cómo se escribe.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{--bg:#f7f5f0;--fg:#111;--sec:#5f5c55;--linea:#d9d6cf;--tarjeta:#efece4;--acento:#a68a56;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+:root{--bg:#fafafa;--fg:#111;--sec:#5c5c5c;--linea:#e2e2e2;--tarjeta:#f1f1f1;--acento:#2b5bd7;--titulo:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
 .cab{padding:72px max(24px,calc((100% - 1280px)/2)) 40px;border-bottom:1px solid var(--linea)}
-.cab h1{font:400 clamp(38px,5vw,64px)/1.1 var(--serif);margin:0 0 16px;max-width:900px}
+.cab h1{font:700 clamp(36px,4.6vw,58px)/1.08 var(--titulo);letter-spacing:-.03em;margin:0 0 16px;max-width:900px}
 .cab p{max-width:760px;color:var(--sec);font-size:18px;margin:0 0 10px}
-.cifras{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}.cifras b{display:block;font:400 34px/1 var(--serif);color:var(--fg)}.cifras span{color:var(--sec);font-size:14px}
+.cifras{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px}.cifras b{display:block;font:700 32px/1 var(--titulo);letter-spacing:-.02em;color:var(--fg)}.cifras span{color:var(--sec);font-size:14px}
 .cuerpo{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding:0 max(24px,calc((100% - 1280px)/2))}
 nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:32px 0;scrollbar-width:thin}
 nav ul{list-style:none;margin:0 0 20px;padding:0}nav li a{display:block;padding:3px 0;color:var(--sec);text-decoration:none;font-size:14px}nav li a:hover{color:var(--fg)}
 .nav-t{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
 .grupo{padding:56px 0;border-bottom:1px solid var(--linea);scroll-margin-top:12px}
 .sup{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
-.grupo h2{font:400 38px/1.15 var(--serif);margin:0 0 12px}.intro{max-width:760px;margin:0 0 8px;font-size:17px}
+.grupo h2{font:700 34px/1.15 var(--titulo);letter-spacing:-.025em;margin:0 0 12px}.intro{max-width:760px;margin:0 0 8px;font-size:17px}
 .meta{color:var(--sec);font-size:14px;margin:0 0 12px;max-width:900px}
-pre{margin:0 0 20px;padding:12px 14px;background:#17171a;color:#e8e4da;overflow:auto;white-space:pre-wrap}
-.muestra{margin:0 0 20px;border:1px solid var(--linea);background:#fff}
+pre{margin:0 0 20px;padding:12px 14px;background:#16181d;color:#e6e8ee;border-radius:6px;overflow:auto;white-space:pre-wrap}
+.muestra{margin:0 0 20px;border:1px solid var(--linea);background:#fff;border-radius:8px;overflow:hidden}
 .muestra-barra{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--linea);font-size:13px;color:var(--sec)}
 .muestra-barra button{font:inherit;color:var(--fg);background:none;border:0;cursor:pointer;padding:0 8px 0 0}.muestra-barra a{text-decoration:none;color:var(--fg)}
 .muestra iframe{display:block;width:100%;border:0}
 .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.ficha{padding:16px 18px;background:var(--tarjeta);border:1px solid var(--linea)}.ficha h4{margin:0 0 6px;font:400 19px/1.25 var(--serif)}
+.ficha{padding:16px 18px;background:#fff;border:1px solid var(--linea);border-radius:8px}.ficha h4{margin:0 0 6px;font:600 17px/1.3 var(--titulo)}
 .ficha code{display:block;color:var(--sec);font-size:12px;margin-bottom:8px;word-break:break-word}.ficha p{margin:0;font-size:14px}.ficha .ojo{margin-top:8px;color:#8a5a12}
 .nota{color:var(--sec)}
 .pie{padding:40px max(24px,calc((100% - 1280px)/2));color:var(--sec);font-size:14px}
@@ -35,7 +35,7 @@ pre{margin:0 0 20px;padding:12px 14px;background:#17171a;color:#e8e4da;overflow:
   <p class="sup">WebEdiThor · editor visual de landings</p>
   <h1>Todo lo que hace el editor, con su muestra viva</h1>
   <p>Cada animación con todas sus opciones, cada bloque con todas sus variantes y cada extra. Las muestras son páginas exportadas por el propio editor, sin retoques: lo que ves es lo que sale.</p>
-  <p>Para cada cosa: cuándo pega, con qué cuidado y cómo se escribe en el JSON de la página.</p>
+  <p>Para cada cosa: cuándo pega, con qué cuidado y cómo se escribe en el JSON de la página. Cada muestra va vestida como un negocio distinto (clínica, constructora, gimnasio…): el aspecto es solo ropa, lo que se enseña es la función.</p>
   <div class="cifras"><div><b>20</b><span>grupos de animación</span></div><div><b>76</b><span>opciones de animación</span></div><div><b>17</b><span>bloques</span></div><div><b>64</b><span>variantes de bloque</span></div><div><b>15</b><span>extras</span></div><div><b>41</b><span>iconos</span></div></div>
 </header>
 <div class="cuerpo">
@@ -292,7 +292,7 @@ pre{margin:0 0 20px;padding:12px 14px;background:#17171a;color:#e8e4da;overflow:
   
 </section>
 <section class="grupo" id="extra-estilos">
-  <header><p class="sup">Extra</p><h2>Estilos de la página</h2><p class="intro">Editorial (papel y tinta, serif clásica, todo recto) y Cálido (crema, terracota, Instrument Serif, esquinas redondas). Visten lo que se añade desde que se elige.</p><p class="meta">Cuándo: Editorial: barberías, despachos, estudios. Cálido: cafés, yoga, panaderías.</p><pre>&quot;content&quot;: { &quot;estilo&quot;: &quot;calido&quot; }</pre></header>
+  <header><p class="sup">Extra</p><h2>Estilos de la página</h2><p class="intro">Editorial y Cálido son solo el punto de partida: visten los bloques que se añaden desde que se elige uno. No son el aspecto de la página: colores, letras y esquinas se cambian en Estilo, capa a capa (la muestra enseña el mismo bloque vestido para una empresa de software, una constructora y una veterinaria).</p><p class="meta">Cuándo: Elegir el que quede más cerca y luego vestir la página para el negocio: nunca dejarla tal cual sale.</p><pre>&quot;content&quot;: { &quot;estilo&quot;: &quot;calido&quot; }</pre></header>
   <figure class="muestra">
   <div class="muestra-barra"><span>Muestra viva · sale tal cual del editor</span><span><button type="button" data-repetir>↻ Repetir</button> <a href="demos/extra-estilos.html" target="_blank" rel="noopener">Abrir aparte ↗</a></span></div>
   <iframe src="demos/extra-estilos.html" loading="lazy" title="Estilos de la página" style="height:760px"></iframe>

@@ -194,6 +194,7 @@ export const MAPA = {
   'tools/gen-funciones.mjs': ['funciones'],   // catálogo de funciones (public/funciones)
   'tools/funciones-demos.mjs': ['funciones'],
   'tools/funciones-fichas.mjs': ['funciones'],
+  'tools/funciones-aspectos.mjs': ['funciones'],
   'public/funciones/': ['funciones'],
   'vercel.json': NINGUNO,    // solo configura el despliegue de la demo (webedithor.m3nt41.com); no cambia el editor
 

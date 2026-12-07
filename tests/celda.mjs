@@ -93,7 +93,7 @@ try {
   igual(await d.executeScript(`return getComputedStyle(document.querySelector('#preview [data-id="${ids.H}"]')).color`), 'rgb(0, 0, 255)', 'color de la letra de una sección: lo heredan sus textos');
   await sel('H'); await valor('textTransform', 'uppercase'); igual(await d.executeScript(`return document.querySelector('#preview [data-id="${ids.H}"]').innerText`), 'HOLA MUNDO', 'mayúsculas');
   igual((await nodo('H')).content.text, 'Hola mundo', 'sin cambiar lo escrito');
-  await sel('Marco'); await js('[data-ctl="aspectRatio"][data-val="1 / 1"]');
+  await sel('Marco'); await d.executeScript(`const s=document.querySelector('#inspector select[data-ctl-lista="aspectRatio"]');s.value='1 / 1';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(350); // Proporción: lista
   igual(await d.executeScript(`const r=document.querySelector('#preview [data-id="${ids.Marco}"]').getBoundingClientRect();return [r.width,r.height].map(Math.round)`), [200, 200], 'proporción de un contenedor');
 
   // ---- Export ----

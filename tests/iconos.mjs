@@ -94,6 +94,7 @@ try {
   await js(`document.querySelector('#inspector [data-isz="48"]').click()`); await esperar(250);
   c = await caja(); v(Math.round(c.w) === 48 && Math.round(c.h) === 48, `botón 48 -> ${c.w}x${c.h}`);
   v(await js(`return document.querySelector('#inspector [data-isz="48"]').classList.contains('on')`), 'el botón 48 queda marcado');
+  await js(`document.querySelector('#inspector [data-isz-otro]').click()`); // el ⋯ enseña la fila del tamaño exacto
   await escribir('#inspector [data-isz-num]', '40'); await esperar(300);
   c = await caja(); v(Math.round(c.w) === 40 && Math.round(c.h) === 40, `tamaño libre 40 -> ${c.w}x${c.h}`);
 

@@ -37,7 +37,7 @@ import { leerBordes, valoresBordes, LADOS_BORDE, CLAVES_CELDA } from '../core/ce
 import { grupoOculto, opcionOculta, campoOculto, claseCompleto, alCambiarModo, esEsencial } from '../core/modo.js';
 import { htmlRecetas, initRecetas } from './recetas.js';
 import { grupoEnReceta } from '../animations/recetas.js';
-import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton } from './controles.js';
+import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton, cabeEnFila, OTRO_LISTA } from './controles.js';
 import { guardarEnMisSecciones } from './galeria.js';
 import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
@@ -109,6 +109,14 @@ const imagenPesada = (src) => typeof src === 'string' && src.startsWith('data:')
 /** Etiqueta de un campo; en móvil marca con ● los que tienen un valor propio (pisan el de escritorio). */
 const etiqueta = (texto, ov) => `<label${ov ? ` class="ov" title="${tr('insp.soloMovil')}"` : ''}>${texto}</label>`;
 
+/** "Quitar" de un campo: una × (o ↺ en móvil: "igual que escritorio") al final de su fila. El texto entero va para el lector
+ *  de pantalla y al pasar el ratón. `attrs` = lo que dice qué quita (data-ctl, data-tam…); va FUERA de .botones (columna propia). */
+function htmlQuitar(attrs, movil, oculto = false) {
+  const txt = movil ? tr('insp.igualDesk') : tr('insp.quitar');
+  const [glifo, ...resto] = [...txt];
+  return `<button type="button" class="quitar" ${attrs} title="${esc(resto.join('').trim())}"${oculto ? ' hidden' : ''}><span aria-hidden="true">${glifo}</span><span class="sr">${esc(txt)}</span></button>`;
+}
+
 /** Campo de texto con valor CSS crudo + su aviso de validez. */
 function htmlTexto(key, v, placeholder, texto, ov, compacto = false) {
   const av = avisoCss(key, v);
@@ -116,34 +124,44 @@ function htmlTexto(key, v, placeholder, texto, ov, compacto = false) {
     `<p class="aviso-css" data-aviso-css${av ? '' : ' hidden'}>${av ? avisoHtml(av) : ''}</p>`;
 }
 
-/** Control visual (botones) de un campo con kind de controles.js. Escribe los mismos strings CSS de siempre. */
+/** Control visual de un campo con kind de controles.js. Escribe los mismos strings CSS de siempre. Si sus opciones caben en la
+ *  fila (cabeEnFila) son botones; si no, una lista. Los botones de icono (Aspecto, Esquinas) y los de talla (S/M/L) llevan su
+ *  nombre para el lector de pantalla y al pasar el ratón. "Otro" (⋯) abre "Escribir el valor a mano". */
 function htmlControl(f, v, modo, ov, tieneValor) {
   const m = modeloControl(f, v, modo);
+  const heredado = modo === 'mobile' && !ov ? ' heredado' : '';
+  const quitar = !tieneValor ? '' : htmlQuitar(f.kind === 'tamanoBoton' ? 'data-tam=""' : f.kind === 'estiloBoton' ? 'data-est=""' : `data-ctl="${f.key}" data-val=""`, modo === 'mobile');
+  // la fila de "Mín." del Auto de Columnas va debajo, como un campo más
+  const min = m.min != null ? `<div class="campo"><label>${tr('insp.minimo')}</label><span class="num"><input type="number" min="50" step="10" data-ctl-min="${f.key}" value="${m.min}"><i>px</i></span></div>` : '';
+  const iconos = f.kind === 'forma' || f.kind === 'estiloBoton';
+  if (!['tamanoBoton', 'estiloBoton'].includes(f.kind) && !cabeEnFila(m.opciones, { iconos, otro: !m.sinOtro })) {
+    const txt = (o) => (f.kind === 'anchoMax' && /^\d+$/.test(o.txt) ? `${o.txt} px` : o.txt);
+    const ops = m.opciones.map((o) => `<option value="${esc(o.val)}"${o.on ? ' selected' : ''}>${txt(o)}</option>`).join('')
+      + (m.sinOtro ? '' : `<option value="${OTRO_LISTA}"${m.personalizado ? ' selected' : ''}>${tr('insp.otro')}…</option>`);
+    return `<div class="campo ctl">${etiqueta(f.label, ov)}<select data-ctl-lista="${f.key}" class="${heredado.trim()}">${ops}</select>${quitar}</div>${min}`;
+  }
+  const nombre = (o) => `<span class="sr">${o.txt}</span>`;
   let botones;
   if (f.kind === 'estiloBoton') {
     // Cada botón lleva un dibujito del estilo y escribe background + color + border a la vez (data-est = estilo; el quitar usa data-est="")
     const dib = { relleno: '<rect x="2" y="2" width="24" height="14" fill="currentColor"/>',
       contorno: '<rect x="2.5" y="2.5" width="23" height="13" fill="none" stroke="currentColor" stroke-width="1.6"/>',
       suave: '<rect x="2" y="2" width="24" height="14" fill="currentColor" fill-opacity=".2"/><rect x="8" y="8" width="12" height="2" fill="currentColor"/>' };
-    botones = m.opciones.map((o) => `<button type="button" class="forma ${o.on ? 'on' : ''}" data-est="${o.k}" title="${o.txt}"><svg viewBox="0 0 28 18" width="28" height="18" aria-hidden="true">${dib[o.k]}</svg>${o.txt}</button>`).join('');
+    botones = m.opciones.map((o) => `<button type="button" class="forma ${o.on ? 'on' : ''}" data-est="${o.k}" title="${o.txt}"><svg viewBox="0 0 28 18" width="28" height="18" aria-hidden="true">${dib[o.k]}</svg>${nombre(o)}</button>`).join('');
   } else if (f.kind === 'tamanoBoton') {
-    // Cada botón escribe padding Y fontSize a la vez (data-tam = tamaño; el quitar usa data-tam="")
-    botones = m.opciones.map((o) => `<button type="button" data-tam="${o.k}" title="padding ${esc(o.vals.padding)} · ${esc(o.vals.fontSize)}" class="${o.on ? 'on' : ''}">${o.txt}</button>`).join('');
+    // Cada botón escribe padding Y fontSize a la vez (data-tam = tamaño; el quitar usa data-tam=""). Se ve S / M / L (CSS).
+    botones = m.opciones.map((o) => `<button type="button" class="talla ${o.on ? 'on' : ''}" data-tam="${o.k}" title="${o.txt} · padding ${esc(o.vals.padding)} · ${esc(o.vals.fontSize)}">${nombre(o)}</button>`).join('');
   } else if (f.kind === 'forma') {
     // Cada botón lleva un dibujito de la forma (un rectángulo con ese redondeo)
-    botones = m.opciones.map((o) => `<button type="button" class="forma ${o.on ? 'on' : ''}" data-ctl="${f.key}" data-val="${esc(o.val)}" title="${o.txt} (${o.val})"><svg viewBox="0 0 28 18" width="28" height="18" aria-hidden="true"><rect x="2" y="2" width="24" height="14" rx="${o.r === 999 ? 7 : o.r / 2}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>${o.txt}</button>`).join('');
+    botones = m.opciones.map((o) => `<button type="button" class="forma ${o.on ? 'on' : ''}" data-ctl="${f.key}" data-val="${esc(o.val)}" title="${o.txt} (${o.val})"><svg viewBox="0 0 28 18" width="28" height="18" aria-hidden="true"><rect x="2" y="2" width="24" height="14" rx="${o.r === 999 ? 7 : o.r / 2}" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>${nombre(o)}</button>`).join('');
   } else {
     botones = m.opciones.map((o) => `<button type="button" data-ctl="${f.key}" data-val="${esc(o.val)}" class="${o.on ? 'on' : ''}">${o.txt}</button>`).join('');
   }
-  const otro = m.sinOtro ? '' : `<button type="button" data-ctl-otro="${f.key}" class="${m.personalizado ? 'on' : ''}" title="${tr('insp.otroCss')}">${tr('insp.otro')}</button>`;
-  const min = m.min != null ? `<span class="mini">${tr('insp.min')} <input type="number" min="50" step="10" data-ctl-min="${f.key}" value="${m.min}"> px</span>` : '';
-  const quitar = !tieneValor ? '' : f.kind === 'tamanoBoton'
-    ? `<button type="button" class="quitar" data-tam="">${modo === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button>`
-    : f.kind === 'estiloBoton'
-    ? `<button type="button" class="quitar" data-est="">${modo === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button>`
-    :`<button type="button" class="quitar" data-ctl="${f.key}" data-val="">${modo === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button>`;
-  return `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${modo === 'mobile' && !ov ? ' heredado' : ''}">${botones}${otro}${min}${quitar}</div></div>`;
+  const otro = m.sinOtro ? '' : `<button type="button" class="otro ${m.personalizado ? 'on' : ''}" data-ctl-otro="${f.key}" title="${tr('insp.otroCss')}"><span class="sr">${tr('insp.otro')}</span></button>`;
+  return `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${heredado}">${botones}${otro}</div>${quitar}</div>${min}`;
 }
+
+const SOMBRA_LISTA_PERS = '__pers'; // opción "Personalizada" de la lista de sombras
 
 /** Campo "Sombra": presets (botones) + números y color si hay sombra. Los presets escriben el mismo valor que escribirías a mano
  *  (data-ctl="sombra", como los demás controles); los números/color se leen del DOM en el listener de 'input' (data-sh). */
@@ -152,15 +170,16 @@ function htmlSombra(f, v, modo, ov, tieneValor, nodo) {
   const l = leerSombraUi(v);
   const tecnica = modoSombra(nodo); // 'texto' | 'plano' | false
   const donde = tecnica === 'texto' ? tr('insp.sombraTexto') : tecnica === 'plano' ? tr('insp.sombraPlano') : tr('insp.sombraCaja');
-  const botones = PRESETS_SOMBRA.map((p) => {
+  const ops = PRESETS_SOMBRA.map((p) => {
     const val = p.k === 'ninguna' ? (movil ? 'none' : '') : p.val;
     const on = p.k === 'ninguna' ? l.tipo === 'ninguna' && (!movil || ov || v !== '') : l.tipo === 'preset' && l.k === p.k;
-    return `<button type="button" data-ctl="sombra" data-val="${esc(val)}" class="${on ? 'on' : ''}" title="${esc(p.ayuda)}">${p.txt}</button>`;
-  }).join('');
-  // Modo Esencial: "Personalizada" y sus números solo se ofrecen si ya la usa (core/modo.js)
-  const custom = `<button type="button" data-sh-custom class="${l.tipo === 'custom' ? 'on' : claseCompleto()}" title="${tr('insp.sombraPersAyuda')}">${tr('insp.personalizada')}</button>`;
-  const quitar = tieneValor ? `<button type="button" class="quitar" data-ctl="sombra" data-val="">${movil ? tr('insp.igualDesk') : tr('insp.quitar')}</button>` : '';
-  let h = `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${movil && !ov ? ' heredado' : ''}">${botones}${custom}${quitar}</div></div>`;
+    return `<option value="${esc(val)}"${on ? ' selected' : ''} title="${esc(p.ayuda)}">${p.txt}</option>`;
+  }).join('')
+    // Modo Esencial: "Personalizada" solo se ofrece si ya la usa (core/modo.js)
+    + (l.tipo === 'custom' || !esEsencial() ? `<option value="${SOMBRA_LISTA_PERS}"${l.tipo === 'custom' ? ' selected' : ''} title="${tr('insp.sombraPersAyuda')}">${tr('insp.personalizada')}</option>` : '')
+    + (l.tipo === 'otro' ? `<option value="" selected disabled>${tr('insp.otro')}</option>` : '');
+  const quitar = tieneValor ? htmlQuitar('data-ctl="sombra" data-val=""', movil) : '';
+  let h = `<div class="campo ctl">${etiqueta(f.label, ov)}<select data-sh-lista class="${movil && !ov ? 'heredado' : ''}" aria-label="${esc(f.label)}">${ops}</select>${quitar}</div>`;
   if (l.tipo === 'otro') return h + `<p class="modo">${tr('insp.sombraRara')}</p>`;
   if (l.tipo === 'ninguna') return h;
   const c = l.capa, col = colorSombra(c.color);
@@ -283,11 +302,13 @@ function htmlActivos(page, nodo, estilos, viewMode) {
   return propios.length + padres.length ? `<div class="chips" aria-label="${tr('activo.titulo')}"><span class="chips-t">${tr('activo.titulo')}</span>${propios.join('')}${padres.join('')}</div>` : '';
 }
 
-/** Ruta de padres: Página › Sección › … (cada uno se puede pulsar). */
-function htmlRuta(page, nodo) {
-  const padres = [];
-  for (let p = findParent(page, nodo.id); p; p = findParent(page, p.id)) padres.unshift(p);
-  return padres.length ? `<nav class="ruta" aria-label="${tr('insp.ruta')}">${padres.map((p) => `<button type="button" data-sel="${p.id}" title="${tr('insp.irA', { nombre: esc(nombreVisible(p.name)) })}">${esc(p.type === 'page' ? tr('tipo.pagina') : nombreVisible(p.name))}</button>`).join('<span aria-hidden="true">›</span>')}</nav>` : '';
+/** "en <padre>" de la línea de debajo del nombre: un clic sube a la caja madre (y otro, a la suya). La ruta entera ya está
+ *  en Capas; aquí basta el escalón de arriba, para que la cabecera quepa en una línea. */
+function htmlPadre(page, nodo) {
+  const p = findParent(page, nodo.id);
+  if (!p) return '';
+  const nombre = p.type === 'page' ? tr('tipo.pagina') : nombreVisible(p.name);
+  return ` · <span class="ruta">${tr('insp.ruta')} <button type="button" data-sel="${p.id}" title="${tr('insp.irA', { nombre: esc(nombre) })}">${esc(nombre)}</button></span>`;
 }
 
 /** Editor de los pasos de una escena, en la propia sección: una fila por hijo con en qué pasos se ve y qué hace. */
@@ -415,9 +436,10 @@ export function initInspector(host) {
         <button data-act="del" class="borrar" title="${tr('insp.borrar')}" aria-label="${tr('insp.borrar')}">${SVG_BASURA}</button>
       </div>`;
     }
-    const cabecera = `<header class="insp-cab">${htmlRuta(page, nodo)}<div class="insp-fila"><span class="insp-ico" aria-hidden="true">${SVG_TIPO[mqDe ? 'marquesina' : nodo.type] ?? SVG_TIPO.section}</span>
+    // una línea: icono · nombre (y debajo: tipo · en <padre> · Móvil) · acciones
+    const cabecera = `<header class="insp-cab"><div class="insp-fila"><span class="insp-ico" aria-hidden="true">${SVG_TIPO[mqDe ? 'marquesina' : nodo.type] ?? SVG_TIPO.section}</span>
       <div class="insp-nom"><input data-name value="${esc(nombreVisible(nodo.name))}" aria-label="${tr('insp.nombre')}" title="${tr('insp.nombre')}">
-      <span class="insp-tipo">${mqDe ? tr('tipo.marquesina') : TIPO_ES[nodo.type] ?? nodo.type} · <b>${viewMode === 'mobile' ? tr('comun.movil') : tr('comun.escritorio')}</b></span></div>${acciones}</div>
+      <div class="insp-tipo">${mqDe ? tr('tipo.marquesina') : TIPO_ES[nodo.type] ?? nodo.type}${htmlPadre(page, nodo)}${viewMode === 'mobile' ? ` · <b>${tr('comun.movil')}</b>` : ''}</div></div>${acciones}</div>
       ${viewMode === 'mobile' ? `<p class="aviso-movil">${tr('insp.avisoMovil')}</p>` : ''}${htmlActivos(page, nodo, estilos, viewMode)}</header>`;
 
     // ---- Las 3 pestañas (Contenido / Estilo / Animación): cada pieza se añade a la que le toca ----
@@ -507,23 +529,14 @@ export function initInspector(host) {
       const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
       const acordeon = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo'; // el grupo entero vive en UNA pestaña
       let G = ''; // HTML de este grupo
-      let filaAbierta = null; // fila de columnas pendiente: { id, items }
-      const cerrarFila = () => { const r = filaAbierta; if (!r) return; G += `<div class="fila" style="--n:${r.items.length}">${r.items.join('')}</div>`; filaAbierta = null; };
-      const poner = (h, filaId) => {
-        if (filaId) {
-          if (filaAbierta?.id !== filaId) { cerrarFila(); filaAbierta = { id: filaId, items: [] }; }
-          filaAbierta.items.push(h);
-        } else { cerrarFila(); G += h; }
-      };
       const conControl = []; // campos con control visual: su valor CSS crudo va en "Escribir el valor a mano" al final del grupo
       for (const f of visibles) {
         const v = estilos[f.key] ?? '';
         const ov = viewMode === 'mobile' && f.key in nodo.styles.mobile; // en móvil: ¿tiene valor propio?
         let h = '';
         if (f.kind === 'fondoImagen') {
-          const quitar = `<button type="button" class="quitar" data-ctl="fondoImagen" data-val=""${v || ov ? '' : ' hidden'}>${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitarMayus')}</button>`;
-          h = `<div class="campo ctl">${etiqueta(ov ? f.label : v ? '&nbsp;' : '', ov)}<div class="botones${viewMode === 'mobile' && !ov ? ' heredado' : ''}">` +
-            `<div class="img-pick">${v ? `<img src="${esc(srcSeguro(v))}" alt="">` : ''}<label class="subir">${SVG_TIPO.image}${v ? tr('insp.cambiarImagen') : tr('insp.subirImagen')}<input type="file" accept="image/*" data-fondo-file class="oculto"></label></div>${quitar}</div></div>` +
+          const quitar = htmlQuitar('data-ctl="fondoImagen" data-val=""', viewMode === 'mobile', !(v || ov));
+          h = `<div class="campo ctl campo-img">${etiqueta(tr('tipo.imagen'), ov)}<div class="img-pick">${v ? `<img src="${esc(srcSeguro(v))}" alt="">` : ''}<label class="subir">${SVG_TIPO.image}${v ? tr('insp.cambiarImagen') : tr('insp.subirImagen')}<input type="file" accept="image/*" data-fondo-file class="oculto"></label></div>${quitar}</div>` +
             `<div class="campo v"><label>${tr('insp.pegaUrl')}</label><input data-fondo-url value="${esc(v.startsWith('data:') ? '' : v)}" placeholder="${v.startsWith('data:') ? tr('insp.imagenSubida') : 'https://…'}"></div>` +
             '<p class="fondo-msg" data-fondo-msg hidden></p>';
         } else if (f.kind === 'iconoTamano') {
@@ -531,12 +544,13 @@ export function initInspector(host) {
           const tieneValor = viewMode === 'mobile' ? ov : f.key in nodo.styles.base;
           const preset = TAMANOS_ICONO.includes(px) && (v === '' || /^\d+(\.\d+)?px$/.test(String(v)));
           const bs = TAMANOS_ICONO.map((t) => `<button type="button" data-isz="${t}" class="${preset && t === px ? 'on' : ''}">${t}</button>`).join('');
-          const quitar = tieneValor ? `<button type="button" class="quitar" data-isz="">${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button>` : '';
-          h = `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${viewMode === 'mobile' && !ov ? ' heredado' : ''}">${bs}<button type="button" data-isz-otro class="${preset ? '' : 'on'}" title="${tr('insp.otroTam')}">${tr('insp.otro')}</button><span class="mini"><input type="number" min="4" max="512" step="1" data-isz-num value="${Math.round(px)}" aria-label="${tr('insp.tamPx')}"> px</span>${quitar}</div></div>`;
+          const quitar = tieneValor ? htmlQuitar('data-isz=""', viewMode === 'mobile') : '';
+          h = `<div class="campo ctl">${etiqueta(f.label, ov)}<div class="botones${viewMode === 'mobile' && !ov ? ' heredado' : ''}">${bs}<button type="button" class="otro ${preset ? '' : 'on'}" data-isz-otro title="${tr('insp.otroTam')}"><span class="sr">${tr('insp.otro')}</span></button></div>${quitar}</div>`
+            + `<div class="campo" data-isz-fila${preset ? ' hidden' : ''}><label>${tr('insp.tamPx')}</label><span class="num"><input type="number" min="4" max="512" step="1" data-isz-num value="${Math.round(px)}"><i>px</i></span></div>`;
         } else if (f.kind === 'fondoCapa') {
           const n = capaValida(v) ?? 0;
-          h = `<div class="campo rango">${etiqueta(f.label, ov)}<span class="rango-fila"><input type="range" min="0" max="80" step="1" data-capa value="${n}"><output data-capa-out>${n}%</output></span></div>` +
-            (ov || (viewMode !== 'mobile' && f.key in nodo.styles.base) ? `<div class="campo ctl"><label></label><div class="botones"><button type="button" class="quitar" data-ctl="fondoCapa" data-val="">${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button></div></div>` : '');
+          const quitar = ov || (viewMode !== 'mobile' && f.key in nodo.styles.base) ? htmlQuitar('data-ctl="fondoCapa" data-val=""', viewMode === 'mobile') : '';
+          h = `<div class="campo rango${quitar ? ' ctl' : ''}">${etiqueta(f.label, ov)}<span class="rango-fila"><input type="range" min="0" max="80" step="1" data-capa value="${n}"><output data-capa-out>${n}%</output></span>${quitar}</div>`;
         } else if (f.kind === 'sombra') {
           h = htmlSombra(f, v, viewMode, ov, viewMode === 'mobile' ? ov : f.key in nodo.styles.base, nodo);
         } else if (KINDS_BOTONES.includes(f.kind)) {
@@ -571,7 +585,7 @@ export function initInspector(host) {
           const dest = viewMode === 'mobile' ? nodo.styles.mobile : nodo.styles.base;
           const tieneValor = clavesCruceta(f.key).some((k) => k in dest);
           const ovC = viewMode === 'mobile' && tieneValor;
-          const quitar = tieneValor ? `<div class="botones"><button type="button" class="quitar" data-cruz-quitar="${f.key}">${viewMode === 'mobile' ? tr('insp.igualDesk') : tr('insp.quitar')}</button></div>` : '';
+          const quitar = tieneValor ? htmlQuitar(`data-cruz-quitar="${f.key}"`, viewMode === 'mobile') : '';
           const cruz = `<div class="campo v campo-cruceta">${etiqueta(f.label, ovC)}${htmlCruceta(f.key, estilos, viewMode === 'mobile' && !ovC)}${quitar}</div>`;
           const enAMano = f.aMano?.includes(nodo.type); // dentro de "a mano" (abierto si ya tiene valor, para que se encuentre)
           if (!enAMano) h = cruz;
@@ -593,17 +607,15 @@ export function initInspector(host) {
             else if (viewMode === 'mobile' && a === 'no' && !vSel) vSel = f.vacioMovil;
           }
           const opts = opciones.map(([val, txt]) => `<option value="${esc(val)}" ${val === String(vSel) ? 'selected' : ''}>${txt}</option>`).join('');
-          h = `<div class="campo${f.fila ? ' v' : ''}">${etiqueta(f.label, ov)}<select data-s="${f.key}">${opts}</select></div>`;
+          h = `<div class="campo">${etiqueta(f.label, ov)}<select data-s="${f.key}">${opts}</select></div>`;
         } else if (f.kind === 'color') {
           const av = avisoCss(f.key, v);
-          h = `<div class="campo${f.fila ? ' v' : ''}">${etiqueta(f.label, ov)}<span class="color"><input type="color" data-pick="${f.key}" class="${aHex(v) ? '' : 'sin-valor'}" value="${aHex(v) ?? '#000000'}" aria-label="${tr('insp.elegirColor')} ${esc(f.label)}"><input data-s="${f.key}" class="${av ? 'invalido' : ''}" value="${esc(v)}" placeholder="#ffffff"></span></div><p class="aviso-css" data-aviso-css${av ? '' : ' hidden'}>${av ? avisoHtml(av) : ''}</p>`;
+          h = `<div class="campo">${etiqueta(f.label, ov)}<span class="color"><input type="color" data-pick="${f.key}" class="${aHex(v) ? '' : 'sin-valor'}" value="${aHex(v) ?? '#000000'}" aria-label="${tr('insp.elegirColor')} ${esc(f.label)}"><input data-s="${f.key}" class="${av ? 'invalido' : ''}" value="${esc(v)}" placeholder="#ffffff"></span></div><p class="aviso-css" data-aviso-css${av ? '' : ' hidden'}>${av ? avisoHtml(av) : ''}</p>`;
         } else {
-          h = htmlTexto(f.key, v, f.placeholder, f.label, ov, !!f.fila);
+          h = htmlTexto(f.key, v, f.placeholder, f.label, ov);
         }
-        // En una fila de columnas, campo + aviso van juntos en una celda
-        poner(f.fila ? `<div class="celda">${h}</div>` : h, f.fila);
+        G += h; // cada campo, su fila (etiqueta a la izquierda)
       }
-      cerrarFila();
       if (conControl.length) {
         // campos de texto crudos de cada control (tamanoBoton tiene dos: padding y fontSize)
         const crudosDe = (c) => (c.f.crudos ?? [{ key: c.f.key, label: c.f.crudo ?? c.f.label, placeholder: c.f.placeholder }])
@@ -700,13 +712,13 @@ export function initInspector(host) {
       for (const [k, titulo] of hay) cuerpo += `<section class="nivel nivel-${k}" id="insp-nivel-${k}" data-nivel="${k}" role="tabpanel" aria-labelledby="insp-tab-${k}"><h2 class="nivel-t">${titulo}</h2><div class="nivel-cuerpo">${N[k]}</div></section>`;
       cuerpo += `<div class="insp-pie">${jsonNodo}</div>`;
     }
-    barra = `<div class="insp-barra">${buscador}${barra}</div>`;
+    barra = `<div class="insp-barra">${barra}${buscador}</div>`; // la lupa va a la derecha de las pestañas (se abre al pulsarla)
     host.innerHTML = cabecera + barra + `<div class="insp-cuerpo">${cuerpo}</div>`;
     const plegados = leerPlegados(); // los grupos que el usuario dejó plegados
     if (plegados.size) host.querySelectorAll('details.grupo').forEach((g) => { if (plegados.has(g.dataset.grupo)) g.open = false; });
     mostrarPestana();
     if (buscando) filtrar();
-    if (scrollPrevio) host.querySelector('.insp-cuerpo').scrollTo({ top: scrollPrevio, behavior: 'instant' }); // 'instant': el scroll-behavior:smooth del CSS lo animaba desde 0 (rebote)
+    if (scrollPrevio) host.querySelector('.insp-cuerpo').scrollTo({ top: scrollPrevio, behavior: 'instant' }); // 'instant': sin animar desde 0 (rebote)
   }
 
   /** Pestaña que toca: "Todo", la última usada con este tipo de nodo, o Contenido. */
@@ -784,6 +796,13 @@ export function initInspector(host) {
     toast(tr(viewMode === 'mobile' && g !== 'pegado' ? 'activo.quitadoTodo' : 'activo.quitado'));
   }
 
+  /** "Otro": abre "Escribir el valor a mano" y deja el cursor en el campo de texto de esa propiedad (no escribe nada).
+   *  (Estilo de botón no tiene "a mano": lleva el cursor al campo Fondo de más abajo) */
+  function abrirAMano(clave) {
+    const campo = host.querySelector(`details.avanzado [data-s="${clave}"]`) ?? (clave === 'background' ? host.querySelector('[data-s="background"]') : null);
+    if (campo) { for (let det = campo.closest('details'); det; det = det.parentElement?.closest('details')) det.open = true; campo.focus(); }
+  }
+
   // Clave de gesto del slider: la misma de la primera `input` hasta `change`. Empieza por "gesto:" -> sin tope de tiempo y sin reconstruir el panel.
   const claveDeSlider = (id) => (claveSlider ??= `gesto:rng:${id}:${++contSliders}`);
 
@@ -825,6 +844,22 @@ export function initInspector(host) {
       const valorSombra = armarSombra({ x: g('x'), y: g('y'), blur: g('blur'), spread: g('spread') ?? 0, hex: g('hex'), alfa: (+g('alfa')) / 100 });
       if (t.type === 'range') setEstilosGesto(id, { sombra: valorSombra }, [], claveDeSlider(id)); // slider: gesto (no reconstruye el panel hasta soltar)
       else setStyle(id, 'sombra', valorSombra);
+      return;
+    }
+    if (t.dataset.ctlLista) { // control dibujado como lista (sus botones no cabían): lo mismo que pulsar el botón de esa opción
+      if (t.value === OTRO_LISTA) { abrirAMano(t.dataset.ctlLista); return; }
+      forzar = true;
+      setStyle(id, t.dataset.ctlLista, t.value);
+      return;
+    }
+    if (t.dataset.shLista !== undefined) { // Sombra: un preset, o "Personalizada" (si no hay sombra escribe una de partida; si ya hay, lleva el cursor al primer número)
+      if (t.value === SOMBRA_LISTA_PERS) {
+        const ed = host.querySelector('[data-sombra-ed] [data-sh="x"]');
+        if (ed) { ed.focus(); return; }
+        forzar = true; setStyle(id, 'sombra', SOMBRA_PERSONALIZADA); return;
+      }
+      forzar = true;
+      setStyle(id, 'sombra', t.value);
       return;
     }
     // Un select puede mostrar/ocultar campos: pedimos reconstruir el panel (antes del cambio)
@@ -919,18 +954,7 @@ export function initInspector(host) {
   // Controles visuales (botones de Columnas, Ancho máx., Centrar, Proporción): escriben el mismo string CSS que escribirías a mano.
   host.addEventListener('click', (e) => {
     const otro = e.target.closest('[data-ctl-otro]');
-    if (otro) { // "Otro": abre Avanzado y deja el cursor en el campo de texto (no escribe nada)
-      // (Estilo de botón no tiene Avanzado: lleva el cursor al campo Fondo de más abajo)
-      const campo = host.querySelector(`details.avanzado [data-s="${otro.dataset.ctlOtro}"]`)
-        ?? (otro.dataset.ctlOtro === 'background' ? host.querySelector('[data-s="background"]') : null);
-      if (campo) { for (let det = campo.closest('details'); det; det = det.parentElement?.closest('details')) det.open = true; campo.focus(); }
-      return;
-    }
-    if (e.target.closest('[data-sh-custom]') && idDibujado) { // Sombra "Personalizada": si no hay sombra escribe una de partida; si ya hay, lleva el cursor al primer número
-      const ed = host.querySelector('[data-sombra-ed] [data-sh="x"]');
-      if (ed) { ed.focus(); return; }
-      forzar = true; setStyle(idDibujado, 'sombra', SOMBRA_PERSONALIZADA); return;
-    }
+    if (otro) { abrirAMano(otro.dataset.ctlOtro); return; }
     const lb = e.target.closest('[data-borde-lado]'); // Borde: encender o apagar un lado (un paso de Undo)
     if (lb && idDibujado) {
       const nodo = findNode(getState().page, idDibujado), movil = getState().viewMode === 'mobile';
@@ -952,7 +976,7 @@ export function initInspector(host) {
     if (ic && idDibujado) { forzar = true; setContent(idDibujado, 'name', ic.dataset.icono); return; }
     const sz = e.target.closest('[data-isz]'); // Icono: tamaño predefinido (o quitar)
     if (sz && idDibujado) { forzar = true; setIconSize(idDibujado, +sz.dataset.isz); return; }
-    if (e.target.closest('[data-isz-otro]')) { host.querySelector('[data-isz-num]')?.focus(); return; }
+    if (e.target.closest('[data-isz-otro]')) { const fila = host.querySelector('[data-isz-fila]'); if (fila) fila.hidden = false; host.querySelector('[data-isz-num]')?.focus(); return; }
     const tam = e.target.closest('[data-tam]'); // Tamaño de botón: padding + fontSize en una sola acción (un paso de Undo)
     if (tam && idDibujado) {
       forzar = true;

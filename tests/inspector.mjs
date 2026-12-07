@@ -52,9 +52,13 @@ try {
     await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
     await esperar(150);
   };
+  // Un control es botones si caben en su fila, o una lista si no (ui/controles.js, cabeEnFila): los dos se usan igual aquí
+  const esLista = (clave) => d.executeScript(`return !!document.querySelector('#inspector select[data-ctl-lista="${clave}"]')`);
   const boton = (clave, texto) => d.findElement(By.xpath(`//*[@id='inspector']//button[(@data-ctl='${clave}' or (@data-tam and '${clave}'='padding')) and normalize-space()='${texto}']`));
-  const pulsar = async (clave, texto) => { await (await boton(clave, texto)).click(); await esperar(150); };
-  const activo = async (clave) => d.executeScript(`return [...document.querySelectorAll('#inspector button[data-ctl="${clave}"].on, #inspector button[data-ctl-otro="${clave}"].on${clave === 'padding' ? ', #inspector button[data-tam].on' : ''}')].map(b=>b.textContent.trim())`);
+  const opcion = (clave, texto) => d.findElement(By.xpath(`//*[@id='inspector']//select[@data-ctl-lista='${clave}']/option[normalize-space()='${texto}' or normalize-space()='${texto} px' or normalize-space()='${texto}…']`));
+  const pulsar = async (clave, texto) => { await (await (await esLista(clave) ? opcion(clave, texto) : boton(clave, texto))).click(); await esperar(150); };
+  const pulsarOtro = async (clave) => { await (await (await esLista(clave) ? opcion(clave, 'Otro') : d.findElement(By.css(`[data-ctl-otro="${clave}"]`)))).click(); await esperar(100); };
+  const activo = async (clave) => d.executeScript(`const l=document.querySelector('#inspector select[data-ctl-lista="${clave}"]'); if (l) return [l.selectedOptions[0].textContent.replace(/…$| ?px$/,'')]; return [...document.querySelectorAll('#inspector button[data-ctl="${clave}"].on, #inspector button[data-ctl-otro="${clave}"].on${clave === 'padding' ? ', #inspector button[data-tam].on' : ''}')].map(b=>b.textContent.trim())`);
   const modo = async (m) => { await d.findElement(By.css(m === 'mobile' ? '#vista-mobile' : '#vista-desktop')).click(); await esperar(150); };
   const sinHistorial = async () => d.executeScript(`return document.querySelector('#btn-undo').disabled`);
   const crudo = (clave) => d.findElement(By.css(`#inspector details.avanzado [data-s="${clave}"]`));
@@ -91,7 +95,7 @@ try {
   assert.deepEqual(await activo('gridTemplateColumns'), ['4'], 'el botón activo se actualiza');
   const antesMano = await est('Grid3', 'base', 'gridTemplateColumns');
   const rc = await crudo('gridTemplateColumns'); // a mano: el mismo valor deja el estado idéntico
-  await (await d.findElement(By.css('[data-ctl-otro="gridTemplateColumns"]'))).click(); // "Otro" abre Avanzado y enfoca el campo
+  await pulsarOtro('gridTemplateColumns'); // "Otro" abre Avanzado y enfoca el campo
   assert.equal(await d.executeScript('return document.activeElement.dataset.s'), 'gridTemplateColumns', '"Otro" debe enfocar el campo de texto');
   await teclear(rc, 'repeat(4, 1fr)', false); await esperar(200);
   assert.equal(await est('Grid3', 'base', 'gridTemplateColumns'), antesMano, 'botón y teclado deben guardar lo mismo');
@@ -168,7 +172,7 @@ try {
   const porBoton = await est('BtnTest', 'base', 'borderRadius');
   await pulsar('borderRadius', 'Recto');
   assert.equal(await est('BtnTest', 'base', 'borderRadius'), '0');
-  await (await d.findElement(By.css('[data-ctl-otro="borderRadius"]'))).click();
+  await pulsarOtro('borderRadius');
   await teclear(await crudo('borderRadius'), '6px', false); await esperar(200);
   assert.equal(await est('BtnTest', 'base', 'borderRadius'), porBoton, 'botón y teclado deben guardar lo mismo');
   // Tamaño: padding y fontSize juntos, en UN paso de Undo
@@ -188,7 +192,7 @@ try {
   await d.findElement(By.css('#btn-redo')).click(); await esperar(150);
   assert.equal(await est('BtnTest', 'base', 'padding'), '16px 32px');
   // un valor a mano que solo coincide en uno de los dos -> Otro
-  await (await d.findElement(By.css('[data-ctl-otro="padding"]'))).click();
+  await pulsarOtro('padding');
   await teclear(await crudo('fontSize'), '17px', false); await esperar(200);
   await seleccionar('ImgRara'); await seleccionar('BtnTest');
   assert.deepEqual(await activo('padding'), ['Otro'], 'padding de Grande + fontSize 17px = Otro');
@@ -245,7 +249,7 @@ try {
   assert.deepEqual(await activoEst(), ['Otro'], 'borde 3px dashed = Otro');
   assert.equal(await d.executeScript(`return document.querySelectorAll('#inspector button[data-est] svg').length`), 3, 'cada estilo lleva su dibujo SVG');
   assert.equal(JSON.stringify((await nodo('BtnRaro')).styles), antesRaro, 'abrir un botón raro escribió algo');
-  await (await d.findElement(By.css('[data-ctl-otro="background"]'))).click(); await esperar(100);
+  await pulsarOtro('background'); await esperar(100);
   assert.equal(await d.executeScript(`return document.activeElement.dataset.s`), 'background', 'Otro lleva el cursor al campo Fondo');
   assert.equal(JSON.stringify((await nodo('BtnRaro')).styles), antesRaro, 'pulsar Otro escribió algo');
   await seleccionar('BtnPrim'); assert.deepEqual(await activoEst(), ['Relleno'], 'botonTema primario');

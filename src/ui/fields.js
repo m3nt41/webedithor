@@ -10,7 +10,6 @@
 //   acordeon: 'contenido' | 'estilo' | 'movimiento' = en cuál de las 3 pestañas del inspector vive el GRUPO ENTERO
 //     (un grupo nunca se reparte entre dos pestañas; puede ser una función del tipo de nodo). Si falta, va a 'estilo'.
 //     El texto/enlace del elemento no está aquí: lo pone inspector.js en Contenido. Las animaciones (src/animations/) y los estados van siempre en 'movimiento'.
-//   fila: campos seguidos con el mismo `fila` van en una sola fila de columnas (etiqueta arriba); solo para kind 'text' | 'select' | 'color'.
 //   Controles visuales (src/ui/controles.js): kind 'columnas' | 'anchoMax' | 'centrar' | 'proporcion'. Escriben los MISMOS
 //     strings CSS de siempre. El campo de texto del valor queda en "Escribir el valor a mano" del grupo (crudo = su etiqueta ahi).
 //     'cruceta' (padding: un brazo por lado, ver cruceta.js), 'forma' (borderRadius) y 'tamanoBoton' (padding + fontSize en una sola accion; crudos: [{key,label,placeholder}] = sus campos de texto en "a mano").
@@ -67,14 +66,14 @@ export const GRUPOS = [
     acordeon: 'estilo',
     tipos: [...TEXTO, 'page'],
     campos: [
-      { key: 'fontSize', label: t('campo.tamLetra'), kind: 'text', placeholder: '24px', tipos: ['heading', 'text', 'page'], fila: 'tam-color' },
-      { key: 'color', label: t('campo.colorTexto'), kind: 'color', fila: 'tam-color' },
+      { key: 'fontSize', label: t('campo.tamLetra'), kind: 'text', placeholder: '24px', tipos: ['heading', 'text', 'page'] },
+      { key: 'color', label: t('campo.colorTexto'), kind: 'color' },
       { key: 'fontFamily', label: t('campo.fuente'), kind: 'select', options: FUENTES, vacioMovil: 'inherit' },
-      { key: 'fontWeight', label: t('campo.grosor'), kind: 'select', options: [['', '—'], ['400', t('comun.normal')], ['600', t('campo.seminegrita')], ['800', t('campo.negrita')], ['900', t('campo.extra')]], fila: 'peso-alin' },
-      { key: 'textAlign', label: t('campo.alinearTexto'), kind: 'select', options: [['', '—'], ['left', t('comun.izquierda')], ['center', t('comun.centro')], ['right', t('comun.derecha')]], fila: 'peso-alin' },
+      { key: 'fontWeight', label: t('campo.grosor'), kind: 'select', options: [['', '—'], ['400', t('comun.normal')], ['600', t('campo.seminegrita')], ['800', t('campo.negrita')], ['900', t('campo.extra')]] },
+      { key: 'textAlign', label: t('campo.alinearTexto'), kind: 'select', options: [['', '—'], ['left', t('comun.izquierda')], ['center', t('comun.centro')], ['right', t('comun.derecha')]] },
       { key: 'textTransform', label: t('campo.mayusculas'), kind: 'select', options: [['', t('campo.comoEsta')], ['uppercase', t('campo.todoMayusculas')], ['capitalize', t('campo.cadaPalabra')]], vacioMovil: 'none', tipos: ['heading', 'text', 'button'] },
-      { key: 'lineHeight', label: t('campo.interlineado'), kind: 'text', placeholder: '1.2', fila: 'inter' },
-      { key: 'letterSpacing', label: t('campo.interletra'), kind: 'text', placeholder: '0.02em', fila: 'inter' },
+      { key: 'lineHeight', label: t('campo.interlineado'), kind: 'text', placeholder: '1.2' },
+      { key: 'letterSpacing', label: t('campo.interletra'), kind: 'text', placeholder: '0.02em' },
     ],
   },
   {
@@ -134,8 +133,8 @@ export const GRUPOS = [
       // Cruceta (cruceta.js): un brazo por lado. Su texto crudo va en "a mano". En imágenes, títulos y textos toda la cruceta va
       // en "a mano" (arriba del todo tienen Mover, que es lo que se espera de unas flechas).
       { key: 'padding', label: t('campo.padding'), crudo: t('campo.paddingCss'), kind: 'cruceta', aMano: ['image', 'heading', 'text'], placeholder: '24px 32px', tipos: ['heading', 'text', ...CONTENEDOR, 'image'] },
-      { key: 'width', label: t('campo.ancho'), kind: 'text', placeholder: '100%', fila: 'dim' },
-      { key: 'height', label: t('campo.alto'), kind: 'text', placeholder: 'auto', fila: 'dim' },
+      { key: 'width', label: t('campo.ancho'), kind: 'text', placeholder: '100%' },
+      { key: 'height', label: t('campo.alto'), kind: 'text', placeholder: 'auto' },
       { key: 'maxWidth', label: t('campo.anchoMax'), kind: 'anchoMax', placeholder: '600px' },
       { key: 'margin', label: t('campo.centrar'), crudo: t('campo.margen'), kind: 'centrar', placeholder: '0 auto' },
       { key: 'minHeight', label: t('campo.altoMin'), kind: 'text', placeholder: '60vh' },
@@ -153,9 +152,9 @@ export const GRUPOS = [
       // su contenedor siga a la vista. Escribe una distancia arriba (ej. 0) y/o abajo; vacío = no se pega por ese lado.
       // Para quitarlo: elige "No".
       { key: 'position', label: t('campo.quedaFijo'), kind: 'select', options: [['', t('comun.no')], ['sticky', t('campo.siFijo')]], vacioMovil: 'static' },
-      { key: 'top', label: t('campo.distArriba'), kind: 'text', placeholder: '0', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
-      { key: 'bottom', label: t('campo.distAbajo'), kind: 'text', placeholder: '0', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
-      { key: 'zIndex', label: t('campo.zindex'), kind: 'text', placeholder: '50', fila: 'pegar', cuando: (s) => s.position === 'sticky' },
+      { key: 'top', label: t('campo.distArriba'), kind: 'text', placeholder: '0', cuando: (s) => s.position === 'sticky' },
+      { key: 'bottom', label: t('campo.distAbajo'), kind: 'text', placeholder: '0', cuando: (s) => s.position === 'sticky' },
+      { key: 'zIndex', label: t('campo.zindex'), kind: 'text', placeholder: '50', cuando: (s) => s.position === 'sticky' },
       { kind: 'nota', cuando: (s) => s.position === 'sticky', texto: t('campo.notaFijo') },
     ],
   },

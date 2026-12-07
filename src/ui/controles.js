@@ -285,3 +285,16 @@ const FONDO_POSICIONES_UI = [['center', tr('comun.centro')], ['top', tr('comun.a
 export const KINDS_BOTONES = ['fondoAjuste', 'fondoPosicion'];
 
 export const KINDS_CONTROL = ['columnas', 'anchoMax', 'centrar', 'proporcion', 'forma', 'tamanoBoton'];
+
+// ---- ¿Botones o lista? (UNA regla para todo el panel) ----
+// Cada control es una fila: la etiqueta a la izquierda y sus opciones a la derecha. Si las opciones caben en esa fila se dibujan
+// como botones (un control segmentado); si no, como lista desplegable. Así ninguna se ve "más importante" por ir en grande y
+// ninguna salta a una segunda línea. Ancho estimado con la letra del panel (12px): ~6,4px por letra + 12px de relleno por
+// botón; un botón de icono, 32px; el "⋯" (Otro), 26px.
+export const ANCHO_CONTROL = 184; // px libres a la derecha de la etiqueta, contando la × de quitar
+export const OTRO_LISTA = '__otro'; // valor de la opción "Otro…" de una lista (ningún valor CSS empieza así)
+export function cabeEnFila(opciones, { iconos = false, otro = false } = {}) {
+  const n = opciones.length + (otro ? 1 : 0);
+  const ancho = opciones.reduce((s, o) => s + (iconos ? 32 : 12 + 6.4 * [...String(o.txt)].length), 0) + (otro ? 26 : 0) + 2 * (n - 1) + 6;
+  return ancho <= ANCHO_CONTROL;
+}

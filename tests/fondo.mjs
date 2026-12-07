@@ -61,7 +61,7 @@ try {
   // ---- 2. Capa, ajuste y posición ----
   await rango(50); await esperar(200);
   await (await boton('fondoAjuste', 'contain')).click(); await esperar(200);
-  await (await boton('fondoPosicion', 'top')).click(); await esperar(200);
+  await d.findElement(By.css('#inspector select[data-ctl-lista="fondoPosicion"] option[value="top"]')).click(); await esperar(200); // Encuadre: lista (no cabe en botones)
   h = await hero();
   assert.equal(Number(h.styles.base.fondoCapa), 50); assert.equal(h.styles.base.fondoAjuste, 'contain'); assert.equal(h.styles.base.fondoPosicion, 'top');
   const salida = await d.executeScript(`return document.querySelector('#inspector [data-capa-out]').textContent`);

@@ -175,8 +175,8 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 .bloque .variantes button:hover, .bloque .variantes button:focus-visible { border-color: var(--acento); background: var(--acento-suave); outline: none; }
 
 /* Acciones del elemento seleccionado (inspector) */
-.acciones { display: flex; gap: 4px; flex: none; }
-.acciones button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; font-size: 13px; line-height: 1; background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; }
+.acciones { display: flex; gap: 2px; flex: none; }
+.acciones button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; font-size: 13px; line-height: 1; background: transparent; color: #a9aab4; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
 .acciones button:hover:not(:disabled) { background: var(--acento-suave); }
 .acciones button.borrar:hover { background: #7a2a2a; }
 .acciones button:disabled { opacity: .35; cursor: default; }
@@ -200,13 +200,18 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 /* Inspector */
 #inspector pre { background: var(--fondo); padding: 10px; border-radius: 6px; font-size: 11px; overflow: auto; }
 #inspector .modo { color: #9a9aa8; font-size: 12px; margin: 4px 0; }
-#inspector .campo { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 8px; }
+/* LA FILA: etiqueta a la izquierda (siempre --eti de ancho) + su control; todos los controles miden 30px de alto.
+   Si el campo tiene algo puesto, su "quitar" es una × en una columna propia al final (htmlQuitar en ui/inspector.js). */
+#inspector { --eti: 88px; }
+#inspector .campo { display: grid; grid-template-columns: var(--eti) minmax(0, 1fr); gap: 8px; align-items: center; min-height: 32px; margin-bottom: 4px; }
+#inspector .campo:has(> .quitar) { grid-template-columns: var(--eti) minmax(0, 1fr) 20px; }
+#inspector .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #inspector label { color: #b0b1bb; font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
 #inspector input:not([type=color]):not([type=file]), #inspector select, #inspector textarea {
-  width: 100%; background: var(--hover); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 8px; padding: 5px 10px; min-height: 32px; font: inherit; font-size: 12.5px; transition: border-color .12s, box-shadow .12s; }
+  width: 100%; background: var(--hover); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 7px; padding: 4px 9px; min-height: 30px; font: inherit; font-size: 12.5px; transition: border-color .12s, box-shadow .12s; }
 #inspector textarea { resize: vertical; }
 #inspector .color { display: flex; gap: 4px; }
-#inspector input[type=color] { width: 28px; height: 28px; padding: 2px; border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo); flex: none; cursor: pointer; }
+#inspector input[type=color] { width: 30px; height: 30px; padding: 3px; border: 1px solid var(--borde); border-radius: 7px; background: var(--fondo); flex: none; cursor: pointer; }
 #inspector input:not([type=color]):not([type=file]):hover, #inspector select:hover, #inspector textarea:hover { border-color: var(--borde-2); }
 #inspector input:focus, #inspector select:focus, #inspector textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 2px rgba(228, 192, 104, .28); }
 #inspector input[type=color]:hover { border-color: var(--acento); }
@@ -248,13 +253,13 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 
 /* ---- Controles visuales del inspector (Fase 1) ---- */
 #inspector [hidden] { display: none !important; }
-#inspector .campo.ctl { grid-template-columns: minmax(0, 1fr); gap: 5px; align-items: start; margin-bottom: 12px; } /* etiqueta arriba: los botones caben en una fila */
-#inspector .botones { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-#inspector .botones button { padding: 5px 10px; background: var(--hover); color: inherit; border: 1px solid var(--borde); border-radius: 7px; cursor: pointer; font-size: 12px; }
-#inspector .botones button.forma { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 6px; font-size: 11px; }
-#inspector .botones button:hover { background: var(--acento-suave); }
-#inspector .botones button.on { background: var(--acento-medio); border-color: var(--acento); color: var(--acento-claro); }
-#inspector .botones.heredado button.on { background: var(--acento-heredado); border: 1px dashed var(--acento); } /* en móvil: valor heredado de escritorio, sin override */
+#inspector .botones { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; min-width: 0; min-height: 30px; padding: 2px; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 7px; }
+#inspector .botones button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 24px; padding: 2px 7px; background: transparent; color: #a9aab4; border: 0; border-radius: 5px; cursor: pointer; font: inherit; font-size: 12px; white-space: nowrap; }
+#inspector .botones button.forma svg { width: 20px; height: 13px; flex: none; }
+#inspector .botones button:hover { background: var(--hover); color: #fff; }
+#inspector .botones button.on { background: var(--acento-medio); color: var(--acento-claro); }
+#inspector .botones button:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
+#inspector .botones.heredado button.on { background: var(--acento-heredado); outline: 1px dashed var(--acento); outline-offset: -1px; } /* en móvil: valor heredado de escritorio, sin override */
 /* Cruceta de espacio interior (cruceta.js): un brazo por lado y el centro dice cuáles van juntos. Los brazos que se
    moverían se iluminan solo con CSS (:has). */
 #inspector .cruceta { display: grid; grid-template-columns: repeat(3, 68px); grid-template-rows: repeat(3, 54px); gap: 4px; justify-content: center; padding: 10px 0; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; }
@@ -311,13 +316,28 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .capas button svg { width: 18px; height: 18px; }
 #inspector .capas button:hover { background: var(--acento-suave); border-color: var(--acento); }
 #inspector :is(.puntos, .capas) button:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
-#inspector .campo-cruceta { position: relative; } /* su "quitar" va en la línea de la etiqueta */
+#inspector .campo-cruceta { position: relative; }
+#inspector .campo-cruceta > .quitar { position: absolute; top: -2px; right: 0; } /* su × va en la línea de la etiqueta */
 
-#inspector .campo.ctl { position: relative; }
 #inspector .campo.ctl > label:empty { display: none; }
-#inspector .botones button.quitar { position: absolute; top: -4px; right: 0; padding: 3px 4px; background: none; border-color: transparent; color: #9a9aa8; text-decoration: underline; text-underline-offset: 3px; } /* en la línea de la etiqueta */
-#inspector .botones .mini { font-size: 12px; color: #9a9aa8; display: flex; align-items: center; gap: 4px; }
-#inspector .botones .mini input { width: 60px; }
+#inspector .campo.ctl:has(> label:empty) { grid-template-columns: minmax(0, 1fr); }
+#inspector .quitar { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; background: none; border: 0; border-radius: 4px; color: #8a8b96; font-size: 12px; line-height: 1; cursor: pointer; }
+#inspector .quitar:hover { color: #ff9a9a; background: var(--hover); }
+#inspector .quitar:focus-visible { outline: 2px solid var(--acento); outline-offset: 0; }
+/* botones de talla (S/M/L) y "Otro" (⋯): el nombre entero va en .sr para el lector de pantalla y al pasar el ratón (title) */
+#inspector .botones .talla[data-tam=s]::before { content: 'S'; }
+#inspector .botones .talla[data-tam=m]::before { content: 'M'; }
+#inspector .botones .talla[data-tam=l]::before { content: 'L'; }
+#inspector .botones .otro { flex: 0 0 26px; padding: 0; letter-spacing: 1px; }
+#inspector .botones .otro::before { content: '⋯'; font-size: 14px; }
+/* número con su unidad dentro de la caja (Mínimo, tamaño exacto del icono) */
+#inspector .num { display: flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 9px 0 0; background: var(--hover); border: 1px solid var(--borde); border-radius: 7px; }
+#inspector .num:focus-within { border-color: var(--acento); box-shadow: 0 0 0 2px rgba(228, 192, 104, .28); }
+#inspector .num input[type=number] { flex: 1; min-width: 0; min-height: 28px; border: 0; background: transparent; box-shadow: none !important; }
+#inspector .num i { font-style: normal; color: #8a8b96; font-size: 11px; }
+#inspector select.heredado { border-style: dashed; border-color: var(--acento); } /* en móvil: valor heredado de escritorio */
+#inspector .botones .mini { font-size: 12px; color: #9a9aa8; display: flex; align-items: center; gap: 4px; padding: 0 4px; }
+#inspector .botones .mini input { width: 54px; min-height: 24px; padding: 2px 6px; }
 #inspector details.avanzado { margin: 4px 0 8px; font-size: 12px; color: #9a9aa8; }
 #inspector details.avanzado summary, #inspector details.json summary { cursor: pointer; padding: 4px 0; }
 #inspector details.avanzado[open] > summary { margin-bottom: 8px; }
@@ -325,7 +345,7 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .efectos-acciones button { font-size: 12px; }
 #inspector label.ov::before { content: '● '; color: var(--acento); }
 #inspector input.invalido { outline: 1px solid #e5484d; border-color: #e5484d; }
-#inspector .aviso-css { color: #ff8a8a; font-size: 11px; margin: -4px 0 8px 112px; }
+#inspector .aviso-css { color: #ff8a8a; font-size: 11px; margin: -2px 0 6px calc(var(--eti) + 8px); }
 
 /* Triángulo de aviso (SVG, reemplaza el emoji de advertencia) */
 .ico-aviso { vertical-align: -2px; margin-right: 4px; flex: none; }
@@ -479,17 +499,17 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 
 /* ---- Inspector: cabecera fija (ruta, nombre, acciones, "Activo aquí") + buscador y pestañas + cuerpo con scroll ----
    Escala de espaciado única: 4 / 8 / 12 / 16 px. */
-#inspector .insp-cab { flex: none; padding: 10px 16px 12px; background: var(--panel); }
-#inspector .ruta { display: flex; align-items: center; gap: 3px; min-width: 0; margin: 0 -4px 6px; color: #6d6e78; font-size: 12px; overflow: hidden; }
-#inspector .ruta button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: none; border: 0; border-radius: 5px; padding: 3px 4px; color: #a9aab4; font: inherit; cursor: pointer; }
-#inspector .ruta button:hover { color: #fff; background: var(--boton); }
-#inspector .insp-fila { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-#inspector .insp-ico { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: var(--boton); color: var(--acento-claro); }
+#inspector .insp-cab { flex: none; padding: 10px 12px 10px 14px; background: var(--panel); border-bottom: 1px solid var(--linea); }
+#inspector .insp-fila { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+#inspector .insp-ico { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; background: var(--boton); color: var(--acento-claro); }
 #inspector .insp-nom { min-width: 0; }
-#inspector .insp-nom input[data-name] { display: block; width: 100%; background: transparent; border-color: transparent; padding: 1px 4px; margin: 0 -4px; min-height: 24px; font-size: 15px; font-weight: 600; text-overflow: ellipsis; }
+#inspector .insp-nom input[data-name] { display: block; width: 100%; background: transparent; border-color: transparent; padding: 1px 4px; margin: 0 -4px; min-height: 22px; font-size: 14px; font-weight: 600; text-overflow: ellipsis; }
+/* "en <padre>": un clic sube a la caja madre */
+#inspector .ruta button { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; background: none; border: 0; border-radius: 4px; padding: 0 2px; color: #a9aab4; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: #4a4b55; text-underline-offset: 2px; }
+#inspector .ruta button:hover { color: #fff; text-decoration-color: currentColor; }
 #inspector .insp-nom input[data-name]:hover { background: var(--hover); border-color: var(--borde); }
 #inspector .insp-nom input[data-name]:focus { background: var(--fondo); border-color: var(--acento); }
-#inspector .insp-tipo { display: block; color: #9a9aa8; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#inspector .insp-tipo { display: block; color: #9a9aa8; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #inspector .insp-tipo b { color: var(--titulo-grupo); font-weight: 600; }
 #inspector.movil .insp-tipo b { color: var(--acento); }
 #inspector .aviso-movil { margin: 8px 0 0; padding: 6px 10px; border-radius: 7px; background: var(--acento-suave); color: var(--acento-claro); font-size: 12px; line-height: 1.35; }
@@ -507,18 +527,24 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .chip.padre button:hover { background: #1d3347; }
 #inspector :is(.chip, .ruta, .insp-tabs, .paso, .guia, .acciones, .previa-aviso) button:focus-visible { outline: 2px solid var(--acento); outline-offset: -2px; }
 /* buscador + pestañas */
-#inspector .insp-barra { flex: none; padding: 0 16px; border-bottom: 1px solid var(--linea); background: var(--panel); }
-#inspector .buscar { position: relative; display: block; margin-bottom: 10px; }
-#inspector .buscar svg { position: absolute; left: 10px; top: 9px; color: #9a9aa8; pointer-events: none; }
-#inspector .buscar input[type=search] { padding-left: 30px; border-radius: 999px; }
-#inspector .insp-tabs { display: flex; gap: 2px; margin: 0 -6px; }
-#inspector .insp-tabs button { flex: 1 1 auto; padding: 8px 6px 10px; background: none; border: 0; border-bottom: 2px solid transparent; color: #a9aab4; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+#inspector .insp-barra { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 10px; border-bottom: 1px solid var(--linea); background: var(--panel); }
+#inspector .buscar { position: relative; display: block; flex: none; width: 32px; height: 32px; cursor: pointer; }
+#inspector .buscar svg { position: absolute; left: 9px; top: 9px; color: #9a9aa8; pointer-events: none; }
+#inspector .buscar input[type=search] { width: 100%; height: 32px; min-height: 0; padding: 0 0 0 30px; border-color: transparent; border-radius: 999px; background: transparent; cursor: pointer; }
+#inspector .buscar:hover input[type=search] { background: var(--hover); }
+#inspector .buscar:hover svg { color: #fff; }
+/* abierta (con el foco o con algo escrito): ocupa la barra y las pestañas se apartan; sin pestañas (la página), siempre abierta */
+#inspector .buscar:is(:focus-within, :has(input:not(:placeholder-shown))), #inspector .insp-barra:not(:has(.insp-tabs)) .buscar { flex: 1; margin: 8px 0; cursor: auto; }
+#inspector .buscar:is(:focus-within, :has(input:not(:placeholder-shown))) input[type=search], #inspector .insp-barra:not(:has(.insp-tabs)) .buscar input[type=search] { padding-right: 10px; border-color: var(--borde); background: var(--hover); cursor: text; }
+#inspector .insp-barra:has(.buscar:is(:focus-within, :has(input:not(:placeholder-shown)))) .insp-tabs { display: none; }
+#inspector .insp-barra:has(.insp-tabs) .buscar input[type=search]:not(:focus):placeholder-shown::placeholder { color: transparent; }
+#inspector .insp-tabs { display: flex; flex: 1; min-width: 0; gap: 0; }
+#inspector .insp-tabs button { flex: 0 1 auto; padding: 10px 8px 9px; background: none; border: 0; border-bottom: 2px solid transparent; color: #a9aab4; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 #inspector .insp-tabs button:hover { color: #fff; }
 #inspector .insp-tabs button[aria-selected=true] { color: #fff; border-bottom-color: var(--acento); }
 #inspector .insp-tabs [data-tab=todo] { flex: 0 0 auto; padding-inline: 10px; font-weight: 400; }
 #inspector .cuenta { display: inline-block; min-width: 17px; margin-left: 5px; padding: 0 4px; border-radius: 999px; background: var(--acento); color: var(--sobre-acento); font-size: 11px; line-height: 17px; text-align: center; }
-#inspector .insp-cuerpo { flex: 1; min-height: 0; overflow-y: auto; scroll-behavior: smooth; padding: 0 0 16px; scrollbar-width: thin; scrollbar-color: var(--borde) transparent; }
-@media (prefers-reduced-motion: reduce) { #inspector .insp-cuerpo { scroll-behavior: auto; } }
+#inspector .insp-cuerpo { position: relative; /* los .sr (texto para lector de pantalla, position:absolute) se quedan DENTRO del scroll */ flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 16px; scrollbar-width: thin; scrollbar-color: var(--borde) transparent; }
 #inspector .insp-pie { padding: 8px 16px 0; }
 #inspector .sin-resultados { padding: 8px 16px; }
 #inspector .nivel-t { display: none; }
@@ -551,7 +577,6 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .anim.on .anim-cab select { border-color: var(--acento); color: var(--acento-claro); }
 #inspector .anim-que { margin: 2px 0 0; color: #9a9aa8; font-size: 11.5px; line-height: 1.3; }
 #inspector .anim-cuerpo { margin-top: 10px; padding: 10px 10px 4px; border-radius: 8px; background: var(--panel-2); }
-#inspector .anim-cuerpo .campo { grid-template-columns: minmax(0, 1fr) 150px; }
 #inspector .anim-cuerpo input[type=color] { justify-self: start; }
 /* "Este bloque" (P2): tarjeta arriba de las pestañas al pinchar una sección; mismos campos que la tarjeta de su caja */
 #inspector .este-bloque { margin: 4px 0 12px; padding: 10px 12px; border: 1px solid var(--acento); border-radius: 10px; }

@@ -249,14 +249,15 @@ try {
   // Inspector: presets, Personalizada, números, móvil
   const lee = async (k, modo = 'base') => js(`const p=JSON.parse(localStorage.getItem('${LS}'));let r;const w=(n)=>{if(n.id==='${ids[k]}')r=n;n.children.forEach(w)};w(p);return r.styles['${modo}'].sombra`);
   const ver = async (k) => { await js('document.querySelector(arguments[0]).scrollIntoView({block:"center"});document.querySelector(arguments[0]).dispatchEvent(new MouseEvent("click",{bubbles:true}))', liEd(k)); await esperar(400); };
-  const btn = (val) => `#inspector [data-ctl="sombra"][data-val="${val}"]`;
+  // la Sombra es una lista (sus opciones no caben en una fila): elegir = poner el valor y avisar como lo hace el navegador
+  const elegir = async (val) => { await js(`const s=document.querySelector('#inspector [data-sh-lista]');s.value=arguments[0];s.dispatchEvent(new Event('input',{bubbles:true}))`, val); await esperar(450); };
   await ver('caja-sin');
-  v(await js('return !!document.querySelector(\'#inspector [data-ctl="sombra"]\')'), 'inspector: aparece el campo Sombra con sus presets');
-  const nombres = await js('return [...document.querySelectorAll(\'#inspector [data-ctl="sombra"]:not(.quitar)\')].map(b=>b.textContent)');
+  v(await js('return !!document.querySelector(\'#inspector [data-sh-lista]\')'), 'inspector: aparece el campo Sombra con sus presets');
+  const nombres = await js('return [...document.querySelectorAll(\'#inspector [data-sh-lista] option\')].map(b=>b.textContent)');
   v(['Ninguna', 'Suave', 'Media', 'Elevada', 'Contorno'].every((x) => nombres.includes(x)), `inspector: presets ${nombres.join(' · ')}`);
-  v(await js('return !!document.querySelector(\'#inspector .nivel[data-nivel="estilo"] [data-ctl="sombra"]\')'), 'inspector: Sombra vive en el acordeón Estilo');
+  v(await js('return !!document.querySelector(\'#inspector .nivel[data-nivel="estilo"] [data-sh-lista]\')'), 'inspector: Sombra vive en el acordeón Estilo');
   for (const k of ['suave', 'media', 'elevada', 'contorno']) {
-    await js('document.querySelector(arguments[0]).click()', btn(P[k])); await esperar(450);
+    await elegir(P[k]);
     v((await lee('caja-sin')) === P[k], `inspector: preset ${k} escribe su valor`);
     v(await js('return !!document.querySelector(\'#inspector [data-sombra-ed]\')'), `inspector: con ${k} salen los números y el color`);
   }
@@ -266,17 +267,17 @@ try {
   v(/rgba\(124,92,255,0\.4\)$/.test(await lee('caja-sin')), `inspector: la opacidad del color (${await lee('caja-sin')})`);
   await js('document.querySelector(arguments[0]).click()', '#inspector button.quitar[data-ctl="sombra"]'); await esperar(450);
   v((await lee('caja-sin')) == null, `inspector: quitar borra la sombra (${await lee('caja-sin')})`);
-  await js('document.querySelector("[data-sh-custom]").click()'); await esperar(450);
+  await elegir('__pers');
   v(/^0px 4px 14px 0px rgba\(0,0,0,0\.25\)$/.test(await lee('caja-sin')) || (await lee('caja-sin')) === '0 4px 14px 0 rgba(0,0,0,0.25)', `inspector: Personalizada parte de un valor sano (${await lee('caja-sin')})`);
   // texto sin caja: no ofrece "Expansión" salvo en el contorno
   await ver('texto-sin');
-  await js('document.querySelector(arguments[0]).click()', btn(P.media)); await esperar(450);
+  await elegir(P.media);
   v(!(await js('return !!document.querySelector(\'#inspector [data-sh="spread"]\')')), 'inspector: en texto sin caja no hay "Expansión" (no aplica)');
   await ver('caja-sin');
   // móvil: Ninguna escribe 'none' solo en mobile; quitar = igual que escritorio
-  await js('document.querySelector(arguments[0]).click()', btn(P.media)); await esperar(450);
+  await elegir(P.media);
   await js('document.querySelector("#vista-mobile").click()'); await esperar(500);
-  await js('document.querySelector(arguments[0]).click()', btn('none')); await esperar(450);
+  await elegir('none');
   v((await lee('caja-sin', 'mobile')) === 'none' && (await lee('caja-sin')) === P.media, "inspector (móvil): Ninguna escribe 'none' solo en mobile");
   v(!hay((await cssEd('caja-sin')).bs), 'lienzo (móvil): la sombra desaparece');
   await js('document.querySelector(arguments[0]).click()', '#inspector button.quitar[data-ctl="sombra"]'); await esperar(450);
@@ -284,7 +285,7 @@ try {
   await js('document.querySelector("#vista-desktop").click()'); await esperar(400);
   // captura del inspector con la sombra elegida
   await ver('caja-sin');
-  await js('document.querySelector(arguments[0]).click()', btn(P.elevada)); await esperar(450);
+  await elegir(P.elevada);
   await js('document.querySelector(\'#inspector [data-sh="x"]\')?.scrollIntoView({block:"center"})'); await esperar(200);
   writeFileSync('tests/out/sombra-inspector.png', await (await d.findElement(By.css('#inspector'))).takeScreenshot(), 'base64');
 } finally { await d.quit(); }

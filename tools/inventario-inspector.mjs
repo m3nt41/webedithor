@@ -90,6 +90,17 @@ const SCRIPT_LEER = `
       salida[id] = (salida[id] || 0) + 1;
     }
   }
+  // Un control que se dibuja como LISTA (sus botones no caben en la fila: ui/controles.js, cabeEnFila) cuenta igual que sus
+  // botones: cada opción es data-ctl=clave|valor y "Otro…" es data-ctl-otro=clave. Así el inventario no cambia por cómo se dibuja.
+  for (const s of raiz.querySelectorAll('select[data-ctl-lista], select[data-sh-lista]')) {
+    if (s.closest('details.json')) continue;
+    const k = s.getAttribute('data-ctl-lista') ?? 'sombra';
+    for (const o of s.options) {
+      if (o.disabled || o.value === '__pers') continue; // "Otro" de una sombra rara (solo se lee) y "Personalizada" (no era data-ctl)
+      const id = o.value === '__otro' ? 'data-ctl-otro=' + k : 'data-ctl=' + k + '|' + o.value;
+      salida[id] = (salida[id] || 0) + 1;
+    }
+  }
   return salida;`;
 
 export const leerPanel = (d) => d.executeScript(SCRIPT_LEER, ATRIBUTOS);

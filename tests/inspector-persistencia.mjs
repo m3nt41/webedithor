@@ -31,7 +31,13 @@ const seleccionar = async (nombre) => {
   await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
   await esperar(150);
 };
-const campo = (clave) => d.findElement(By.css(`#inspector [data-s="${clave}"]`));
+// lo centra en el panel antes de usarlo: un campo medio cortado en el borde de abajo cuenta como "visible" para WebDriver,
+// que entonces no hace scroll y el clic cae en el borde del panel
+const campo = async (clave) => {
+  const c = await d.findElement(By.css(`#inspector [data-s="${clave}"]`));
+  await d.executeScript('arguments[0].scrollIntoView({block:"center"})', c);
+  return c;
+};
 /** Escribe de verdad, tecla por tecla: borra lo que haya y teclea. */
 const abrirAvanzado = (clave) => d.executeScript(`const c=document.querySelector('#inspector [data-s="${clave}"]'); const g=c&&c.closest('details'); if(g) g.open=true;`);
 const escribir = async (clave, texto) => {

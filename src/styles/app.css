@@ -390,7 +390,10 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #lotes .lt-fila-ia { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
 #lotes .lt-caja-bot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 #lotes .lt-aviso { flex: none; margin: 0; padding: 7px 10px; border-radius: 6px; background: #3b2a12; border: 1px solid #c98a2b; color: #ffe2b0; }
-#lotes .lt-tabla-caja { flex: 0 1 auto; min-height: 0; overflow: auto; border: 1px solid var(--linea); border-radius: 8px; background: var(--panel); }
+/* barra de desplazamiento de la tabla: oscura y fina (sin color-scheme, Chrome pintaba la clásica blanca) y con hueco
+   debajo de la última fila (en Firefox/Windows 11 la barra flota encima del contenido y tapaba la fila) */
+#lotes .lt-tabla-caja { flex: 0 1 auto; min-height: 0; overflow: auto; border: 1px solid var(--linea); border-radius: 8px; background: var(--panel);
+  color-scheme: dark; scrollbar-width: thin; scrollbar-color: var(--borde-2) transparent; padding-bottom: 10px; }
 #lotes table { border-collapse: collapse; }
 #lotes .lt-hoja { width: max-content; min-width: 100%; }
 #lotes .lt-hoja thead th { position: sticky; top: 0; z-index: 2; background: var(--panel-2); text-align: left; font-weight: 600; padding: 0; border-bottom: 1px solid var(--linea); border-right: 1px solid var(--linea); white-space: nowrap; vertical-align: top; }

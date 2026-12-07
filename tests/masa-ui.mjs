@@ -147,6 +147,12 @@ try {
   const llenas = () => d.executeScript(`return [...document.querySelectorAll('#lotes .lt-hoja tbody tr')].filter(tr=>[...tr.querySelectorAll('input')].some(i=>i.value.trim())).length`);
   v(await d.executeScript(`const td=document.querySelector('#lotes .lt-hoja tbody td.lt-n');return getComputedStyle(td).position==='sticky'&&!document.querySelector('#lotes .lt-quitar')&&!!td.querySelector('.lt-x')`), 'la × de la fila está en el número (fijo a la izquierda), no en una columna al final');
   v(await d.executeScript(`const f=document.querySelectorAll('#lotes .lt-hoja tbody tr');return !f[f.length-1].querySelector('.lt-x')`), 'la fila libre del final no tiene × (no hay nada que quitar)');
+  // «+ Añadir fila» lleva a la fila libre (no mete otra vacía detrás, que salía sin × y despistaba a m3nt41)
+  const nFilas = () => d.executeScript(`return document.querySelectorAll('#lotes .lt-hoja tbody tr').length`);
+  const antesN = await nFilas();
+  await $('#lt-fila-nueva').click(); await esperar(150);
+  v((await nFilas()) === antesN && await d.executeScript(`const f=document.querySelectorAll('#lotes .lt-hoja tbody tr');return f[f.length-1].contains(document.activeElement)`), '«+ Añadir fila» va a la fila libre del final sin crear otra vacía');
+  v(await d.executeScript(`const c=getComputedStyle(document.querySelector('#lotes .lt-tabla-caja'));return c.colorScheme==='dark'&&parseFloat(c.paddingBottom)>=8`), 'barra de la tabla oscura y con hueco bajo la última fila');
   const x0 = await d.executeScript(`const c=document.querySelector('#lotes .lt-tabla-caja');c.scrollLeft=120;return c.scrollLeft`);
   await celda(3, 'titulo').click(); await esperar(100);
   v(await d.executeScript(`return getComputedStyle(document.querySelector('#lotes [data-quitar="3"]')).opacity==='1'`), 'en la fila donde estás, la × se ve');

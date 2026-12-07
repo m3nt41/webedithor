@@ -44,11 +44,7 @@ v(!sinEnsenar.length, `cada clave propia de estilo sale en algún extra${sinEnse
 
 // 3) al día
 const { archivos } = construirCatalogo();
-const viejos = [...archivos].filter(([ruta, c]) => !existsSync(`public/funciones/${ruta}`) || readFileSync(`public/funciones/${ruta}`, 'utf8').replace(/
-/g, '
-') !== c.replace(/
-/g, '
-')).map(([r]) => r);
+const viejos = [...archivos].filter(([ruta, c]) => !existsSync(`public/funciones/${ruta}`) || readFileSync(`public/funciones/${ruta}`, 'utf8').replace(/\r\n/g, '\n') !== c.replace(/\r\n/g, '\n')).map(([r]) => r);
 const colgados = readdirSync('public/funciones/demos').filter((f) => !archivos.has(`demos/${f}`));
 v(!viejos.length && !colgados.length, `public/funciones está al día (${archivos.size} archivos)${viejos.length || colgados.length ? ': corre npm run gen:funciones (' + [...viejos, ...colgados].slice(0, 5).join(', ') + ')' : ''}`);
 const index = archivos.get('index.html');

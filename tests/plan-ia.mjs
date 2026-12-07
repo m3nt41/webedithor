@@ -430,4 +430,15 @@ t('estilo: el plan lo pide ("estilo": "calido"), si no usa el de la página, y u
   assert.equal(p1.estilo, 'calido'); assert.match(fuente(p1.nodos), /Instrument Serif/, 'el plan 1 también');
 });
 
+t('locales: «Cómo llegar» abre el mapa de la dirección del plan, no la de muestra (y respeta un enlace propio)', () => {
+  const r = leerEntrada(JSON.stringify({ plan: 2, secciones: [{ bloque: 'locales', variante: 'claro', valores: ['Dónde', 'Locales', [
+    [null, 'Barrio Amón', 'Avenida 9, calle 3', [['Lunes', '9 – 18']], 'Cómo llegar', 'Escribir'],
+    [null, 'Lindora', 'Plaza Lindora, local 2', [['Lunes', '9 – 18']], { texto: 'Cómo llegar', enlace: 'https://maps.app.goo.gl/abc' }, 'Escribir']]] }] }));
+  const mapas = [];
+  walk(r.secciones[0], (n) => { if (n.type === 'button' && n.content.text === 'Cómo llegar') mapas.push(n.content.href); });
+  assert.equal(mapas.length, 2);
+  assert.equal(mapas[0], 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Barrio Amón Avenida 9, calle 3'));
+  assert.equal(mapas[1], 'https://maps.app.goo.gl/abc');
+});
+
 console.log(`\n${ok} pruebas OK`);

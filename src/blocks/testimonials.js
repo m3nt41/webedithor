@@ -77,9 +77,9 @@ export default {
           ] }),
         ] }),
         n('container', { name: 'Grid', styles: GRID, children: [
-          op('El flat white más rico de San José y un sitio donde da gusto quedarse.', 'Andrea · Google'),
-          op('Me explicaron cada origen sin pizca de postureo. Volví con mi bolsa.', 'Diego · Google'),
-          op('El brunch del domingo vale la espera. Reserva antes.', 'Mariela · Google'),
+          op('Me respondieron el mismo día, cobraron lo que dijeron y quedó tal como lo pedí.', 'Andrea · Google'),
+          op('Puntuales y claros de principio a fin. Ya volví dos veces.', 'Diego · Google'),
+          op('Los fines de semana se llena: reserva con tiempo.', 'Mariela · Google'),
         ] }),
       ]);
     } },

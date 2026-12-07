@@ -85,14 +85,14 @@ export default {
         padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
         fondoImagen: placeholderFondo(1600, 1000, C.oscuro2), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
-        texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
-        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(44px, 6vw, 92px)' }, { fontSize: '42px' }, 'Título'),
-        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(46px, 6vw, 92px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '44px' }, 'Segunda línea'),
+        texto('Abierto hoy de 9 a 18 h · Tu dirección', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
+        tit(1, 'Tu negocio', { ...TITULAR, fontSize: 'clamp(44px, 6vw, 92px)' }, { fontSize: '42px' }, 'Título'),
+        texto('en tu ciudad', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(46px, 6vw, 92px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '44px' }, 'Segunda línea'),
         n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
-          lead('Tostamos en el barrio cada semana. Ven por un espresso, quédate a desayunar o llévate tu bolsa a casa.', m, { maxWidth: '30em', color: C.textoClaro }),
+          lead('Una o dos frases con lo que ofreces, para quién es y por qué venir. Lo más concreto que tengas: horario, precio, zona.', m, { maxWidth: '30em', color: C.textoClaro }),
           n('container', { name: 'Botones', styles: { display: 'flex', gap: '12px', flexWrap: 'wrap' }, children: [
-            boton('Reservar mesa', '#contacto', botonTema(m, 'm'), 'Botón'),
-            boton('Ver la carta', '#carta', botonTema(m, 'm', 'secundario'), 'Botón secundario'),
+            boton('Reservar', '#contacto', botonTema(m, 'm'), 'Botón'),
+            boton('Ver precios', '#carta', botonTema(m, 'm', 'secundario'), 'Botón secundario'),
           ] }),
         ] }),
       ], { padding: '96px 20px 40px', minHeight: '82vh' });
@@ -116,13 +116,13 @@ export default {
         padding: `64px ${lado(ANCHO + 120)} 56px`, ...fondoModo(m), color: C.textoClaro,
         fondoImagen: placeholderFondo(1600, 1000, C.oscuro2), fondoAjuste: 'cover', fondoPosicion: 'center', fondoCapa: 50,
       }, [
-        texto('Abierto hoy de 7 a 19 h · Calle 33, Barrio Escalante', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
-        tit(1, 'Café de especialidad', { ...TITULAR, fontSize: 'clamp(44px, 6vw, 92px)' }, { fontSize: '42px' }, 'Título'),
-        texto('tostado en San José', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(46px, 6vw, 92px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '44px' }, 'Segunda línea'),
+        texto('Abierto hoy de 9 a 18 h · Tu dirección', { ...PEQUENO.d, letterSpacing: '0.03em', marginBottom: '20px' }, {}, 'Dato'),
+        tit(1, 'Tu negocio', { ...TITULAR, fontSize: 'clamp(44px, 6vw, 92px)' }, { fontSize: '42px' }, 'Título'),
+        texto('en tu ciudad', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: 'clamp(46px, 6vw, 92px)', lineHeight: '1', letterSpacing: '-0.02em' }, { fontSize: '44px' }, 'Segunda línea'),
         n('container', { name: 'Pie de portada', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: '32px', flexWrap: 'wrap', marginTop: '36px' }, children: [
-          lead('Tostamos en el barrio cada semana. Ven por un espresso o quédate a desayunar.', m, { maxWidth: '26em', color: C.textoClaro }),
+          lead('Una o dos frases con lo que ofreces y por qué venir. Pon lo concreto: horario, precio, zona.', m, { maxWidth: '26em', color: C.textoClaro }),
           n('container', {
-            name: 'Reserva', content: { reserva: { numero: '50600000000', mensaje: 'Hola, quiero reservar mesa:' } },
+            name: 'Reserva', content: { reserva: { numero: '50600000000', mensaje: 'Hola, quiero reservar:' } },
             styles: { display: 'flex', alignItems: 'stretch', gap: '2px', padding: '6px', borderRadius: RADIO.boton, background: b.tarjeta, color: b.fg },
             mobile: { flexWrap: 'wrap', borderRadius: RADIO.tarjeta, width: '100%' },
             children: [

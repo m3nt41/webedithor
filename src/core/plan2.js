@@ -113,6 +113,24 @@ function aplicarAparecer(seccion, modo, efecto) {
 
 /** Valida un plan 2 y construye sus secciones. Devuelve { nodos, errores, avisos, titulo, estilo } (lo mismo que el plan 1).
  *  estiloBase = estilo de la página (se usa si el plan no trae "estilo"). */
+// Enlaces a Google Maps de los locales: el bloque nace con el mapa de SU dirección de muestra. Si el plan cambia el nombre
+// o la dirección de un local y da «Cómo llegar» solo como texto, el enlace seguía llevando a la dirección de muestra
+// (pasaba en las plantillas y en cualquier plan de IA). Aquí, los mapas que el plan no tocó se rehacen con el nombre y la
+// dirección que quedaron en su tarjeta. Si el plan da su propio enlace ({ texto, enlace }), ese se respeta.
+const MAPA = 'https://www.google.com/maps/search/?api=1&query=';
+const enlacesMapa = (nodo) => { const s = new Set(); walk(nodo, (n) => { const h = n.content?.href; if (n.type === 'button' && typeof h === 'string' && h.startsWith(MAPA)) s.add(h); }); return s; };
+function rehacerMapas(nodo, deMuestra) {
+  if (!deMuestra.size) return;
+  walk(nodo, (caja) => {
+    if (caja.type !== 'container' || caja.name !== 'Local') return;
+    let nombre = '', direccion = '';
+    walk(caja, (n) => { if (n.name === 'Nombre') nombre = n.content?.text ?? ''; if (n.name === 'Dirección') direccion = n.content?.text ?? ''; });
+    const q = `${nombre} ${direccion}`.trim();
+    if (!q) return;
+    walk(caja, (n) => { if (n.type === 'button' && deMuestra.has(n.content?.href)) n.content = { ...n.content, href: MAPA + encodeURIComponent(q) }; });
+  });
+}
+
 export function construirPlan2(plan, estiloBase = 'editorial') {
   const errores = [], avisos = [], nodos = [];
   if (!Array.isArray(plan.secciones) || !plan.secciones.length) return { nodos, errores: [tr('plan.sinSecciones')], avisos, titulo: null };
@@ -130,7 +148,9 @@ export function construirPlan2(plan, estiloBase = 'editorial') {
     const nodo = createBlock(b.id, s.variante ?? claves[0], estilo);
     delete nodo.content.alInicio; // marca solo para "Añadir bloque" del editor: el plan ya fija el orden
 
+    const mapasDeMuestra = enlacesMapa(nodo);
     aplicarCasillas(moldeDe(nodo), s.valores ?? [], ctx, avisos);
+    rehacerMapas(nodo, mapasDeMuestra);
 
     if (s.fondo !== undefined) {
       if (fondoValido(s.fondo)) nodo.styles.base.fondoImagen = s.fondo.trim();

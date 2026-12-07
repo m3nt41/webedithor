@@ -13,12 +13,12 @@ import { t } from '../i18n/index.js';
 import { n, texto, boton, imagen, placeholder, tit, fondoModo, columna, cuerpo, etiqueta, seccion } from './util.js';
 import { MODOS, CITA, botonTema, colorPh, tarjetaTema, padSeccion, RADIO, AIRE } from './tema.js';
 
-// ---- Historias: los pasos de ejemplo (concretos, del mismo café que los demás bloques) ----
+// ---- Historias: los pasos de ejemplo (neutros: valen para cualquier negocio que trabaje por encargo) ----
 const PASOS = [
-  ['01', 'Compramos el grano', 'Directo a seis fincas de Tarrazú y Naranjo, sin intermediarios.'],
-  ['02', 'Tostamos los martes', 'En tandas de 12 kilos, para que te llegue con menos de una semana.'],
-  ['03', 'Molemos al pedirlo', 'Para espresso, prensa francesa o goteo: dinos cómo lo preparas.'],
-  ['04', 'Te llega a casa', 'Envío en San José el mismo día si pides antes de las 11.'],
+  ['01', 'Nos escribes', 'Por WhatsApp o el formulario, con lo que necesitas.'],
+  ['02', 'Te damos precio', 'Precio y fecha cerrados en menos de 48 horas.'],
+  ['03', 'Lo hacemos', 'Y te avisamos en cada paso, sin que tengas que preguntar.'],
+  ['04', 'Te lo entregamos', 'En la fecha acordada, con todo lo que pagaste.'],
 ];
 
 /** Caja de texto de un paso: número, título y texto. */
@@ -41,7 +41,7 @@ const historiaCaja = (effect, styles, pasos, mobile = {}, iman = 'no') => {
   return c;
 };
 const cabeceraHistoria = (m, titulo) => columna('Cabecera', { display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'center', textAlign: 'center', marginBottom: '56px' }, [
-  etiqueta('Del grano a tu taza', m),
+  etiqueta('Cómo trabajamos', m),
   tit(2, titulo, { maxWidth: '18ch' }),
 ]);
 
@@ -80,7 +80,7 @@ export default {
       ));
       pasos.forEach((p) => { p.children[1].styles.mobile = { padding: '28px' }; });
       return seccion('Historia', { ...fondoModo(m), padding: padSeccion() }, [
-        cabeceraHistoria(m, 'Así llega el café a tu casa'),
+        cabeceraHistoria(m, 'Cuatro pasos, de principio a fin'),
         historiaCaja('apila', { display: 'flex', flexDirection: 'column', gap: '12vh', maxWidth: '1000px', margin: '0 auto', width: '100%' }, pasos),
       ]);
     } },
@@ -94,7 +94,7 @@ export default {
         textoPaso(m, num, ti, tx),
       ));
       return seccion('Historia', { ...fondoModo(m), padding: padSeccion() }, [
-        cabeceraHistoria(m, 'Así llega el café a tu casa'),
+        cabeceraHistoria(m, 'Cuatro pasos, de principio a fin'),
         historiaCaja('fija', { display: 'flex', flexDirection: 'column', gap: '64px', width: '100%' }, pasos, {}, 'si'), // imán encendido: el texto se asienta junto a su foto (m3nt41, 2026-12-04)
       ]);
     } },
@@ -111,7 +111,7 @@ export default {
       pasos.forEach((p) => { p.children[1].styles.mobile = { margin: '0 16px 24px 16px', padding: '24px' }; });
       // cabecera arriba (con aire) y debajo los pasos a todo el ancho; el mismo molde que las otras dos (la IA rellena igual)
       return seccion('Historia', { ...fondoModo(m), padding: `${AIRE.d} 0 0` }, [
-        cabeceraHistoria(m, 'Así llega el café a tu casa'),
+        cabeceraHistoria(m, 'Cuatro pasos, de principio a fin'),
         historiaCaja('destapa', { display: 'flex', flexDirection: 'column', width: '100%' }, pasos),
       ], { padding: `${AIRE.m} 0 0` });
     } },

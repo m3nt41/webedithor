@@ -42,8 +42,8 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
 
 ### aviso — Aviso
 - variantes "oscuro" (fondo oscuro) · "claro" (fondo claro)
-  1 Texto (≤60) «Nuevo: brunch los domingos d…»
-  2 Enlace (botón ≤24) «Ver la carta» →#carta
+  1 Texto (≤80) «Nuevo horario: abrimos los d…»
+  2 Enlace (botón ≤24) «Ver precios» →#carta
 
 ### navbar — Navbar
 - variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · "boton" (Con botón, fondo claro)
@@ -75,25 +75,25 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
   2 Subtítulo (≤140) «Sube tu foto en el panel "Fo…»
   3 Botón (botón ≤24) «Reservar»
 - variante "foto" (Foto a toda pantalla, fondo oscuro) · admite fondo
-  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ca…»
-  2 Título (H1 ≤70) «Café de especialidad»
-  3 Segunda línea (≤30) «tostado en San José»
-  4 Subtítulo (≤160) «Tostamos en el barrio cada s…»
-  5 Botón (botón ≤24) «Reservar mesa»
-  6 Botón secundario (botón ≤24) «Ver la carta» →#carta
+  1 Dato (≤60) «Abierto hoy de 9 a 18 h · Tu…»
+  2 Título (H1 ≤70) «Tu negocio»
+  3 Segunda línea (≤30) «en tu ciudad»
+  4 Subtítulo (≤180) «Una o dos frases con lo que…»
+  5 Botón (botón ≤24) «Reservar»
+  6 Botón secundario (botón ≤24) «Ver precios» →#carta
 - variante "reserva" (Foto + reserva rápida, fondo oscuro) · admite fondo
-  1 Dato (≤80) «Abierto hoy de 7 a 19 h · Ca…»
-  2 Título (H1 ≤70) «Café de especialidad»
-  3 Segunda línea (≤30) «tostado en San José»
-  4 Subtítulo (≤120) «Tostamos en el barrio cada s…»
+  1 Dato (≤60) «Abierto hoy de 9 a 18 h · Tu…»
+  2 Título (H1 ≤70) «Tu negocio»
+  3 Segunda línea (≤30) «en tu ciudad»
+  4 Subtítulo (≤140) «Una o dos frases con lo que…»
   5 LISTA de «Campo», cada uno: [Etiqueta (≤30) «Día», Opciones (≤50) «Hoy, Mañana, Sábado, Domingo»]
   6 Botón (botón ≤30) «Reservar por WhatsApp» →#
 
 ### manifiesto — Manifiesto
 - variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
-  1 Frase (≤80) «Tostamos el café cada martes…»
-  2 Frase apagada (≤90) «y lo compramos directo a sei…»
-  3 LISTA de «Dato», cada uno: [Cifra (≤30) «6», Texto (≤50) «fincas de Tarrazú y Naranjo»]
+  1 Frase (≤70) «Una frase que dice qué haces…»
+  2 Frase apagada (≤80) «y otra, más apagada, que dic…»
+  3 LISTA de «Dato», cada uno: [Cifra (≤30) «12», Texto (≤30) «años abiertos»]
 
 ### services — Servicios (ancla #servicios)
 - variantes "tarjetas" (Tarjetas, fondo claro) · "iconos" (Con iconos, fondo claro) · "oscuro" (fondo oscuro) · efecto
@@ -106,20 +106,20 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
 ### carta — Carta (menú) (ancla #carta)
 - variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
   1 Foto (imagen)
-  2 Etiqueta (≤30) «La carta»
-  3 Título (H2 ≤45) «Café, desayunos y pan»
-  4 LISTA de «Grupo», cada uno: [Nombre del grupo (≤30) «Café», LISTA de «Plato», cada uno: [Nombre (≤30) «Espresso de la casa», Descripción (≤50) «Tarrazú, notas de cacao y na…», Precio (≤30) «₡1 400»]]
-  5 Botón (botón ≤24) «Reservar mesa»
-  6 Botón secundario (botón ≤28) «Descargar la carta» →#
+  2 Etiqueta (≤30) «Precios»
+  3 Título (H2 ≤45) «Lo que ofrecemos y cuánto cu…»
+  4 LISTA de «Grupo», cada uno: [Nombre del grupo (≤30) «Servicios», LISTA de «Plato», cada uno: [Nombre (≤30) «Servicio principal», Descripción (≤40) «Qué incluye, en una línea», Precio (≤30) «$25»]]
+  5 Botón (botón ≤24) «Reservar»
+  6 Botón secundario (botón ≤30) «Descargar los precios» →#
 
 ### producto — Producto (ancla #tienda)
 - variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
   1 Foto (imagen)
-  2 Etiqueta (≤30) «Café en casa»
-  3 Título (H2 ≤45) «Nuestra mezcla, recién tostada»
-  4 Precio (≤30) «₡7 500»
-  5 Subtítulo (≤70) «Bolsa de 340 g, en grano o m…»
-  6 LISTA de «Detalle», cada uno: [Nombre (≤30) «Origen», Valor (≤30) «Tarrazú y Naranjo»]
+  2 Etiqueta (≤30) «Producto estrella»
+  3 Título (H2 ≤45) «Tu producto más vendido»
+  4 Precio (≤30) «$35»
+  5 Subtítulo (≤70) «Tamaño, presentación y opcio…»
+  6 LISTA de «Detalle», cada uno: [Nombre (≤30) «Medidas», Valor (≤30) «20 × 30 cm»]
   7 Botón WhatsApp (botón ≤28) «Pedir por WhatsApp» →wa.me
 
 ### gallery — Galería
@@ -144,7 +144,7 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
   1 Título (H2 ≤45) «Opiniones de clientes»
   2 Nota (≤30) «4,8»
   3 Fuente (≤50) «de 5 · 320 opiniones en Google»
-  4 LISTA de «Opinión», cada uno: [Cita (≤110) «“El flat white más rico de S…», Autor (≤30) «Andrea · Google»]
+  4 LISTA de «Opinión», cada uno: [Cita (≤130) «“Me respondieron el mismo dí…», Autor (≤30) «Andrea · Google»]
 
 ### pricing — Precios (ancla #precios)
 - variantes "tres" (3 planes, fondo claro) · "dos" (2 planes, fondo claro) · "oscuro" (fondo oscuro) · efecto
@@ -170,14 +170,14 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
 ### locales — Locales y horario (ancla #locales)
 - variantes "claro" (fondo claro) · "oscuro" (fondo oscuro) · efecto
   1 Etiqueta (≤30) «Dónde estamos»
-  2 Título (H2 ≤45) «Dos locales en San José»
-  3 LISTA de «Local», cada uno: [Foto (imagen), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, frente al parque,…», LISTA de «Horario», cada uno: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (botón ≤24) «Cómo llegar» →www.google.com, Botón secundario (botón ≤24) «Escribir» →wa.me]
+  2 Título (H2 ≤45) «Nuestros locales»
+  3 LISTA de «Local», cada uno: [Foto (imagen), Nombre (≤30) «Sede centro», Dirección (≤70) «Tu dirección, con una refere…», LISTA de «Horario», cada uno: [Días (≤30) «Lunes a viernes», Horas (≤30) «7:00 – 19:00»], Botón (botón ≤24) «Cómo llegar» →www.google.com, Botón secundario (botón ≤24) «Escribir» →wa.me]
 
 ### scene — Escena
 - variantes "apiladas" (Tarjetas que se apilan, fondo claro) · "fija" (Foto fija y pasos, fondo claro) · "destapa" (Foto que se destapa, fondo oscuro)
-  1 Etiqueta (≤30) «Del grano a tu taza»
-  2 Título (H2 ≤45) «Así llega el café a tu casa»
-  3 LISTA de «Paso», cada uno: [Foto (imagen), Número (≤30) «01», Título (H3 ≤45) «Compramos el grano», Texto (≤100) «Directo a seis fincas de Tar…»]
+  1 Etiqueta (≤30) «Cómo trabajamos»
+  2 Título (H2 ≤45) «Cuatro pasos, de principio a…»
+  3 LISTA de «Paso», cada uno: [Foto (imagen), Número (≤30) «01», Título (H3 ≤45) «Nos escribes», Texto (≤80) «Por WhatsApp o el formulario…»]
 
 ### contact — Contacto WhatsApp (ancla #contacto)
 - variantes "simple" (Centrado, fondo claro) · "oscuro" (fondo oscuro)
@@ -197,7 +197,7 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
   5 Texto (≤30) «San José, Costa Rica»
   6 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
 - variante "franja" (Franja de color, fondo claro)
-  1 Título (H2 ≤55) «Reserva tu mesa para el fin…»
+  1 Título (H2 ≤50) «Reserva tu lugar para esta s…»
   2 Botón WhatsApp (botón ≤30) «Escríbenos por WhatsApp» →wa.me
 
 ### footer — Footer
@@ -219,7 +219,7 @@ Responde SOLO con un objeto JSON, sin texto antes ni después y SIN bloques de c
 - variante "gigante" (Nombre gigante, fondo claro) · efecto
   1 LISTA de «Columna», cada uno: [Título (≤30) «Escríbenos», Texto (≤40) «WhatsApp +506 0000 0000»]
   2 Nombre gigante (≤30) «Almendro»
-  3 Copyright (≤30) «© 2026 Café Almendro»
+  3 Copyright (≤30) «© 2026 Mi Marca»
   4 Lugar (≤30) «San José, Costa Rica»
 - variante "minimo" (Mínimo, fondo claro)
   1 Copyright (≤30) «© 2026 Mi Marca»

@@ -1,5 +1,5 @@
-// BLOQUE CARTA: la carta del local con precios (como Dishoom), al lado de una foto alta.
-// Grupos ("Café", "Para comer") con sus platos: nombre, descripción y precio. Cuántos grupos y platos, lo decide
+// BLOQUE CARTA: la lista de precios del negocio (como la carta de Dishoom), al lado de una foto alta.
+// Grupos ("Servicios", "Extras") con sus elementos: nombre, descripción y precio. Cuántos grupos y platos, lo decide
 // quien la llena (en el plan de la IA son listas). Debajo, reservar y descargar la carta completa.
 
 import { t } from '../i18n/index.js';
@@ -25,19 +25,19 @@ const bloque = (m) => n('section', {
   styles: { display: 'grid', gridTemplateColumns: '1fr 1.25fr', gap: '72px', alignItems: 'start', padding: `${AIRE.d} ${lado(ANCHO)}`, ...fondoModo(m) },
   mobile: { gridTemplateColumns: '1fr', gap: '40px', padding: `${AIRE.m} 20px` },
   children: [
-    imagen(placeholder(900, 1125, colorPh(1), 'Foto de la carta'), 'Foto de la carta', { aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: RADIO.tarjeta, position: 'sticky', top: '112px' }, 'Foto', { position: 'static' }), // la foto acompaña mientras se lee la carta
+    imagen(placeholder(900, 1125, colorPh(1), 'Tu foto'), 'Foto', { aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: RADIO.tarjeta, position: 'sticky', top: '112px' }, 'Foto', { position: 'static' }), // la foto acompaña mientras se lee la carta
     columna('Carta', { gap: '40px' }, [
       columna('Cabecera', { gap: '14px' }, [
-        etiqueta('La carta', m),
-        tit(2, 'Café, desayunos y pan'),
+        etiqueta('Precios', m),
+        tit(2, 'Lo que ofrecemos y cuánto cuesta'),
       ]),
       columna('Grupos', { gap: '32px' }, [
-        grupo(m, 'Café', [['Espresso de la casa', 'Tarrazú, notas de cacao y naranja', '₡1 400'], ['Flat white', 'Doble ristretto y leche texturizada', '₡2 300'], ['Filtrado V60', 'El origen de la semana, al momento', '₡2 600']]),
-        grupo(m, 'Para comer', [['Tostada de masa madre', 'Aguacate, huevo pochado y chile de la casa', '₡4 200'], ['Croissant de almendra', 'Horneado cada mañana', '₡2 100']]),
+        grupo(m, 'Servicios', [['Servicio principal', 'Qué incluye, en una línea', '$25'], ['Segundo servicio', 'Cuánto dura y para quién es', '$40'], ['Tercer servicio', 'Lo que lo hace distinto', '$60']]),
+        grupo(m, 'Extras', [['Primer extra', 'Se suma a cualquier servicio', '$10'], ['Segundo extra', 'Solo con cita previa', '$15']]),
       ]),
       n('container', { name: 'Botones', styles: { display: 'flex', gap: '12px', flexWrap: 'wrap' }, children: [
-        boton('Reservar mesa', '#contacto', botonTema(m, 'm'), 'Botón'),
-        boton('Descargar la carta', '#', botonTema(m, 'm', 'secundario'), 'Botón secundario'),
+        boton('Reservar', '#contacto', botonTema(m, 'm'), 'Botón'),
+        boton('Descargar los precios', '#', botonTema(m, 'm', 'secundario'), 'Botón secundario'),
       ] }),
     ]),
   ],

@@ -68,7 +68,7 @@ export default {
       const fondo = MODOS.claro, m = MODOS.acento;
       return seccion('Contacto', { ...fondoModo(fondo), paddingTop: '24px', paddingBottom: '40px' }, [
         n('container', { name: 'Franja', styles: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '32px', flexWrap: 'wrap', padding: '72px 56px', borderRadius: RADIO.franja, ...fondoModo(m) }, mobile: { padding: '48px 28px' }, children: [
-          tit(2, 'Reserva tu mesa para el fin de semana', { color: m.fg, maxWidth: '13em', fontSize: '46px' }, { fontSize: '32px' }),
+          tit(2, 'Reserva tu lugar para esta semana', { color: m.fg, maxWidth: '13em', fontSize: '46px' }, { fontSize: '32px' }),
           botonWa(m, botonTema(m, 'l')),
         ] }),
       ], { paddingTop: '16px', paddingBottom: '32px', paddingLeft: '16px', paddingRight: '16px' });

@@ -18,7 +18,7 @@ const local = (m, i, nombre, direccion, horario) => n('container', {
   styles: { display: 'grid', gridTemplateColumns: '1fr 1.2fr', overflow: 'hidden', borderRadius: RADIO.tarjeta, background: m.tarjeta, border: `1px solid ${m.linea}` },
   mobile: { gridTemplateColumns: '1fr' },
   children: [
-    imagen(placeholder(700, 800, colorPh(i), nombre), `Local de ${nombre}`, { height: '100%', minHeight: '240px', objectFit: 'cover', borderRadius: '0' }, 'Foto'),
+    imagen(placeholder(700, 800, colorPh(i), nombre), nombre, { height: '100%', minHeight: '240px', objectFit: 'cover', borderRadius: '0' }, 'Foto'),
     columna('Datos', { gap: '0', padding: '28px' }, [
       texto(nombre, { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: '32px', lineHeight: '1.1', color: m.fg }, { fontSize: '28px' }, 'Nombre'),
       pequeno(direccion, m, { margin: '6px 0 18px' }, 'Dirección'),
@@ -38,11 +38,11 @@ const bloque = (m) => n('section', {
   children: [
     columna('Cabecera', { gap: '14px' }, [
       etiqueta('Dónde estamos', m),
-      tit(2, 'Dos locales en San José'),
+      tit(2, 'Nuestros locales'),
     ]),
     n('container', { name: 'Lista de locales', styles: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '24px' }, mobile: { gridTemplateColumns: '1fr' }, children: [
-      local(m, 3, 'Escalante', 'Calle 33, frente al parque, San José', [['Lunes a viernes', '7:00 – 19:00'], ['Sábado', '8:00 – 19:00'], ['Domingo', '8:00 – 14:00']]),
-      local(m, 4, 'Santa Ana', 'Centro comercial Río Oro, local 4', [['Lunes a viernes', '7:30 – 18:00'], ['Sábado', '8:00 – 18:00'], ['Domingo', 'Cerrado']]),
+      local(m, 3, 'Sede centro', 'Tu dirección, con una referencia para llegar', [['Lunes a viernes', '7:00 – 19:00'], ['Sábado', '8:00 – 19:00'], ['Domingo', '8:00 – 14:00']]),
+      local(m, 4, 'Sede norte', 'Centro comercial, local 4', [['Lunes a viernes', '7:30 – 18:00'], ['Sábado', '8:00 – 18:00'], ['Domingo', 'Cerrado']]),
     ] }),
   ],
 });

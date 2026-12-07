@@ -42,8 +42,8 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 
 ### aviso — Notice bar
 - variants "oscuro" (background dark) · "claro" (background light)
-  1 Texto (≤50) «New: Sunday brunch, 8 am to…»
-  2 Enlace (button ≤24) «See the menu» →#menu
+  1 Texto (≤60) «New hours: open Sundays, 9 a…»
+  2 Enlace (button ≤24) «See prices» →#menu
 
 ### navbar — Navbar
 - variants "claro" (background light) · "oscuro" (background dark) · "boton" (With button, background light)
@@ -75,25 +75,25 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   2 Subtítulo (≤170) «Upload your photo in the "Ba…»
   3 Botón (button ≤24) «Book»
 - variant "foto" (Full-screen photo, background dark) · takes background
-  1 Dato (≤80) «Open today 7 am to 7 pm · Ca…»
-  2 Título (H1 ≤70) «Specialty coffee»
-  3 Segunda línea (≤30) «roasted in San José»
-  4 Subtítulo (≤160) «We roast in the neighborhood…»
-  5 Botón (button ≤24) «Book a table»
-  6 Botón secundario (button ≤24) «See the menu» →#menu
+  1 Dato (≤60) «Open today 9 am to 6 pm · Yo…»
+  2 Título (H1 ≤70) «Your business»
+  3 Segunda línea (≤30) «in your city»
+  4 Subtítulo (≤190) «One or two sentences on what…»
+  5 Botón (button ≤24) «Book»
+  6 Botón secundario (button ≤24) «See prices» →#menu
 - variant "reserva" (Photo + quick booking, background dark) · takes background
-  1 Dato (≤80) «Open today 7 am to 7 pm · Ca…»
-  2 Título (H1 ≤70) «Specialty coffee»
-  3 Segunda línea (≤30) «roasted in San José»
-  4 Subtítulo (≤130) «We roast in the neighborhood…»
+  1 Dato (≤60) «Open today 9 am to 6 pm · Yo…»
+  2 Título (H1 ≤70) «Your business»
+  3 Segunda línea (≤30) «in your city»
+  4 Subtítulo (≤140) «One or two sentences on what…»
   5 LIST of «Campo», each: [Etiqueta (≤30) «Day», Opciones (≤50) «Today, Tomorrow, Saturday, S…»]
   6 Botón (button ≤26) «Book on WhatsApp» →#
 
 ### manifiesto — Manifesto
 - variants "claro" (background light) · "oscuro" (background dark) · effect
-  1 Frase (≤90) «We roast our coffee every Tu…»
-  2 Frase apagada (≤90) «and buy it straight from six…»
-  3 LIST of «Dato», each: [Cifra (≤30) «6», Texto (≤50) «farms in Tarrazú and Naranjo»]
+  1 Frase (≤80) «One sentence that says what…»
+  2 Frase apagada (≤90) «and another, quieter one, th…»
+  3 LIST of «Dato», each: [Cifra (≤30) «12», Texto (≤30) «years open»]
 
 ### services — Services (anchor #services)
 - variants "tarjetas" (Cards, background light) · "iconos" (With icons, background light) · "oscuro" (background dark) · effect
@@ -106,20 +106,20 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 ### carta — Menu (anchor #menu)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
-  2 Etiqueta (≤30) «The menu»
-  3 Título (H2 ≤45) «Coffee, breakfast and bread»
-  4 LIST of «Grupo», each: [Nombre del grupo (≤30) «Coffee», LIST of «Plato», each: [Nombre (≤30) «House espresso», Descripción (≤60) «Tarrazú, notes of cocoa and…», Precio (≤30) «$3.50»]]
-  5 Botón (button ≤24) «Book a table»
-  6 Botón secundario (button ≤27) «Download the menu» →#
+  2 Etiqueta (≤30) «Pricing»
+  3 Título (H2 ≤45) «What we offer and what it co…»
+  4 LIST of «Grupo», each: [Nombre del grupo (≤30) «Services», LIST of «Plato», each: [Nombre (≤30) «Main service», Descripción (≤50) «What it includes, in one line», Precio (≤30) «$25»]]
+  5 Botón (button ≤24) «Book»
+  6 Botón secundario (button ≤30) «Download the price list» →#
 
 ### producto — Product (anchor #shop)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Foto (image)
-  2 Etiqueta (≤30) «Coffee at home»
-  3 Título (H2 ≤45) «Our blend, freshly roasted»
-  4 Precio (≤30) «$16»
-  5 Subtítulo (≤80) «12 oz bag, whole bean or gro…»
-  6 LIST of «Detalle», each: [Nombre (≤30) «Origin», Valor (≤30) «Tarrazú and Naranjo»]
+  2 Etiqueta (≤30) «Best seller»
+  3 Título (H2 ≤45) «Your best-selling product»
+  4 Precio (≤30) «$35»
+  5 Subtítulo (≤70) «Size, packaging and options,…»
+  6 LIST of «Detalle», each: [Nombre (≤30) «Size», Valor (≤30) «8 × 12 in»]
   7 Botón WhatsApp (button ≤27) «Order on WhatsApp» →wa.me
 
 ### gallery — Gallery
@@ -144,7 +144,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   1 Título (H2 ≤45) «Customer reviews»
   2 Nota (≤30) «4,8»
   3 Fuente (≤50) «out of 5 · 320 Google reviews»
-  4 LIST of «Opinión», each: [Cita (≤100) «“The best flat white in San…», Autor (≤30) «Andrea · Google»]
+  4 LIST of «Opinión», each: [Cita (≤130) «“They replied the same day,…», Autor (≤30) «Andrea · Google»]
 
 ### pricing — Pricing (anchor #pricing)
 - variants "tres" (3 plans, background light) · "dos" (2 plans, background light) · "oscuro" (background dark) · effect
@@ -170,14 +170,14 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 ### locales — Locations and hours (anchor #locations)
 - variants "claro" (background light) · "oscuro" (background dark) · effect
   1 Etiqueta (≤30) «Where to find us»
-  2 Título (H2 ≤45) «Two locations in San José»
-  3 LIST of «Local», each: [Foto (image), Nombre (≤30) «Escalante», Dirección (≤60) «Calle 33, across from the pa…», LIST of «Horario», each: [Días (≤30) «Monday to Friday», Horas (≤30) «7:00 – 19:00»], Botón (button ≤24) «Get directions» →www.google.com, Botón secundario (button ≤24) «Message us» →wa.me]
+  2 Título (H2 ≤45) «Our locations»
+  3 LIST of «Local», each: [Foto (image), Nombre (≤30) «Downtown location», Dirección (≤60) «Your address, with a landmar…», LIST of «Horario», each: [Días (≤30) «Monday to Friday», Horas (≤30) «7:00 – 19:00»], Botón (button ≤24) «Get directions» →www.google.com, Botón secundario (button ≤24) «Message us» →wa.me]
 
 ### scene — Scene
 - variants "apiladas" (Stacking cards, background light) · "fija" (Pinned photo, background light) · "destapa" (Photo reveal, background dark)
-  1 Etiqueta (≤30) «From bean to cup»
-  2 Título (H2 ≤45) «How the coffee gets to your…»
-  3 LIST of «Paso», each: [Foto (image), Número (≤30) «01», Título (H3 ≤45) «We buy the beans», Texto (≤100) «Straight from six farms in T…»]
+  1 Etiqueta (≤30) «How we work»
+  2 Título (H2 ≤45) «Four steps, start to finish»
+  3 LIST of «Paso», each: [Foto (image), Número (≤30) «01», Título (H3 ≤45) «You message us», Texto (≤80) «On WhatsApp or through the f…»]
 
 ### contact — WhatsApp contact (anchor #contact)
 - variants "simple" (Centered, background light) · "oscuro" (background dark)
@@ -197,7 +197,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
   5 Texto (≤30) «San José, Costa Rica»
   6 Botón WhatsApp (button ≤30) «Message us on WhatsApp» →wa.me
 - variant "franja" (Color band, background light)
-  1 Título (H2 ≤45) «Book your table for the week…»
+  1 Título (H2 ≤45) «Book your spot for this week»
   2 Botón WhatsApp (button ≤30) «Message us on WhatsApp» →wa.me
 
 ### footer — Footer
@@ -219,7 +219,7 @@ Reply ONLY with a JSON object, with no text before or after and NO markdown code
 - variant "gigante" (Giant name, background light) · effect
   1 LIST of «Columna», each: [Título (≤30) «Write to us», Texto (≤40) «WhatsApp +506 0000 0000»]
   2 Nombre gigante (≤30) «Almendro»
-  3 Copyright (≤30) «© 2026 Café Almendro»
+  3 Copyright (≤30) «© 2026 My Brand»
   4 Lugar (≤30) «San José, Costa Rica»
 - variant "minimo" (Minimal, background light)
   1 Copyright (≤30) «© 2026 My Brand»

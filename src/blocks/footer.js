@@ -75,11 +75,11 @@ export default {
           n('container', { name: 'Columnas', styles: { display: 'flex', gap: '64px', flexWrap: 'wrap', padding: `0 ${lado(ANCHO)}`, marginBottom: '48px' }, mobile: { gap: '28px', padding: '0 20px' }, children: [
             col('Escríbenos', 'WhatsApp +506 0000 0000', 'Columna 1'),
             col('Síguenos', 'Instagram · TikTok', 'Columna 2'),
-            col('Mayoristas', 'Café para tu negocio', 'Columna 3'),
+            col('Empresas', 'Pedidos para tu negocio', 'Columna 3'),
           ] }),
           texto('Almendro', { fontFamily: FUENTE.titulo, fontWeight: '400', fontSize: GIGANTE, lineHeight: '0.95', letterSpacing: '-0.035em', whiteSpace: 'nowrap', textAlign: 'center', color: m.fg }, {}, 'Nombre gigante'),
           n('container', { name: 'Legal', styles: { display: 'flex', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', padding: `24px ${lado(ANCHO)} 0` }, mobile: { padding: '20px 20px 0' }, children: [
-            pequeno('© 2026 Café Almendro', m, {}, 'Copyright'),
+            pequeno('© 2026 Mi Marca', m, {}, 'Copyright'),
             pequeno('San José, Costa Rica', m, {}, 'Lugar'),
           ] }),
         ],

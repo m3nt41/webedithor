@@ -250,9 +250,11 @@ try {
   const lee = async (k, modo = 'base') => js(`const p=JSON.parse(localStorage.getItem('${LS}'));let r;const w=(n)=>{if(n.id==='${ids[k]}')r=n;n.children.forEach(w)};w(p);return r.styles['${modo}'].sombra`);
   const ver = async (k) => { await js('document.querySelector(arguments[0]).scrollIntoView({block:"center"});document.querySelector(arguments[0]).dispatchEvent(new MouseEvent("click",{bubbles:true}))', liEd(k)); await esperar(400); };
   // la Sombra es una lista (sus opciones no caben en una fila): elegir = poner el valor y avisar como lo hace el navegador
-  const elegir = async (val) => { await js(`const s=document.querySelector('#inspector [data-sh-lista]');s.value=arguments[0];s.dispatchEvent(new Event('input',{bubbles:true}))`, val); await esperar(450); };
+  const elegir = async (val) => { await js(`document.querySelector('#inspector [data-anadir="fondo.sombra"]')?.click();const s=document.querySelector('#inspector [data-sh-lista]');s.value=arguments[0];s.dispatchEvent(new Event('input',{bubbles:true}))`, val); await esperar(450); };
   await ver('caja-sin');
-  v(await js('return !!document.querySelector(\'#inspector [data-sh-lista]\')'), 'inspector: aparece el campo Sombra con sus presets');
+  // sin sombra puesta, Sombra es un «+ Sombra» al final de su grupo; al pulsarlo aparece la lista (sin escribir nada)
+  v(await js(`const b=document.querySelector('#inspector [data-anadir="fondo.sombra"]');if(!b)return false;b.click();return !!document.querySelector('#inspector [data-sh-lista]')`), 'inspector: «+ Sombra» enseña el campo Sombra con sus presets');
+  v(await lee('caja-sin') == null,'añadir el campo no escribe nada');
   const nombres = await js('return [...document.querySelectorAll(\'#inspector [data-sh-lista] option\')].map(b=>b.textContent)');
   v(['Ninguna', 'Suave', 'Media', 'Elevada', 'Contorno'].every((x) => nombres.includes(x)), `inspector: presets ${nombres.join(' · ')}`);
   v(await js('return !!document.querySelector(\'#inspector .nivel[data-nivel="estilo"] [data-sh-lista]\')'), 'inspector: Sombra vive en el acordeón Estilo');

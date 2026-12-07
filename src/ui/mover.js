@@ -24,8 +24,10 @@ const ESTIRAR = ico('<path d="M3 7V3h4M15 11v4h-4M11 3h4v4M7 15H3v-4"/>');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export function htmlMover() {
+  // Una fila como las demás: ← ↑ ↓ → y ↺ Volver (solo icono; su nombre, para el lector de pantalla y al pasar el ratón)
   const b = (i) => `<button type="button" class="brazo" data-lado="${i}" data-mover="${i}" title="${esc(tr(`mover.${DIRS[i]}`))}" aria-label="${esc(tr(`mover.${DIRS[i]}`))}">${FLECHA[i]}</button>`;
-  return `<div class="cruceta mover" data-mando>${b(0)}${b(3)}<button type="button" class="centro" data-mover="volver" title="${esc(tr('mover.volverAyuda'))}">${VOLVER}<span>${tr('mover.volver')}</span></button>${b(1)}${b(2)}</div>`;
+  return `<div class="campo ctl"><label>${tr('mover.fila')}</label><div class="botones mover" data-mando>${b(3)}${b(0)}${b(2)}${b(1)}` +
+    `<button type="button" class="volver" data-mover="volver" title="${esc(tr('mover.volverAyuda'))}">${VOLVER}<span class="sr">${tr('mover.volver')}</span></button></div></div>`;
 }
 
 const FILAS = ['arriba', 'medio', 'abajo'], COLS = ['izquierda', 'centro', 'derecha'];

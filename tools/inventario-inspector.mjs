@@ -105,6 +105,11 @@ const SCRIPT_LEER = `
 
 export const leerPanel = (d) => d.executeScript(SCRIPT_LEER, ATRIBUTOS);
 
+/** Pulsa todos los «+ Nombre» (campos opcionales de fields.js) para que el inventario vea también los que aún no tienen valor.
+ *  Añadir un campo no escribe nada en la página: solo lo muestra. */
+export const abrirOpcionales = (d) => d.executeScript(`
+  for (let i = 0; i < 80; i++) { const b = document.querySelector('#inspector [data-anadir]'); if (!b) break; b.click(); }`);
+
 /** En qué pestaña (data-nivel) vive cada control del panel actual ('plano'/'cabecera' si no está en uno). */
 export const contenedoresDe = (d) => d.executeScript(`
   const attrs = arguments[0], salida = {};
@@ -135,6 +140,7 @@ export async function inventariar(d, { pagina, casos }) {
   const out = {};
   for (const [caso, nodo] of casos) {
     await seleccionarNodo(d, pagina, nodo);
+    await abrirOpcionales(d);
     out[caso] = await leerPanel(d);
   }
   return out;

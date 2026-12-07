@@ -281,12 +281,16 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #inspector .cruceta[data-modo=todos]:has(.brazo:is(:hover, :focus-within, .activo)) .brazo,
 #inspector .cruceta[data-modo=opuestos]:has(:is([data-lado="0"], [data-lado="2"]):is(:hover, :focus-within, .activo)) :is([data-lado="0"], [data-lado="2"]),
 #inspector .cruceta[data-modo=opuestos]:has(:is([data-lado="1"], [data-lado="3"]):is(:hover, :focus-within, .activo)) :is([data-lado="1"], [data-lado="3"]) { background: var(--acento-suave); border-color: var(--acento); color: var(--acento-claro); }
-/* Mando Mover (mover.js): la misma cruz, con flechas que son botones */
-#inspector .cruceta.mover { grid-template-rows: repeat(3, 46px); }
-#inspector .cruceta.mover .brazo { padding: 0; font: inherit; cursor: pointer; }
-#inspector .cruceta.mover .brazo svg { width: 20px; height: 20px; }
-#inspector .cruceta.mover .brazo:active { transform: scale(.96); }
-#inspector .cruceta.mover .brazo:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+/* Mando Mover (mover.js): una fila de botones ← ↑ ↓ → ↺, como cualquier otro control */
+#inspector .botones.mover button { padding: 2px 0; }
+#inspector .botones.mover svg { width: 16px; height: 16px; flex: none; }
+#inspector .botones.mover .volver { color: #8b8c96; }
+/* Campos opcionales (fields.js `opcional`): el envoltorio no cuenta para el diseño; los que faltan, como «+ Nombre» al final del grupo */
+#inspector .opc { display: contents; }
+#inspector .anadir-campos { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 2px; }
+#inspector .anadir-campos button { min-height: 24px; padding: 2px 8px; background: transparent; color: #8b8c96; border: 1px dashed var(--borde); border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; }
+#inspector .anadir-campos button:hover { color: #fff; border-color: #6b6b76; background: var(--hover); }
+#inspector .anadir-campos button:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
 /* Celda de la cuadrícula: clic o arrastrar para ocupar varias */
 #inspector .campo-celda { margin-top: 12px; }
 #inspector .rejilla { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); gap: 3px; padding: 6px; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; touch-action: none; }

@@ -109,6 +109,11 @@ const imagenPesada = (src) => typeof src === 'string' && src.startsWith('data:')
 /** Etiqueta de un campo; en móvil marca con ● los que tienen un valor propio (pisan el de escritorio). */
 const etiqueta = (texto, ov) => `<label${ov ? ` class="ov" title="${tr('insp.soloMovil')}"` : ''}>${texto}</label>`;
 
+/** ¿Es un campo opcional para este tipo? (fields.js: opcional true o lista de tipos) */
+const esOpcional = (f, tipo) => f.opcional === true || (Array.isArray(f.opcional) && f.opcional.includes(tipo));
+/** Claves que escribe un campo (para saber si ya tiene valor): el borde también mira sus lados; Tamaño de botón, sus crudos. */
+const clavesCampo = (f) => (f.kind === 'bordes' ? [f.key, ...LADOS_BORDE] : (f.crudos ?? [{ key: f.key }]).map((c) => c.key));
+
 /** "Quitar" de un campo: una × (o ↺ en móvil: "igual que escritorio") al final de su fila. El texto entero va para el lector
  *  de pantalla y al pasar el ratón. `attrs` = lo que dice qué quita (data-ctl, data-tam…); va FUERA de .botones (columna propia). */
 function htmlQuitar(attrs, movil, oculto = false) {
@@ -117,10 +122,13 @@ function htmlQuitar(attrs, movil, oculto = false) {
   return `<button type="button" class="quitar" ${attrs} title="${esc(resto.join('').trim())}"${oculto ? ' hidden' : ''}><span aria-hidden="true">${glifo}</span><span class="sr">${esc(txt)}</span></button>`;
 }
 
+/** Texto gris de un campo vacío: "ej. 24px" (sin el "ej." parecería un valor ya puesto). */
+const ejemplo = (p) => (p ? tr('insp.ej', { v: p }) : '');
+
 /** Campo de texto con valor CSS crudo + su aviso de validez. */
 function htmlTexto(key, v, placeholder, texto, ov, compacto = false) {
   const av = avisoCss(key, v);
-  return `<div class="campo${compacto ? ' v' : ''}">${etiqueta(texto, ov)}<input data-s="${key}" class="${av ? 'invalido' : ''}" value="${esc(v)}" placeholder="${esc(placeholder)}"></div>` +
+  return `<div class="campo${compacto ? ' v' : ''}">${etiqueta(texto, ov)}<input data-s="${key}" class="${av ? 'invalido' : ''}" value="${esc(v)}" placeholder="${esc(ejemplo(placeholder))}"></div>` +
     `<p class="aviso-css" data-aviso-css${av ? '' : ' hidden'}>${av ? avisoHtml(av) : ''}</p>`;
 }
 
@@ -407,13 +415,14 @@ export function initInspector(host) {
   let claveSlider = null; // gesto de un slider (input range) en curso: de la primera `input` hasta `change` (soltar); todo el arrastre = 1 paso de Undo
   let contSliders = 0;
   const abiertos = new Set(); // grupos cuyo "Avanzado" el usuario abrió (se conservan al reconstruir el panel)
+  const anadidos = new Set(); // campos opcionales a la vista ("grupo.clave"): los puestos y los que se añadieron con «+» (solo memoria)
 
   function dibujar() {
     const { page, selectedId, viewMode } = getState();
     host.classList.toggle('movil', viewMode === 'mobile');
     const nodo = selectedId ? findNode(page, selectedId) : null;
     const idPrevio = idDibujado;
-    if ((nodo?.id ?? null) !== idDibujado) { abiertos.clear(); buscando = ''; salto = null; }
+    if ((nodo?.id ?? null) !== idDibujado) { abiertos.clear(); anadidos.clear(); buscando = ''; salto = null; }
     idDibujado = nodo?.id ?? null;
     if (!nodo) {
       host.innerHTML = `<div class="insp-cuerpo">${htmlGuia(page, viewMode)}</div>`;
@@ -526,7 +535,17 @@ export function initInspector(host) {
       // secciones y tarjetas (Esencial). Lo que ya está puesto se ve siempre.
       const enUsoE = g.campos.some((f) => f.key && (f.key in nodo.styles.base || f.key in nodo.styles.mobile));
       if (!ofreceEstilo(g.id, nodo, { padre: padreNodo, esencial: esEsencial(), enUso: enUsoE, arriba: page.children.indexOf(nodo) >= 0 && page.children.indexOf(nodo) < 2 })) continue;
-      const visibles = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
+      const ofrecidos = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
+      // Campos opcionales (fields.js): se ven si ya tienen valor o si se añadieron con «+»; los demás quedan como «+ Nombre» al final.
+      // Una vez a la vista no se esconden mientras el elemento siga elegido (vaciar el campo no lo hace desaparecer bajo el cursor).
+      const porAnadir = [];
+      const visibles = ofrecidos.filter((f) => {
+        if (!esOpcional(f, nodo.type)) return true;
+        const k = `${g.id}.${f.key}`;
+        if (anadidos.has(k) || clavesCampo(f).some((c) => c in nodo.styles.base || c in nodo.styles.mobile)) { anadidos.add(k); return true; }
+        porAnadir.push(f);
+        return false;
+      });
       const acordeon = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo'; // el grupo entero vive en UNA pestaña
       let G = ''; // HTML de este grupo
       const conControl = []; // campos con control visual: su valor CSS crudo va en "Escribir el valor a mano" al final del grupo
@@ -610,11 +629,12 @@ export function initInspector(host) {
           h = `<div class="campo">${etiqueta(f.label, ov)}<select data-s="${f.key}">${opts}</select></div>`;
         } else if (f.kind === 'color') {
           const av = avisoCss(f.key, v);
-          h = `<div class="campo">${etiqueta(f.label, ov)}<span class="color"><input type="color" data-pick="${f.key}" class="${aHex(v) ? '' : 'sin-valor'}" value="${aHex(v) ?? '#000000'}" aria-label="${tr('insp.elegirColor')} ${esc(f.label)}"><input data-s="${f.key}" class="${av ? 'invalido' : ''}" value="${esc(v)}" placeholder="#ffffff"></span></div><p class="aviso-css" data-aviso-css${av ? '' : ' hidden'}>${av ? avisoHtml(av) : ''}</p>`;
+          h = `<div class="campo">${etiqueta(f.label, ov)}<span class="color"><input type="color" data-pick="${f.key}" class="${aHex(v) ? '' : 'sin-valor'}" value="${aHex(v) ?? '#000000'}" aria-label="${tr('insp.elegirColor')} ${esc(f.label)}"><input data-s="${f.key}" class="${av ? 'invalido' : ''}" value="${esc(v)}" placeholder="${esc(ejemplo('#ffffff'))}"></span></div><p class="aviso-css" data-aviso-css${av ? '' : ' hidden'}>${av ? avisoHtml(av) : ''}</p>`;
         } else {
           h = htmlTexto(f.key, v, f.placeholder, f.label, ov);
         }
-        G += h; // cada campo, su fila (etiqueta a la izquierda)
+        // cada campo, su fila (etiqueta a la izquierda); los opcionales van envueltos para poder llevarles el foco al añadirlos
+        G += esOpcional(f, nodo.type) && h ? `<div class="opc" data-opc="${g.id}.${f.key}">${h}</div>` : h;
       }
       if (conControl.length) {
         // campos de texto crudos de cada control (tamanoBoton tiene dos: padding y fontSize)
@@ -626,6 +646,7 @@ export function initInspector(host) {
           // botones: la cruceta vive aquí (arriba ya tienen Chico / Mediano / Grande)
           conControl.map((c) => (c.cruz ?? '') + (c.f.kind === 'tamanoBoton' ? `<div class="campo v campo-cruceta">${etiqueta(tr('campo.padding'), c.ov)}${htmlCruceta('padding', c.estilos, viewMode === 'mobile' && !c.ov)}</div>` : '') + crudosDe(c).map((r) => htmlTexto(r.key, r.v, r.placeholder, r.label, r.ov)).join('')).join('') + '</details>';
       }
+      if (porAnadir.length) G += `<div class="anadir-campos">${porAnadir.map((f) => `<button type="button" data-anadir="${g.id}.${f.key}">+ ${f.anadir ?? f.label}</button>`).join('')}</div>`;
       if (!G) continue;
       if (planoPage) planoEstilos += grupo(g.id, g.titulo, G); // vista plana: todos los grupos seguidos
       else if (acordeon === 'movimiento') tarjetas[g.id] = grupo(g.id, g.titulo, G);
@@ -955,6 +976,16 @@ export function initInspector(host) {
   host.addEventListener('click', (e) => {
     const otro = e.target.closest('[data-ctl-otro]');
     if (otro) { abrirAMano(otro.dataset.ctlOtro); return; }
+    // «+ Nombre»: muestra el campo opcional vacío y lleva el cursor a él. No escribe nada en la página.
+    const an = e.target.closest('[data-anadir]');
+    if (an) {
+      anadidos.add(an.dataset.anadir);
+      dibujar();
+      const fila = host.querySelector(`[data-opc="${CSS.escape(an.dataset.anadir)}"]`);
+      fila?.scrollIntoView({ block: 'nearest' });
+      fila?.querySelector('input:not([type=color]), select, button:not(.quitar)')?.focus({ preventScroll: true });
+      return;
+    }
     const lb = e.target.closest('[data-borde-lado]'); // Borde: encender o apagar un lado (un paso de Undo)
     if (lb && idDibujado) {
       const nodo = findNode(getState().page, idDibujado), movil = getState().viewMode === 'mobile';

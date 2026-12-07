@@ -72,7 +72,7 @@ try {
   await d.executeScript(`document.querySelector('#vista-desktop').click()`); await esperar(400);
 
   // ---- Borde por lado ----
-  await sel('S');
+  await sel('S'); await js('[data-anadir="fondo.border"]'); // Borde es opcional: se añade con «+» (no escribe nada)
   const lado = (i) => js(`[data-borde-lado="${i}"]`);
   const borde = () => d.executeScript(`const x=getComputedStyle(document.querySelector('#preview [data-id="${ids.S}"]'));return ['Top','Right','Bottom','Left'].map(k=>Math.round(parseFloat(x['border'+k+'Width']))>0?1:0).join('')`);
   await lado(2); igual([await est('S', 'base', 'border', 'borderBottom'), await borde()], [[undefined, '1px solid currentColor'], '0010'], 'borde solo abajo');
@@ -89,11 +89,11 @@ try {
 
   // ---- Los pequeños ----
   const valor = async (k, val) => { await d.executeScript(`const s=document.querySelector('#inspector [data-s="${k}"]');s.value='${val}';s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))`); await esperar(400); };
-  await valor('color', '#0000ff');
+  await js('[data-anadir="fondo.color"]'); await valor('color', '#0000ff');
   igual(await d.executeScript(`return getComputedStyle(document.querySelector('#preview [data-id="${ids.H}"]')).color`), 'rgb(0, 0, 255)', 'color de la letra de una sección: lo heredan sus textos');
-  await sel('H'); await valor('textTransform', 'uppercase'); igual(await d.executeScript(`return document.querySelector('#preview [data-id="${ids.H}"]').innerText`), 'HOLA MUNDO', 'mayúsculas');
+  await sel('H'); await js('[data-anadir="texto.textTransform"]'); await valor('textTransform', 'uppercase'); igual(await d.executeScript(`return document.querySelector('#preview [data-id="${ids.H}"]').innerText`), 'HOLA MUNDO', 'mayúsculas');
   igual((await nodo('H')).content.text, 'Hola mundo', 'sin cambiar lo escrito');
-  await sel('Marco'); await d.executeScript(`const s=document.querySelector('#inspector select[data-ctl-lista="aspectRatio"]');s.value='1 / 1';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(350); // Proporción: lista
+  await sel('Marco'); await js('[data-anadir="medidas.aspectRatio"]'); await d.executeScript(`const s=document.querySelector('#inspector select[data-ctl-lista="aspectRatio"]');s.value='1 / 1';s.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(350); // Proporción: lista
   igual(await d.executeScript(`const r=document.querySelector('#preview [data-id="${ids.Marco}"]').getBoundingClientRect();return [r.width,r.height].map(Math.round)`), [200, 200], 'proporción de un contenedor');
 
   // ---- Export ----

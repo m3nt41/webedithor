@@ -13,7 +13,7 @@ import { Builder, By } from 'selenium-webdriver';
 import { walk } from '../src/core/tree.js';
 import { GRUPOS } from '../src/ui/fields.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
-import { crearPaginaInventario, abrirEditor, seleccionarNodo, leerPanel, contenedoresDe, LS } from '../tools/inventario-inspector.mjs';
+import { crearPaginaInventario, abrirEditor, seleccionarNodo, leerPanel, abrirOpcionales, contenedoresDe, LS } from '../tools/inventario-inspector.mjs';
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 const base = JSON.parse(readFileSync(new URL('./golden/inspector-inventario.json', import.meta.url), 'utf8'));
@@ -26,6 +26,7 @@ try {
 
   for (const [caso, nodo] of fx.casos) {
     await seleccionarNodo(d, fx.pagina, nodo);
+    await abrirOpcionales(d); // los campos opcionales («+ Nombre») también cuentan: se añaden sin escribir nada
     const ahora = await leerPanel(d);
 
     // ---- 1) mismo inventario que antes: nada perdido, nada duplicado, nada nuevo ----
@@ -81,6 +82,7 @@ try {
   let editados = 0;
   for (const [caso, nodo] of fx.casos) {
     await seleccionarNodo(d, fx.pagina, nodo);
+    await abrirOpcionales(d);
     const campos = await d.executeScript(`
       return [...document.querySelectorAll('#inspector [data-s]:not([type=color]), #inspector [data-c]:not([data-bool]):not([data-tri]):not([data-num])')]
         .filter((e) => !e.closest('details.json'))

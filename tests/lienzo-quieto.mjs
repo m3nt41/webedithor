@@ -152,7 +152,7 @@ try {
   }
   // la imagen conservada recibe lo nuevo (estilos, texto alterno) y otra foto sí se cambia
   await cargar(pi); const ei = `#preview [data-id="${im[0].id}"]`;
-  await js(`window.__img=document.querySelector('${ei}');__img.dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#insp-tab-todo').click();const p=(q,x)=>{const c=document.querySelector(q);c.value=x;c.dispatchEvent(new Event('input',{bubbles:true}))};p('[data-c="alt"]','nuevo');p('[data-s="opacity"]','0.5')`); await esperar(200);
+  await js(`window.__img=document.querySelector('${ei}');__img.dispatchEvent(new MouseEvent('click',{bubbles:true}));document.querySelector('#insp-tab-todo').click();const p=(q,x)=>{const c=document.querySelector(q);c.value=x;c.dispatchEvent(new Event('input',{bubbles:true}))};p('[data-c="alt"]','nuevo');document.querySelector('[data-anadir="fondo.opacity"]').click();p('[data-s="opacity"]','0.5')`); await esperar(200);
   v(await js(`const e=document.querySelector('${ei}');return e===window.__img&&e.alt==='nuevo'&&getComputedStyle(e).opacity==='0.5'&&e.classList.contains('sel')`), 'la imagen se conserva y recibe estilos, texto alterno y selección');
   await js(`const c=document.querySelector('[data-s="opacity"]');c.value='';c.dispatchEvent(new Event('input',{bubbles:true}))`); await esperar(150);
   v(await js(`return document.querySelector('${ei}').style.opacity===''`), 'quitar un estilo también se quita de la imagen conservada');

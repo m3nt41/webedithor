@@ -88,6 +88,12 @@ p + p { margin-top: 12px; }
 .ia .texto { display: flex; flex-direction: column; gap: 16px; }
 .ia .texto p { color: var(--gris); }
 
+/* ---- páginas en masa ---- */
+.masa { margin-top: clamp(64px, 8vw, 96px); }
+.masa-panel { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px 48px; align-items: center;
+  padding: clamp(24px, 4vw, 48px); background: var(--papel2); border: 1px solid var(--linea); border-radius: 14px; }
+.masa-panel p { margin-top: 8px; color: var(--gris); }
+
 /* ---- final ---- */
 .final { text-align: center; padding: 120px 0 104px; }
 .final h2 { font-size: clamp(38px, 4.4vw, 62px); }
@@ -116,6 +122,7 @@ footer .autor { border-bottom: 1px solid var(--linea); } footer .autor:hover { b
   .barra .boton { display: none; }
   .cifra { font-size: 44px; }
   .cifras div + div { padding-left: 18px; }
+  .masa-panel { grid-template-columns: 1fr; }
   footer .envoltura { flex-wrap: wrap; height: auto; padding: 20px; gap: 12px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

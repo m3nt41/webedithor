@@ -44,18 +44,23 @@ test('scroll-linked: opacidad y zoom ligados al scroll', async ({ page }) => {
   expect(z0).toBeLessThan(0.7); expect(z1).toBeGreaterThan(0.95);
 });
 
-test('press: mantener el clic aplica el estado', async ({ page }) => {
+test('press: mantener el clic agranda el fondo y el texto queda quieto', async ({ page }) => {
   await abrir(page, 'estados');
   const b = page.getByText('BTN-PRESS', { exact: true });
-  const antes = await b.evaluate((e) => getComputedStyle(e).transform);
-  await b.hover(); await page.mouse.down(); await page.waitForTimeout(400);
-  const durante = await b.evaluate((e) => getComputedStyle(e).transform);
-  await page.mouse.up(); await page.waitForTimeout(400);
-  const despues = await b.evaluate((e) => getComputedStyle(e).transform);
-  console.log(`   transform: ${antes} → ${durante} → ${despues}`);
-  expect(antes).toBe('none');
-  expect(durante).toContain('1.08');
-  expect(despues).toBe('none');
+  const fondo = () => b.evaluate((e) => getComputedStyle(e, '::before').transform);
+  expect(await fondo()).toBe('none');
+  await b.hover();
+  await page.mouse.down();
+  try {
+    await expect.poll(fondo).toBe('matrix(1.03, 0, 0, 1.03, 0, 0)');
+    expect(await b.evaluate((e) => {
+      const estilo = getComputedStyle(e);
+      return [estilo.transform, estilo.scale];
+    })).toEqual(['none', 'none']);
+  } finally {
+    await page.mouse.up();
+  }
+  await expect.poll(fondo).toBe('none');
 });
 
 test('focus: Tab muestra el anillo (:focus-visible)', async ({ page }) => {

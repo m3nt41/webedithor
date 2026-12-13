@@ -23,7 +23,7 @@ instalarFuentesEditor();
 // No actúan mientras se escribe en un campo o en un texto editable (ahí manda el navegador).
 document.addEventListener('keydown', (e) => {
   const t = e.target;
-  if (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName)) return;
+  if (t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName) || t.closest?.('dialog[open]')) return;
   const { selectedId, page } = getState();
   // Esc = deseleccionar (si nadie lo usó antes: terminar de escribir, cerrar el menú, un diálogo...)
   if (e.key === 'Escape' && selectedId && !e.defaultPrevented && !t.closest?.('details.menu') && !document.querySelector('dialog[open]')) { select(null); return; }

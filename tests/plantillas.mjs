@@ -38,7 +38,7 @@ t('plantillas-data.js está al día con los .json de la carpeta (si no: npm run 
   assert.deepEqual(ordenes, [...ordenes].sort((a, b) => a - b));
 });
 
-t('hay 4 de fábrica y cada una tiene nombre, descripción y página en español y en inglés', () => {
+t('las plantillas clásicas y las colecciones tienen nombre, descripción y página en ambos idiomas', () => {
   assert.ok(plantillas.length >= 4);
   for (const p of plantillas) {
     for (const l of ['es', 'en']) {

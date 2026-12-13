@@ -1,0 +1,2501 @@
+{
+ "id": "respira",
+ "orden": 31,
+ "coleccion": true,
+ "nombre": {
+  "es": "Respira · Yoga",
+  "en": "Respira · Yoga Studio"
+ },
+ "descripcion": {
+  "es": "Horario en portada, niveles y un espacio para la primera visita.",
+  "en": "Class times and levels up front, with a section for first-time visitors."
+ },
+ "paginas": {
+  "es": {
+   "id": "bb2601715j",
+   "type": "page",
+   "name": "Respira",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#203d55",
+     "background": "#f6f8f6"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Respira · Yoga en Los Yoses",
+    "lang": "es",
+    "description": "Yoga en grupos de ocho personas en Los Yoses. Consultá el horario de vinyasa, yin y clases para principiantes."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "8e024e901c",
+     "type": "section",
+     "name": "Navegación",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#f6f8f6",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "0",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "6px max(28px, calc((100% - 1100px) / 2))",
+       "borderBottom": "1px solid #b8c8cf"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "7c69e69b18",
+       "type": "button",
+       "name": "Respira",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "center",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "500",
+         "fontSize": "25px",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {
+         "alignSelf": "flex-start"
+        }
+       },
+       "content": {
+        "text": "Respira",
+        "href": "#inicio"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "ae6d2c901b",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "53fe803719",
+         "type": "button",
+         "name": "Horario",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "5px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Horario",
+          "href": "#horario"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "2df8762e1a",
+         "type": "button",
+         "name": "Primera clase",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "5px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Primera clase",
+          "href": "#contacto"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b09ad0771k",
+     "type": "section",
+     "name": "Portada y horario",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#f6f8f6",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "55px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "0.75fr 1.25fr",
+       "alignItems": "start"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "28px"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "e093878e1j",
+       "type": "container",
+       "name": "Bienvenida",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "17px",
+         "paddingTop": "22px"
+        },
+        "mobile": {
+         "paddingTop": "0"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "8535eeca1f",
+         "type": "text",
+         "name": "Estudio de yoga · Los Yoses",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#203d55"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Estudio de yoga · Los Yoses"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "d2b45c1b1g",
+         "type": "heading",
+         "name": "Yoga en grupos de ocho",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "0.95",
+           "fontWeight": "430",
+           "color": "#203d55",
+           "fontSize": "clamp(47px, 6.8vw, 100px)",
+           "letterSpacing": "-0.075em",
+           "maxWidth": "8ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Yoga en grupos de ocho",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "3516c67d1h",
+         "type": "text",
+         "name": "Vinyasa, yin y clases para principiantes.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "17px",
+           "maxWidth": "27ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Vinyasa, yin y clases para principiantes."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "7f3111891i",
+         "type": "button",
+         "name": "Reservar mi primera clase",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 14px",
+           "color": "#203d55",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "border": "1px solid #203d55",
+           "borderRadius": "3px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Reservar mi primera clase",
+          "href": "#contacto"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "e6b640fe1e",
+       "type": "container",
+       "name": "Horario semanal",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "22px",
+         "background": "#ffffff",
+         "border": "1px solid #b8c8cf",
+         "padding": "24px"
+        },
+        "mobile": {
+         "padding": "19px 16px"
+        }
+       },
+       "content": {
+        "anchor": "horario"
+       },
+       "animation": null,
+       "children": [
+        {
+         "id": "0b76866c1d",
+         "type": "heading",
+         "name": "Horario semanal",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.03",
+           "fontWeight": "630",
+           "fontSize": "clamp(26px, 3vw, 42px)",
+           "letterSpacing": "-0.04em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Horario semanal",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e4f7925252",
+         "type": "container",
+         "name": "Bloques del horario",
+         "styles": {
+          "base": {
+           "display": "grid",
+           "gridTemplateColumns": "1.2fr 1fr",
+           "gap": "48px",
+           "alignItems": "start"
+          },
+          "mobile": {
+           "gridTemplateColumns": "minmax(0, 1fr)",
+           "gap": "22px"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "25930c184p",
+           "type": "container",
+           "name": "Entre semana",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "8px",
+             "minWidth": "0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "f01b1a8949",
+             "type": "text",
+             "name": "Entre semana",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "13px",
+               "lineHeight": "1.5",
+               "color": "#355672",
+               "fontWeight": "700",
+               "letterSpacing": "0.07em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Entre semana"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "835675d44e",
+             "type": "container",
+             "name": "Vinyasa",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "b505c2d24c",
+               "type": "container",
+               "name": "Clase",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "56fc113f4a",
+                 "type": "heading",
+                 "name": "Vinyasa",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Vinyasa",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "40daf1314b",
+                 "type": "text",
+                 "name": "Lun–vie · Nivel medio",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Lun–vie · Nivel medio"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "cde8d6c14d",
+               "type": "text",
+               "name": "6:30",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "6:30"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b6dcefb54j",
+             "type": "container",
+             "name": "Yin",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "6d961b334h",
+               "type": "container",
+               "name": "Clase",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "833756e54f",
+                 "type": "heading",
+                 "name": "Yin",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Yin",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "50c944aa4g",
+                 "type": "text",
+                 "name": "Mar y jue · Todos los niveles",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Mar y jue · Todos los niveles"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "d42406684i",
+               "type": "text",
+               "name": "8:00",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "8:00"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "1be4a3984o",
+             "type": "container",
+             "name": "Vinyasa",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "69eebe6e4m",
+               "type": "container",
+               "name": "Clase",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "697995ba4k",
+                 "type": "heading",
+                 "name": "Vinyasa",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Vinyasa",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "64c05af74l",
+                 "type": "text",
+                 "name": "Lun, mié y vie · Nivel medio",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Lun, mié y vie · Nivel medio"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "eb8c82ef4n",
+               "type": "text",
+               "name": "17:30",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "17:30"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "1a4493bb51",
+           "type": "container",
+           "name": "Sábado",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "8px",
+             "minWidth": "0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "97195a844q",
+             "type": "text",
+             "name": "Sábado",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "13px",
+               "lineHeight": "1.5",
+               "color": "#355672",
+               "fontWeight": "700",
+               "letterSpacing": "0.07em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Sábado"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0fc204e74v",
+             "type": "container",
+             "name": "Principiantes",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "3f131ad44t",
+               "type": "container",
+               "name": "Clase",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "ca85120c4r",
+                 "type": "heading",
+                 "name": "Principiantes",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Principiantes",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "a7296b2e4s",
+                 "type": "text",
+                 "name": "Sáb · Desde cero",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Sáb · Desde cero"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "e302a85d4u",
+               "type": "text",
+               "name": "8:00",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "8:00"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "3606006950",
+             "type": "container",
+             "name": "Clase abierta",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "244a4c984y",
+               "type": "container",
+               "name": "Clase",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "818d32984w",
+                 "type": "heading",
+                 "name": "Clase abierta",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Clase abierta",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "a7c27bfb4x",
+                 "type": "text",
+                 "name": "Sáb · Todos los niveles",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Sáb · Todos los niveles"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "e390e9204z",
+               "type": "text",
+               "name": "10:00",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "10:00"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a0da6df91t",
+     "type": "section",
+     "name": "Primera clase",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#dfe9ed",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "52px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "1fr 0.85fr"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "22px"
+      }
+     },
+     "content": {
+      "anchor": "contacto"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "c8f8f3111l",
+       "type": "image",
+       "name": "Sala con esterillas en el suelo",
+       "styles": {
+        "base": {
+         "display": "block",
+         "width": "100%",
+         "objectFit": "cover",
+         "height": "340px",
+         "borderRadius": "0 110px 0 0"
+        },
+        "mobile": {
+         "height": "195px",
+         "borderRadius": "0 55px 0 0"
+        }
+       },
+       "content": {
+        "src": "https://images.unsplash.com/photo-1687783615494-b4a1f1af8b58?w=1400&q=80&auto=format&fit=crop",
+        "alt": "Sala con esterillas en el suelo"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "832a11b81s",
+       "type": "container",
+       "name": "Primera clase",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "13px",
+         "alignSelf": "center"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "24b816da1m",
+         "type": "text",
+         "name": "Antes de venir",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#203d55"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Antes de venir"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "649db5a51n",
+         "type": "heading",
+         "name": "Tu primera clase",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.03",
+           "fontWeight": "480",
+           "fontSize": "clamp(36px,5vw,68px)",
+           "letterSpacing": "-0.055em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Tu primera clase",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "34af819f1o",
+         "type": "text",
+         "name": "Traé ropa cómoda y agua. El estudio pone la esterilla y los bloques.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Traé ropa cómoda y agua. El estudio pone la esterilla y los bloques."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b4f75e5e1p",
+         "type": "text",
+         "name": "Clase suelta · ₡7 000",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontWeight": "700"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Clase suelta · ₡7 000"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "226335141q",
+         "type": "button",
+         "name": "Consultar por WhatsApp",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Consultar por WhatsApp",
+          "href": "https://wa.me/50600000000"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "1e658f8f1r",
+         "type": "text",
+         "name": "Número de demostración",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "13px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Número de demostración"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "244eb76e1z",
+     "type": "section",
+     "name": "Pie de página",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#f6f8f6",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "14px max(28px, calc((100% - 1100px) / 2))",
+       "borderTop": "1px solid #b8c8cf"
+      },
+      "mobile": {
+       "padding": "14px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "35ce2f3c1u",
+       "type": "text",
+       "name": "Respira",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Respira"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "1a820e441x",
+       "type": "container",
+       "name": "Enlaces del pie",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "8617a0c21v",
+         "type": "button",
+         "name": "Horario",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Horario",
+          "href": "#horario"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "c59595a31w",
+         "type": "button",
+         "name": "Primera clase",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Primera clase",
+          "href": "#contacto"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "38f6010a1y",
+       "type": "text",
+       "name": "Negocio de muestra",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Negocio de muestra"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "bb2601715j",
+   "type": "page",
+   "name": "Respira",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#203d55",
+     "background": "#f6f8f6"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Respira · Yoga in Los Yoses",
+    "lang": "en",
+    "description": "Small-group yoga in Los Yoses. Check the schedule for vinyasa, yin and beginner classes."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "8e024e901c",
+     "type": "section",
+     "name": "Navigation",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#f6f8f6",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "0",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "6px max(28px, calc((100% - 1100px) / 2))",
+       "borderBottom": "1px solid #b8c8cf"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "7c69e69b18",
+       "type": "button",
+       "name": "Respira",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "center",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "500",
+         "fontSize": "25px",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {
+         "alignSelf": "flex-start"
+        }
+       },
+       "content": {
+        "text": "Respira",
+        "href": "#home"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "ae6d2c901b",
+       "type": "container",
+       "name": "Links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "53fe803719",
+         "type": "button",
+         "name": "Schedule",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "5px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Schedule",
+          "href": "#schedule"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "2df8762e1a",
+         "type": "button",
+         "name": "First class",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "5px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "First class",
+          "href": "#contact"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b09ad0771k",
+     "type": "section",
+     "name": "Cover and schedule",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#f6f8f6",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "55px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "0.75fr 1.25fr",
+       "alignItems": "start"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "28px"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "e093878e1j",
+       "type": "container",
+       "name": "Bienvenida",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "17px",
+         "paddingTop": "22px"
+        },
+        "mobile": {
+         "paddingTop": "0"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "8535eeca1f",
+         "type": "text",
+         "name": "Yoga studio · Los Yoses",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#203d55"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Yoga studio · Los Yoses"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "d2b45c1b1g",
+         "type": "heading",
+         "name": "Yoga in groups of eight",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "0.95",
+           "fontWeight": "430",
+           "color": "#203d55",
+           "fontSize": "clamp(47px, 6.8vw, 100px)",
+           "letterSpacing": "-0.075em",
+           "maxWidth": "8ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Yoga in groups of eight",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "3516c67d1h",
+         "type": "text",
+         "name": "Vinyasa, yin and beginner classes.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "17px",
+           "maxWidth": "27ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Vinyasa, yin and beginner classes."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "7f3111891i",
+         "type": "button",
+         "name": "Book my first class",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 14px",
+           "color": "#203d55",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "border": "1px solid #203d55",
+           "borderRadius": "3px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Book my first class",
+          "href": "#contact"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "e6b640fe1e",
+       "type": "container",
+       "name": "Weekly schedule",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "22px",
+         "background": "#ffffff",
+         "border": "1px solid #b8c8cf",
+         "padding": "24px"
+        },
+        "mobile": {
+         "padding": "19px 16px"
+        }
+       },
+       "content": {
+        "anchor": "schedule"
+       },
+       "animation": null,
+       "children": [
+        {
+         "id": "0b76866c1d",
+         "type": "heading",
+         "name": "Weekly schedule",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.03",
+           "fontWeight": "630",
+           "fontSize": "clamp(26px, 3vw, 42px)",
+           "letterSpacing": "-0.04em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Weekly schedule",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e4f7925252",
+         "type": "container",
+         "name": "Schedule groups",
+         "styles": {
+          "base": {
+           "display": "grid",
+           "gridTemplateColumns": "1.2fr 1fr",
+           "gap": "48px",
+           "alignItems": "start"
+          },
+          "mobile": {
+           "gridTemplateColumns": "minmax(0, 1fr)",
+           "gap": "22px"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "25930c184p",
+           "type": "container",
+           "name": "Weekdays",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "8px",
+             "minWidth": "0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "f01b1a8949",
+             "type": "text",
+             "name": "Weekdays",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "13px",
+               "lineHeight": "1.5",
+               "color": "#355672",
+               "fontWeight": "700",
+               "letterSpacing": "0.07em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Weekdays"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "835675d44e",
+             "type": "container",
+             "name": "Vinyasa",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "b505c2d24c",
+               "type": "container",
+               "name": "Class",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "56fc113f4a",
+                 "type": "heading",
+                 "name": "Vinyasa",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Vinyasa",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "40daf1314b",
+                 "type": "text",
+                 "name": "Mon–Fri · Intermediate",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Mon–Fri · Intermediate"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "cde8d6c14d",
+               "type": "text",
+               "name": "6:30",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "6:30"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b6dcefb54j",
+             "type": "container",
+             "name": "Yin",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "6d961b334h",
+               "type": "container",
+               "name": "Class",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "833756e54f",
+                 "type": "heading",
+                 "name": "Yin",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Yin",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "50c944aa4g",
+                 "type": "text",
+                 "name": "Tue and Thu · All levels",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Tue and Thu · All levels"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "d42406684i",
+               "type": "text",
+               "name": "8:00",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "8:00"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "1be4a3984o",
+             "type": "container",
+             "name": "Vinyasa",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "69eebe6e4m",
+               "type": "container",
+               "name": "Class",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "697995ba4k",
+                 "type": "heading",
+                 "name": "Vinyasa",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Vinyasa",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "64c05af74l",
+                 "type": "text",
+                 "name": "Mon, Wed and Fri · Intermediate",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Mon, Wed and Fri · Intermediate"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "eb8c82ef4n",
+               "type": "text",
+               "name": "17:30",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "17:30"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "1a4493bb51",
+           "type": "container",
+           "name": "Saturday",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "8px",
+             "minWidth": "0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "97195a844q",
+             "type": "text",
+             "name": "Saturday",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "13px",
+               "lineHeight": "1.5",
+               "color": "#355672",
+               "fontWeight": "700",
+               "letterSpacing": "0.07em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Saturday"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0fc204e74v",
+             "type": "container",
+             "name": "Beginners",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "3f131ad44t",
+               "type": "container",
+               "name": "Class",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "ca85120c4r",
+                 "type": "heading",
+                 "name": "Beginners",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Beginners",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "a7296b2e4s",
+                 "type": "text",
+                 "name": "Sat · First-timers welcome",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Sat · First-timers welcome"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "e302a85d4u",
+               "type": "text",
+               "name": "8:00",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "8:00"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "3606006950",
+             "type": "container",
+             "name": "Open class",
+             "styles": {
+              "base": {
+               "display": "grid",
+               "gridTemplateColumns": "minmax(0, 1fr) auto",
+               "gap": "12px",
+               "alignItems": "start",
+               "borderTop": "1px solid #c7d2da",
+               "padding": "15px 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "244a4c984y",
+               "type": "container",
+               "name": "Class",
+               "styles": {
+                "base": {
+                 "display": "flex",
+                 "flexDirection": "column",
+                 "gap": "5px",
+                 "minWidth": "0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": [
+                {
+                 "id": "818d32984w",
+                 "type": "heading",
+                 "name": "Open class",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "19px",
+                   "fontWeight": "720",
+                   "lineHeight": "1.2",
+                   "letterSpacing": "-0.02em"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Open class",
+                  "level": 3
+                 },
+                 "animation": null,
+                 "children": []
+                },
+                {
+                 "id": "a7c27bfb4x",
+                 "type": "text",
+                 "name": "Sat · All levels",
+                 "styles": {
+                  "base": {
+                   "margin": "0",
+                   "fontSize": "14px",
+                   "lineHeight": "1.5"
+                  },
+                  "mobile": {}
+                 },
+                 "content": {
+                  "text": "Sat · All levels"
+                 },
+                 "animation": null,
+                 "children": []
+                }
+               ]
+              },
+              {
+               "id": "e390e9204z",
+               "type": "text",
+               "name": "10:00",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "16px",
+                 "lineHeight": "1.5",
+                 "fontWeight": "750",
+                 "whiteSpace": "nowrap"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "10:00"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a0da6df91t",
+     "type": "section",
+     "name": "First class",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#dfe9ed",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "52px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "1fr 0.85fr"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "22px"
+      }
+     },
+     "content": {
+      "anchor": "contact"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "c8f8f3111l",
+       "type": "image",
+       "name": "Studio floor with yoga mats",
+       "styles": {
+        "base": {
+         "display": "block",
+         "width": "100%",
+         "objectFit": "cover",
+         "height": "340px",
+         "borderRadius": "0 110px 0 0"
+        },
+        "mobile": {
+         "height": "195px",
+         "borderRadius": "0 55px 0 0"
+        }
+       },
+       "content": {
+        "src": "https://images.unsplash.com/photo-1687783615494-b4a1f1af8b58?w=1400&q=80&auto=format&fit=crop",
+        "alt": "Studio floor with yoga mats"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "832a11b81s",
+       "type": "container",
+       "name": "First class",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "13px",
+         "alignSelf": "center"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "24b816da1m",
+         "type": "text",
+         "name": "Before you visit",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#203d55"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Before you visit"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "649db5a51n",
+         "type": "heading",
+         "name": "Your first class",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.03",
+           "fontWeight": "480",
+           "fontSize": "clamp(36px,5vw,68px)",
+           "letterSpacing": "-0.055em"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Your first class",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "34af819f1o",
+         "type": "text",
+         "name": "Bring comfortable clothes and water. We provide mats and blocks.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Bring comfortable clothes and water. We provide mats and blocks."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b4f75e5e1p",
+         "type": "text",
+         "name": "Drop-in class · ₡7 000",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontWeight": "700"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Drop-in class · ₡7 000"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "226335141q",
+         "type": "button",
+         "name": "Ask via WhatsApp",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ask via WhatsApp",
+          "href": "https://wa.me/50600000000"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "1e658f8f1r",
+         "type": "text",
+         "name": "Sample phone number",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "13px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Sample phone number"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "244eb76e1z",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#203d55",
+       "background": "#f6f8f6",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "14px max(28px, calc((100% - 1100px) / 2))",
+       "borderTop": "1px solid #b8c8cf"
+      },
+      "mobile": {
+       "padding": "14px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "35ce2f3c1u",
+       "type": "text",
+       "name": "Respira",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Respira"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "1a820e441x",
+       "type": "container",
+       "name": "Footer links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "8617a0c21v",
+         "type": "button",
+         "name": "Schedule",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Schedule",
+          "href": "#schedule"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "c59595a31w",
+         "type": "button",
+         "name": "First class",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "First class",
+          "href": "#contact"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "38f6010a1y",
+       "type": "text",
+       "name": "Example business",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Example business"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

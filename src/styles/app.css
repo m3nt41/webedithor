@@ -718,15 +718,25 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #galeria .gal-cuerpo { overflow: auto; padding: 4px 24px 20px; }
 #galeria h3 { margin: 14px 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9a9aa8; }
 #galeria .gal-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
-#galeria .gal-tarjeta { position: relative; }
-#galeria .gal-elegir { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; overflow: hidden; background: var(--panel-2); color: inherit; border: 1px solid var(--borde); border-radius: 10px; cursor: pointer; text-align: left; font: inherit; }
-#galeria .gal-elegir:hover, #galeria .gal-elegir:focus-visible { border-color: var(--acento); outline: none; }
-#galeria .gal-mini { display: block; aspect-ratio: 1280 / 820; background: #fff; border-bottom: 1px solid var(--borde); }
-#galeria .gal-blanco { display: grid; place-items: center; background: #1d1e23; color: #77787f; }
-#galeria .gal-blanco svg { width: 34px; height: 34px; }
+#galeria .gal-coleccion { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+#galeria .gal-titular { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+#galeria .gal-titular h3 { margin: 0; }
+#galeria .gal-tarjeta { position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--panel-2); border: 1px solid var(--borde); border-radius: 10px; }
+#galeria .gal-ver { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 0; overflow: hidden; background: none; color: inherit; border: 1px solid transparent; border-radius: 9px 9px 0 0; cursor: pointer; text-align: left; font: inherit; }
+#galeria .gal-ver:hover, #galeria .gal-ver:focus-visible { border-color: var(--acento); outline: none; }
+#galeria .gal-mini { display: block; width: 100%; aspect-ratio: 1280 / 820; background: #fff; border-bottom: 1px solid var(--borde); }
 #galeria .gal-nombre { display: block; padding: 10px 12px 0; font-weight: 600; font-size: 14px; }
 #galeria .gal-desc { display: block; padding: 3px 12px 12px; color: #9a9aa8; font-size: 12px; line-height: 1.4; }
 #galeria .gal-nombre:last-child { padding-bottom: 12px; }
+#galeria .gal-coleccion .gal-nombre { font-size: 16px; }
+#galeria .gal-elegir, #galeria .gal-secundario, #gal-previa button { background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 6px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+#galeria .gal-elegir { align-self: flex-start; margin: 4px 12px 12px; }
+#galeria .gal-ver-texto { margin: auto 12px 6px; color: var(--acento-claro); font-size: 12px; text-decoration: underline; text-underline-offset: .2em; }
+#galeria .gal-secundario { display: inline-flex; align-items: center; gap: 6px; }
+#galeria .gal-secundario svg { width: 16px; height: 16px; }
+#galeria .gal-clasicas { margin: 18px 0 12px; padding: 10px 0; border-block: 1px solid var(--linea); }
+#galeria .gal-clasicas summary { cursor: pointer; color: #c8c9d1; font-size: 13px; }
+#galeria .gal-clasicas[open] .gal-rejilla { margin-top: 12px; }
 #galeria .gal-quitar { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; background: rgba(14,15,18,.85); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; opacity: 0; }
 #galeria .gal-tarjeta:hover .gal-quitar, #galeria .gal-quitar:focus-visible { opacity: 1; }
 #galeria .gal-opciones { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px; background: rgba(14,15,18,.92); border: 1px solid var(--acento); border-radius: 10px; }
@@ -739,6 +749,25 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #galeria .gal-nota { color: #8a8b96; font-size: 12px; }
 #galeria .gal-pie button { background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; font-size: 13px; white-space: nowrap; }
 #galeria .gal-pie button:hover { border-color: var(--borde-2); }
+
+#gal-previa { display: none; width: min(1280px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; background: var(--panel); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 12px; }
+#gal-previa[open] { display: flex; flex-direction: column; }
+#gal-previa::backdrop { background: rgba(0,0,0,.65); }
+#gal-previa .gal-previa-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--linea); }
+#gal-previa h2 { margin: 0 auto 0 0; font-size: 16px; }
+#gal-previa .gal-previa-vistas { display: flex; gap: 4px; }
+#gal-previa button[aria-pressed="true"] { border-color: var(--acento); }
+#gal-previa .gal-aplicar { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+#gal-previa .gal-previa-escenario { min-height: 0; flex: 1; display: flex; justify-content: center; background: #0e0e12; }
+#gal-previa iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+#gal-previa.gal-previa-movil iframe { width: min(390px, 100%); }
+@media (max-width: 960px) { #galeria .gal-coleccion { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  #galeria .gal-cab, #galeria .gal-cuerpo, #galeria .gal-pie { padding-inline: 14px; }
+  #galeria .gal-coleccion { grid-template-columns: minmax(0, 1fr); }
+  #galeria .gal-pie { flex-wrap: wrap; }
+  #galeria .gal-nota, #gal-previa h2 { flex-basis: 100%; }
+}
 
 /* Aviso con "Deshacer" tras usar una plantilla */
 #toast-deshacer { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 2001; display: flex; align-items: center; gap: 12px; padding: 7px 8px 7px 14px; background: #24242c; border: 1px solid var(--borde); border-radius: 8px; color: #e8e8ee; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.5); }

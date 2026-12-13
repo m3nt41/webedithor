@@ -1,0 +1,2895 @@
+{
+ "id": "barva",
+ "orden": 11,
+ "coleccion": true,
+ "nombre": {
+  "es": "Barva · Cafetería",
+  "en": "Barva · Café"
+ },
+ "descripcion": {
+  "es": "Una foto a toda página abre paso a la carta y las ubicaciones.",
+  "en": "A full-bleed photo leads into the menu and locations."
+ },
+ "paginas": {
+  "es": {
+   "id": "a177c0e91v",
+   "type": "page",
+   "name": "Café de Barva",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#173a2e",
+     "background": "#f1ebdf"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Café de Barva · Carta y ubicaciones",
+    "lang": "es",
+    "description": "Café tostado en Escalante, espresso, filtrados y desayunos. Consultá la carta de Café de Barva y los horarios de sus dos barras."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "feca702c7",
+     "type": "section",
+     "name": "Aviso de fin de semana",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f1ebdf",
+       "background": "#173a2e",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "5px 16px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "center",
+       "padding": "7px 20px",
+       "fontSize": "13px"
+      },
+      "mobile": {}
+     },
+     "content": {
+      "anchor": "aviso"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "2ae440e35",
+       "type": "text",
+       "name": "Escalante · Domingo 8:00–14:00",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Escalante · Domingo 8:00–14:00"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d8ad1cb56",
+       "type": "button",
+       "name": "Ver horarios",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "0",
+         "lineHeight": "1.35",
+         "padding": "3px 0",
+         "color": "inherit",
+         "textDecoration": "underline",
+         "fontWeight": "650",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Ver horarios",
+        "href": "#locales"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "7cdd5f7d4",
+     "type": "section",
+     "name": "Navegación",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#173a2e",
+       "background": "#f1ebdf",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 20px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "4px max(28px, calc((100% - 1100px) / 2))"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "281bd9890",
+       "type": "button",
+       "name": "Barva",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "850",
+         "fontSize": "24px",
+         "letterSpacing": "-0.045em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Barva",
+        "href": "#inicio"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "8f37be2e3",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "512dbfa61",
+         "type": "button",
+         "name": "Carta",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Carta",
+          "href": "#carta"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6311d28c2",
+         "type": "button",
+         "name": "Locales",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Locales",
+          "href": "#locales"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "55aa3493e",
+     "type": "section",
+     "name": "Portada inmersiva",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f1ebdf",
+       "background": "#173a2e",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "20px",
+       "minHeight": "min(76vh, 670px)",
+       "justifyContent": "end",
+       "padding": "72px max(28px, calc((100% - 1100px) / 2))",
+       "fondoImagen": "https://images.unsplash.com/photo-1521017432531-fbd92d768814",
+       "fondoAjuste": "cover",
+       "fondoPosicion": "center",
+       "fondoCapa": "58"
+      },
+      "mobile": {
+       "minHeight": "455px",
+       "padding": "42px 20px",
+       "fondoPosicion": "center"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "21665ef5d",
+       "type": "container",
+       "name": "Título y carta",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "20px",
+         "maxWidth": "740px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "029f0f5d8",
+         "type": "text",
+         "name": "Tostado en Escalante",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#f1ebdf"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Tostado en Escalante"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "7dfc5ee49",
+         "type": "heading",
+         "name": "Café de Barva",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "0.86",
+           "fontWeight": "740",
+           "fontSize": "clamp(64px, 12vw, 170px)",
+           "letterSpacing": "-0.06em",
+           "maxWidth": "6ch",
+           "color": "#f1ebdf"
+          },
+          "mobile": {
+           "fontSize": "clamp(57px, 14vw, 92px)"
+          }
+         },
+         "content": {
+          "text": "Café de Barva",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "8a5b64a6c",
+         "type": "container",
+         "name": "Introducción",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "flexWrap": "wrap",
+           "gap": "15px 24px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "372533f6a",
+           "type": "text",
+           "name": "Espresso, filtrados y desayunos.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.5",
+             "fontSize": "17px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Espresso, filtrados y desayunos."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9318232db",
+           "type": "button",
+           "name": "Ver la carta",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "flex-start",
+             "minHeight": "44px",
+             "lineHeight": "1.35",
+             "padding": "12px 18px",
+             "color": "#173a2e",
+             "textDecoration": "none",
+             "fontWeight": "650",
+             "background": "#f1ebdf"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Ver la carta",
+            "href": "#carta"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aa5f63f51b",
+     "type": "section",
+     "name": "Carta por categorías",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#173a2e",
+       "background": "#e6dece",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))",
+       "borderBottom": "1px solid #b8b4a6"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "carta"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "d37b8fb4f",
+       "type": "heading",
+       "name": "La carta",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "clamp(38px, 7vw, 80px)",
+         "fontWeight": "800",
+         "lineHeight": "1.02",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "La carta",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "82bf19731a",
+       "type": "container",
+       "name": "Categorías",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1.25fr 1fr",
+         "gap": "52px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ead3725311",
+         "type": "container",
+         "name": "Café",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "5px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "060afabag",
+           "type": "heading",
+           "name": "Café",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Café",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4c696401l",
+           "type": "container",
+           "name": "Espresso",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d3e4d253j",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "0724f1b7h",
+               "type": "heading",
+               "name": "Espresso",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Espresso",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "e77a8b41i",
+               "type": "text",
+               "name": "Notas de chocolate y panela",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Notas de chocolate y panela"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "c938ce3ck",
+             "type": "text",
+             "name": "₡1 400",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡1 400"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "1cdec5cfq",
+           "type": "container",
+           "name": "Flat white",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "969619f0o",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "e868384em",
+               "type": "heading",
+               "name": "Flat white",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Flat white",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "1d33b3e4n",
+               "type": "text",
+               "name": "Doble ristretto y leche texturizada",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Doble ristretto y leche texturizada"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "c0fa136bp",
+             "type": "text",
+             "name": "₡2 300",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡2 300"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "71e8bd3cv",
+           "type": "container",
+           "name": "Filtrado V60",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "519eff52t",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "66a76ba4r",
+               "type": "heading",
+               "name": "Filtrado V60",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Filtrado V60",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "58b21b55s",
+               "type": "text",
+               "name": "El lote de la semana",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "El lote de la semana"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "869980f9u",
+             "type": "text",
+             "name": "₡2 600",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡2 600"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "ad8b564d10",
+           "type": "container",
+           "name": "Cold brew",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d1a19cf9y",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "2cb1aaa3w",
+               "type": "heading",
+               "name": "Cold brew",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Cold brew",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "3e563474x",
+               "type": "text",
+               "name": "18 horas en frío",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "18 horas en frío"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "c79d362ez",
+             "type": "text",
+             "name": "₡2 400",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡2 400"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "672c9c8919",
+         "type": "container",
+         "name": "Para comer",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "58cfcd0612",
+           "type": "heading",
+           "name": "Para comer",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Para comer",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "def6dc2a17",
+           "type": "container",
+           "name": "Tostada de masa madre",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "0134026215",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "de6be14a13",
+               "type": "heading",
+               "name": "Tostada de masa madre",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Tostada de masa madre",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "2c55067214",
+               "type": "text",
+               "name": "Aguacate, huevo pochado y chile",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Aguacate, huevo pochado y chile"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b6dd93cd16",
+             "type": "text",
+             "name": "₡4 200",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡4 200"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "6fb61f2b18",
+           "type": "image",
+           "name": "Tostada con huevo y aguacate",
+           "styles": {
+            "base": {
+             "width": "100%",
+             "objectFit": "cover",
+             "display": "block",
+             "height": "160px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "src": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900&q=80&auto=format&fit=crop",
+            "alt": "Tostada con huevo y aguacate"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "96386ba21o",
+     "type": "section",
+     "name": "Dos sedes",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#173a2e",
+       "background": "#f1ebdf",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "locales"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "bfdee94a1c",
+       "type": "heading",
+       "name": "Dónde estamos",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "clamp(28px, 4vw, 50px)",
+         "fontWeight": "720",
+         "lineHeight": "1.02",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Dónde estamos",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d887818f1n",
+       "type": "container",
+       "name": "Sucursales",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "42px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "e5eb86571h",
+         "type": "container",
+         "name": "Escalante",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "borderTop": "1px solid #cbd2c6",
+           "padding": "18px 0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2eb856f71d",
+           "type": "heading",
+           "name": "Escalante",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Escalante",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b7be5a791e",
+           "type": "text",
+           "name": "Calle 33, frente al parque Francia",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Calle 33, frente al parque Francia"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9998434e1f",
+           "type": "text",
+           "name": "Lun–vie 7:00–19:00 · Sáb 8:00–19:00 · Dom 8:00–14:00",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "14px",
+             "lineHeight": "1.5",
+             "whiteSpace": "normal"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Lun–vie 7:00–19:00 · Sáb 8:00–19:00 · Dom 8:00–14:00"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9c6914911g",
+           "type": "button",
+           "name": "Cómo llegar",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "color": "#345342",
+             "border": "1px solid #345342"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Cómo llegar",
+            "href": "https://www.google.com/maps/search/?api=1&query=Parque%20Francia%2C%20Barrio%20Escalante%2C%20Costa%20Rica"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "b37b63311m",
+         "type": "container",
+         "name": "Santa Ana",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "borderTop": "1px solid #cbd2c6",
+           "padding": "18px 0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "0021e8451i",
+           "type": "heading",
+           "name": "Santa Ana",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Santa Ana",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9bd114ce1j",
+           "type": "text",
+           "name": "Centro comercial Río Oro, local 4",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Centro comercial Río Oro, local 4"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "962babe61k",
+           "type": "text",
+           "name": "Lun–vie 7:30–18:00 · Sáb 8:00–18:00",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "14px",
+             "lineHeight": "1.5",
+             "whiteSpace": "normal"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Lun–vie 7:30–18:00 · Sáb 8:00–18:00"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "41bc93621l",
+           "type": "button",
+           "name": "Cómo llegar",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "color": "#345342",
+             "border": "1px solid #345342"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Cómo llegar",
+            "href": "https://www.google.com/maps/search/?api=1&query=R%C3%ADo%20Oro%2C%20Santa%20Ana%2C%20Costa%20Rica"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4109c4cbk",
+     "type": "section",
+     "name": "Pie de página",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f1ebdf",
+       "background": "#173a2e",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "16px max(28px, calc((100% - 1100px) / 2))"
+      },
+      "mobile": {
+       "padding": "16px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "64e5c89df",
+       "type": "text",
+       "name": "Barva",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Barva"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "e2460c09i",
+       "type": "container",
+       "name": "Enlaces del pie",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1e6df1dag",
+         "type": "button",
+         "name": "Carta",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Carta",
+          "href": "#carta"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "5d80bd22h",
+         "type": "button",
+         "name": "Locales",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Locales",
+          "href": "#locales"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "25e60a64j",
+       "type": "text",
+       "name": "Negocio de muestra",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Negocio de muestra"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "a177c0e91v",
+   "type": "page",
+   "name": "Barva Coffee",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#173a2e",
+     "background": "#f1ebdf"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Barva Coffee · Menu and locations",
+    "lang": "en",
+    "description": "Coffee roasted in Escalante, plus espresso, filter coffee and breakfast. See the Barva Coffee menu and hours for both cafés."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "feca702c7",
+     "type": "section",
+     "name": "Weekend hours notice",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f1ebdf",
+       "background": "#173a2e",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "5px 16px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "center",
+       "padding": "7px 20px",
+       "fontSize": "13px"
+      },
+      "mobile": {}
+     },
+     "content": {
+      "anchor": "notice"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "2ae440e35",
+       "type": "text",
+       "name": "Escalante · Sunday 8 am–2 pm",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Escalante · Sunday 8 am–2 pm"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d8ad1cb56",
+       "type": "button",
+       "name": "See opening hours",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "0",
+         "lineHeight": "1.35",
+         "padding": "3px 0",
+         "color": "inherit",
+         "textDecoration": "underline",
+         "fontWeight": "650",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "See opening hours",
+        "href": "#locations"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "7cdd5f7d4",
+     "type": "section",
+     "name": "Navigation",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#173a2e",
+       "background": "#f1ebdf",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 20px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "4px max(28px, calc((100% - 1100px) / 2))"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "281bd9890",
+       "type": "button",
+       "name": "Barva",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "850",
+         "fontSize": "24px",
+         "letterSpacing": "-0.045em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Barva",
+        "href": "#home"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "8f37be2e3",
+       "type": "container",
+       "name": "Links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "512dbfa61",
+         "type": "button",
+         "name": "Menu",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Menu",
+          "href": "#menu"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6311d28c2",
+         "type": "button",
+         "name": "Locations",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Locations",
+          "href": "#locations"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "55aa3493e",
+     "type": "section",
+     "name": "Photo cover",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f1ebdf",
+       "background": "#173a2e",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "20px",
+       "minHeight": "min(76vh, 670px)",
+       "justifyContent": "end",
+       "padding": "72px max(28px, calc((100% - 1100px) / 2))",
+       "fondoImagen": "https://images.unsplash.com/photo-1521017432531-fbd92d768814",
+       "fondoAjuste": "cover",
+       "fondoPosicion": "center",
+       "fondoCapa": "58"
+      },
+      "mobile": {
+       "minHeight": "455px",
+       "padding": "42px 20px",
+       "fondoPosicion": "center"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "21665ef5d",
+       "type": "container",
+       "name": "Title and menu",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "20px",
+         "maxWidth": "740px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "029f0f5d8",
+         "type": "text",
+         "name": "Roasted in Escalante",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#f1ebdf"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Roasted in Escalante"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "7dfc5ee49",
+         "type": "heading",
+         "name": "Barva Coffee",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "0.86",
+           "fontWeight": "740",
+           "fontSize": "clamp(64px, 12vw, 170px)",
+           "letterSpacing": "-0.06em",
+           "maxWidth": "6ch",
+           "color": "#f1ebdf"
+          },
+          "mobile": {
+           "fontSize": "clamp(57px, 14vw, 92px)"
+          }
+         },
+         "content": {
+          "text": "Barva Coffee",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "8a5b64a6c",
+         "type": "container",
+         "name": "Introduction",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "flexWrap": "wrap",
+           "gap": "15px 24px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "372533f6a",
+           "type": "text",
+           "name": "Espresso, filter coffee and breakfast.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.5",
+             "fontSize": "17px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Espresso, filter coffee and breakfast."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9318232db",
+           "type": "button",
+           "name": "View the menu",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "flex-start",
+             "minHeight": "44px",
+             "lineHeight": "1.35",
+             "padding": "12px 18px",
+             "color": "#173a2e",
+             "textDecoration": "none",
+             "fontWeight": "650",
+             "background": "#f1ebdf"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "View the menu",
+            "href": "#menu"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "aa5f63f51b",
+     "type": "section",
+     "name": "Menu by category",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#173a2e",
+       "background": "#e6dece",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))",
+       "borderBottom": "1px solid #b8b4a6"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "menu"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "d37b8fb4f",
+       "type": "heading",
+       "name": "The menu",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "clamp(38px, 7vw, 80px)",
+         "fontWeight": "800",
+         "lineHeight": "1.02",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "The menu",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "82bf19731a",
+       "type": "container",
+       "name": "Categories",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1.25fr 1fr",
+         "gap": "52px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ead3725311",
+         "type": "container",
+         "name": "Coffee",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "5px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "060afabag",
+           "type": "heading",
+           "name": "Coffee",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Coffee",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4c696401l",
+           "type": "container",
+           "name": "Espresso",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d3e4d253j",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "0724f1b7h",
+               "type": "heading",
+               "name": "Espresso",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Espresso",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "e77a8b41i",
+               "type": "text",
+               "name": "Chocolate and raw cane sugar notes",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Chocolate and raw cane sugar notes"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "c938ce3ck",
+             "type": "text",
+             "name": "₡1 400",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡1 400"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "1cdec5cfq",
+           "type": "container",
+           "name": "Flat white",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "969619f0o",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "e868384em",
+               "type": "heading",
+               "name": "Flat white",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Flat white",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "1d33b3e4n",
+               "type": "text",
+               "name": "Double ristretto and steamed milk",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Double ristretto and steamed milk"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "c0fa136bp",
+             "type": "text",
+             "name": "₡2 300",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡2 300"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "71e8bd3cv",
+           "type": "container",
+           "name": "V60 pour-over",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "519eff52t",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "66a76ba4r",
+               "type": "heading",
+               "name": "V60 pour-over",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "V60 pour-over",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "58b21b55s",
+               "type": "text",
+               "name": "This week's batch",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "This week's batch"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "869980f9u",
+             "type": "text",
+             "name": "₡2 600",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡2 600"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "ad8b564d10",
+           "type": "container",
+           "name": "Cold brew",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d1a19cf9y",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "2cb1aaa3w",
+               "type": "heading",
+               "name": "Cold brew",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Cold brew",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "3e563474x",
+               "type": "text",
+               "name": "Cold-steeped for 18 hours",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Cold-steeped for 18 hours"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "c79d362ez",
+             "type": "text",
+             "name": "₡2 400",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡2 400"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "672c9c8919",
+         "type": "container",
+         "name": "Food",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "58cfcd0612",
+           "type": "heading",
+           "name": "Food",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Food",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "def6dc2a17",
+           "type": "container",
+           "name": "Sourdough toast",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #cbd2c6",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "0134026215",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "de6be14a13",
+               "type": "heading",
+               "name": "Sourdough toast",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Sourdough toast",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "2c55067214",
+               "type": "text",
+               "name": "Avocado, poached egg and chili",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Avocado, poached egg and chili"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b6dd93cd16",
+             "type": "text",
+             "name": "₡4 200",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡4 200"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "6fb61f2b18",
+           "type": "image",
+           "name": "Toast with avocado and egg",
+           "styles": {
+            "base": {
+             "width": "100%",
+             "objectFit": "cover",
+             "display": "block",
+             "height": "160px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "src": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900&q=80&auto=format&fit=crop",
+            "alt": "Toast with avocado and egg"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "96386ba21o",
+     "type": "section",
+     "name": "Two locations",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#173a2e",
+       "background": "#f1ebdf",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "locations"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "bfdee94a1c",
+       "type": "heading",
+       "name": "Find us",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "clamp(28px, 4vw, 50px)",
+         "fontWeight": "720",
+         "lineHeight": "1.02",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Find us",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d887818f1n",
+       "type": "container",
+       "name": "Locations",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "42px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "e5eb86571h",
+         "type": "container",
+         "name": "Escalante",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "borderTop": "1px solid #cbd2c6",
+           "padding": "18px 0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2eb856f71d",
+           "type": "heading",
+           "name": "Escalante",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Escalante",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b7be5a791e",
+           "type": "text",
+           "name": "33rd Street, across from France Park",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "33rd Street, across from France Park"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9998434e1f",
+           "type": "text",
+           "name": "Mon–Fri 7 am–7 pm · Sat 8 am–7 pm · Sun 8 am–2 pm",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "14px",
+             "lineHeight": "1.5",
+             "whiteSpace": "normal"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Mon–Fri 7 am–7 pm · Sat 8 am–7 pm · Sun 8 am–2 pm"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9c6914911g",
+           "type": "button",
+           "name": "Get directions",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "color": "#345342",
+             "border": "1px solid #345342"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Get directions",
+            "href": "https://www.google.com/maps/search/?api=1&query=Parque%20Francia%2C%20Barrio%20Escalante%2C%20Costa%20Rica"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "b37b63311m",
+         "type": "container",
+         "name": "Santa Ana",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "borderTop": "1px solid #cbd2c6",
+           "padding": "18px 0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "0021e8451i",
+           "type": "heading",
+           "name": "Santa Ana",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Santa Ana",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "9bd114ce1j",
+           "type": "text",
+           "name": "Río Oro shopping center, unit 4",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Río Oro shopping center, unit 4"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "962babe61k",
+           "type": "text",
+           "name": "Mon–Fri 7:30 am–6 pm · Sat 8 am–6 pm",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "14px",
+             "lineHeight": "1.5",
+             "whiteSpace": "normal"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Mon–Fri 7:30 am–6 pm · Sat 8 am–6 pm"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "41bc93621l",
+           "type": "button",
+           "name": "Get directions",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "color": "#345342",
+             "border": "1px solid #345342"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Get directions",
+            "href": "https://www.google.com/maps/search/?api=1&query=R%C3%ADo%20Oro%2C%20Santa%20Ana%2C%20Costa%20Rica"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4109c4cbk",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f1ebdf",
+       "background": "#173a2e",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "16px max(28px, calc((100% - 1100px) / 2))"
+      },
+      "mobile": {
+       "padding": "16px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "64e5c89df",
+       "type": "text",
+       "name": "Barva",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Barva"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "e2460c09i",
+       "type": "container",
+       "name": "Footer links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1e6df1dag",
+         "type": "button",
+         "name": "Menu",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Menu",
+          "href": "#menu"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "5d80bd22h",
+         "type": "button",
+         "name": "Locations",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Locations",
+          "href": "#locations"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "25e60a64j",
+       "type": "text",
+       "name": "Example business",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Example business"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

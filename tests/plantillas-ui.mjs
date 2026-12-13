@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Builder, By } from 'selenium-webdriver';
+import { Builder, By, Key, until } from 'selenium-webdriver';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,12 +28,15 @@ try {
     await d.get(url); await esperar(1200);
   };
 
-  // 1. Primera vez: sale sola, con En blanco + las 4 de fábrica; la X la cierra y no vuelve a salir sola
+  // 1. Primera vez: colecciones, página en blanco y plantillas clásicas
   await arrancar(EDITOR + '?galeria=1');
   comprueba(await abierta(), 'la primera vez la galería sale sola');
   const ids = await js(`return [...document.querySelectorAll('#gal-fabrica .gal-tarjeta')].map((t) => t.dataset.plantilla)`);
-  comprueba(JSON.stringify(ids) === JSON.stringify(['blanco', 'cafeteria', 'barberia', 'yoga', 'agencia']), `en blanco y las 4 de fábrica: ${ids}`);
-  comprueba(await js(`return document.querySelectorAll('#gal-fabrica .gal-mini').length`) === 5, 'cada una con su miniatura');
+  comprueba(JSON.stringify(ids) === JSON.stringify(['cafeteria', 'barberia', 'yoga', 'agencia']), `se conservan las cuatro clásicas: ${ids}`);
+  const nuevas = await js(`return [...document.querySelectorAll('#gal-coleccion .gal-tarjeta')].map((t) => t.dataset.plantilla)`);
+  comprueba(JSON.stringify(nuevas) === JSON.stringify(['barva', 'navaja', 'respira', 'trazo']), `se muestran primero las cuatro colecciones: ${nuevas}`);
+  comprueba(await d.findElement(By.id('gal-blanco')).isDisplayed(), 'empezar en blanco sigue a mano');
+  comprueba(await js(`return document.querySelectorAll('#gal-coleccion .gal-mini').length`) === 4, 'cada colección con su miniatura');
   comprueba((await d.findElement(By.css('#gal-mias')).getText()).includes('Guardar como plantilla'), 'Mis plantillas vacía explica cómo guardar una');
   await d.findElement(By.css('#gal-cerrar')).click(); await esperar(300);
   comprueba(!(await abierta()), 'la X la cierra');
@@ -45,6 +48,23 @@ try {
   comprueba(await boton.isDisplayed(), 'con la página vacía se ve «Empezar desde una plantilla»');
   await boton.click(); await esperar(800);
   comprueba(await abierta(), 'y abre la galería');
+
+  // Vista previa real: el proyecto abierto no cambia al ver un diseño o cambiar de ancho.
+  const previaRespira = By.css('#gal-coleccion [data-plantilla=respira] .gal-ver');
+  await d.findElement(previaRespira).click();
+  const marco = By.css('#gal-previa iframe');
+  const estado = await secciones();
+  comprueba(estado === 0 && await abierta(), 'abrir una vista previa no aplica la plantilla');
+  await d.findElement(By.css('#gal-previa [data-vista=mobile]')).click();
+  comprueba(await js("return document.querySelector('#gal-previa iframe').clientWidth") === 390, 'vista previa móvil de 390 px reales');
+  await d.switchTo().frame(await d.findElement(marco));
+  await d.wait(until.elementLocated(By.css('#horario')));
+  comprueba(await js("return !!document.querySelector('h1') && innerWidth === 390"), 'el export responde al ancho móvil');
+  await d.findElement(By.css('body')).sendKeys(Key.ESCAPE);
+  await d.switchTo().defaultContent();
+  await d.wait(async () => !await js("return Boolean(document.querySelector('#gal-previa'))"), 5000);
+  comprueba(await abierta() && await secciones() === estado, 'Escape desde el iframe devuelve a la galería sin cambiar la página');
+  await d.findElement(By.css('#gal-clasicas summary')).click();
 
   // 3. Página vacía + una plantilla = se pone sin preguntar; con ids nuevos y su idioma
   await tarjeta('barberia').click(); await esperar(900);
@@ -105,10 +125,20 @@ try {
   await arrancar(EDITOR, 'en');
   await d.findElement(By.css('.lienzo-plantilla')).click(); await esperar(900);
   const nombres = await js(`return [...document.querySelectorAll('#gal-fabrica .gal-nombre')].map((s) => s.textContent)`);
-  comprueba(nombres.includes('Barbershop') && nombres.includes('Blank'), `tarjetas en inglés: ${nombres}`);
+  comprueba(nombres.includes('Barbershop') && (await d.findElement(By.id('gal-blanco')).getText()).includes('Blank'), `tarjetas en inglés: ${nombres}`);
+  await d.findElement(By.css('#gal-clasicas summary')).click();
   await tarjeta('barberia').click(); await esperar(900);
   comprueba((await js(`return document.querySelector('#preview').textContent`)).includes('Haircuts and beards'), 'la barbería sale en inglés');
   comprueba(await js(`return !!document.querySelector('#preview #services') && !document.querySelector('#preview #servicios')`), 'con sus anclas en inglés');
+
+  await enMenu('#btn-plantillas');
+  await d.findElement(previaRespira).click();
+  const existente = await secciones();
+  await d.findElement(By.css('#gal-previa .gal-aplicar')).click();
+  await d.wait(until.elementIsVisible(await d.findElement(By.css('#galeria [data-op=anadir]'))));
+  comprueba(await secciones() === existente, 'desde la vista previa todavía se puede elegir cómo aplicarla');
+  await d.findElement(By.css('#galeria [data-op=nueva]')).click();
+  comprueba(await js(`return !!document.querySelector('#preview #schedule') && document.querySelector('#preview h1').textContent === 'Yoga in groups of eight'`), 'la colección carga en inglés desde la vista previa');
 } finally {
   await d.quit();
 }

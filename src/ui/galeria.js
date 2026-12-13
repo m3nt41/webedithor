@@ -12,10 +12,11 @@ import {
 } from '../core/plantillas.js';
 import { PLANTILLAS_GZ } from '../plantillas/plantillas-data.js';
 import { renderNode } from '../render/renderer.js';
-import { descargar } from '../export/exporter.js';
+import { descargar, exportHTML } from '../export/exporter.js';
 import { nombreVisible } from '../i18n/nombres.js';
 import { toast } from './plania.js';
 import { SVG_CERRAR, SVG_MAS } from './iconos.js';
+import { conPuente } from './vistaprevia.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -86,7 +87,7 @@ function plantillasDeFabrica() {
       const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
       const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
       return new Response(flujo).json();
-    })).catch(() => []);
+    }).map((p) => p.catch(() => null))).then((lista) => lista.filter(Boolean));
   }
   return fabrica;
 }
@@ -99,16 +100,24 @@ function miniatura(page) {
   caja.setAttribute('aria-hidden', 'true');
   caja.inert = true;
   const raiz = caja.attachShadow({ mode: 'open' });
-  const fondo = page.styles?.base?.background ?? '#fff';
   raiz.innerHTML = `<style>:host{display:block;overflow:hidden;pointer-events:none}.m{width:${ANCHO_MINI}px;height:${ALTO_MINI}px;overflow:hidden;transform-origin:0 0;color:#111;font:16px system-ui,sans-serif;line-height:normal;text-align:left;--lw:12.8px;--alto-v:${ALTO_MINI}px}img{max-width:100%;display:block}</style><div class="m"></div>`;
   const m = raiz.querySelector('.m');
-  m.style.background = fondo;
   // solo las primeras secciones: es lo que se ve y así no se dibuja la página entera
-  for (const s of page.children.slice(0, 4)) m.appendChild(renderNode(s, 'desktop'));
-  const ajustar = () => { const k = caja.clientWidth / ANCHO_MINI; if (k) m.style.transform = `scale(${k})`; };
-  requestAnimationFrame(ajustar);
-  new ResizeObserver(ajustar).observe(caja);
+  const dibujo = renderNode({ ...page, children: page.children.slice(0, 4) }, 'desktop');
+  dibujo.style.minHeight = '100%';
+  m.append(dibujo);
+  observadorMini.observe(caja);
   return caja;
+}
+
+const observadorMini = new ResizeObserver((entradas) => {
+  for (const { target, contentRect } of entradas) {
+    if (contentRect.width) target.shadowRoot.querySelector('.m').style.transform = `scale(${contentRect.width / ANCHO_MINI})`;
+  }
+});
+
+function limpiarTarjetas(lista) {
+  for (const mini of lista.querySelectorAll('.gal-mini')) observadorMini.unobserve(mini);
 }
 
 // ---------------------------------------------------------------- aviso con "Deshacer"
@@ -132,6 +141,7 @@ function avisoDeshacer(texto) {
 // ---------------------------------------------------------------- la galería
 let dlg = null;
 let modo = 'nueva'; // 'nueva' (Página nueva) | 'plantillas' (Plantillas…: ofrece añadir sus secciones)
+let turnoPintado = 0;
 
 /** ¿Sale sola al abrir el editor? Solo la primera vez, con nada guardado (ni dañado). Los navegadores manejados por
  *  tests (navigator.webdriver) no la ven, salvo que la página lleve ?galeria=1: si no, taparía todos los tests. */
@@ -162,8 +172,15 @@ function crear() {
       <button type="button" class="gal-x" id="gal-cerrar" title="${tr('comun.cerrar')}" aria-label="${tr('comun.cerrar')}">${SVG_CERRAR}</button>
     </header>
     <div class="gal-cuerpo">
-      <h3>${tr('galeria.deFabrica')}</h3>
-      <div class="gal-rejilla" id="gal-fabrica"></div>
+      <div class="gal-titular">
+        <h3>${tr('galeria.coleccion')}</h3>
+        <button type="button" id="gal-blanco" class="gal-secundario">${SVG_MAS}${tr('galeria.blanco')}</button>
+      </div>
+      <div class="gal-rejilla gal-coleccion" id="gal-coleccion" aria-busy="true"></div>
+      <details class="gal-clasicas" id="gal-clasicas">
+        <summary>${tr('galeria.clasicas')}</summary>
+        <div class="gal-rejilla" id="gal-fabrica"></div>
+      </details>
       <h3>${tr('galeria.mias')}</h3>
       <div class="gal-rejilla" id="gal-mias"></div>
     </div>
@@ -176,6 +193,17 @@ function crear() {
     </footer>`;
   document.body.append(dlg);
   dlg.querySelector('#gal-cerrar').addEventListener('click', () => dlg.close());
+  const blanco = dlg.querySelector('#gal-blanco');
+  blanco.addEventListener('click', () => elegir(blanco, { nombre: tr('galeria.blanco') }));
+  dlg.addEventListener('close', () => {
+    if (dlg.open) return;
+    turnoPintado++;
+    dlg.querySelectorAll('.gal-opciones').forEach((op) => op.remove());
+    for (const lista of dlg.querySelectorAll('.gal-rejilla')) {
+      limpiarTarjetas(lista);
+      lista.replaceChildren();
+    }
+  });
   // clic en el fondo oscuro (fuera de la caja) = cerrar
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.querySelector('#gal-exportar').addEventListener('click', () => {
@@ -195,19 +223,25 @@ function crear() {
   });
 }
 
-/** Una tarjeta: miniatura, nombre y descripción; al pulsar, se aplica (o se pregunta cómo, si la página tiene algo). */
+/** Una tarjeta abre su vista previa. La acción explícita usa la plantilla directamente. */
 function tarjeta({ id, nombre, descripcion, page, origen }) {
   const art = document.createElement('article');
   art.className = 'gal-tarjeta';
   art.dataset.plantilla = id;
+  const previa = document.createElement('button');
+  previa.type = 'button';
+  previa.className = 'gal-ver';
+  previa.innerHTML = `<span class="gal-nombre">${esc(nombre)}</span>${descripcion ? `<span class="gal-desc">${esc(descripcion)}</span>` : ''}<span class="gal-ver-texto">${tr('comun.vistaPrevia')}</span>`;
+  previa.prepend(miniatura(page));
+  previa.setAttribute('aria-label', tr('galeria.ver', { nombre }));
+  previa.addEventListener('click', () => verPlantilla(art, { nombre, page }));
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'gal-elegir';
-  btn.innerHTML = `<span class="gal-nombre">${esc(nombre)}</span>${descripcion ? `<span class="gal-desc">${esc(descripcion)}</span>` : ''}`;
-  if (page) btn.prepend(miniatura(page));
-  else { const b = document.createElement('span'); b.className = 'gal-mini gal-blanco'; b.innerHTML = SVG_MAS; btn.prepend(b); }
-  art.append(btn);
+  btn.textContent = tr('galeria.usarPlantilla');
+  btn.setAttribute('aria-label', tr('galeria.usarNombre', { nombre }));
   btn.addEventListener('click', () => elegir(art, { nombre, page }));
+  art.append(previa, btn);
   if (origen === 'mia') {
     const x = document.createElement('button');
     x.type = 'button';
@@ -224,20 +258,73 @@ function tarjeta({ id, nombre, descripcion, page, origen }) {
 }
 
 async function pintar() {
+  const turno = ++turnoPintado;
   const tiene = getState().page.children.length > 0;
   dlg.querySelector('#gal-sub').textContent = tr(modo === 'plantillas' && tiene ? 'galeria.subAnadir' : 'galeria.sub');
-  // de fábrica (con "En blanco" delante)
-  const fab = dlg.querySelector('#gal-fabrica');
-  fab.replaceChildren(tarjeta({ id: 'blanco', nombre: tr('galeria.blanco'), descripcion: tr('galeria.blancoDesc') }));
-  for (const p of await plantillasDeFabrica()) {
-    const d = deFabrica(p, idioma);
-    if (d.page) fab.append(tarjeta({ ...d, origen: 'fabrica' }));
-  }
-  // mías
   const lista = dlg.querySelector('#gal-mias');
+  limpiarTarjetas(lista);
   const m = misPlantillas().paginas;
   lista.replaceChildren(...m.map((x) => tarjeta({ id: x.id, nombre: x.nombre, page: x.page, origen: 'mia' })));
   if (!m.length) lista.innerHTML = `<p class="gal-vacia">${tr('galeria.miasVacia')}</p>`;
+
+  const coleccion = dlg.querySelector('#gal-coleccion');
+  coleccion.setAttribute('aria-busy', 'true');
+  const fabrica = await plantillasDeFabrica();
+  if (turno !== turnoPintado) return;
+  const clasicas = dlg.querySelector('#gal-fabrica');
+  const pintarGrupo = (destino, esColeccion) => {
+    limpiarTarjetas(destino);
+    const datos = fabrica.filter((p) => Boolean(p.coleccion) === esColeccion).map((p) => deFabrica(p, idioma));
+    destino.replaceChildren(...datos.filter((p) => p.page).map((p) => tarjeta({ ...p, origen: 'fabrica' })));
+  };
+  pintarGrupo(coleccion, true);
+  pintarGrupo(clasicas, false);
+  dlg.querySelector('#gal-clasicas').hidden = !clasicas.children.length;
+  if (!coleccion.children.length) coleccion.innerHTML = `<p class="gal-vacia">${tr('galeria.coleccionVacia')}</p>`;
+  coleccion.setAttribute('aria-busy', 'false');
+}
+
+function verPlantilla(art, { nombre, page }) {
+  const ventana = document.createElement('dialog');
+  ventana.id = 'gal-previa';
+  ventana.setAttribute('aria-labelledby', 'gal-previa-titulo');
+  ventana.innerHTML = `
+    <header class="gal-previa-cab">
+      <h2 id="gal-previa-titulo">${esc(nombre)}</h2>
+      <div class="gal-previa-vistas" role="group" aria-label="${tr('previa.modo')}">
+        <button type="button" data-vista="desktop" aria-pressed="true">${tr('comun.escritorio')}</button>
+        <button type="button" data-vista="mobile" aria-pressed="false">${tr('comun.movil')}</button>
+      </div>
+      <button type="button" class="gal-aplicar">${tr('galeria.usarPlantilla')}</button>
+      <button type="button" class="gal-volver">${tr('galeria.volver')}</button>
+    </header>
+    <div class="gal-previa-escenario">
+      <iframe title="${tr('galeria.ver', { nombre: esc(nombre) })}" sandbox="allow-scripts"></iframe>
+    </div>`;
+  document.body.append(ventana);
+  const marco = ventana.querySelector('iframe');
+  const alMensaje = (e) => {
+    if (e.source === marco.contentWindow && e.data?.vp === 'esc') ventana.close();
+  };
+  window.addEventListener('message', alMensaje);
+  ventana.addEventListener('close', () => {
+    window.removeEventListener('message', alMensaje);
+    ventana.remove();
+  }, { once: true });
+  const vistas = ventana.querySelectorAll('[data-vista]');
+  for (const boton of vistas) boton.addEventListener('click', () => {
+    ventana.classList.toggle('gal-previa-movil', boton.dataset.vista === 'mobile');
+    for (const vista of vistas) vista.setAttribute('aria-pressed', String(vista === boton));
+  });
+  ventana.querySelector('.gal-aplicar').addEventListener('click', () => {
+    ventana.close();
+    elegir(art, { nombre, page });
+  });
+  const volver = ventana.querySelector('.gal-volver');
+  volver.addEventListener('click', () => ventana.close());
+  marco.srcdoc = conPuente(exportHTML(page), { soloAnclas: true });
+  ventana.showModal();
+  volver.focus();
 }
 
 /** Al pulsar una tarjeta. */

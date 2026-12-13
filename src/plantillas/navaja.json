@@ -1,0 +1,2653 @@
+{
+ "id": "navaja",
+ "orden": 21,
+ "coleccion": true,
+ "nombre": {
+  "es": "Navaja · Barbería",
+  "en": "Navaja · Barbershop"
+ },
+ "descripcion": {
+  "es": "Portada de cartel, trabajos fotografiados, precios y reserva.",
+  "en": "A poster-style cover, photography, service prices and booking."
+ },
+ "paginas": {
+  "es": {
+   "id": "8aeba0733t",
+   "type": "page",
+   "name": "Navaja",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#f4f0e8",
+     "background": "#1b1a18"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Navaja · Barbería en Barrio Amón",
+    "lang": "es",
+    "description": "Cortes clásicos, degradados y barba con navaja en Barrio Amón. Consultá servicios, precios, horarios y opciones de reserva."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "3f99a0efp",
+     "type": "section",
+     "name": "Navegación",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "12px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "2px max(28px, calc((100% - 1100px) / 2))",
+       "borderBottom": "1px solid #3b3731"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "1ac2ee82l",
+       "type": "button",
+       "name": "NAVAJA",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "800",
+         "fontFamily": "monospace",
+         "fontSize": "18px",
+         "letterSpacing": "0.14em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "NAVAJA",
+        "href": "#inicio"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "44b3447eo",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "7d3b6b95m",
+         "type": "button",
+         "name": "Servicios",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontFamily": "monospace"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Servicios",
+          "href": "#servicios"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "f3dd1015n",
+         "type": "button",
+         "name": "Dónde estamos",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontFamily": "monospace"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Dónde estamos",
+          "href": "#locales"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "886befb00",
+       "type": "button",
+       "name": "Reservar",
+       "styles": {
+        "base": {
+         "color": "#ff7956",
+         "border": "1px solid #ff7956",
+         "textDecoration": "none",
+         "fontFamily": "monospace",
+         "fontWeight": "700",
+         "padding": "7px 12px",
+         "alignSelf": "center"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Reservar",
+        "href": "#contacto"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "499bfad2w",
+     "type": "section",
+     "name": "Portada tipográfica",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "24px",
+       "padding": "58px max(28px, calc((100% - 1100px) / 2)) 45px",
+       "gridTemplateColumns": "1fr 0.32fr",
+       "alignItems": "end"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "e542f544s",
+       "type": "container",
+       "name": "Título",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "15f8b6f5q",
+         "type": "text",
+         "name": "Barrio Amón · Cortes y barba",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#ff7956"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Barrio Amón · Cortes y barba"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "0d5a071br",
+         "type": "heading",
+         "name": "CORTES Y\nBARBA",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "0.8",
+           "fontWeight": "900",
+           "fontFamily": "\"Arial Black\", Arial, sans-serif",
+           "fontSize": "clamp(64px, 12.6vw, 160px)",
+           "letterSpacing": "-0.065em"
+          },
+          "mobile": {
+           "fontSize": "clamp(57px, 15vw, 100px)"
+          }
+         },
+         "content": {
+          "text": "CORTES\nY BARBA",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "72510706v",
+       "type": "container",
+       "name": "Reserva",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "14px",
+         "alignSelf": "end",
+         "paddingBottom": "4px"
+        },
+        "mobile": {
+         "alignSelf": "start"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "c40226cct",
+         "type": "text",
+         "name": "Clásico, degradado o navaja y toalla caliente.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "maxWidth": "22ch",
+           "fontSize": "17px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Clásico, degradado o navaja y toalla caliente."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "dacdca90u",
+         "type": "button",
+         "name": "Reservá tu hora",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "12px 17px",
+           "color": "#1b1a18",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "background": "#ff7956",
+           "fontFamily": "monospace",
+           "textTransform": "uppercase"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Reservá tu hora",
+          "href": "#contacto"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4774f32b11",
+     "type": "section",
+     "name": "Tira de fotos",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "0"
+      },
+      "mobile": {}
+     },
+     "content": {
+      "anchor": "cortes"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "2be3ebf610",
+       "type": "container",
+       "name": "Cortes y local",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1.55fr 1fr",
+         "gap": "3px",
+         "minWidth": "0"
+        },
+        "mobile": {
+         "gridTemplateColumns": "repeat(3,minmax(0, 1fr))"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "cf48f003x",
+         "type": "image",
+         "name": "Corte a tijera",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(200px, 26vw, 354px)"
+          },
+          "mobile": {
+           "height": "170px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=900&q=80&auto=format&fit=crop",
+          "alt": "Corte a tijera"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "0010c534y",
+         "type": "image",
+         "name": "Perfilado con navaja",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(200px, 26vw, 354px)"
+          },
+          "mobile": {
+           "height": "170px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop",
+          "alt": "Perfilado con navaja"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "fc614fb5z",
+         "type": "image",
+         "name": "Silla de barbero negra",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(200px, 26vw, 354px)"
+          },
+          "mobile": {
+           "height": "170px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1621645582931-d1d3e6564943?w=900&q=80&auto=format&fit=crop",
+          "alt": "Silla de barbero negra"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b11e14982y",
+     "type": "section",
+     "name": "Servicios y precios",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "servicios"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "daa07db52x",
+       "type": "container",
+       "name": "Lista",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "0.8fr 1.2fr",
+         "gap": "38px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "fb5154b82b",
+         "type": "heading",
+         "name": "Servicios y precios",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "clamp(28px, 4vw, 50px)",
+           "fontWeight": "720",
+           "lineHeight": "1.02",
+           "letterSpacing": "-0.05em",
+           "fontFamily": "monospace"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Servicios y precios",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "9139e0de2w",
+         "type": "container",
+         "name": "Precios",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "50d1b30d2g",
+           "type": "container",
+           "name": "Corte",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d65dae2b2e",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "3c057c9c2c",
+               "type": "heading",
+               "name": "Corte",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Corte",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "2855dda92d",
+               "type": "text",
+               "name": "Lavado y peinado incluidos",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Lavado y peinado incluidos"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "894d95162f",
+             "type": "text",
+             "name": "₡6 000",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡6 000"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "cd29ac7b2l",
+           "type": "container",
+           "name": "Corte y barba",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "a28df1242j",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "aa7265512h",
+               "type": "heading",
+               "name": "Corte y barba",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Corte y barba",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "b3d5cdc72i",
+               "type": "text",
+               "name": "60 minutos",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "60 minutos"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "f303b6db2k",
+             "type": "text",
+             "name": "₡9 500",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡9 500"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "5c72af152q",
+           "type": "container",
+           "name": "Barba",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "562edd6f2o",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "492bad0b2m",
+               "type": "heading",
+               "name": "Barba",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Barba",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "8cc852402n",
+               "type": "text",
+               "name": "Perfilado, navaja y toalla caliente",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Perfilado, navaja y toalla caliente"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "db769b512p",
+             "type": "text",
+             "name": "₡4 500",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡4 500"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "10ac73ed2v",
+           "type": "container",
+           "name": "Afeitado clásico",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "823d469c2t",
+             "type": "container",
+             "name": "Servicio",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "523c1e852r",
+               "type": "heading",
+               "name": "Afeitado clásico",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Afeitado clásico",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "f2c0dfb12s",
+               "type": "text",
+               "name": "Espuma caliente y bálsamo",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Espuma caliente y bálsamo"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b9303db92u",
+             "type": "text",
+             "name": "₡5 500",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡5 500"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "66ee63793m",
+     "type": "section",
+     "name": "Local y reserva",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#1b1a18",
+       "background": "#f4f0e8",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "34px max(24px, calc((100% - 1120px) / 2))"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "locales"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "6af8511f3l",
+       "type": "container",
+       "name": "Visitar",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "40px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "12e6174b3f",
+         "type": "container",
+         "name": "Barrio Amón",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "borderTop": "1px solid #d7cfc8",
+           "padding": "18px 0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2f2f7abc3b",
+           "type": "heading",
+           "name": "Barrio Amón",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Barrio Amón",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "190a36fc3c",
+           "type": "text",
+           "name": "Avenida 9, calle 3",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Avenida 9, calle 3"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8de893253d",
+           "type": "text",
+           "name": "Mar–sáb 10:00–20:00 · Dom 9:00–14:00 · Lun cerrado",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "14px",
+             "lineHeight": "1.5",
+             "whiteSpace": "normal"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Mar–sáb 10:00–20:00 · Dom 9:00–14:00 · Lun cerrado"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c111b4353e",
+           "type": "button",
+           "name": "Cómo llegar",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "color": "#8a372d",
+             "border": "1px solid #8a372d"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Cómo llegar",
+            "href": "https://www.google.com/maps/search/?api=1&query=Barrio%20Am%C3%B3n%2C%20San%20Jos%C3%A9%2C%20Costa%20Rica"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "660faa003k",
+         "type": "container",
+         "name": "Reserva",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "padding": "18px 20px",
+           "background": "#ece5de"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "anchor": "contacto"
+         },
+         "animation": null,
+         "children": [
+          {
+           "id": "0688efe13g",
+           "type": "heading",
+           "name": "Reservá tu hora",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Reservá tu hora",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "16f5f9973h",
+           "type": "text",
+           "name": "Indicá el servicio y el día que te conviene.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Indicá el servicio y el día que te conviene."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "6f6518f63i",
+           "type": "button",
+           "name": "Reservar por WhatsApp",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "background": "#8a372d",
+             "color": "#ffffff",
+             "border": "1px solid #8a372d"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Reservar por WhatsApp",
+            "href": "https://wa.me/50600000000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e3a926de3j",
+           "type": "text",
+           "name": "Número de demostración",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "13px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Número de demostración"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0073feb017",
+     "type": "section",
+     "name": "Pie de página",
+     "styles": {
+      "base": {
+       "fontFamily": "monospace",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "16px max(28px, calc((100% - 1100px) / 2))",
+       "borderTop": "1px solid #3b3731"
+      },
+      "mobile": {
+       "padding": "16px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "adf727f512",
+       "type": "text",
+       "name": "NAVAJA",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "NAVAJA"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "7567c7df15",
+       "type": "container",
+       "name": "Enlaces del pie",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1e8f5e1c13",
+         "type": "button",
+         "name": "Servicios",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Servicios",
+          "href": "#servicios"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b8dd15f114",
+         "type": "button",
+         "name": "Ubicación",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ubicación",
+          "href": "#locales"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "6b80f2f816",
+       "type": "text",
+       "name": "Negocio de muestra",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Negocio de muestra"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "8aeba0733t",
+   "type": "page",
+   "name": "Navaja",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#f4f0e8",
+     "background": "#1b1a18"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Navaja · Barrio Amón Barbershop",
+    "lang": "en",
+    "description": "Classic cuts, fades and straight-razor beard trims in Barrio Amón. See services, prices, opening hours and how to book."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "3f99a0efp",
+     "type": "section",
+     "name": "Navigation",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "12px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "2px max(28px, calc((100% - 1100px) / 2))",
+       "borderBottom": "1px solid #3b3731"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "1ac2ee82l",
+       "type": "button",
+       "name": "NAVAJA",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "800",
+         "fontFamily": "monospace",
+         "fontSize": "18px",
+         "letterSpacing": "0.14em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "NAVAJA",
+        "href": "#home"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "44b3447eo",
+       "type": "container",
+       "name": "Links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "7d3b6b95m",
+         "type": "button",
+         "name": "Services",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontFamily": "monospace"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Services",
+          "href": "#services"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "f3dd1015n",
+         "type": "button",
+         "name": "Find us",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontFamily": "monospace"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Find us",
+          "href": "#locations"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "886befb00",
+       "type": "button",
+       "name": "Book",
+       "styles": {
+        "base": {
+         "color": "#ff7956",
+         "border": "1px solid #ff7956",
+         "textDecoration": "none",
+         "fontFamily": "monospace",
+         "fontWeight": "700",
+         "padding": "7px 12px",
+         "alignSelf": "center"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Book",
+        "href": "#contact"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "499bfad2w",
+     "type": "section",
+     "name": "Type-led cover",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "24px",
+       "padding": "58px max(28px, calc((100% - 1100px) / 2)) 45px",
+       "gridTemplateColumns": "1fr 0.32fr",
+       "alignItems": "end"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "e542f544s",
+       "type": "container",
+       "name": "Title",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "15f8b6f5q",
+         "type": "text",
+         "name": "Barrio Amón · Haircuts and beards",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#ff7956"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Barrio Amón · Haircuts and beards"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "0d5a071br",
+         "type": "heading",
+         "name": "CORTES Y\nBARBA",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "0.8",
+           "fontWeight": "900",
+           "fontFamily": "\"Arial Black\", Arial, sans-serif",
+           "fontSize": "clamp(64px, 12.6vw, 160px)",
+           "letterSpacing": "-0.065em"
+          },
+          "mobile": {
+           "fontSize": "clamp(57px, 15vw, 100px)"
+          }
+         },
+         "content": {
+          "text": "HAIR &\nBEARDS",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "72510706v",
+       "type": "container",
+       "name": "Booking",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "14px",
+         "alignSelf": "end",
+         "paddingBottom": "4px"
+        },
+        "mobile": {
+         "alignSelf": "start"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "c40226cct",
+         "type": "text",
+         "name": "Classic cut, fade, or a straight razor and hot towel.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "maxWidth": "22ch",
+           "fontSize": "17px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Classic cut, fade, or a straight razor and hot towel."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "dacdca90u",
+         "type": "button",
+         "name": "Book an appointment",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "12px 17px",
+           "color": "#1b1a18",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "background": "#ff7956",
+           "fontFamily": "monospace",
+           "textTransform": "uppercase"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Book an appointment",
+          "href": "#contact"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4774f32b11",
+     "type": "section",
+     "name": "Photo strip",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "0"
+      },
+      "mobile": {}
+     },
+     "content": {
+      "anchor": "cuts"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "2be3ebf610",
+       "type": "container",
+       "name": "Haircuts and barbershop",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1.55fr 1fr",
+         "gap": "3px",
+         "minWidth": "0"
+        },
+        "mobile": {
+         "gridTemplateColumns": "repeat(3,minmax(0, 1fr))"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "cf48f003x",
+         "type": "image",
+         "name": "Scissor cut",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(200px, 26vw, 354px)"
+          },
+          "mobile": {
+           "height": "170px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=900&q=80&auto=format&fit=crop",
+          "alt": "Scissor cut"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "0010c534y",
+         "type": "image",
+         "name": "Straight-razor trim",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(200px, 26vw, 354px)"
+          },
+          "mobile": {
+           "height": "170px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=80&auto=format&fit=crop",
+          "alt": "Straight-razor trim"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "fc614fb5z",
+         "type": "image",
+         "name": "Black barber chair",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(200px, 26vw, 354px)"
+          },
+          "mobile": {
+           "height": "170px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1621645582931-d1d3e6564943?w=900&q=80&auto=format&fit=crop",
+          "alt": "Black barber chair"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b11e14982y",
+     "type": "section",
+     "name": "Services and prices",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "services"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "daa07db52x",
+       "type": "container",
+       "name": "List",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "0.8fr 1.2fr",
+         "gap": "38px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "fb5154b82b",
+         "type": "heading",
+         "name": "Services and prices",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "clamp(28px, 4vw, 50px)",
+           "fontWeight": "720",
+           "lineHeight": "1.02",
+           "letterSpacing": "-0.05em",
+           "fontFamily": "monospace"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Services and prices",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "9139e0de2w",
+         "type": "container",
+         "name": "Prices",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "0",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "50d1b30d2g",
+           "type": "container",
+           "name": "Haircut",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d65dae2b2e",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "3c057c9c2c",
+               "type": "heading",
+               "name": "Haircut",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Haircut",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "2855dda92d",
+               "type": "text",
+               "name": "Wash and styling included",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Wash and styling included"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "894d95162f",
+             "type": "text",
+             "name": "₡6 000",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡6 000"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "cd29ac7b2l",
+           "type": "container",
+           "name": "Haircut and beard trim",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "a28df1242j",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "aa7265512h",
+               "type": "heading",
+               "name": "Haircut and beard trim",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Haircut and beard trim",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "b3d5cdc72i",
+               "type": "text",
+               "name": "60 minutes",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "60 minutes"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "f303b6db2k",
+             "type": "text",
+             "name": "₡9 500",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡9 500"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "5c72af152q",
+           "type": "container",
+           "name": "Beard trim",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "562edd6f2o",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "492bad0b2m",
+               "type": "heading",
+               "name": "Beard trim",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Beard trim",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "8cc852402n",
+               "type": "text",
+               "name": "Shaping, straight razor and hot towel",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Shaping, straight razor and hot towel"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "db769b512p",
+             "type": "text",
+             "name": "₡4 500",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡4 500"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "10ac73ed2v",
+           "type": "container",
+           "name": "Classic shave",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "minmax(0, 1fr) auto",
+             "gap": "12px",
+             "alignItems": "start",
+             "borderTop": "1px solid #3b3731",
+             "padding": "13px 0"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "823d469c2t",
+             "type": "container",
+             "name": "Service",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "gap": "5px",
+               "minWidth": "0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "523c1e852r",
+               "type": "heading",
+               "name": "Classic shave",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "19px",
+                 "fontWeight": "720",
+                 "lineHeight": "1.2",
+                 "letterSpacing": "-0.02em"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Classic shave",
+                "level": 3
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "f2c0dfb12s",
+               "type": "text",
+               "name": "Warm lather and balm",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "fontSize": "14px",
+                 "lineHeight": "1.5"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Warm lather and balm"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "b9303db92u",
+             "type": "text",
+             "name": "₡5 500",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.5",
+               "textAlign": "right",
+               "whiteSpace": "nowrap",
+               "fontWeight": "700",
+               "color": "#ff7956",
+               "fontFamily": "monospace"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "₡5 500"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "66ee63793m",
+     "type": "section",
+     "name": "Location and booking",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#1b1a18",
+       "background": "#f4f0e8",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "34px max(24px, calc((100% - 1120px) / 2))"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "locations"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "6af8511f3l",
+       "type": "container",
+       "name": "Visit",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "40px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "12e6174b3f",
+         "type": "container",
+         "name": "Barrio Amón",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "borderTop": "1px solid #d7cfc8",
+           "padding": "18px 0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2f2f7abc3b",
+           "type": "heading",
+           "name": "Barrio Amón",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Barrio Amón",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "190a36fc3c",
+           "type": "text",
+           "name": "9th Avenue and 3rd Street",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "9th Avenue and 3rd Street"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8de893253d",
+           "type": "text",
+           "name": "Tue–Sat 10 am–8 pm · Sun 9 am–2 pm · Mon closed",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "14px",
+             "lineHeight": "1.5",
+             "whiteSpace": "normal"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Tue–Sat 10 am–8 pm · Sun 9 am–2 pm · Mon closed"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c111b4353e",
+           "type": "button",
+           "name": "Get directions",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "color": "#8a372d",
+             "border": "1px solid #8a372d"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Get directions",
+            "href": "https://www.google.com/maps/search/?api=1&query=Barrio%20Am%C3%B3n%2C%20San%20Jos%C3%A9%2C%20Costa%20Rica"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "660faa003k",
+         "type": "container",
+         "name": "Booking",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "12px",
+           "minWidth": "0",
+           "padding": "18px 20px",
+           "background": "#ece5de"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "anchor": "contact"
+         },
+         "animation": null,
+         "children": [
+          {
+           "id": "0688efe13g",
+           "type": "heading",
+           "name": "Book an appointment",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Book an appointment",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "16f5f9973h",
+           "type": "text",
+           "name": "Tell us which service and day work for you.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Tell us which service and day work for you."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "6f6518f63i",
+           "type": "button",
+           "name": "Book via WhatsApp",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "alignSelf": "start",
+             "minHeight": "44px",
+             "padding": "11px 16px",
+             "lineHeight": "1.35",
+             "fontSize": "15px",
+             "fontWeight": "650",
+             "borderRadius": "0",
+             "textDecoration": "none",
+             "background": "#8a372d",
+             "color": "#ffffff",
+             "border": "1px solid #8a372d"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Book via WhatsApp",
+            "href": "https://wa.me/50600000000"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e3a926de3j",
+           "type": "text",
+           "name": "Sample phone number",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "13px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Sample phone number"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0073feb017",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "fontFamily": "monospace",
+       "color": "#f4f0e8",
+       "background": "#1b1a18",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "16px max(28px, calc((100% - 1100px) / 2))",
+       "borderTop": "1px solid #3b3731"
+      },
+      "mobile": {
+       "padding": "16px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "adf727f512",
+       "type": "text",
+       "name": "NAVAJA",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "NAVAJA"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "7567c7df15",
+       "type": "container",
+       "name": "Footer links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1e8f5e1c13",
+         "type": "button",
+         "name": "Services",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Services",
+          "href": "#services"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b8dd15f114",
+         "type": "button",
+         "name": "Location",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Location",
+          "href": "#locations"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "6b80f2f816",
+       "type": "text",
+       "name": "Example business",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Example business"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

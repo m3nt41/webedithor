@@ -1,0 +1,2351 @@
+{
+ "id": "trazo",
+ "orden": 41,
+ "coleccion": true,
+ "nombre": {
+  "es": "Trazo · Estudio de diseño",
+  "en": "Trazo · Design Studio"
+ },
+ "descripcion": {
+  "es": "Un portafolio asimétrico con proyectos, servicios y contacto.",
+  "en": "An asymmetric portfolio with projects, services and contact information."
+ },
+ "paginas": {
+  "es": {
+   "id": "5b50554171",
+   "type": "page",
+   "name": "Trazo",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#24202d",
+     "background": "#f8f8f3"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Trazo · Diseño web para negocios",
+    "lang": "es",
+    "description": "Diseño de landings, catálogos y fotos para pequeños negocios. Mirá los proyectos de muestra y las opciones de contacto."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "d5b2274625",
+     "type": "section",
+     "name": "Navegación",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "12px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "5px max(28px, calc((100% - 1100px) / 2))",
+       "borderBottom": "1px solid #d2ccd9"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "93aafbfc20",
+       "type": "button",
+       "name": "Trazo",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "780",
+         "fontSize": "27px",
+         "letterSpacing": "-0.075em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Trazo",
+        "href": "#inicio"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d2abcaf024",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "68882c3521",
+         "type": "button",
+         "name": "Trabajo",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontSize": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Trabajo",
+          "href": "#proyectos"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "ee97b04a22",
+         "type": "button",
+         "name": "Servicios",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontSize": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Servicios",
+          "href": "#servicios"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "22cb041423",
+         "type": "button",
+         "name": "Contacto",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontSize": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contacto",
+          "href": "#contacto"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4814d6362f",
+     "type": "section",
+     "name": "Entrada de portafolio",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "42px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "0.57fr 1.43fr"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "21px"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "a80ccb6429",
+       "type": "container",
+       "name": "Estudio",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "20px",
+         "alignSelf": "end",
+         "paddingBottom": "12px"
+        },
+        "mobile": {
+         "paddingBottom": "0"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "38efa30326",
+         "type": "text",
+         "name": "Estudio digital · San José",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#58487d"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Estudio digital · San José"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "380e71d727",
+         "type": "heading",
+         "name": "Diseño web para negocios pequeños.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.03",
+           "fontWeight": "810",
+           "fontSize": "clamp(42px, 5.2vw, 77px)",
+           "letterSpacing": "-0.055em",
+           "maxWidth": "9ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Diseño web para negocios pequeños.",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "d09a7efb28",
+         "type": "button",
+         "name": "Explorar proyectos ↘",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "#58487d",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Explorar proyectos ↘",
+          "href": "#proyectos"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "53a9ad3f2e",
+       "type": "container",
+       "name": "Café de muestra",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "9px",
+         "borderBottom": "1px solid #d2ccd9",
+         "paddingBottom": "12px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "3f46d1e12a",
+         "type": "image",
+         "name": "Cafetería en Escalante",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(280px, 48vw, 600px)",
+           "objectPosition": "center"
+          },
+          "mobile": {
+           "height": "270px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1508766917616-d22f3f1eea14?w=900&q=80&auto=format&fit=crop",
+          "alt": "Cafetería en Escalante"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e5db894f2d",
+         "type": "container",
+         "name": "Pie",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "flexWrap": "wrap",
+           "gap": "7px 16px",
+           "justifyContent": "space-between"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "93b197dd2b",
+           "type": "heading",
+           "name": "Cafetería en Escalante",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.03",
+             "fontWeight": "740",
+             "fontSize": "19px",
+             "letterSpacing": "-0.035em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Cafetería en Escalante",
+            "level": 2
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "bbd5a50f2c",
+           "type": "text",
+           "name": "Concepto de muestra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.5",
+             "fontSize": "12px",
+             "fontWeight": "750",
+             "letterSpacing": "0.12em",
+             "textTransform": "uppercase",
+             "color": "#58487d"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Concepto de muestra"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ffa869e72s",
+     "type": "section",
+     "name": "Índice de proyectos",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "20px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "borderTop": "1px solid #d2ccd9"
+      },
+      "mobile": {
+       "padding": "34px 20px"
+      }
+     },
+     "content": {
+      "anchor": "proyectos"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "1f86a0f62g",
+       "type": "heading",
+       "name": "Proyectos de muestra",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.03",
+         "fontWeight": "740",
+         "fontSize": "clamp(30px, 4.4vw, 58px)",
+         "letterSpacing": "-0.07em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Proyectos de muestra",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "e8512edd2r",
+       "type": "container",
+       "name": "Selección",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1.2fr 0.8fr",
+         "gap": "66px",
+         "minWidth": "0"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "28px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "4d0ddf8a2l",
+         "type": "container",
+         "name": "Salón de belleza",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "10px",
+           "paddingTop": "0"
+          },
+          "mobile": {
+           "paddingTop": "0"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "0ddb11e72h",
+           "type": "image",
+           "name": "Salón de belleza en Curridabat",
+           "styles": {
+            "base": {
+             "display": "block",
+             "width": "100%",
+             "objectFit": "cover",
+             "height": "350px"
+            },
+            "mobile": {
+             "height": "210px"
+            }
+           },
+           "content": {
+            "src": "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=900&q=80&auto=format&fit=crop",
+            "alt": "Salón de belleza en Curridabat"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "6bd7f1252k",
+           "type": "container",
+           "name": "Ficha",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "minWidth": "0",
+             "gap": "7px",
+             "paddingBottom": "12px",
+             "borderBottom": "1px solid #d2ccd9"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "c01af23c2i",
+             "type": "heading",
+             "name": "Salón de belleza",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.03",
+               "fontWeight": "740",
+               "fontSize": "21px",
+               "letterSpacing": "-0.04em"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Salón de belleza",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "8624b03b2j",
+             "type": "text",
+             "name": "Una portada orientada a servicios y citas.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.5",
+               "fontSize": "15px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Una portada orientada a servicios y citas."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "48e1c5eb2q",
+         "type": "container",
+         "name": "Tienda de barrio",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "10px",
+           "paddingTop": "100px"
+          },
+          "mobile": {
+           "paddingTop": "0"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "96a943a32m",
+           "type": "image",
+           "name": "Tienda de barrio en Moravia",
+           "styles": {
+            "base": {
+             "display": "block",
+             "width": "100%",
+             "objectFit": "cover",
+             "height": "240px"
+            },
+            "mobile": {
+             "height": "210px"
+            }
+           },
+           "content": {
+            "src": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop",
+            "alt": "Tienda de barrio en Moravia"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "f6a685dd2p",
+           "type": "container",
+           "name": "Ficha",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "minWidth": "0",
+             "gap": "7px",
+             "paddingBottom": "12px",
+             "borderBottom": "1px solid #d2ccd9"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "826352a32n",
+             "type": "heading",
+             "name": "Tienda de barrio",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.03",
+               "fontWeight": "740",
+               "fontSize": "21px",
+               "letterSpacing": "-0.04em"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Tienda de barrio",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "501eb85e2o",
+             "type": "text",
+             "name": "Un catálogo sencillo para consultar disponibilidad.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.5",
+               "fontSize": "15px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Un catálogo sencillo para consultar disponibilidad."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f7f8e3ca6p",
+     "type": "section",
+     "name": "Servicios",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))",
+       "borderTop": "1px solid #d2ccd9"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "servicios"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "449453696e",
+       "type": "heading",
+       "name": "Qué hacemos",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "clamp(28px, 4vw, 50px)",
+         "fontWeight": "720",
+         "lineHeight": "1.02",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Qué hacemos",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "6eb984356o",
+       "type": "container",
+       "name": "Servicios",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3,minmax(0, 1fr))",
+         "gap": "26px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "9b20c8bd6h",
+         "type": "container",
+         "name": "Landing",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "874ae8266f",
+           "type": "heading",
+           "name": "Landing de una página",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Landing de una página",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "083b60866g",
+           "type": "text",
+           "name": "Diseño, textos y publicación.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Diseño, textos y publicación."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "0fa122846k",
+         "type": "container",
+         "name": "Catálogo",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "41a785a06i",
+           "type": "heading",
+           "name": "Tienda pequeña",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Tienda pequeña",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "dad7341e6j",
+           "type": "text",
+           "name": "Catálogo y pedidos por WhatsApp.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Catálogo y pedidos por WhatsApp."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "fe90ee766n",
+         "type": "container",
+         "name": "Contenido",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "ea211a596l",
+           "type": "heading",
+           "name": "Fotos de producto",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Fotos de producto",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3a356bb76m",
+           "type": "text",
+           "name": "Sesión en tu local y edición.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Sesión en tu local y edición."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "040f54012y",
+     "type": "section",
+     "name": "Cierre de estudio",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#ffffff",
+       "background": "#58487d",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "35px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "1.5fr 0.5fr"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "13px"
+      }
+     },
+     "content": {
+      "anchor": "contacto"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "91fdd6772t",
+       "type": "heading",
+       "name": "Contanos tu proyecto",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.03",
+         "fontWeight": "780",
+         "fontSize": "clamp(44px,8vw,112px)",
+         "letterSpacing": "-0.075em",
+         "maxWidth": "12ch"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Contanos tu proyecto",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "cb2be1f62x",
+       "type": "container",
+       "name": "Siguiente paso",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "8px",
+         "alignSelf": "end"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "f56248d62u",
+         "type": "text",
+         "name": "Decinos qué necesitás y el plazo que tenés en mente.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Decinos qué necesitás y el plazo que tenés en mente."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "be76fa262v",
+         "type": "button",
+         "name": "Pedir presupuesto ↗",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Pedir presupuesto ↗",
+          "href": "https://wa.me/50600000000"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "2f075b702w",
+         "type": "text",
+         "name": "Número de demostración",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "13px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Número de demostración"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6a9a236a34",
+     "type": "section",
+     "name": "Pie de página",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "11px max(28px, calc((100% - 1100px) / 2))"
+      },
+      "mobile": {
+       "padding": "11px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "9ea5b9d92z",
+       "type": "text",
+       "name": "Trazo",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Trazo"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "af7b4cc232",
+       "type": "container",
+       "name": "Enlaces del pie",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "975106f230",
+         "type": "button",
+         "name": "Trabajo",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Trabajo",
+          "href": "#proyectos"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "a67f83ba31",
+         "type": "button",
+         "name": "Contacto",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contacto",
+          "href": "#contacto"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "59dd416033",
+       "type": "text",
+       "name": "Negocio de muestra",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Negocio de muestra"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "5b50554171",
+   "type": "page",
+   "name": "Trazo",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, sans-serif",
+     "color": "#24202d",
+     "background": "#f8f8f3"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Trazo · Web design for small businesses",
+    "lang": "en",
+    "description": "Landing pages, catalogs and photography for small businesses. Browse example projects and get in touch."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "d5b2274625",
+     "type": "section",
+     "name": "Navigation",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "12px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "5px max(28px, calc((100% - 1100px) / 2))",
+       "borderBottom": "1px solid #d2ccd9"
+      },
+      "mobile": {
+       "padding": "5px 20px"
+      }
+     },
+     "content": {
+      "anchor": "navigation",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "93aafbfc20",
+       "type": "button",
+       "name": "Trazo",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "alignSelf": "flex-start",
+         "minHeight": "44px",
+         "lineHeight": "1.35",
+         "padding": "11px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontWeight": "780",
+         "fontSize": "27px",
+         "letterSpacing": "-0.075em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Trazo",
+        "href": "#home"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d2abcaf024",
+       "type": "container",
+       "name": "Links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "0 15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "68882c3521",
+         "type": "button",
+         "name": "Work",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontSize": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Work",
+          "href": "#projects"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "ee97b04a22",
+         "type": "button",
+         "name": "Services",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontSize": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Services",
+          "href": "#services"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "22cb041423",
+         "type": "button",
+         "name": "Contact",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none",
+           "fontWeight": "650",
+           "fontSize": "14px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contact",
+          "href": "#contact"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4814d6362f",
+     "type": "section",
+     "name": "Portfolio cover",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "42px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "0.57fr 1.43fr"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "21px"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "a80ccb6429",
+       "type": "container",
+       "name": "Studio",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "20px",
+         "alignSelf": "end",
+         "paddingBottom": "12px"
+        },
+        "mobile": {
+         "paddingBottom": "0"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "38efa30326",
+         "type": "text",
+         "name": "Digital studio · San José",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "12px",
+           "fontWeight": "750",
+           "letterSpacing": "0.12em",
+           "textTransform": "uppercase",
+           "color": "#58487d"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Digital studio · San José"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "380e71d727",
+         "type": "heading",
+         "name": "Web design for small businesses.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.03",
+           "fontWeight": "810",
+           "fontSize": "clamp(42px, 5.2vw, 77px)",
+           "letterSpacing": "-0.055em",
+           "maxWidth": "9ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Web design for small businesses.",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "d09a7efb28",
+         "type": "button",
+         "name": "Explore projects ↘",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "#58487d",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Explore projects ↘",
+          "href": "#projects"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "53a9ad3f2e",
+       "type": "container",
+       "name": "Example café",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "9px",
+         "borderBottom": "1px solid #d2ccd9",
+         "paddingBottom": "12px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "3f46d1e12a",
+         "type": "image",
+         "name": "Café in Escalante",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "height": "clamp(280px, 48vw, 600px)",
+           "objectPosition": "center"
+          },
+          "mobile": {
+           "height": "270px"
+          }
+         },
+         "content": {
+          "src": "https://images.unsplash.com/photo-1508766917616-d22f3f1eea14?w=900&q=80&auto=format&fit=crop",
+          "alt": "Café in Escalante"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e5db894f2d",
+         "type": "container",
+         "name": "Caption",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "alignItems": "center",
+           "flexWrap": "wrap",
+           "gap": "7px 16px",
+           "justifyContent": "space-between"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "93b197dd2b",
+           "type": "heading",
+           "name": "Café in Escalante",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.03",
+             "fontWeight": "740",
+             "fontSize": "19px",
+             "letterSpacing": "-0.035em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Café in Escalante",
+            "level": 2
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "bbd5a50f2c",
+           "type": "text",
+           "name": "Example concept",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.5",
+             "fontSize": "12px",
+             "fontWeight": "750",
+             "letterSpacing": "0.12em",
+             "textTransform": "uppercase",
+             "color": "#58487d"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Example concept"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ffa869e72s",
+     "type": "section",
+     "name": "Project index",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "20px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "borderTop": "1px solid #d2ccd9"
+      },
+      "mobile": {
+       "padding": "34px 20px"
+      }
+     },
+     "content": {
+      "anchor": "projects"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "1f86a0f62g",
+       "type": "heading",
+       "name": "Example projects",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.03",
+         "fontWeight": "740",
+         "fontSize": "clamp(30px, 4.4vw, 58px)",
+         "letterSpacing": "-0.07em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Example projects",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "e8512edd2r",
+       "type": "container",
+       "name": "Selection",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1.2fr 0.8fr",
+         "gap": "66px",
+         "minWidth": "0"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "28px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "4d0ddf8a2l",
+         "type": "container",
+         "name": "Beauty salon",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "10px",
+           "paddingTop": "0"
+          },
+          "mobile": {
+           "paddingTop": "0"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "0ddb11e72h",
+           "type": "image",
+           "name": "Beauty salon in Curridabat",
+           "styles": {
+            "base": {
+             "display": "block",
+             "width": "100%",
+             "objectFit": "cover",
+             "height": "350px"
+            },
+            "mobile": {
+             "height": "210px"
+            }
+           },
+           "content": {
+            "src": "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=900&q=80&auto=format&fit=crop",
+            "alt": "Beauty salon in Curridabat"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "6bd7f1252k",
+           "type": "container",
+           "name": "Details",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "minWidth": "0",
+             "gap": "7px",
+             "paddingBottom": "12px",
+             "borderBottom": "1px solid #d2ccd9"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "c01af23c2i",
+             "type": "heading",
+             "name": "Beauty salon",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.03",
+               "fontWeight": "740",
+               "fontSize": "21px",
+               "letterSpacing": "-0.04em"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Beauty salon",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "8624b03b2j",
+             "type": "text",
+             "name": "A homepage built around services and appointments.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.5",
+               "fontSize": "15px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "A homepage built around services and appointments."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "48e1c5eb2q",
+         "type": "container",
+         "name": "Neighborhood shop",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "10px",
+           "paddingTop": "100px"
+          },
+          "mobile": {
+           "paddingTop": "0"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "96a943a32m",
+           "type": "image",
+           "name": "Neighborhood shop in Moravia",
+           "styles": {
+            "base": {
+             "display": "block",
+             "width": "100%",
+             "objectFit": "cover",
+             "height": "240px"
+            },
+            "mobile": {
+             "height": "210px"
+            }
+           },
+           "content": {
+            "src": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop",
+            "alt": "Neighborhood shop in Moravia"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "f6a685dd2p",
+           "type": "container",
+           "name": "Details",
+           "styles": {
+            "base": {
+             "display": "flex",
+             "flexDirection": "column",
+             "minWidth": "0",
+             "gap": "7px",
+             "paddingBottom": "12px",
+             "borderBottom": "1px solid #d2ccd9"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "826352a32n",
+             "type": "heading",
+             "name": "Neighborhood shop",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.03",
+               "fontWeight": "740",
+               "fontSize": "21px",
+               "letterSpacing": "-0.04em"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Neighborhood shop",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "501eb85e2o",
+             "type": "text",
+             "name": "A simple catalog for checking availability.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.5",
+               "fontSize": "15px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "A simple catalog for checking availability."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f7f8e3ca6p",
+     "type": "section",
+     "name": "Services",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "26px",
+       "minWidth": "0",
+       "padding": "64px max(24px, calc((100% - 1120px) / 2))",
+       "borderTop": "1px solid #d2ccd9"
+      },
+      "mobile": {
+       "padding": "36px 20px"
+      }
+     },
+     "content": {
+      "anchor": "services"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "449453696e",
+       "type": "heading",
+       "name": "What we do",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "clamp(28px, 4vw, 50px)",
+         "fontWeight": "720",
+         "lineHeight": "1.02",
+         "letterSpacing": "-0.05em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "What we do",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "6eb984356o",
+       "type": "container",
+       "name": "Services",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3,minmax(0, 1fr))",
+         "gap": "26px",
+         "alignItems": "start"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "22px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "9b20c8bd6h",
+         "type": "container",
+         "name": "Landing",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "874ae8266f",
+           "type": "heading",
+           "name": "Single-page website",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Single-page website",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "083b60866g",
+           "type": "text",
+           "name": "Design, copy and publishing.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Design, copy and publishing."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "0fa122846k",
+         "type": "container",
+         "name": "Catálogo",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "41a785a06i",
+           "type": "heading",
+           "name": "Small store",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Small store",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "dad7341e6j",
+           "type": "text",
+           "name": "Catalog and WhatsApp orders.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Catalog and WhatsApp orders."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "fe90ee766n",
+         "type": "container",
+         "name": "Contenido",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "8px",
+           "minWidth": "0"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "ea211a596l",
+           "type": "heading",
+           "name": "Product photography",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "fontWeight": "720",
+             "lineHeight": "1.2",
+             "letterSpacing": "-0.02em"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Product photography",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3a356bb76m",
+           "type": "text",
+           "name": "On-site photo session and editing.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.5"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "On-site photo session and editing."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "040f54012y",
+     "type": "section",
+     "name": "Studio contact",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#ffffff",
+       "background": "#58487d",
+       "display": "grid",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "35px",
+       "padding": "54px max(28px, calc((100% - 1100px) / 2))",
+       "gridTemplateColumns": "1.5fr 0.5fr"
+      },
+      "mobile": {
+       "padding": "34px 20px",
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "13px"
+      }
+     },
+     "content": {
+      "anchor": "contact"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "91fdd6772t",
+       "type": "heading",
+       "name": "Tell us about your project",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.03",
+         "fontWeight": "780",
+         "fontSize": "clamp(44px,8vw,112px)",
+         "letterSpacing": "-0.075em",
+         "maxWidth": "12ch"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Tell us about your project",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "cb2be1f62x",
+       "type": "container",
+       "name": "Next step",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "8px",
+         "alignSelf": "end"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "f56248d62u",
+         "type": "text",
+         "name": "Tell us what you need and when you need it.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Tell us what you need and when you need it."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "be76fa262v",
+         "type": "button",
+         "name": "Request a quote ↗",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Request a quote ↗",
+          "href": "https://wa.me/50600000000"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "2f075b702w",
+         "type": "text",
+         "name": "Sample phone number",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.5",
+           "fontSize": "13px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Sample phone number"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6a9a236a34",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#24202d",
+       "background": "#f8f8f3",
+       "display": "flex",
+       "flexDirection": "row",
+       "minWidth": "0",
+       "gap": "10px 24px",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "padding": "11px max(28px, calc((100% - 1100px) / 2))"
+      },
+      "mobile": {
+       "padding": "11px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "9ea5b9d92z",
+       "type": "text",
+       "name": "Trazo",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontWeight": "760"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Trazo"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "af7b4cc232",
+       "type": "container",
+       "name": "Footer links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "16px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "975106f230",
+         "type": "button",
+         "name": "Work",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Work",
+          "href": "#projects"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "a67f83ba31",
+         "type": "button",
+         "name": "Contact",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "alignSelf": "flex-start",
+           "minHeight": "44px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline",
+           "fontWeight": "650"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contact",
+          "href": "#contact"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "59dd416033",
+       "type": "text",
+       "name": "Example business",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.5",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Example business"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -6,10 +6,11 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Builder } from 'selenium-webdriver';
+import { Builder, By } from 'selenium-webdriver';
 import { createNode as n, walk } from '../src/core/tree.js';
 import { esAnimada } from '../src/ui/imagen.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
+import { exportHTML } from '../src/export/exporter.js';
 
 // ---- 0. Detección de animaciones (lógica pura, sin navegador) ----
 const bytes = (...partes) => new Uint8Array(Buffer.concat(partes.map((p) => (typeof p === 'string' ? Buffer.from(p, 'latin1') : Buffer.from(p)))));
@@ -136,6 +137,22 @@ try {
   assert.match(await srcDe('FotoA'), /^data:image\/(webp|png)/, 'la recibe FotoA');
   assert.equal(await srcDe('FotoB'), '', 'FotoB no se toca');
   console.log('OK cambio de selección: no cae en el elemento equivocado');
+
+  // 8. Encuadre editable desde Estilo, con posición móvil independiente.
+  const fotoA = await seleccionar('FotoA');
+  await d.findElement(By.css('#inspector [data-tab=estilo]')).click();
+  const encuadre = (pos) => d.findElement(By.css(`#inspector select[data-ctl-lista=objectPosition] option[value=${pos}]`));
+  await (await encuadre('left')).click();
+  await d.findElement(By.id('vista-mobile')).click();
+  await (await encuadre('top')).click();
+  const posicion = await nodo('FotoA');
+  assert.equal(posicion.styles.base.objectPosition, 'left', 'encuadre de escritorio');
+  assert.equal(posicion.styles.mobile.objectPosition, 'top', 'encuadre móvil');
+  assert.equal(await d.executeScript('return getComputedStyle(document.querySelector(arguments[0])).objectPosition', `#preview [data-id="${fotoA}"]`), '50% 0%');
+  const css = exportHTML(await guardada()).split('</style>', 1)[0];
+  assert.match(css, /@media \(max-width:\s*768px\)\{[^}]*object-position:top/);
+  await d.findElement(By.css('#inspector [data-ctl=objectPosition][data-val=""]')).click();
+  assert.equal((await nodo('FotoA')).styles.mobile.objectPosition, undefined, 'se puede heredar el encuadre de escritorio');
 
   assert.deepEqual(await d.executeScript('return window.__err'), [], 'sin errores de JS');
   console.log('\nTodo OK (imagen-elemento)');

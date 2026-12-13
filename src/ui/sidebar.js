@@ -286,7 +286,9 @@ export function initSidebar(host) {
     li.style.paddingLeft = `${4 + nivel * 13}px`;
 
     const plegar = document.createElement('button');
+    plegar.type = 'button';
     plegar.className = 'plegar';
+    plegar.dataset.capaControl = 'plegar';
     plegar.textContent = nodo.children.length ? (plegados.has(nodo.id) ? '▸' : '▾') : '';
     plegar.setAttribute('aria-label', tr('capa.plegar', { nombre: nombreVisible(nodo.name) }));
     plegar.setAttribute('aria-expanded', String(!plegados.has(nodo.id)));
@@ -302,6 +304,13 @@ export function initSidebar(host) {
     const nombre = document.createElement('span');
     nombre.textContent = nombreVisible(nodo.name);
     nombre.title = nombreVisible(nodo.name);
+    const elegir = document.createElement('button');
+    elegir.type = 'button';
+    elegir.className = 'capa-nombre';
+    elegir.dataset.capaControl = 'elegir';
+    if (nodo.id === selectedId) elegir.setAttribute('aria-current', 'true');
+    icono.setAttribute('aria-hidden', 'true');
+    elegir.append(icono, nombre);
 
     const marcas = document.createElement('em');
     marcas.className = 'marcas';
@@ -309,6 +318,7 @@ export function initSidebar(host) {
       const m = document.createElement('button');
       m.type = 'button';
       m.className = 'marca-capa';
+      m.dataset.capaControl = `marca:${grupo}`;
       m.innerHTML = svg;
       m.title = titulo;
       m.setAttribute('aria-label', `${titulo}: ${nombreVisible(nodo.name)}`);
@@ -317,20 +327,24 @@ export function initSidebar(host) {
     }
 
     const dup = document.createElement('button');
+    dup.type = 'button';
     dup.innerHTML = SVG_DUPLICAR;
     dup.className = 'accion';
+    dup.dataset.capaControl = 'duplicar';
     dup.title = tr('comun.duplicar');
     dup.setAttribute('aria-label', `${tr('comun.duplicar')}: ${nombreVisible(nodo.name)}`);
     dup.addEventListener('click', (e) => { e.stopPropagation(); duplicateNode(nodo.id); });
 
     const borrar = document.createElement('button');
+    borrar.type = 'button';
     borrar.innerHTML = SVG_BASURA;
     borrar.title = tr('comun.borrar');
     borrar.setAttribute('aria-label', `${tr('comun.borrar')}: ${nombreVisible(nodo.name)}`);
     borrar.className = 'accion borrar';
+    borrar.dataset.capaControl = 'borrar';
     borrar.addEventListener('click', (e) => { e.stopPropagation(); removeNode(nodo.id); });
 
-    li.append(plegar, icono, nombre, dup, borrar, marcas); // los distintivos van al final: no se mueven cuando aparecen duplicar y borrar
+    li.append(plegar, elegir, dup, borrar, marcas); // los distintivos van al final: no se mueven cuando aparecen duplicar y borrar
     for (let n = 0; n < nivel; n++) { // una línea por cada nivel de profundidad
       const guia = document.createElement('b');
       guia.className = 'guia';
@@ -384,6 +398,9 @@ export function initSidebar(host) {
 
   function dibujar() {
     const { page, selectedId, viewMode } = getState();
+    const control = document.activeElement?.closest('[data-capa-control]');
+    const filaConFoco = control && arbol.contains(control) ? control.closest('li') : null;
+    const indiceConFoco = filaConFoco ? [...arbol.children].indexOf(filaConFoco) : -1;
     // Al CAMBIAR la selección se despliegan sus ancestros para que se vea.
     // Si la selección es la misma (p. ej. al plegar a mano), se respeta lo plegado.
     const cambio = selectedId !== reveladoId;
@@ -397,6 +414,7 @@ export function initSidebar(host) {
     btnPlegar.textContent = tr(todoPlegado() ? 'capa.desplegarTodo' : 'capa.plegarTodo');
     if (!page.children.length) {
       arbol.innerHTML = `<li class="vacio">${tr('lateral.sinSecciones')}</li>`;
+      if (filaConFoco) host.querySelector('#tab-capas').focus({ preventScroll: true });
       return;
     }
     const recorrer = (nodos, nivel) => nodos.forEach((n) => {
@@ -405,6 +423,13 @@ export function initSidebar(host) {
     });
     recorrer(page.children, 0);
     if (cambio) verActiva();
+    if (filaConFoco) {
+      const misma = arbol.querySelector(`li[data-id="${CSS.escape(filaConFoco.dataset.id)}"]`);
+      const selector = `[data-capa-control="${CSS.escape(control.dataset.capaControl)}"]:not(:disabled)`;
+      const vecina = arbol.children[Math.min(indiceConFoco, arbol.children.length - 1)];
+      const destino = misma?.querySelector(selector) ?? (misma ?? vecina)?.querySelector('.capa-nombre');
+      destino?.focus({ preventScroll: true });
+    }
   }
 
   // Arranque: página vacía -> Añadir (lo único que se puede hacer); página grande -> secciones plegadas

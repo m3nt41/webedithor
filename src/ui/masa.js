@@ -514,7 +514,7 @@ function pegarBloque(texto, fila, col, cols) {
  *  Subir un archivo con la hoja ya llena pregunta si reemplazar; pegar añade al final. */
 function importar(texto, origen) {
   const cols = columnas();
-  const hoja = leerCSV(extraerCSV(texto, cols.map((c) => c.col)));
+  const hoja = leerCSV(origen === 'archivo' ? texto : extraerCSV(texto, cols.map((c) => c.col)));
   if (!hoja.filas.length) { toast(tr('masa.sinFilas'), true, 5000); return; }
   const { mapa, nuevas, sueltas } = emparejar(hoja.columnas, page());
   if (nuevas.length) tocarLotes((l) => { l.push(...nuevas); });
@@ -556,11 +556,14 @@ function bajarHoja() {
 
 async function bajarZip(e) {
   const b = e.currentTarget;
+  const ventana = capa;
   const cols = columnas();
+  const plantilla = page();
+  const hoja = filas().map((f) => ({ ...f }));
   b.disabled = true; b.textContent = tr('masa.generando');
   await new Promise((res) => setTimeout(res, 30)); // que se pinte "Generando…" antes del trabajo pesado
   try {
-    const paginas = generarPaginas(page(), cols, filas()).slice(0, topeDescarga());
+    const paginas = generarPaginas(plantilla, cols, hoja, topeDescarga());
     const zip = await crearZip(paginas);
     const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
     const a = document.createElement('a');
@@ -571,7 +574,7 @@ async function bajarZip(e) {
   } catch (err) {
     toast(tr('masa.errorGenerar', { error: err.message }), true, 8000);
   }
-  pintarResumen(revisarHoja(cols, filas()));
+  if (capa === ventana) pintarResumen(revisarHoja(columnas(), filas()));
 }
 
 // =====================================================================================================

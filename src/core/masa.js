@@ -251,12 +251,15 @@ export function emparejar(titulos, page) {
   const cs = casillasDe(page);
   const usadas = new Set(conectadas.flatMap((c) => c.en));
   const tomadas = new Set();
+  const cabeceras = new Set(titulos.map(clave).filter(Boolean));
   const mapa = {}, nuevas = [], sueltas = [];
-  for (const h of titulos.map(clave).filter(Boolean)) {
-    if (mapa[h]) continue;
+  for (const h of cabeceras) {
     const libre = (col) => col && !tomadas.has(col);
     let col = conectadas.find((c) => c.col === h)?.col;
-    if (!libre(col)) { const g = grupoSinonimo(h); col = g && conectadas.find((c) => libre(c.col) && g.includes(c.col))?.col; }
+    if (!libre(col)) {
+      const g = grupoSinonimo(h);
+      col = g && conectadas.find((c) => libre(c.col) && !cabeceras.has(c.col) && g.includes(c.col))?.col;
+    }
     if (!libre(col) && !conectadas.some((c) => c.col === h) && h !== 'archivo') {
       // ¿un sitio de la página con ese nombre (y libre)? → columna nueva conectada
       const g = grupoSinonimo(h);
@@ -278,17 +281,39 @@ export function leerCSV(texto) {
   const celdas = celdasDe(texto);
   if (!celdas.length) return { columnas: [], titulos: [], filas: [] };
   const titulos = celdas[0].map((x) => x.trim());
-  const columnas = titulos.map(clave);
+  const claves = titulos.map(clave);
+  const ocupadas = new Set(claves);
+  const usadas = new Set();
+  const columnas = claves.map((k) => {
+    if (!k || !usadas.has(k)) { usadas.add(k); return k; }
+    let i = 2;
+    while (ocupadas.has(`${k}_${i}`)) i++;
+    const unica = `${k}_${i}`;
+    ocupadas.add(unica);
+    return unica;
+  });
   const filas = celdas.slice(1).map((f) => Object.fromEntries(columnas.map((k, i) => [k, (f[i] ?? '').trim()]).filter(([k]) => k)));
   return { columnas: columnas.filter(Boolean), titulos, filas };
+}
+
+/** Cuenta separadores en el primer registro, fuera de comillas. */
+function separadorDe(texto) {
+  const conteo = { '\t': 0, ';': 0, ',': 0 };
+  let comillas = false;
+  for (const c of texto) {
+    if (c === '"') comillas = !comillas; // las comillas dobles seguidas se compensan
+    if (comillas) continue;
+    if (c === '\r' || c === '\n') break;
+    if (c in conteo) conteo[c]++;
+  }
+  return Object.keys(conteo).sort((a, b) => conteo[b] - conteo[a])[0];
 }
 
 /** Las celdas de un texto separado (CSV o lo que se copia de una hoja de cálculo: tabuladores), sin filas vacías.
  *  Sin separador dado, se adivina por la primera línea (el que más aparece). */
 export function celdasDe(texto, separador = null) {
   const tx = String(texto ?? '').replace(/^\uFEFF/, '');
-  const primera = tx.split(/\r?\n/, 1)[0] ?? '';
-  const sep = separador ?? ['\t', ';', ','].map((c) => [c, primera.split(c).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const sep = separador ?? separadorDe(tx);
   const celdas = [[]];
   let campo = '', comillas = false;
   for (let i = 0; i < tx.length; i++) {
@@ -315,7 +340,7 @@ export function extraerCSV(texto, esperadas = []) {
   if (!esperadas.length) return tx.trim();
   const lineas = tx.split(/\r?\n/);
   const i = lineas.findIndex((l) => {
-    const cols = l.split(/[;,\t]/).map(clave);
+    const cols = (celdasDe(l)[0] ?? []).map(clave);
     return esperadas.filter((e) => cols.includes(e)).length >= Math.max(1, Math.ceil(esperadas.length / 2));
   });
   return (i > 0 ? lineas.slice(i) : lineas).join('\n').trim();
@@ -407,8 +432,13 @@ export function nombresDeArchivo(columnas, filas) {
 export const paginaDeFila = (page, columnas, fila) => exportHTML(normalizePage(rellenar(page, columnas, filaLimpia(columnas, fila))));
 
 /** Todas las páginas: [{ nombre: 'cafe-barva.html', html: '<!doctype…' }, …] (sin las filas vacías). */
-export function generarPaginas(page, columnas, filas) {
-  return nombresDeArchivo(columnas, filas).map((nombre, i) => (nombre ? { nombre, html: paginaDeFila(page, columnas, filas[i]) } : null)).filter(Boolean);
+export function generarPaginas(page, columnas, filas, tope = MAX_FILAS) {
+  const paginas = [];
+  for (const [i, nombre] of nombresDeArchivo(columnas, filas).entries()) {
+    if (paginas.length >= tope) break;
+    if (nombre) paginas.push({ nombre, html: paginaDeFila(page, columnas, filas[i]) });
+  }
+  return paginas;
 }
 
 // ---- Pedirle los datos a una IA de chat ----

@@ -1,0 +1,3093 @@
+{
+ "id": "bruma",
+ "orden": 51,
+ "coleccion": true,
+ "nombre": {
+  "es": "Bruma · Hotel",
+  "en": "Bruma · Mountain Lodge"
+ },
+ "descripcion": {
+  "es": "Un hotel pequeño con portada fotográfica, habitaciones en filas y consulta de disponibilidad.",
+  "en": "A small lodge with a photo-led cover, room listings and an availability enquiry."
+ },
+ "paginas": {
+  "es": {
+   "id": "e9ed9b2365",
+   "type": "page",
+   "name": "Bruma",
+   "styles": {
+    "base": {
+     "background": "#f4f0e7",
+     "color": "#202a23",
+     "fontFamily": "system-ui, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Bruma · Hotel de montaña",
+    "lang": "es",
+    "description": "Explorá las habitaciones de Bruma, un hotel de montaña ficticio en el bosque nuboso de Costa Rica."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "11df6f034c",
+     "type": "section",
+     "name": "Navegación",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#f4f0e7",
+       "display": "flex",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "gap": "7px 22px",
+       "justifyContent": "space-between",
+       "padding": "7px max(26px, calc((100% - 1230px) / 2))",
+       "borderBottom": "1px solid #b7b9aa"
+      },
+      "mobile": {
+       "padding": "4px 19px"
+      }
+     },
+     "content": {
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "6c1ac55447",
+       "type": "button",
+       "name": "Bruma",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "minHeight": "44px",
+         "alignSelf": "flex-start",
+         "fontWeight": "400",
+         "fontSize": "28px",
+         "lineHeight": "1.35",
+         "padding": "8px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontFamily": "Georgia, serif",
+         "letterSpacing": "-0.04em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Bruma",
+        "href": "#inicio"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "111b98964a",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "5px 18px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "3ac88c2a48",
+         "type": "button",
+         "name": "Habitaciones",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Habitaciones",
+          "href": "#habitaciones"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "640fd85e49",
+         "type": "button",
+         "name": "Ubicación",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ubicación",
+          "href": "#ubicacion"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "793aed6c4b",
+       "type": "button",
+       "name": "Consultar disponibilidad",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "minHeight": "44px",
+         "alignSelf": "flex-start",
+         "fontWeight": "680",
+         "fontSize": "15px",
+         "lineHeight": "1.35",
+         "padding": "11px 16px",
+         "color": "#faf8f2",
+         "textDecoration": "none",
+         "background": "#23382e"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Consultar disponibilidad",
+        "href": "#disponibilidad"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "c94986164j",
+     "type": "section",
+     "name": "Portada",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#faf8f2",
+       "background": "#23382e",
+       "display": "grid",
+       "gridTemplateColumns": "minmax(310px,0.7fr) minmax(0,1.3fr)",
+       "minWidth": "0",
+       "gap": "0",
+       "alignItems": "stretch"
+      },
+      "mobile": {
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "0"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "13be2b264h",
+       "type": "container",
+       "name": "Presentación",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "23px",
+         "alignSelf": "center",
+         "padding": "46px 48px 46px max(26px, calc((100% - 1230px) / 2))"
+        },
+        "mobile": {
+         "padding": "32px 20px 26px",
+         "gap": "16px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "e8a611244d",
+         "type": "text",
+         "name": "Hotel de montaña",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "12px",
+           "textTransform": "uppercase",
+           "letterSpacing": "0.16em",
+           "fontWeight": "720",
+           "color": "#bfccbd"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Hotel de montaña"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e98770474e",
+         "type": "heading",
+         "name": "Bruma",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(53px,8.4vw,122px)",
+           "color": "#faf8f2"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Bruma",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b19710f04f",
+         "type": "text",
+         "name": "Un hotel pequeño junto al bosque nuboso, con habitaciones que miran al jardín y a la montaña.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "17px",
+           "maxWidth": "27ch",
+           "color": "#faf8f2"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Un hotel pequeño junto al bosque nuboso, con habitaciones que miran al jardín y a la montaña."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6d52e30b4g",
+         "type": "button",
+         "name": "Ver habitaciones",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 16px",
+           "color": "#23382e",
+           "textDecoration": "none",
+           "background": "#f4f0e7"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ver habitaciones",
+          "href": "#habitaciones"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "ff99fa944i",
+       "type": "image",
+       "name": "Hotel Bruma entre árboles y neblina al final de la tarde",
+       "styles": {
+        "base": {
+         "display": "block",
+         "width": "100%",
+         "objectFit": "cover",
+         "height": "clamp(480px,49vw,700px)",
+         "objectPosition": "58% 51%"
+        },
+        "mobile": {
+         "height": "300px",
+         "objectPosition": "66% center"
+        }
+       },
+       "content": {
+        "src": "https://webedithor.m3nt41.com/plantillas/bruma/bruma-fachada.webp",
+        "alt": "Hotel Bruma entre árboles y neblina al final de la tarde"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "6d0845cd5f",
+     "type": "section",
+     "name": "Habitaciones",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#f4f0e7",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "32px",
+       "padding": "68px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "habitaciones"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "7b9c5e7b4m",
+       "type": "container",
+       "name": "Introducción de habitaciones",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "end",
+         "flexWrap": "wrap",
+         "gap": "14px 29px",
+         "justifyContent": "space-between"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "874c8dc64k",
+         "type": "heading",
+         "name": "Habitaciones",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(34px,5.4vw,78px)"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Habitaciones",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6b96a6cb4l",
+         "type": "text",
+         "name": "Dos formas de alojarte, con el bosque cerca.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "16px",
+           "maxWidth": "25ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Dos formas de alojarte, con el bosque cerca."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "c6fdeaf550",
+       "type": "container",
+       "name": "Habitación Jardín",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1.23fr 0.77fr",
+         "minWidth": "0",
+         "gap": "clamp(28px,5vw,68px)",
+         "paddingTop": "23px",
+         "borderTop": "1px solid #b7b9aa"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "af5145af4n",
+         "type": "image",
+         "name": "Una cama doble y una ventana baja frente al jardín",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "aspectRatio": "3 / 2",
+           "objectPosition": "center",
+           "gridColumn": "1",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "1",
+           "objectPosition": "56% center"
+          }
+         },
+         "content": {
+          "src": "https://webedithor.m3nt41.com/plantillas/bruma/bruma-jardin.webp",
+          "alt": "Una cama doble y una ventana baja frente al jardín"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "75c80dd04z",
+         "type": "container",
+         "name": "Habitación Jardín",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "16px",
+           "alignSelf": "center",
+           "gridColumn": "2",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "2",
+           "gap": "11px"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "0b713bb44o",
+           "type": "text",
+           "name": "Planta baja",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "12px",
+             "textTransform": "uppercase",
+             "letterSpacing": "0.16em",
+             "fontWeight": "720",
+             "color": "#23382e"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Planta baja"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e00adda24p",
+           "type": "heading",
+           "name": "Habitación Jardín",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "Georgia, serif",
+             "fontWeight": "400",
+             "lineHeight": "1.01",
+             "letterSpacing": "-0.055em",
+             "fontSize": "clamp(29px,3.8vw,55px)"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Habitación Jardín",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "10a8ae0d4q",
+           "type": "text",
+           "name": "Una habitación para dos, con luz de mañana y una ventana frente al jardín.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "16px",
+             "maxWidth": "34ch"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Una habitación para dos, con luz de mañana y una ventana frente al jardín."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "ddc39abd4x",
+           "type": "container",
+           "name": "Datos de habitación",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "minWidth": "0",
+             "gap": "15px",
+             "borderTop": "1px solid #b7b9aa",
+             "paddingTop": "14px",
+             "maxWidth": "330px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "7edb57b74t",
+             "type": "container",
+             "name": "Capacidad",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "8bd296a34r",
+               "type": "text",
+               "name": "Capacidad",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Capacidad"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "fdb5fa994s",
+               "type": "text",
+               "name": "2 personas",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "2 personas"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "1ae110ac4w",
+             "type": "container",
+             "name": "Camas",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "71b70e504u",
+               "type": "text",
+               "name": "Camas",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Camas"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "af354ed14v",
+               "type": "text",
+               "name": "1 cama doble",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "1 cama doble"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "da33fa0f4y",
+           "type": "button",
+           "name": "Consultar disponibilidad",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "minHeight": "44px",
+             "alignSelf": "flex-start",
+             "fontWeight": "680",
+             "fontSize": "15px",
+             "lineHeight": "1.35",
+             "padding": "11px 0",
+             "color": "inherit",
+             "textDecoration": "underline"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Consultar disponibilidad",
+            "href": "#disponibilidad"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "6b5e43395e",
+       "type": "container",
+       "name": "Habitación Balcón",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "0.77fr 1.23fr",
+         "minWidth": "0",
+         "gap": "clamp(28px,5vw,68px)",
+         "paddingTop": "23px",
+         "borderTop": "1px solid #b7b9aa"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "3dae12e551",
+         "type": "image",
+         "name": "Dos camas junto a un balcón frente al bosque",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "aspectRatio": "3 / 2",
+           "objectPosition": "center",
+           "gridColumn": "2",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "1",
+           "objectPosition": "63% center"
+          }
+         },
+         "content": {
+          "src": "https://webedithor.m3nt41.com/plantillas/bruma/bruma-balcon.webp",
+          "alt": "Dos camas junto a un balcón frente al bosque"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "35cb7a0c5d",
+         "type": "container",
+         "name": "Habitación Balcón",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "16px",
+           "alignSelf": "center",
+           "gridColumn": "1",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "2",
+           "gap": "11px"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "8056cb6f52",
+           "type": "text",
+           "name": "Planta alta",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "12px",
+             "textTransform": "uppercase",
+             "letterSpacing": "0.16em",
+             "fontWeight": "720",
+             "color": "#23382e"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Planta alta"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "77d9981a53",
+           "type": "heading",
+           "name": "Habitación Balcón",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "Georgia, serif",
+             "fontWeight": "400",
+             "lineHeight": "1.01",
+             "letterSpacing": "-0.055em",
+             "fontSize": "clamp(29px,3.8vw,55px)"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Habitación Balcón",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "fa314d6e54",
+           "type": "text",
+           "name": "Dos camas y un balcón para sentarte frente a las copas de los árboles.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "16px",
+             "maxWidth": "34ch"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Dos camas y un balcón para sentarte frente a las copas de los árboles."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4d006bb05b",
+           "type": "container",
+           "name": "Datos de habitación",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "minWidth": "0",
+             "gap": "15px",
+             "borderTop": "1px solid #b7b9aa",
+             "paddingTop": "14px",
+             "maxWidth": "330px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "60e6b08a57",
+             "type": "container",
+             "name": "Capacidad",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "06765ee755",
+               "type": "text",
+               "name": "Capacidad",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Capacidad"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "4af6bff656",
+               "type": "text",
+               "name": "Hasta 4 personas",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Hasta 4 personas"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "97b718ea5a",
+             "type": "container",
+             "name": "Camas",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "9cb7dcb858",
+               "type": "text",
+               "name": "Camas",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Camas"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "7636f2b159",
+               "type": "text",
+               "name": "2 camas dobles",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "2 camas dobles"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "2659e52a5c",
+           "type": "button",
+           "name": "Consultar disponibilidad",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "minHeight": "44px",
+             "alignSelf": "flex-start",
+             "fontWeight": "680",
+             "fontSize": "15px",
+             "lineHeight": "1.35",
+             "padding": "11px 0",
+             "color": "inherit",
+             "textDecoration": "underline"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Consultar disponibilidad",
+            "href": "#disponibilidad"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "f5f601475r",
+     "type": "section",
+     "name": "Preparar la visita",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#e6e0d3",
+       "display": "grid",
+       "gridTemplateColumns": "1fr 1fr",
+       "minWidth": "0",
+       "gap": "45px",
+       "padding": "58px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "20px",
+       "padding": "38px 20px"
+      }
+     },
+     "content": {
+      "anchor": "ubicacion"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "fb89243e5j",
+       "type": "container",
+       "name": "Ubicación",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "12px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "69415b295g",
+         "type": "text",
+         "name": "Ubicación",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "12px",
+           "textTransform": "uppercase",
+           "letterSpacing": "0.16em",
+           "fontWeight": "720",
+           "color": "#23382e"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ubicación"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "99a9b9845h",
+         "type": "heading",
+         "name": "Antes de venir",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(34px,5.4vw,78px)"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Antes de venir",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "737dd49c5i",
+         "type": "text",
+         "name": "Bosque nuboso de Costa Rica",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "16px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Bosque nuboso de Costa Rica"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "4cd1d61c5q",
+       "type": "container",
+       "name": "Datos para la llegada",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "16px",
+         "borderLeft": "1px solid #b7b9aa",
+         "paddingLeft": "32px",
+         "alignSelf": "center"
+        },
+        "mobile": {
+         "borderLeft": "0",
+         "borderTop": "1px solid #b7b9aa",
+         "padding": "18px 0 0"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "18c43f195m",
+         "type": "container",
+         "name": "Cómo llegar",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "3px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "8b50e7055k",
+           "type": "text",
+           "name": "Cómo llegar",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "13px",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Cómo llegar"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "06e898195l",
+           "type": "text",
+           "name": "Confirmá el punto de llegada antes de salir.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "14px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Confirmá el punto de llegada antes de salir."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "6c9ef7de5p",
+         "type": "container",
+         "name": "Entrada",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "3px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "e8dd7c3a5n",
+           "type": "text",
+           "name": "Entrada",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "13px",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Entrada"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "33afbcc95o",
+           "type": "text",
+           "name": "Indicá tu hora aproximada al consultar.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "14px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Indicá tu hora aproximada al consultar."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "43c89a815y",
+     "type": "section",
+     "name": "Disponibilidad",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#faf8f2",
+       "background": "#23382e",
+       "display": "grid",
+       "gridTemplateColumns": "1fr 0.48fr",
+       "minWidth": "0",
+       "gap": "30px",
+       "padding": "64px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "20px",
+       "padding": "40px 20px"
+      }
+     },
+     "content": {
+      "anchor": "disponibilidad"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "f9e859995u",
+       "type": "container",
+       "name": "Consulta",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "53caf2485s",
+         "type": "heading",
+         "name": "Consultar disponibilidad",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(34px,5.4vw,78px)",
+           "color": "#faf8f2",
+           "maxWidth": "13ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Consultar disponibilidad",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "a47049e85t",
+         "type": "text",
+         "name": "Incluí fechas, número de huéspedes y habitación de preferencia.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "16px",
+           "maxWidth": "34ch",
+           "color": "#faf8f2"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Incluí fechas, número de huéspedes y habitación de preferencia."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "1d328e6a5x",
+       "type": "container",
+       "name": "Contacto",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "9px",
+         "alignSelf": "end"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "20f3947d5v",
+         "type": "button",
+         "name": "Escribir un correo",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 16px",
+           "color": "#23382e",
+           "textDecoration": "none",
+           "background": "#f4f0e7"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Escribir un correo",
+          "href": "mailto:reservas@example.com?subject=Disponibilidad%20en%20Bruma"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "cdb126825w",
+         "type": "text",
+         "name": "Correo de ejemplo.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "13px",
+           "color": "#bfccbd"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Correo de ejemplo."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "972dea3764",
+     "type": "section",
+     "name": "Pie",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#f4f0e7",
+       "display": "flex",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "gap": "4px 24px",
+       "justifyContent": "space-between",
+       "padding": "9px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "padding": "10px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "c41c400d5z",
+       "type": "text",
+       "name": "Bruma",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.52",
+         "fontSize": "23px",
+         "fontFamily": "Georgia, serif"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Bruma"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a22a77c860",
+       "type": "text",
+       "name": "Hotel ficticio · Fotos ilustrativas",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.52",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Hotel ficticio · Fotos ilustrativas"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "3ff1c34d63",
+       "type": "container",
+       "name": "Enlaces",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "15px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "d0148a6861",
+         "type": "button",
+         "name": "Habitaciones",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Habitaciones",
+          "href": "#habitaciones"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "5591d53262",
+         "type": "button",
+         "name": "Ubicación",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Ubicación",
+          "href": "#ubicacion"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "e60dc80584",
+   "type": "page",
+   "name": "Bruma",
+   "styles": {
+    "base": {
+     "background": "#f4f0e7",
+     "color": "#202a23",
+     "fontFamily": "system-ui, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Bruma · Cloud Forest Lodge",
+    "lang": "en",
+    "description": "Explore the rooms at Bruma, an illustrative mountain lodge in the Costa Rican cloud forest."
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "ee2969546b",
+     "type": "section",
+     "name": "Navigation",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#f4f0e7",
+       "display": "flex",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "gap": "7px 22px",
+       "justifyContent": "space-between",
+       "padding": "7px max(26px, calc((100% - 1230px) / 2))",
+       "borderBottom": "1px solid #b7b9aa"
+      },
+      "mobile": {
+       "padding": "4px 19px"
+      }
+     },
+     "content": {
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "518dd88866",
+       "type": "button",
+       "name": "Bruma",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "minHeight": "44px",
+         "alignSelf": "flex-start",
+         "fontWeight": "400",
+         "fontSize": "28px",
+         "lineHeight": "1.35",
+         "padding": "8px 0",
+         "color": "inherit",
+         "textDecoration": "none",
+         "fontFamily": "Georgia, serif",
+         "letterSpacing": "-0.04em"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Bruma",
+        "href": "#home"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "6b35cbfc69",
+       "type": "container",
+       "name": "Links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "23px"
+        },
+        "mobile": {
+         "gap": "5px 18px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "067b74d467",
+         "type": "button",
+         "name": "Rooms",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Rooms",
+          "href": "#rooms"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "da74fa7368",
+         "type": "button",
+         "name": "Location",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "none"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Location",
+          "href": "#location"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "f60521526a",
+       "type": "button",
+       "name": "Check availability",
+       "styles": {
+        "base": {
+         "display": "inline-block",
+         "minHeight": "44px",
+         "alignSelf": "flex-start",
+         "fontWeight": "680",
+         "fontSize": "15px",
+         "lineHeight": "1.35",
+         "padding": "11px 16px",
+         "color": "#faf8f2",
+         "textDecoration": "none",
+         "background": "#23382e"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Check availability",
+        "href": "#availability"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "ca25d4d36i",
+     "type": "section",
+     "name": "Cover",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#faf8f2",
+       "background": "#23382e",
+       "display": "grid",
+       "gridTemplateColumns": "minmax(310px,0.7fr) minmax(0,1.3fr)",
+       "minWidth": "0",
+       "gap": "0",
+       "alignItems": "stretch"
+      },
+      "mobile": {
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "0"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "5ba9c8036g",
+       "type": "container",
+       "name": "Introduction",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "23px",
+         "alignSelf": "center",
+         "padding": "46px 48px 46px max(26px, calc((100% - 1230px) / 2))"
+        },
+        "mobile": {
+         "padding": "32px 20px 26px",
+         "gap": "16px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "988fb02a6c",
+         "type": "text",
+         "name": "Mountain lodge",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "12px",
+           "textTransform": "uppercase",
+           "letterSpacing": "0.16em",
+           "fontWeight": "720",
+           "color": "#bfccbd"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Mountain lodge"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "92bc5e866d",
+         "type": "heading",
+         "name": "Bruma",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(53px,8.4vw,122px)",
+           "color": "#faf8f2"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Bruma",
+          "level": 1
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "ac61171b6e",
+         "type": "text",
+         "name": "A small lodge beside the cloud forest, with rooms looking onto the garden and mountains.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "17px",
+           "maxWidth": "27ch",
+           "color": "#faf8f2"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "A small lodge beside the cloud forest, with rooms looking onto the garden and mountains."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "5902bdbd6f",
+         "type": "button",
+         "name": "Explore the rooms",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 16px",
+           "color": "#23382e",
+           "textDecoration": "none",
+           "background": "#f4f0e7"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Explore the rooms",
+          "href": "#rooms"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "a77cae056h",
+       "type": "image",
+       "name": "Bruma lodge among trees and mist in the late afternoon",
+       "styles": {
+        "base": {
+         "display": "block",
+         "width": "100%",
+         "objectFit": "cover",
+         "height": "clamp(480px,49vw,700px)",
+         "objectPosition": "58% 51%"
+        },
+        "mobile": {
+         "height": "300px",
+         "objectPosition": "66% center"
+        }
+       },
+       "content": {
+        "src": "https://webedithor.m3nt41.com/plantillas/bruma/bruma-fachada.webp",
+        "alt": "Bruma lodge among trees and mist in the late afternoon"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "8a4381477e",
+     "type": "section",
+     "name": "Rooms",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#f4f0e7",
+       "display": "flex",
+       "flexDirection": "column",
+       "minWidth": "0",
+       "gap": "32px",
+       "padding": "68px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "rooms"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "db8a069d6l",
+       "type": "container",
+       "name": "Rooms introduction",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "end",
+         "flexWrap": "wrap",
+         "gap": "14px 29px",
+         "justifyContent": "space-between"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "601c3f2f6j",
+         "type": "heading",
+         "name": "Rooms",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(34px,5.4vw,78px)"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Rooms",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "a2f0a1866k",
+         "type": "text",
+         "name": "Two ways to stay, with the forest close by.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "16px",
+           "maxWidth": "25ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Two ways to stay, with the forest close by."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "b92bced56z",
+       "type": "container",
+       "name": "Garden Room",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "1.23fr 0.77fr",
+         "minWidth": "0",
+         "gap": "clamp(28px,5vw,68px)",
+         "paddingTop": "23px",
+         "borderTop": "1px solid #b7b9aa"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "aa441f986m",
+         "type": "image",
+         "name": "A double bed and a low window facing the garden",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "aspectRatio": "3 / 2",
+           "objectPosition": "center",
+           "gridColumn": "1",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "1",
+           "objectPosition": "56% center"
+          }
+         },
+         "content": {
+          "src": "https://webedithor.m3nt41.com/plantillas/bruma/bruma-jardin.webp",
+          "alt": "A double bed and a low window facing the garden"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "e53e12206y",
+         "type": "container",
+         "name": "Garden Room",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "16px",
+           "alignSelf": "center",
+           "gridColumn": "2",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "2",
+           "gap": "11px"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "165c49366n",
+           "type": "text",
+           "name": "Ground floor",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "12px",
+             "textTransform": "uppercase",
+             "letterSpacing": "0.16em",
+             "fontWeight": "720",
+             "color": "#23382e"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Ground floor"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "2e61fba86o",
+           "type": "heading",
+           "name": "Garden Room",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "Georgia, serif",
+             "fontWeight": "400",
+             "lineHeight": "1.01",
+             "letterSpacing": "-0.055em",
+             "fontSize": "clamp(29px,3.8vw,55px)"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Garden Room",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c353450b6p",
+           "type": "text",
+           "name": "A room for two with morning light and a window onto the garden.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "16px",
+             "maxWidth": "34ch"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "A room for two with morning light and a window onto the garden."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "15d6a9066w",
+           "type": "container",
+           "name": "Room details",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "minWidth": "0",
+             "gap": "15px",
+             "borderTop": "1px solid #b7b9aa",
+             "paddingTop": "14px",
+             "maxWidth": "330px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "a54ff5796s",
+             "type": "container",
+             "name": "Guests",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "0d91fb9e6q",
+               "type": "text",
+               "name": "Guests",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Guests"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "b20c79596r",
+               "type": "text",
+               "name": "2 guests",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "2 guests"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "fbe3148e6v",
+             "type": "container",
+             "name": "Beds",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "5d6dabd36t",
+               "type": "text",
+               "name": "Beds",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Beds"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "11bd75e96u",
+               "type": "text",
+               "name": "1 double bed",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "1 double bed"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "73dfbc7c6x",
+           "type": "button",
+           "name": "Check availability",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "minHeight": "44px",
+             "alignSelf": "flex-start",
+             "fontWeight": "680",
+             "fontSize": "15px",
+             "lineHeight": "1.35",
+             "padding": "11px 0",
+             "color": "inherit",
+             "textDecoration": "underline"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Check availability",
+            "href": "#availability"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c24e62967d",
+       "type": "container",
+       "name": "Balcony Room",
+       "styles": {
+        "base": {
+         "display": "grid",
+         "gridTemplateColumns": "0.77fr 1.23fr",
+         "minWidth": "0",
+         "gap": "clamp(28px,5vw,68px)",
+         "paddingTop": "23px",
+         "borderTop": "1px solid #b7b9aa"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0, 1fr)",
+         "gap": "15px"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "1b3fe69170",
+         "type": "image",
+         "name": "Two beds beside a balcony overlooking the forest",
+         "styles": {
+          "base": {
+           "display": "block",
+           "width": "100%",
+           "objectFit": "cover",
+           "aspectRatio": "3 / 2",
+           "objectPosition": "center",
+           "gridColumn": "2",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "1",
+           "objectPosition": "63% center"
+          }
+         },
+         "content": {
+          "src": "https://webedithor.m3nt41.com/plantillas/bruma/bruma-balcon.webp",
+          "alt": "Two beds beside a balcony overlooking the forest"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "c793c4bc7c",
+         "type": "container",
+         "name": "Balcony Room",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "16px",
+           "alignSelf": "center",
+           "gridColumn": "1",
+           "gridRow": "1"
+          },
+          "mobile": {
+           "gridColumn": "1",
+           "gridRow": "2",
+           "gap": "11px"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "795ff32771",
+           "type": "text",
+           "name": "Upper floor",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "12px",
+             "textTransform": "uppercase",
+             "letterSpacing": "0.16em",
+             "fontWeight": "720",
+             "color": "#23382e"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Upper floor"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b154c48472",
+           "type": "heading",
+           "name": "Balcony Room",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontFamily": "Georgia, serif",
+             "fontWeight": "400",
+             "lineHeight": "1.01",
+             "letterSpacing": "-0.055em",
+             "fontSize": "clamp(29px,3.8vw,55px)"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Balcony Room",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "1093dcd473",
+           "type": "text",
+           "name": "Two beds and a balcony facing the treetops.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "16px",
+             "maxWidth": "34ch"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Two beds and a balcony facing the treetops."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a1a820aa7a",
+           "type": "container",
+           "name": "Room details",
+           "styles": {
+            "base": {
+             "display": "grid",
+             "gridTemplateColumns": "1fr 1fr",
+             "minWidth": "0",
+             "gap": "15px",
+             "borderTop": "1px solid #b7b9aa",
+             "paddingTop": "14px",
+             "maxWidth": "330px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "f778b9d676",
+             "type": "container",
+             "name": "Guests",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "885276b474",
+               "type": "text",
+               "name": "Guests",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Guests"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "42fda55475",
+               "type": "text",
+               "name": "Up to 4 guests",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Up to 4 guests"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            },
+            {
+             "id": "18162c8d79",
+             "type": "container",
+             "name": "Beds",
+             "styles": {
+              "base": {
+               "display": "flex",
+               "flexDirection": "column",
+               "minWidth": "0",
+               "gap": "3px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "be285a2477",
+               "type": "text",
+               "name": "Beds",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "13px",
+                 "fontWeight": "700"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "Beds"
+               },
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "b17d3f0978",
+               "type": "text",
+               "name": "2 double beds",
+               "styles": {
+                "base": {
+                 "margin": "0",
+                 "lineHeight": "1.52",
+                 "fontSize": "14px"
+                },
+                "mobile": {}
+               },
+               "content": {
+                "text": "2 double beds"
+               },
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "bbba419d7b",
+           "type": "button",
+           "name": "Check availability",
+           "styles": {
+            "base": {
+             "display": "inline-block",
+             "minHeight": "44px",
+             "alignSelf": "flex-start",
+             "fontWeight": "680",
+             "fontSize": "15px",
+             "lineHeight": "1.35",
+             "padding": "11px 0",
+             "color": "inherit",
+             "textDecoration": "underline"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Check availability",
+            "href": "#availability"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8799d2af7q",
+     "type": "section",
+     "name": "Plan your visit",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#e6e0d3",
+       "display": "grid",
+       "gridTemplateColumns": "1fr 1fr",
+       "minWidth": "0",
+       "gap": "45px",
+       "padding": "58px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "20px",
+       "padding": "38px 20px"
+      }
+     },
+     "content": {
+      "anchor": "location"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "969916597i",
+       "type": "container",
+       "name": "Location",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "12px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ba2f44b47f",
+         "type": "text",
+         "name": "Location",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "12px",
+           "textTransform": "uppercase",
+           "letterSpacing": "0.16em",
+           "fontWeight": "720",
+           "color": "#23382e"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Location"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "60bc19817g",
+         "type": "heading",
+         "name": "Before you arrive",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(34px,5.4vw,78px)"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Before you arrive",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "9b7ccb837h",
+         "type": "text",
+         "name": "Costa Rican cloud forest",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "16px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Costa Rican cloud forest"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "09b814617p",
+       "type": "container",
+       "name": "Arrival details",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "16px",
+         "borderLeft": "1px solid #b7b9aa",
+         "paddingLeft": "32px",
+         "alignSelf": "center"
+        },
+        "mobile": {
+         "borderLeft": "0",
+         "borderTop": "1px solid #b7b9aa",
+         "padding": "18px 0 0"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "fac83fb37l",
+         "type": "container",
+         "name": "Getting here",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "3px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "abe398437j",
+           "type": "text",
+           "name": "Getting here",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "13px",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Getting here"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c23c4c367k",
+           "type": "text",
+           "name": "Confirm where to arrive before you travel.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "14px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Confirm where to arrive before you travel."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "28c8a2547o",
+         "type": "container",
+         "name": "Check-in",
+         "styles": {
+          "base": {
+           "display": "flex",
+           "flexDirection": "column",
+           "minWidth": "0",
+           "gap": "3px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "7356cf847m",
+           "type": "text",
+           "name": "Check-in",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "13px",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Check-in"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "aaddbfea7n",
+           "type": "text",
+           "name": "Include your approximate arrival time when you enquire.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.52",
+             "fontSize": "14px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Include your approximate arrival time when you enquire."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ae8c3b107x",
+     "type": "section",
+     "name": "Availability",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#faf8f2",
+       "background": "#23382e",
+       "display": "grid",
+       "gridTemplateColumns": "1fr 0.48fr",
+       "minWidth": "0",
+       "gap": "30px",
+       "padding": "64px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "gridTemplateColumns": "minmax(0, 1fr)",
+       "gap": "20px",
+       "padding": "40px 20px"
+      }
+     },
+     "content": {
+      "anchor": "availability"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "d63eb5a07t",
+       "type": "container",
+       "name": "Enquiry",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "e802fff17r",
+         "type": "heading",
+         "name": "Check availability",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400",
+           "lineHeight": "1.01",
+           "letterSpacing": "-0.055em",
+           "fontSize": "clamp(34px,5.4vw,78px)",
+           "color": "#faf8f2",
+           "maxWidth": "13ch"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Check availability",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "564bd5b87s",
+         "type": "text",
+         "name": "Include your dates, guest count and preferred room.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "16px",
+           "maxWidth": "34ch",
+           "color": "#faf8f2"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Include your dates, guest count and preferred room."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      },
+      {
+       "id": "280567287w",
+       "type": "container",
+       "name": "Contact",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "flexDirection": "column",
+         "minWidth": "0",
+         "gap": "9px",
+         "alignSelf": "end"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "b95a86127u",
+         "type": "button",
+         "name": "Send an email",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 16px",
+           "color": "#23382e",
+           "textDecoration": "none",
+           "background": "#f4f0e7"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Send an email",
+          "href": "mailto:reservations@example.com?subject=Bruma%20availability"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "83b779467v",
+         "type": "text",
+         "name": "Sample email address.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.52",
+           "fontSize": "13px",
+           "color": "#bfccbd"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Sample email address."
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c5f7a3ad83",
+     "type": "section",
+     "name": "Footer",
+     "styles": {
+      "base": {
+       "fontFamily": "system-ui, sans-serif",
+       "color": "#202a23",
+       "background": "#f4f0e7",
+       "display": "flex",
+       "alignItems": "center",
+       "flexWrap": "wrap",
+       "gap": "4px 24px",
+       "justifyContent": "space-between",
+       "padding": "9px max(26px, calc((100% - 1230px) / 2))"
+      },
+      "mobile": {
+       "padding": "10px 20px"
+      }
+     },
+     "content": {},
+     "animation": null,
+     "children": [
+      {
+       "id": "17f9238d7y",
+       "type": "text",
+       "name": "Bruma",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.52",
+         "fontSize": "23px",
+         "fontFamily": "Georgia, serif"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Bruma"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "d93f667a7z",
+       "type": "text",
+       "name": "Fictional lodge · Illustrative photos",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.52",
+         "fontSize": "13px"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Fictional lodge · Illustrative photos"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "6a05536c82",
+       "type": "container",
+       "name": "Links",
+       "styles": {
+        "base": {
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "15px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "d0eef9fb80",
+         "type": "button",
+         "name": "Rooms",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Rooms",
+          "href": "#rooms"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6ab71fe981",
+         "type": "button",
+         "name": "Location",
+         "styles": {
+          "base": {
+           "display": "inline-block",
+           "minHeight": "44px",
+           "alignSelf": "flex-start",
+           "fontWeight": "680",
+           "fontSize": "15px",
+           "lineHeight": "1.35",
+           "padding": "11px 0",
+           "color": "inherit",
+           "textDecoration": "underline"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Location",
+          "href": "#location"
+         },
+         "animation": null,
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

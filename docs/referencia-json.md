@@ -100,6 +100,8 @@ Claves propias del editor (no son CSS directo):
 
 ## Animaciones
 
+Prueba la página en Vista previa y en el HTML exportado, en escritorio y a 390 px. En móvil, la variante de historia `fija` muestra cada foto junto con su texto en orden. Si el sistema pide reducir movimiento, las tres variantes de `historia` se leen paso a paso sin fijar ni recortar el contenido.
+
 `animation` es un objeto con uno o varios grupos: `{ "appear": { "effect": "up" }, "hover": { "effect": "tint" } }`. Cada grupo se enciende con su **campo principal** (si está vacío o no vale, el grupo entero se descarta). Los campos que no pongas usan su valor por defecto.
 
 ### `appear` — Al aparecer

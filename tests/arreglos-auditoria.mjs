@@ -34,6 +34,27 @@ try {
   const p0 = demo();
   const tit = buscar(p0, (x) => x.name === 'Título'), boton = buscar(p0, (x) => x.type === 'button' && x.animation?.hover);
 
+  // ---- F4/F5: seleccionar una capa y cambiar una lista con teclado ----
+  const paginaTeclado = createPage();
+  const tituloTeclado = n('heading', { content: { text: 'Título de prueba', level: 1 } });
+  paginaTeclado.children.push(n('section', { children: [tituloTeclado] }));
+  await cargar(paginaTeclado);
+  await js('document.querySelector("#tab-capas").focus()');
+  const focoCapa = () => js(`const b = document.activeElement; return b?.dataset.capaControl === 'elegir' && b.closest('li')?.dataset.id === arguments[0]`, tituloTeclado.id);
+  for (let i = 0; i < 12 && !await focoCapa(); i++) await d.actions().sendKeys(Key.TAB).perform();
+  v(await focoCapa(), 'F4: Tab llega al nombre de una capa hoja');
+  await d.actions().sendKeys(Key.ENTER).perform();
+  v(await selId() === tituloTeclado.id && await focoCapa(), 'F4: Enter selecciona y mantiene el foco después del redibujado');
+  await js('document.querySelector("#insp-tab-movimiento").click()');
+  await js('document.querySelector(arguments[0]).focus()', 'select[data-a="appear.effect"]');
+  const listaConFoco = () => js('return document.activeElement.dataset.a === "appear.effect"');
+  await d.actions().sendKeys(Key.ARROW_DOWN).perform();
+  v(await listaConFoco(), 'F5: la primera flecha conserva el foco en el selector de animación');
+  const efecto = () => js('return document.activeElement.value');
+  const primero = await efecto();
+  await d.actions().sendKeys(Key.ARROW_DOWN).perform();
+  v(await listaConFoco() && await efecto() !== primero, 'F5: la segunda flecha cambia la opción sin tener que volver al selector');
+
   // ---- F6: deshacer un borrado re-selecciona ----
   await cargar(p0); await sel(tit.id); await d.actions().sendKeys(Key.DELETE).perform(); await esperar(200);
   v((await selId()) === null, 'F6: al borrar no queda nada seleccionado');

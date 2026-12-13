@@ -131,7 +131,7 @@ const ANIM = {
     return [sec([aviso('Baja con el scroll dentro de la muestra: la foto se desplaza más despacio que la página.')], MC, { minHeight: '60vh', justifyContent: 'flex-end' }), sec([rejilla(cel, 2)]), sec([], E.MODOS.claro2, { minHeight: '90vh' })];
   },
   scrolllink: () => [sec([aviso('Baja con el scroll: cada uno avanza según cuánto has bajado (y retrocede al subir).')], MC, { minHeight: '50vh', justifyContent: 'flex-end' }),
-    ...opcionesDe('scrolllink').map(([v, l], i) => sec([celda(l, anim(['zoom-in', 'zoom-out', 'rotate'].includes(v) ? img(i, { maxWidth: '420px' }) : bloqueColor(i, icono(i)), { scrolllink: { effect: v, start: 0, end: 60 } }), { maxWidth: '420px' })], i % 2 ? E.MODOS.claro2 : MC, { minHeight: '70vh', justifyContent: 'center' })),
+    ...opcionesDe('scrolllink').map(([v, l], i) => sec([celda(l, anim(['zoom-in', 'zoom-out', 'rotate'].includes(v) ? img(i, { maxWidth: '420px' }) : bloqueColor(i, icono(i)), { scrolllink: { effect: v, start: 0, end: 60 } }), { maxWidth: '420px' })], i % 2 ? E.MODOS.claro2 : MC, { minHeight: '70vh', justifyContent: 'center', ...(v === 'rotate' && { overflowX: 'clip' }) })),
     sec([], MC, { minHeight: '60vh' })],
   // historias y escena clásica: los bloques del editor ya las traen bien armadas (fotos, pasos, alturas)
   historia: () => ['apiladas', 'fija', 'destapa'].flatMap((v, k) => [sec([aviso(`${opcionesDe('historia')[k][1]}: baja con el scroll dentro de la muestra.`)], E.MODOS.claro2, { padding: '28px 40px' }), createBlock('scene', v, 'editorial')]).concat([sec([], E.MODOS.claro2, { minHeight: '40vh' })]),

@@ -1,0 +1,2837 @@
+{
+ "id": "margen",
+ "coleccion": true,
+ "orden": 54,
+ "nombre": {
+  "es": "Margen · Club de lectura",
+  "en": "Margen · Book Club"
+ },
+ "descripcion": {
+  "es": "Portada editorial, portadas de libros editables, botones redondos y preguntas.",
+  "en": "Editorial hero, editable book covers, rounded buttons and an FAQ."
+ },
+ "paginas": {
+  "es": {
+   "id": "772e463c5r",
+   "type": "page",
+   "name": "Margen · Club de lectura",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, Arial, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Margen · Club de lectura",
+    "description": "Club de lectura ficticio para conversar sobre relatos y ensayos.",
+    "lang": "es"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "957ee6484u",
+     "type": "section",
+     "name": "menu",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "8px",
+       "padding": "15px max(5vw, calc((100% - 1240px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750",
+       "borderBottom": "1px solid #cbb7f3"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "menu",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "7c161efd4p",
+       "type": "text",
+       "name": "margen.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "21px",
+         "lineHeight": "1.55",
+         "letterSpacing": ".05em",
+         "fontWeight": "850",
+         "color": "#281750"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "margen."
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "1b7175624t",
+       "type": "container",
+       "name": "Enlaces del menú",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "6px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "bee889044q",
+         "type": "button",
+         "name": "Lecturas",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281750",
+           "backgroundColor": "#e4d5ff",
+           "border": "1px solid #cbb7f3",
+           "borderRadius": "999px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Lecturas",
+          "href": "#lecturas"
+         },
+         "animation": {
+          "hover": {
+           "effect": "soft",
+           "color": "#bca0f5"
+          },
+          "press": {
+           "effect": "bright"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#5125a3"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "2ad709e54r",
+         "type": "button",
+         "name": "Preguntas",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281750",
+           "backgroundColor": "#e4d5ff",
+           "border": "1px solid #cbb7f3",
+           "borderRadius": "999px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Preguntas",
+          "href": "#preguntas"
+         },
+         "animation": {
+          "hover": {
+           "effect": "soft",
+           "color": "#bca0f5"
+          },
+          "press": {
+           "effect": "bright"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#5125a3"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "0010428d4s",
+         "type": "button",
+         "name": "Contacto",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281750",
+           "backgroundColor": "#e4d5ff",
+           "border": "1px solid #cbb7f3",
+           "borderRadius": "999px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contacto",
+          "href": "#contacto"
+         },
+         "animation": {
+          "hover": {
+           "effect": "soft",
+           "color": "#bca0f5"
+          },
+          "press": {
+           "effect": "bright"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#5125a3"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c98d703052",
+     "type": "section",
+     "name": "inicio",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "32px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750",
+       "paddingTop": "53px"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px",
+       "paddingTop": "32px"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "47385bba51",
+       "type": "container",
+       "name": "Introducción",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "16px",
+         "alignItems": "center",
+         "textAlign": "center"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "75f60acb4v",
+         "type": "text",
+         "name": "Club de lectura",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "12px",
+           "lineHeight": "1.55",
+           "color": "#5125a3",
+           "fontFamily": "ui-monospace, Consolas, monospace",
+           "fontWeight": "700",
+           "letterSpacing": ".11em",
+           "textTransform": "uppercase"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Club de lectura"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b6c524674w",
+         "type": "heading",
+         "name": "Leer en compañía.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.05",
+           "fontSize": "clamp(54px, 7.4vw, 108px)",
+           "letterSpacing": "-.08em",
+           "fontWeight": "400",
+           "fontFamily": "Georgia, serif"
+          },
+          "mobile": {
+           "fontSize": "clamp(49px,13vw,72px)"
+          }
+         },
+         "content": {
+          "text": "Leer en compañía.",
+          "level": 1
+         },
+         "animation": {
+          "text": {
+           "mode": "words",
+           "effect": "fade",
+           "trigger": "load",
+           "duration": 0.48,
+           "stagger": 0.075
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "9ea96a084x",
+         "type": "text",
+         "name": "Un libro, una mesa y tiempo para conversar",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "19px",
+           "lineHeight": "1.55",
+           "color": "#533a79",
+           "maxWidth": "540px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Un libro, una mesa y tiempo para conversar sobre lo que nos dejó la lectura."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "8c413dee50",
+         "type": "container",
+         "name": "Acciones",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "alignItems": "center",
+           "flexWrap": "wrap",
+           "gap": "15px",
+           "justifyContent": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "edcfc1894y",
+           "type": "button",
+           "name": "Ver la mesa de lectura ↓",
+           "styles": {
+            "base": {
+             "display": "inline-flex",
+             "alignItems": "center",
+             "justifyContent": "center",
+             "width": "fit-content",
+             "minHeight": "44px",
+             "padding": "15px 24px",
+             "fontFamily": "system-ui, Arial, sans-serif",
+             "fontSize": "14px",
+             "lineHeight": "1.25",
+             "fontWeight": "700",
+             "textDecoration": "none",
+             "color": "#fff9e8",
+             "backgroundColor": "#5125a3",
+             "border": "1px solid #5125a3",
+             "borderRadius": "999px",
+             "sombra": "0 7px 0 #301567"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Ver la mesa de lectura ↓",
+            "href": "#lecturas"
+           },
+           "animation": {
+            "variants": [
+             {
+              "name": "Levanta y cambia de tinta",
+              "trigger": "hover",
+              "duration": 0.2,
+              "props": {
+               "y": -3,
+               "bg": "#7338c0",
+               "shadow": "0 10px 0 #301567"
+              }
+             }
+            ],
+            "press": {
+             "effect": "sink"
+            },
+            "focus": {
+             "effect": "ring",
+             "color": "#281750"
+            }
+           },
+           "children": []
+          },
+          {
+           "id": "5ee75d954z",
+           "type": "button",
+           "name": "Cómo participar",
+           "styles": {
+            "base": {
+             "display": "inline-flex",
+             "alignItems": "center",
+             "justifyContent": "center",
+             "width": "fit-content",
+             "minHeight": "44px",
+             "padding": "13px 20px",
+             "fontFamily": "system-ui, Arial, sans-serif",
+             "fontSize": "14px",
+             "lineHeight": "1.25",
+             "fontWeight": "700",
+             "textDecoration": "none",
+             "color": "#281750",
+             "backgroundColor": "#f8dd77",
+             "border": "1px solid #281750",
+             "borderRadius": "18px 2px 18px 2px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Cómo participar",
+            "href": "#preguntas"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            },
+            "press": {
+             "effect": "dim"
+            },
+            "focus": {
+             "effect": "ring",
+             "color": "#5125a3"
+            }
+           },
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2ad30c8c4e",
+       "type": "container",
+       "name": "Cubiertas de la edición",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "end",
+         "flexWrap": "nowrap",
+         "gap": "15px",
+         "justifyContent": "center",
+         "padding": "26px 16px",
+         "backgroundColor": "#d5bdfb",
+         "borderRadius": "240px 240px 22px 22px",
+         "width": "100%",
+         "maxWidth": "590px",
+         "margin": "0 auto"
+        },
+        "mobile": {
+         "gap": "8px",
+         "padding": "22px 6px"
+        }
+       },
+       "content": {},
+       "animation": {
+        "appear": {
+         "effect": "up",
+         "trigger": "load",
+         "duration": 0.55,
+         "distance": 24
+        }
+       },
+       "children": [
+        {
+         "id": "2afce9014a",
+         "type": "container",
+         "name": "Cubierta La isla mínima",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "justifyContent": "space-between",
+           "height": "232px",
+           "width": "39%",
+           "backgroundColor": "#fff9e8",
+           "color": "#281750",
+           "border": "1px solid #a48659",
+           "borderLeft": "8px solid #a48659",
+           "borderRadius": "1px 8px 8px 1px",
+           "padding": "14px",
+           "sombra": "7px 9px 0 #28175036"
+          },
+          "mobile": {
+           "height": "149px",
+           "padding": "9px",
+           "borderLeft": "5px solid #a48659"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "29613f6c48",
+           "type": "text",
+           "name": "Relato",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#281750",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Relato"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "7889e18f49",
+           "type": "text",
+           "name": "La isla mínima",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "clamp(23px,3vw,45px)",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "letterSpacing": "-.055em",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "La isla mínima"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "d71ae7f44d",
+         "type": "container",
+         "name": "Cubierta El idioma del patio",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "justifyContent": "space-between",
+           "height": "262px",
+           "width": "45%",
+           "backgroundColor": "#f8dd77",
+           "color": "#281750",
+           "border": "1px solid #9b6e2e",
+           "borderLeft": "8px solid #9b6e2e",
+           "borderRadius": "1px 8px 8px 1px",
+           "padding": "14px",
+           "sombra": "7px 9px 0 #28175036"
+          },
+          "mobile": {
+           "height": "177px",
+           "padding": "9px",
+           "borderLeft": "5px solid #9b6e2e"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "5a1ac5f84b",
+           "type": "text",
+           "name": "Ensayo",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#281750",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Ensayo"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "acc2ca954c",
+           "type": "text",
+           "name": "El idioma del patio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "clamp(23px,3vw,45px)",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "letterSpacing": "-.055em",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "El idioma del patio"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e30fff7c5i",
+     "type": "section",
+     "name": "lecturas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#dfd0fa",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "lecturas"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "3add9bb453",
+       "type": "text",
+       "name": "En la mesa",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.55",
+         "color": "#5125a3",
+         "fontFamily": "ui-monospace, Consolas, monospace",
+         "fontWeight": "700",
+         "letterSpacing": ".11em",
+         "textTransform": "uppercase"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "En la mesa"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a70cfbad54",
+       "type": "heading",
+       "name": "Lecturas para conversar.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Lecturas para conversar.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a6cf1d3d5h",
+       "type": "container",
+       "name": "Lecturas",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "fade",
+         "step": 0.1,
+         "duration": 0.5,
+         "distance": 25
+        }
+       },
+       "children": [
+        {
+         "id": "5bcd0ec558",
+         "type": "container",
+         "name": "La isla mínima",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff9e8",
+           "padding": "23px",
+           "border": "1px solid #c8b391",
+           "borderRadius": "22px 3px 22px 3px",
+           "sombra": "0 8px 16px #61456a17"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "88d382ba55",
+           "type": "text",
+           "name": "01",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#5125a3",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "01"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "74bc585e56",
+           "type": "heading",
+           "name": "La isla mínima",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "La isla mínima",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "fe1e03a957",
+           "type": "text",
+           "name": "Un relato sobre volver a un sitio que ya n",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Un relato sobre volver a un sitio que ya no guarda el mismo nombre."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "96d139425c",
+         "type": "container",
+         "name": "El idioma del patio",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff9e8",
+           "padding": "23px",
+           "border": "1px solid #c8b391",
+           "borderRadius": "22px 3px 22px 3px",
+           "sombra": "0 8px 16px #61456a17"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "b2c8908259",
+           "type": "text",
+           "name": "02",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#5125a3",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "02"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d1ecdd615a",
+           "type": "heading",
+           "name": "El idioma del patio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "El idioma del patio",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "dfe3df0f5b",
+           "type": "text",
+           "name": "Un ensayo sobre el vocabulario que aprende",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Un ensayo sobre el vocabulario que aprendemos en casa."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "443ae0395g",
+         "type": "container",
+         "name": "Un lugar en el mapa",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff9e8",
+           "padding": "23px",
+           "border": "1px solid #c8b391",
+           "borderRadius": "22px 3px 22px 3px",
+           "sombra": "0 8px 16px #61456a17"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "5d33b3025d",
+           "type": "text",
+           "name": "03",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#5125a3",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "03"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a9f368045e",
+           "type": "heading",
+           "name": "Un lugar en el mapa",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Un lugar en el mapa",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8fb9bd8e5f",
+           "type": "text",
+           "name": "Una colección de notas sobre recorrer la c",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Una colección de notas sobre recorrer la ciudad a pie."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "94f33e2b5k",
+     "type": "section",
+     "name": "preguntas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "preguntas"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "357fdfbf5j",
+       "type": "heading",
+       "name": "Antes de venir.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Antes de venir.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "c58487634o",
+       "type": "container",
+       "name": "Preguntas",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "0",
+         "maxWidth": "770px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "acordeon": {
+         "effect": "una",
+         "icono": "mas"
+        }
+       },
+       "children": [
+        {
+         "id": "fe3a93c74h",
+         "type": "container",
+         "name": "¿Tengo que haber terminado el libro?",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "7px",
+           "padding": "13px 0",
+           "borderBottom": "1px solid #cbb7f3"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "730ad7dd4f",
+           "type": "heading",
+           "name": "¿Tengo que haber terminado el libro?",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "20px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "¿Tengo que haber terminado el libro?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8748c4344g",
+           "type": "text",
+           "name": "Podés venir igual. Al inicio acordamos has",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Podés venir igual. Al inicio acordamos hasta dónde hablar de la trama."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "bd52a9744k",
+         "type": "container",
+         "name": "¿Qué se lee en cada encuentro?",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "7px",
+           "padding": "13px 0",
+           "borderBottom": "1px solid #cbb7f3"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "50ec127c4i",
+           "type": "heading",
+           "name": "¿Qué se lee en cada encuentro?",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "20px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "¿Qué se lee en cada encuentro?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "efd015db4j",
+           "type": "text",
+           "name": "Una de las lecturas de la mesa. Confirmamo",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Una de las lecturas de la mesa. Confirmamos cuál antes de reunirnos."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "c187b8c14n",
+         "type": "container",
+         "name": "¿Se puede proponer un libro?",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "7px",
+           "padding": "13px 0",
+           "borderBottom": "1px solid #cbb7f3"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "ecc3dc9f4l",
+           "type": "heading",
+           "name": "¿Se puede proponer un libro?",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "20px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "¿Se puede proponer un libro?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e2523aec4m",
+           "type": "text",
+           "name": "Sí. Traé un título y contanos por qué te g",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Sí. Traé un título y contanos por qué te gustaría leerlo en grupo."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "19186cd15n",
+     "type": "section",
+     "name": "contacto",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#f8dd77",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "contacto"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "943a85e55l",
+       "type": "heading",
+       "name": "Guardá un lugar en la mesa.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Guardá un lugar en la mesa.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "3d4cd7155m",
+       "type": "button",
+       "name": "Escribir al club ↗",
+       "styles": {
+        "base": {
+         "display": "inline-flex",
+         "alignItems": "center",
+         "justifyContent": "center",
+         "width": "fit-content",
+         "minHeight": "44px",
+         "padding": "15px 24px",
+         "fontFamily": "system-ui, Arial, sans-serif",
+         "fontSize": "14px",
+         "lineHeight": "1.25",
+         "fontWeight": "700",
+         "textDecoration": "none",
+         "color": "#fff9e8",
+         "backgroundColor": "#5125a3",
+         "border": "1px solid #5125a3",
+         "borderRadius": "999px",
+         "sombra": "0 7px 0 #301567"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Escribir al club ↗",
+        "href": "mailto:hola@margen.example"
+       },
+       "animation": {
+        "variants": [
+         {
+          "name": "Levanta y cambia de tinta",
+          "trigger": "hover",
+          "duration": 0.2,
+          "props": {
+           "y": -3,
+           "bg": "#7338c0",
+           "shadow": "0 10px 0 #301567"
+          }
+         }
+        ],
+        "press": {
+         "effect": "sink"
+        },
+        "focus": {
+         "effect": "ring",
+         "color": "#281750"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "76e2709a5q",
+     "type": "section",
+     "name": "pie",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "12px",
+       "padding": "25px max(5vw, calc((100% - 1240px) / 2))",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "22px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "pie"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "475de7d25o",
+       "type": "text",
+       "name": "margen.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "16px",
+         "lineHeight": "1.55",
+         "fontWeight": "800"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "margen."
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "ce1c697f5p",
+       "type": "text",
+       "name": "Club ficticio · muestra de WebEdiThor",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "13px",
+         "lineHeight": "1.55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Club ficticio · muestra de WebEdiThor"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "772e463c5r",
+   "type": "page",
+   "name": "Margen · Book Club",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, Arial, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Margen · Book Club",
+    "description": "A fictional book club for discussing stories and essays.",
+    "lang": "en"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "957ee6484u",
+     "type": "section",
+     "name": "menu",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "8px",
+       "padding": "15px max(5vw, calc((100% - 1240px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750",
+       "borderBottom": "1px solid #cbb7f3"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "menu",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "7c161efd4p",
+       "type": "text",
+       "name": "margen.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "21px",
+         "lineHeight": "1.55",
+         "letterSpacing": ".05em",
+         "fontWeight": "850",
+         "color": "#281750"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "margen."
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "1b7175624t",
+       "type": "container",
+       "name": "Enlaces del menú",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "6px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "bee889044q",
+         "type": "button",
+         "name": "Reading list",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281750",
+           "backgroundColor": "#e4d5ff",
+           "border": "1px solid #cbb7f3",
+           "borderRadius": "999px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Reading list",
+          "href": "#reading"
+         },
+         "animation": {
+          "hover": {
+           "effect": "soft",
+           "color": "#bca0f5"
+          },
+          "press": {
+           "effect": "bright"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#5125a3"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "2ad709e54r",
+         "type": "button",
+         "name": "Questions",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281750",
+           "backgroundColor": "#e4d5ff",
+           "border": "1px solid #cbb7f3",
+           "borderRadius": "999px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Questions",
+          "href": "#faq"
+         },
+         "animation": {
+          "hover": {
+           "effect": "soft",
+           "color": "#bca0f5"
+          },
+          "press": {
+           "effect": "bright"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#5125a3"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "0010428d4s",
+         "type": "button",
+         "name": "Contact",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281750",
+           "backgroundColor": "#e4d5ff",
+           "border": "1px solid #cbb7f3",
+           "borderRadius": "999px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contact",
+          "href": "#contact"
+         },
+         "animation": {
+          "hover": {
+           "effect": "soft",
+           "color": "#bca0f5"
+          },
+          "press": {
+           "effect": "bright"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#5125a3"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c98d703052",
+     "type": "section",
+     "name": "inicio",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "32px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750",
+       "paddingTop": "53px"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px",
+       "paddingTop": "32px"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "47385bba51",
+       "type": "container",
+       "name": "Introducción",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "16px",
+         "alignItems": "center",
+         "textAlign": "center"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "75f60acb4v",
+         "type": "text",
+         "name": "Book club",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "12px",
+           "lineHeight": "1.55",
+           "color": "#5125a3",
+           "fontFamily": "ui-monospace, Consolas, monospace",
+           "fontWeight": "700",
+           "letterSpacing": ".11em",
+           "textTransform": "uppercase"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Book club"
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "b6c524674w",
+         "type": "heading",
+         "name": "Read together.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.05",
+           "fontSize": "clamp(54px, 7.4vw, 108px)",
+           "letterSpacing": "-.08em",
+           "fontWeight": "400",
+           "fontFamily": "Georgia, serif"
+          },
+          "mobile": {
+           "fontSize": "clamp(49px,13vw,72px)"
+          }
+         },
+         "content": {
+          "text": "Read together.",
+          "level": 1
+         },
+         "animation": {
+          "text": {
+           "mode": "words",
+           "effect": "fade",
+           "trigger": "load",
+           "duration": 0.48,
+           "stagger": 0.075
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "9ea96a084x",
+         "type": "text",
+         "name": "One book, one table and time to talk about",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "fontSize": "19px",
+           "lineHeight": "1.55",
+           "color": "#533a79",
+           "maxWidth": "540px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "One book, one table and time to talk about what stayed with us."
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "8c413dee50",
+         "type": "container",
+         "name": "Acciones",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "alignItems": "center",
+           "flexWrap": "wrap",
+           "gap": "15px",
+           "justifyContent": "center"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "edcfc1894y",
+           "type": "button",
+           "name": "See the reading list ↓",
+           "styles": {
+            "base": {
+             "display": "inline-flex",
+             "alignItems": "center",
+             "justifyContent": "center",
+             "width": "fit-content",
+             "minHeight": "44px",
+             "padding": "15px 24px",
+             "fontFamily": "system-ui, Arial, sans-serif",
+             "fontSize": "14px",
+             "lineHeight": "1.25",
+             "fontWeight": "700",
+             "textDecoration": "none",
+             "color": "#fff9e8",
+             "backgroundColor": "#5125a3",
+             "border": "1px solid #5125a3",
+             "borderRadius": "999px",
+             "sombra": "0 7px 0 #301567"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "See the reading list ↓",
+            "href": "#reading"
+           },
+           "animation": {
+            "variants": [
+             {
+              "name": "Levanta y cambia de tinta",
+              "trigger": "hover",
+              "duration": 0.2,
+              "props": {
+               "y": -3,
+               "bg": "#7338c0",
+               "shadow": "0 10px 0 #301567"
+              }
+             }
+            ],
+            "press": {
+             "effect": "sink"
+            },
+            "focus": {
+             "effect": "ring",
+             "color": "#281750"
+            }
+           },
+           "children": []
+          },
+          {
+           "id": "5ee75d954z",
+           "type": "button",
+           "name": "How to take part",
+           "styles": {
+            "base": {
+             "display": "inline-flex",
+             "alignItems": "center",
+             "justifyContent": "center",
+             "width": "fit-content",
+             "minHeight": "44px",
+             "padding": "13px 20px",
+             "fontFamily": "system-ui, Arial, sans-serif",
+             "fontSize": "14px",
+             "lineHeight": "1.25",
+             "fontWeight": "700",
+             "textDecoration": "none",
+             "color": "#281750",
+             "backgroundColor": "#f8dd77",
+             "border": "1px solid #281750",
+             "borderRadius": "18px 2px 18px 2px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "How to take part",
+            "href": "#faq"
+           },
+           "animation": {
+            "hover": {
+             "effect": "tint"
+            },
+            "press": {
+             "effect": "dim"
+            },
+            "focus": {
+             "effect": "ring",
+             "color": "#5125a3"
+            }
+           },
+           "children": []
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2ad30c8c4e",
+       "type": "container",
+       "name": "Cubiertas de la edición",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "end",
+         "flexWrap": "nowrap",
+         "gap": "15px",
+         "justifyContent": "center",
+         "padding": "26px 16px",
+         "backgroundColor": "#d5bdfb",
+         "borderRadius": "240px 240px 22px 22px",
+         "width": "100%",
+         "maxWidth": "590px",
+         "margin": "0 auto"
+        },
+        "mobile": {
+         "gap": "8px",
+         "padding": "22px 6px"
+        }
+       },
+       "content": {},
+       "animation": {
+        "appear": {
+         "effect": "up",
+         "trigger": "load",
+         "duration": 0.55,
+         "distance": 24
+        }
+       },
+       "children": [
+        {
+         "id": "2afce9014a",
+         "type": "container",
+         "name": "Cubierta La isla mínima",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "justifyContent": "space-between",
+           "height": "232px",
+           "width": "39%",
+           "backgroundColor": "#fff9e8",
+           "color": "#281750",
+           "border": "1px solid #a48659",
+           "borderLeft": "8px solid #a48659",
+           "borderRadius": "1px 8px 8px 1px",
+           "padding": "14px",
+           "sombra": "7px 9px 0 #28175036"
+          },
+          "mobile": {
+           "height": "149px",
+           "padding": "9px",
+           "borderLeft": "5px solid #a48659"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "29613f6c48",
+           "type": "text",
+           "name": "Short story",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#281750",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Short story"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "7889e18f49",
+           "type": "text",
+           "name": "The Smallest Island",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "clamp(23px,3vw,45px)",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "letterSpacing": "-.055em",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "The Smallest Island"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "d71ae7f44d",
+         "type": "container",
+         "name": "Cubierta El idioma del patio",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "justifyContent": "space-between",
+           "height": "262px",
+           "width": "45%",
+           "backgroundColor": "#f8dd77",
+           "color": "#281750",
+           "border": "1px solid #9b6e2e",
+           "borderLeft": "8px solid #9b6e2e",
+           "borderRadius": "1px 8px 8px 1px",
+           "padding": "14px",
+           "sombra": "7px 9px 0 #28175036"
+          },
+          "mobile": {
+           "height": "177px",
+           "padding": "9px",
+           "borderLeft": "5px solid #9b6e2e"
+          }
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "5a1ac5f84b",
+           "type": "text",
+           "name": "Essay",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#281750",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Essay"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "acc2ca954c",
+           "type": "text",
+           "name": "The Language of the Courtyard",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "clamp(23px,3vw,45px)",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "letterSpacing": "-.055em",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "The Language of the Courtyard"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e30fff7c5i",
+     "type": "section",
+     "name": "lecturas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#dfd0fa",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "reading"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "3add9bb453",
+       "type": "text",
+       "name": "On the table",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.55",
+         "color": "#5125a3",
+         "fontFamily": "ui-monospace, Consolas, monospace",
+         "fontWeight": "700",
+         "letterSpacing": ".11em",
+         "textTransform": "uppercase"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "On the table"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a70cfbad54",
+       "type": "heading",
+       "name": "Books to talk about.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Books to talk about.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "a6cf1d3d5h",
+       "type": "container",
+       "name": "Lecturas",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "fade",
+         "step": 0.1,
+         "duration": 0.5,
+         "distance": 25
+        }
+       },
+       "children": [
+        {
+         "id": "5bcd0ec558",
+         "type": "container",
+         "name": "La isla mínima",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff9e8",
+           "padding": "23px",
+           "border": "1px solid #c8b391",
+           "borderRadius": "22px 3px 22px 3px",
+           "sombra": "0 8px 16px #61456a17"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "88d382ba55",
+           "type": "text",
+           "name": "01",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#5125a3",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "01"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "74bc585e56",
+           "type": "heading",
+           "name": "The Smallest Island",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "The Smallest Island",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "fe1e03a957",
+           "type": "text",
+           "name": "A story about returning to a place that no",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "A story about returning to a place that no longer has the same name."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "96d139425c",
+         "type": "container",
+         "name": "El idioma del patio",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff9e8",
+           "padding": "23px",
+           "border": "1px solid #c8b391",
+           "borderRadius": "22px 3px 22px 3px",
+           "sombra": "0 8px 16px #61456a17"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "b2c8908259",
+           "type": "text",
+           "name": "02",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#5125a3",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "02"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d1ecdd615a",
+           "type": "heading",
+           "name": "The Language of the Courtyard",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "The Language of the Courtyard",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "dfe3df0f5b",
+           "type": "text",
+           "name": "An essay about the words we learn at home.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "An essay about the words we learn at home."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "443ae0395g",
+         "type": "container",
+         "name": "Un lugar en el mapa",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff9e8",
+           "padding": "23px",
+           "border": "1px solid #c8b391",
+           "borderRadius": "22px 3px 22px 3px",
+           "sombra": "0 8px 16px #61456a17"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "5d33b3025d",
+           "type": "text",
+           "name": "03",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#5125a3",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "03"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a9f368045e",
+           "type": "heading",
+           "name": "A Place on the Map",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px",
+             "fontWeight": "400"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "A Place on the Map",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8fb9bd8e5f",
+           "type": "text",
+           "name": "A collection of notes on walking through a",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "A collection of notes on walking through a city."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "94f33e2b5k",
+     "type": "section",
+     "name": "preguntas",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "faq"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "357fdfbf5j",
+       "type": "heading",
+       "name": "Before you come.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Before you come.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "c58487634o",
+       "type": "container",
+       "name": "Preguntas",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "0",
+         "maxWidth": "770px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "acordeon": {
+         "effect": "una",
+         "icono": "mas"
+        }
+       },
+       "children": [
+        {
+         "id": "fe3a93c74h",
+         "type": "container",
+         "name": "¿Tengo que haber terminado el libro?",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "7px",
+           "padding": "13px 0",
+           "borderBottom": "1px solid #cbb7f3"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "730ad7dd4f",
+           "type": "heading",
+           "name": "Do I need to have finished the book?",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "20px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Do I need to have finished the book?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "8748c4344g",
+           "type": "text",
+           "name": "You can come anyway. We agree at the start",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "You can come anyway. We agree at the start on how much of the plot to discuss."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "bd52a9744k",
+         "type": "container",
+         "name": "¿Qué se lee en cada encuentro?",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "7px",
+           "padding": "13px 0",
+           "borderBottom": "1px solid #cbb7f3"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "50ec127c4i",
+           "type": "heading",
+           "name": "What do we read at each meeting?",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "20px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "What do we read at each meeting?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "efd015db4j",
+           "type": "text",
+           "name": "One book from the list. We confirm which o",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "One book from the list. We confirm which one before we meet."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "c187b8c14n",
+         "type": "container",
+         "name": "¿Se puede proponer un libro?",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "7px",
+           "padding": "13px 0",
+           "borderBottom": "1px solid #cbb7f3"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "ecc3dc9f4l",
+           "type": "heading",
+           "name": "Can I suggest a book?",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "20px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Can I suggest a book?",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e2523aec4m",
+           "type": "text",
+           "name": "Yes. Bring a title and tell us why you wou",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#533a79"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Yes. Bring a title and tell us why you would like to read it together."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "19186cd15n",
+     "type": "section",
+     "name": "contacto",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#f8dd77",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "contact"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "943a85e55l",
+       "type": "heading",
+       "name": "Save a place at the table.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Save a place at the table.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "3d4cd7155m",
+       "type": "button",
+       "name": "Email the club ↗",
+       "styles": {
+        "base": {
+         "display": "inline-flex",
+         "alignItems": "center",
+         "justifyContent": "center",
+         "width": "fit-content",
+         "minHeight": "44px",
+         "padding": "15px 24px",
+         "fontFamily": "system-ui, Arial, sans-serif",
+         "fontSize": "14px",
+         "lineHeight": "1.25",
+         "fontWeight": "700",
+         "textDecoration": "none",
+         "color": "#fff9e8",
+         "backgroundColor": "#5125a3",
+         "border": "1px solid #5125a3",
+         "borderRadius": "999px",
+         "sombra": "0 7px 0 #301567"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Email the club ↗",
+        "href": "mailto:hola@margen.example"
+       },
+       "animation": {
+        "variants": [
+         {
+          "name": "Levanta y cambia de tinta",
+          "trigger": "hover",
+          "duration": 0.2,
+          "props": {
+           "y": -3,
+           "bg": "#7338c0",
+           "shadow": "0 10px 0 #301567"
+          }
+         }
+        ],
+        "press": {
+         "effect": "sink"
+        },
+        "focus": {
+         "effect": "ring",
+         "color": "#281750"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "76e2709a5q",
+     "type": "section",
+     "name": "pie",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "12px",
+       "padding": "25px max(5vw, calc((100% - 1240px) / 2))",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "backgroundColor": "#eee7ff",
+       "color": "#281750"
+      },
+      "mobile": {
+       "padding": "22px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "footer"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "475de7d25o",
+       "type": "text",
+       "name": "margen.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "16px",
+         "lineHeight": "1.55",
+         "fontWeight": "800"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "margen."
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "ce1c697f5p",
+       "type": "text",
+       "name": "Fictional book club · WebEdiThor sample",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "13px",
+         "lineHeight": "1.55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Fictional book club · WebEdiThor sample"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

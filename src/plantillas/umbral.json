@@ -1,0 +1,3029 @@
+{
+ "id": "umbral",
+ "coleccion": true,
+ "orden": 52,
+ "nombre": {
+  "es": "Umbral · Arquitectura",
+  "en": "Umbral · Architecture"
+ },
+ "descripcion": {
+  "es": "Portada con plano editable, proyectos y botones rectos con barrido de color.",
+  "en": "Editable floor plan, projects and square buttons with color sweeps."
+ },
+ "paginas": {
+  "es": {
+   "id": "34fc25161q",
+   "type": "page",
+   "name": "Umbral · Estudio de arquitectura",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, Arial, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Umbral · Estudio de arquitectura",
+    "description": "Estudio conceptual de arquitectura que trabaja con patios, sombra y luz natural.",
+    "lang": "es"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "2b07ca75f",
+     "type": "section",
+     "name": "menu",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "8px",
+       "padding": "15px max(5vw, calc((100% - 1240px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18",
+       "borderBottom": "1px solid #cdbeb0"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "menu",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "09dd6d11a",
+       "type": "text",
+       "name": "UMBRAL",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "21px",
+         "lineHeight": "1.55",
+         "letterSpacing": ".05em",
+         "fontWeight": "850",
+         "color": "#281e18"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "UMBRAL"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "904b760ae",
+       "type": "container",
+       "name": "Enlaces del menú",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "6px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "cdf54b7db",
+         "type": "button",
+         "name": "Proyectos",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281e18",
+           "border": "1px solid transparent",
+           "borderRadius": "2px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Proyectos",
+          "href": "#proyectos"
+         },
+         "animation": {
+          "hover": {
+           "effect": "fill",
+           "color": "#a84029",
+           "modo": "barrido",
+           "dirRelleno": "abajo",
+           "textoCambia": "si",
+           "textoColor": "#fff8ee"
+          },
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#a84029"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "819ea500c",
+         "type": "button",
+         "name": "Método",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281e18",
+           "border": "1px solid transparent",
+           "borderRadius": "2px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Método",
+          "href": "#metodo"
+         },
+         "animation": {
+          "hover": {
+           "effect": "fill",
+           "color": "#a84029",
+           "modo": "barrido",
+           "dirRelleno": "abajo",
+           "textoCambia": "si",
+           "textoColor": "#fff8ee"
+          },
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#a84029"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "f3ba7dfbd",
+         "type": "button",
+         "name": "Contacto",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281e18",
+           "border": "1px solid transparent",
+           "borderRadius": "2px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contacto",
+          "href": "#contacto"
+         },
+         "animation": {
+          "hover": {
+           "effect": "fill",
+           "color": "#a84029",
+           "modo": "barrido",
+           "dirRelleno": "abajo",
+           "textoCambia": "si",
+           "textoColor": "#fff8ee"
+          },
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#a84029"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "192eed7bo",
+     "type": "section",
+     "name": "inicio",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18",
+       "overflowX": "clip"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "inicio"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "46af2ab9n",
+       "type": "container",
+       "name": "Portada",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1.04fr",
+         "gap": "clamp(34px,6vw,86px)",
+         "alignItems": "center"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ed28529em",
+         "type": "container",
+         "name": "Introducción",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "22px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "426ef62fg",
+           "type": "text",
+           "name": "Estudio de arquitectura",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#a84029",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Estudio de arquitectura"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3af899d6h",
+           "type": "heading",
+           "name": "La luz también se construye.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "clamp(57px, 7.4vw, 106px)",
+             "letterSpacing": "-.075em",
+             "fontWeight": "400",
+             "fontFamily": "Georgia, serif"
+            },
+            "mobile": {
+             "fontSize": "clamp(46px,12vw,66px)"
+            }
+           },
+           "content": {
+            "text": "La luz también se construye.",
+            "level": 1
+           },
+           "animation": {
+            "text": {
+             "mode": "words",
+             "effect": "fade",
+             "trigger": "load",
+             "duration": 0.48,
+             "stagger": 0.075
+            }
+           },
+           "children": []
+          },
+          {
+           "id": "762f6772i",
+           "type": "text",
+           "name": "Casas que encuentran su forma en el lugar ",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "lineHeight": "1.55",
+             "color": "#60493b",
+             "maxWidth": "540px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casas que encuentran su forma en el lugar donde nacen. Diseñamos desde el patio, el material y la sombra."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "cdfe0744l",
+           "type": "container",
+           "name": "Acciones",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "2ac65824j",
+             "type": "button",
+             "name": "Ver proyectos ↘",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "15px 22px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "backgroundColor": "#a84029",
+               "color": "#fff8ee",
+               "border": "1px solid #a84029",
+               "borderRadius": "2px",
+               "sombra": "4px 4px 0 #37251b"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Ver proyectos ↘",
+              "href": "#proyectos"
+             },
+             "animation": {
+              "hover": {
+               "effect": "fill",
+               "color": "#622816",
+               "modo": "barrido",
+               "dirRelleno": "der"
+              },
+              "press": {
+               "effect": "bright"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#281e18"
+              }
+             },
+             "children": []
+            },
+            {
+             "id": "f2fd2f96k",
+             "type": "button",
+             "name": "Cómo trabajamos",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "13px 20px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "color": "#281e18",
+               "border": "1px solid #281e18",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Cómo trabajamos",
+              "href": "#metodo"
+             },
+             "animation": {
+              "hover": {
+               "effect": "fill",
+               "color": "#281e18",
+               "modo": "barrido",
+               "dirRelleno": "izq",
+               "textoCambia": "si",
+               "textoColor": "#fff8ee"
+              },
+              "press": {
+               "effect": "dim"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#a84029"
+              }
+             },
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "eca0ea9d9",
+         "type": "container",
+         "name": "Lámina arquitectónica",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff8ee",
+           "border": "1px solid #281e18",
+           "padding": "19px",
+           "sombra": "8px 9px 0 #d6b49d"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": {
+          "appear": {
+           "effect": "left",
+           "trigger": "load",
+           "duration": 0.55,
+           "distance": 24
+          }
+         },
+         "children": [
+          {
+           "id": "2bdb5f5c2",
+           "type": "container",
+           "name": "Ficha del plano",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "justifyContent": "space-between"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "3a45705e0",
+             "type": "text",
+             "name": "UM / 01",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#281e18",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "UM / 01"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "2304eafb1",
+             "type": "text",
+             "name": "Planta conceptual",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#281e18",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Planta conceptual"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "4c2d477b7",
+           "type": "container",
+           "name": "Campo del plano",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "placeItems": "center",
+             "backgroundColor": "#e4c8b0",
+             "border": "1px solid #281e18",
+             "padding": "clamp(22px, 5vw, 64px)",
+             "minHeight": "310px"
+            },
+            "mobile": {
+             "minHeight": "210px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "6f61c4eb6",
+             "type": "container",
+             "name": "Dibujo del patio",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "display": "grid",
+               "gridTemplateColumns": "1.15fr 1fr",
+               "gridTemplateRows": "1fr 1fr",
+               "gap": "8px",
+               "width": "100%",
+               "maxWidth": "430px",
+               "margin": "0 auto"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "de5b2f463",
+               "type": "container",
+               "name": "Patio",
+               "styles": {
+                "base": {
+                 "minWidth": "0",
+                 "backgroundColor": "#dc8a62",
+                 "minHeight": "145px",
+                 "gridColumn": "1",
+                 "gridRow": "1 / 3",
+                 "border": "1px solid #281e18",
+                 "borderRadius": "140px 0 0 0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "82bc27c84",
+               "type": "container",
+               "name": "Volumen",
+               "styles": {
+                "base": {
+                 "minWidth": "0",
+                 "backgroundColor": "#a84029",
+                 "minHeight": "66px",
+                 "gridColumn": "2",
+                 "gridRow": "1",
+                 "border": "1px solid #281e18"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "c7c5208f5",
+               "type": "container",
+               "name": "Luz",
+               "styles": {
+                "base": {
+                 "minWidth": "0",
+                 "backgroundColor": "#f3eee4",
+                 "minHeight": "75px",
+                 "gridColumn": "2",
+                 "gridRow": "2",
+                 "border": "1px solid #281e18"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "9b2314a68",
+           "type": "text",
+           "name": "Casa Patio · estudio de luz y sombra",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.55",
+             "fontFamily": "Georgia, serif"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casa Patio · estudio de luz y sombra"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ec9e6f5616",
+     "type": "section",
+     "name": "proyectos",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#e9ddd0",
+       "color": "#281e18",
+       "overflowX": "clip"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "proyectos"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "eb6de07bp",
+       "type": "text",
+       "name": "Obra seleccionada",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.55",
+         "color": "#a84029",
+         "fontFamily": "ui-monospace, Consolas, monospace",
+         "fontWeight": "700",
+         "letterSpacing": ".11em",
+         "textTransform": "uppercase"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Obra seleccionada"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "640779a8q",
+       "type": "heading",
+       "name": "Dos maneras de hacer sitio.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Dos maneras de hacer sitio.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "f86cf26515",
+       "type": "container",
+       "name": "Proyectos",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "left",
+         "step": 0.1,
+         "duration": 0.5,
+         "distance": 25
+        }
+       },
+       "children": [
+        {
+         "id": "93bc497bx",
+         "type": "container",
+         "name": "Casa Patio",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "padding": "20px",
+           "border": "1px solid #cdbeb0",
+           "backgroundColor": "#fff8ee"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "adaeeb9fu",
+           "type": "container",
+           "name": "Dibujo del patio",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "gridTemplateColumns": "1.15fr 1fr",
+             "gridTemplateRows": "1fr 1fr",
+             "gap": "8px",
+             "width": "100%",
+             "maxWidth": "430px",
+             "margin": "0 auto"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d18de4d5r",
+             "type": "container",
+             "name": "Patio",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#dc8a62",
+               "minHeight": "145px",
+               "gridColumn": "1",
+               "gridRow": "1 / 3",
+               "border": "1px solid #281e18",
+               "borderRadius": "140px 0 0 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "7ff52828s",
+             "type": "container",
+             "name": "Volumen",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#a84029",
+               "minHeight": "66px",
+               "gridColumn": "2",
+               "gridRow": "1",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "1edcef33t",
+             "type": "container",
+             "name": "Luz",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#f3eee4",
+               "minHeight": "75px",
+               "gridColumn": "2",
+               "gridRow": "2",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "a271d6f9v",
+           "type": "heading",
+           "name": "Casa Patio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casa Patio",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "56d5b6eaw",
+           "type": "text",
+           "name": "Una casa que guarda el silencio en el cent",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#60493b"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Una casa que guarda el silencio en el centro."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "7735c18414",
+         "type": "container",
+         "name": "Casa Umbría",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "padding": "20px",
+           "border": "1px solid #cdbeb0",
+           "backgroundColor": "#fff8ee"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "e6aa6b4f11",
+           "type": "container",
+           "name": "Dibujo del patio",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "gridTemplateColumns": "1.15fr 1fr",
+             "gridTemplateRows": "1fr 1fr",
+             "gap": "8px",
+             "width": "100%",
+             "maxWidth": "430px",
+             "margin": "0 auto"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "c8188ccby",
+             "type": "container",
+             "name": "Patio",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#dea47c",
+               "minHeight": "145px",
+               "gridColumn": "1",
+               "gridRow": "1 / 3",
+               "border": "1px solid #281e18",
+               "borderRadius": "140px 0 0 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "e9325302z",
+             "type": "container",
+             "name": "Volumen",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#79422e",
+               "minHeight": "66px",
+               "gridColumn": "2",
+               "gridRow": "1",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "38da903c10",
+             "type": "container",
+             "name": "Luz",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#f3eee4",
+               "minHeight": "75px",
+               "gridColumn": "2",
+               "gridRow": "2",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "92feb74f12",
+           "type": "heading",
+           "name": "Casa Umbría",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casa Umbría",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4118673813",
+           "type": "text",
+           "name": "Dos cuerpos separados por una franja de so",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#60493b"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Dos cuerpos separados por una franja de sombra."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e5a4cf6b1j",
+     "type": "section",
+     "name": "metodo",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "metodo"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "f95e19eb1i",
+       "type": "container",
+       "name": "Método",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1.15fr",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ed79be9a17",
+         "type": "heading",
+         "name": "Del lugar al plano.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.05",
+           "fontSize": "clamp(36px, 5vw, 62px)",
+           "letterSpacing": "-.05em",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400"
+          },
+          "mobile": {
+           "fontSize": "38px"
+          }
+         },
+         "content": {
+          "text": "Del lugar al plano.",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6370b0a71h",
+         "type": "container",
+         "name": "Pasos",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "80fe36d21a",
+           "type": "container",
+           "name": "Paso 1",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "borderTop": "1px solid #cdbeb0",
+             "paddingTop": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "4b96378a18",
+             "type": "text",
+             "name": "01",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#a84029",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "01"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "aa69d8fa19",
+             "type": "text",
+             "name": "Observamos por dónde entra el sol.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "19px",
+               "lineHeight": "1.55"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Observamos por dónde entra el sol."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "ef58e3141d",
+           "type": "container",
+           "name": "Paso 2",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "borderTop": "1px solid #cdbeb0",
+             "paddingTop": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "af0346041b",
+             "type": "text",
+             "name": "02",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#a84029",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "02"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d2186f981c",
+             "type": "text",
+             "name": "Dibujamos recorridos y vistas.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "19px",
+               "lineHeight": "1.55"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Dibujamos recorridos y vistas."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "5db9eaf51g",
+           "type": "container",
+           "name": "Paso 3",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "borderTop": "1px solid #cdbeb0",
+             "paddingTop": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "0047ce291e",
+             "type": "text",
+             "name": "03",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#a84029",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "03"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "44fed4081f",
+             "type": "text",
+             "name": "Elegimos materiales por cómo envejecen.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "19px",
+               "lineHeight": "1.55"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Elegimos materiales por cómo envejecen."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c59ca6321m",
+     "type": "section",
+     "name": "contacto",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#e8d4c0",
+       "color": "#281e18"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "contacto"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "ac74fe101k",
+       "type": "heading",
+       "name": "Contanos qué querés construir.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Contanos qué querés construir.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "175a210d1l",
+       "type": "button",
+       "name": "Escribir al estudio ↗",
+       "styles": {
+        "base": {
+         "display": "inline-flex",
+         "alignItems": "center",
+         "justifyContent": "center",
+         "width": "fit-content",
+         "minHeight": "44px",
+         "padding": "15px 22px",
+         "fontFamily": "system-ui, Arial, sans-serif",
+         "fontSize": "14px",
+         "lineHeight": "1.25",
+         "fontWeight": "700",
+         "textDecoration": "none",
+         "backgroundColor": "#a84029",
+         "color": "#fff8ee",
+         "border": "1px solid #a84029",
+         "borderRadius": "2px",
+         "sombra": "4px 4px 0 #37251b"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Escribir al estudio ↗",
+        "href": "mailto:hola@umbral.example"
+       },
+       "animation": {
+        "hover": {
+         "effect": "fill",
+         "color": "#622816",
+         "modo": "barrido",
+         "dirRelleno": "der"
+        },
+        "press": {
+         "effect": "bright"
+        },
+        "focus": {
+         "effect": "ring",
+         "color": "#281e18"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "f791fa6e1p",
+     "type": "section",
+     "name": "pie",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "12px",
+       "padding": "25px max(5vw, calc((100% - 1240px) / 2))",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18"
+      },
+      "mobile": {
+       "padding": "22px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "pie"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "c62b64d01n",
+       "type": "text",
+       "name": "UMBRAL",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "16px",
+         "lineHeight": "1.55",
+         "fontWeight": "800"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "UMBRAL"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "3a925bb21o",
+       "type": "text",
+       "name": "Estudio ficticio · muestra de WebEdiThor",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "13px",
+         "lineHeight": "1.55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Estudio ficticio · muestra de WebEdiThor"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "34fc25161q",
+   "type": "page",
+   "name": "Umbral · Architecture Studio",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, Arial, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Umbral · Architecture Studio",
+    "description": "A concept architecture studio exploring courtyards, shade and natural light.",
+    "lang": "en"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "2b07ca75f",
+     "type": "section",
+     "name": "menu",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "8px",
+       "padding": "15px max(5vw, calc((100% - 1240px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18",
+       "borderBottom": "1px solid #cdbeb0"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "menu",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "09dd6d11a",
+       "type": "text",
+       "name": "UMBRAL",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "21px",
+         "lineHeight": "1.55",
+         "letterSpacing": ".05em",
+         "fontWeight": "850",
+         "color": "#281e18"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "UMBRAL"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "904b760ae",
+       "type": "container",
+       "name": "Enlaces del menú",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "6px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "cdf54b7db",
+         "type": "button",
+         "name": "Projects",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281e18",
+           "border": "1px solid transparent",
+           "borderRadius": "2px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Projects",
+          "href": "#projects"
+         },
+         "animation": {
+          "hover": {
+           "effect": "fill",
+           "color": "#a84029",
+           "modo": "barrido",
+           "dirRelleno": "abajo",
+           "textoCambia": "si",
+           "textoColor": "#fff8ee"
+          },
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#a84029"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "819ea500c",
+         "type": "button",
+         "name": "Approach",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281e18",
+           "border": "1px solid transparent",
+           "borderRadius": "2px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Approach",
+          "href": "#approach"
+         },
+         "animation": {
+          "hover": {
+           "effect": "fill",
+           "color": "#a84029",
+           "modo": "barrido",
+           "dirRelleno": "abajo",
+           "textoCambia": "si",
+           "textoColor": "#fff8ee"
+          },
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#a84029"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "f3ba7dfbd",
+         "type": "button",
+         "name": "Contact",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#281e18",
+           "border": "1px solid transparent",
+           "borderRadius": "2px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Contact",
+          "href": "#contact"
+         },
+         "animation": {
+          "hover": {
+           "effect": "fill",
+           "color": "#a84029",
+           "modo": "barrido",
+           "dirRelleno": "abajo",
+           "textoCambia": "si",
+           "textoColor": "#fff8ee"
+          },
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#a84029"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "192eed7bo",
+     "type": "section",
+     "name": "inicio",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18",
+       "overflowX": "clip"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "home"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "46af2ab9n",
+       "type": "container",
+       "name": "Portada",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1.04fr",
+         "gap": "clamp(34px,6vw,86px)",
+         "alignItems": "center"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ed28529em",
+         "type": "container",
+         "name": "Introducción",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "22px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "426ef62fg",
+           "type": "text",
+           "name": "Architecture studio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#a84029",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Architecture studio"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "3af899d6h",
+           "type": "heading",
+           "name": "We build with light.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "clamp(57px, 7.4vw, 106px)",
+             "letterSpacing": "-.075em",
+             "fontWeight": "400",
+             "fontFamily": "Georgia, serif"
+            },
+            "mobile": {
+             "fontSize": "clamp(46px,12vw,66px)"
+            }
+           },
+           "content": {
+            "text": "We build with light.",
+            "level": 1
+           },
+           "animation": {
+            "text": {
+             "mode": "words",
+             "effect": "fade",
+             "trigger": "load",
+             "duration": 0.48,
+             "stagger": 0.075
+            }
+           },
+           "children": []
+          },
+          {
+           "id": "762f6772i",
+           "type": "text",
+           "name": "Homes shaped by the places they belong to.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "lineHeight": "1.55",
+             "color": "#60493b",
+             "maxWidth": "540px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Homes shaped by the places they belong to. We start with the courtyard, the materials and the shade."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "cdfe0744l",
+           "type": "container",
+           "name": "Acciones",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "2ac65824j",
+             "type": "button",
+             "name": "View projects ↘",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "15px 22px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "backgroundColor": "#a84029",
+               "color": "#fff8ee",
+               "border": "1px solid #a84029",
+               "borderRadius": "2px",
+               "sombra": "4px 4px 0 #37251b"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "View projects ↘",
+              "href": "#projects"
+             },
+             "animation": {
+              "hover": {
+               "effect": "fill",
+               "color": "#622816",
+               "modo": "barrido",
+               "dirRelleno": "der"
+              },
+              "press": {
+               "effect": "bright"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#281e18"
+              }
+             },
+             "children": []
+            },
+            {
+             "id": "f2fd2f96k",
+             "type": "button",
+             "name": "Our approach",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "13px 20px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "color": "#281e18",
+               "border": "1px solid #281e18",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Our approach",
+              "href": "#approach"
+             },
+             "animation": {
+              "hover": {
+               "effect": "fill",
+               "color": "#281e18",
+               "modo": "barrido",
+               "dirRelleno": "izq",
+               "textoCambia": "si",
+               "textoColor": "#fff8ee"
+              },
+              "press": {
+               "effect": "dim"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#a84029"
+              }
+             },
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "eca0ea9d9",
+         "type": "container",
+         "name": "Lámina arquitectónica",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "backgroundColor": "#fff8ee",
+           "border": "1px solid #281e18",
+           "padding": "19px",
+           "sombra": "8px 9px 0 #d6b49d"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": {
+          "appear": {
+           "effect": "left",
+           "trigger": "load",
+           "duration": 0.55,
+           "distance": 24
+          }
+         },
+         "children": [
+          {
+           "id": "2bdb5f5c2",
+           "type": "container",
+           "name": "Ficha del plano",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "justifyContent": "space-between"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "3a45705e0",
+             "type": "text",
+             "name": "UM / 01",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#281e18",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "UM / 01"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "2304eafb1",
+             "type": "text",
+             "name": "Concept plan",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#281e18",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Concept plan"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "4c2d477b7",
+           "type": "container",
+           "name": "Campo del plano",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "placeItems": "center",
+             "backgroundColor": "#e4c8b0",
+             "border": "1px solid #281e18",
+             "padding": "clamp(22px, 5vw, 64px)",
+             "minHeight": "310px"
+            },
+            "mobile": {
+             "minHeight": "210px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "6f61c4eb6",
+             "type": "container",
+             "name": "Dibujo del patio",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "display": "grid",
+               "gridTemplateColumns": "1.15fr 1fr",
+               "gridTemplateRows": "1fr 1fr",
+               "gap": "8px",
+               "width": "100%",
+               "maxWidth": "430px",
+               "margin": "0 auto"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": [
+              {
+               "id": "de5b2f463",
+               "type": "container",
+               "name": "Patio",
+               "styles": {
+                "base": {
+                 "minWidth": "0",
+                 "backgroundColor": "#dc8a62",
+                 "minHeight": "145px",
+                 "gridColumn": "1",
+                 "gridRow": "1 / 3",
+                 "border": "1px solid #281e18",
+                 "borderRadius": "140px 0 0 0"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "82bc27c84",
+               "type": "container",
+               "name": "Volumen",
+               "styles": {
+                "base": {
+                 "minWidth": "0",
+                 "backgroundColor": "#a84029",
+                 "minHeight": "66px",
+                 "gridColumn": "2",
+                 "gridRow": "1",
+                 "border": "1px solid #281e18"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": []
+              },
+              {
+               "id": "c7c5208f5",
+               "type": "container",
+               "name": "Luz",
+               "styles": {
+                "base": {
+                 "minWidth": "0",
+                 "backgroundColor": "#f3eee4",
+                 "minHeight": "75px",
+                 "gridColumn": "2",
+                 "gridRow": "2",
+                 "border": "1px solid #281e18"
+                },
+                "mobile": {}
+               },
+               "content": {},
+               "animation": null,
+               "children": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "9b2314a68",
+           "type": "text",
+           "name": "Casa Patio · light and shadow study",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "17px",
+             "lineHeight": "1.55",
+             "fontFamily": "Georgia, serif"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casa Patio · light and shadow study"
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ec9e6f5616",
+     "type": "section",
+     "name": "proyectos",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#e9ddd0",
+       "color": "#281e18",
+       "overflowX": "clip"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "projects"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "eb6de07bp",
+       "type": "text",
+       "name": "Selected work",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.55",
+         "color": "#a84029",
+         "fontFamily": "ui-monospace, Consolas, monospace",
+         "fontWeight": "700",
+         "letterSpacing": ".11em",
+         "textTransform": "uppercase"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Selected work"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "640779a8q",
+       "type": "heading",
+       "name": "Two ways to make room.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Two ways to make room.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "f86cf26515",
+       "type": "container",
+       "name": "Proyectos",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1fr",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "left",
+         "step": 0.1,
+         "duration": 0.5,
+         "distance": 25
+        }
+       },
+       "children": [
+        {
+         "id": "93bc497bx",
+         "type": "container",
+         "name": "Casa Patio",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "padding": "20px",
+           "border": "1px solid #cdbeb0",
+           "backgroundColor": "#fff8ee"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "adaeeb9fu",
+           "type": "container",
+           "name": "Dibujo del patio",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "gridTemplateColumns": "1.15fr 1fr",
+             "gridTemplateRows": "1fr 1fr",
+             "gap": "8px",
+             "width": "100%",
+             "maxWidth": "430px",
+             "margin": "0 auto"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "d18de4d5r",
+             "type": "container",
+             "name": "Patio",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#dc8a62",
+               "minHeight": "145px",
+               "gridColumn": "1",
+               "gridRow": "1 / 3",
+               "border": "1px solid #281e18",
+               "borderRadius": "140px 0 0 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "7ff52828s",
+             "type": "container",
+             "name": "Volumen",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#a84029",
+               "minHeight": "66px",
+               "gridColumn": "2",
+               "gridRow": "1",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "1edcef33t",
+             "type": "container",
+             "name": "Luz",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#f3eee4",
+               "minHeight": "75px",
+               "gridColumn": "2",
+               "gridRow": "2",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "a271d6f9v",
+           "type": "heading",
+           "name": "Casa Patio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casa Patio",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "56d5b6eaw",
+           "type": "text",
+           "name": "A house with a quiet space at its heart.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#60493b"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "A house with a quiet space at its heart."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "7735c18414",
+         "type": "container",
+         "name": "Casa Umbría",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "padding": "20px",
+           "border": "1px solid #cdbeb0",
+           "backgroundColor": "#fff8ee"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "e6aa6b4f11",
+           "type": "container",
+           "name": "Dibujo del patio",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "gridTemplateColumns": "1.15fr 1fr",
+             "gridTemplateRows": "1fr 1fr",
+             "gap": "8px",
+             "width": "100%",
+             "maxWidth": "430px",
+             "margin": "0 auto"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "c8188ccby",
+             "type": "container",
+             "name": "Patio",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#dea47c",
+               "minHeight": "145px",
+               "gridColumn": "1",
+               "gridRow": "1 / 3",
+               "border": "1px solid #281e18",
+               "borderRadius": "140px 0 0 0"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "e9325302z",
+             "type": "container",
+             "name": "Volumen",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#79422e",
+               "minHeight": "66px",
+               "gridColumn": "2",
+               "gridRow": "1",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "38da903c10",
+             "type": "container",
+             "name": "Luz",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "backgroundColor": "#f3eee4",
+               "minHeight": "75px",
+               "gridColumn": "2",
+               "gridRow": "2",
+               "border": "1px solid #281e18"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "92feb74f12",
+           "type": "heading",
+           "name": "Casa Umbría",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontFamily": "Georgia, serif",
+             "fontSize": "30px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Casa Umbría",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "4118673813",
+           "type": "text",
+           "name": "Two volumes separated by a band of shade.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#60493b"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Two volumes separated by a band of shade."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e5a4cf6b1j",
+     "type": "section",
+     "name": "metodo",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "approach"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "f95e19eb1i",
+       "type": "container",
+       "name": "Método",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1fr 1.15fr",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "ed79be9a17",
+         "type": "heading",
+         "name": "From site to plan.",
+         "styles": {
+          "base": {
+           "margin": "0",
+           "lineHeight": "1.05",
+           "fontSize": "clamp(36px, 5vw, 62px)",
+           "letterSpacing": "-.05em",
+           "fontFamily": "Georgia, serif",
+           "fontWeight": "400"
+          },
+          "mobile": {
+           "fontSize": "38px"
+          }
+         },
+         "content": {
+          "text": "From site to plan.",
+          "level": 2
+         },
+         "animation": null,
+         "children": []
+        },
+        {
+         "id": "6370b0a71h",
+         "type": "container",
+         "name": "Pasos",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "80fe36d21a",
+           "type": "container",
+           "name": "Paso 1",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "borderTop": "1px solid #cdbeb0",
+             "paddingTop": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "4b96378a18",
+             "type": "text",
+             "name": "01",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#a84029",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "01"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "aa69d8fa19",
+             "type": "text",
+             "name": "We study where the sunlight falls.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "19px",
+               "lineHeight": "1.55"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "We study where the sunlight falls."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "ef58e3141d",
+           "type": "container",
+           "name": "Paso 2",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "borderTop": "1px solid #cdbeb0",
+             "paddingTop": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "af0346041b",
+             "type": "text",
+             "name": "02",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#a84029",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "02"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d2186f981c",
+             "type": "text",
+             "name": "We draw the routes and frame the views.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "19px",
+               "lineHeight": "1.55"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "We draw the routes and frame the views."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "5db9eaf51g",
+           "type": "container",
+           "name": "Paso 3",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "borderTop": "1px solid #cdbeb0",
+             "paddingTop": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "0047ce291e",
+             "type": "text",
+             "name": "03",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#a84029",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "03"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "44fed4081f",
+             "type": "text",
+             "name": "We choose materials for how they age.",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "19px",
+               "lineHeight": "1.55"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "We choose materials for how they age."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c59ca6321m",
+     "type": "section",
+     "name": "contacto",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#e8d4c0",
+       "color": "#281e18"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "contact"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "ac74fe101k",
+       "type": "heading",
+       "name": "Tell us what you want to build.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em",
+         "fontFamily": "Georgia, serif",
+         "fontWeight": "400"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Tell us what you want to build.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "175a210d1l",
+       "type": "button",
+       "name": "Email the studio ↗",
+       "styles": {
+        "base": {
+         "display": "inline-flex",
+         "alignItems": "center",
+         "justifyContent": "center",
+         "width": "fit-content",
+         "minHeight": "44px",
+         "padding": "15px 22px",
+         "fontFamily": "system-ui, Arial, sans-serif",
+         "fontSize": "14px",
+         "lineHeight": "1.25",
+         "fontWeight": "700",
+         "textDecoration": "none",
+         "backgroundColor": "#a84029",
+         "color": "#fff8ee",
+         "border": "1px solid #a84029",
+         "borderRadius": "2px",
+         "sombra": "4px 4px 0 #37251b"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Email the studio ↗",
+        "href": "mailto:hola@umbral.example"
+       },
+       "animation": {
+        "hover": {
+         "effect": "fill",
+         "color": "#622816",
+         "modo": "barrido",
+         "dirRelleno": "der"
+        },
+        "press": {
+         "effect": "bright"
+        },
+        "focus": {
+         "effect": "ring",
+         "color": "#281e18"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "f791fa6e1p",
+     "type": "section",
+     "name": "pie",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "12px",
+       "padding": "25px max(5vw, calc((100% - 1240px) / 2))",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "backgroundColor": "#f3eee4",
+       "color": "#281e18"
+      },
+      "mobile": {
+       "padding": "22px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "footer"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "c62b64d01n",
+       "type": "text",
+       "name": "UMBRAL",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "16px",
+         "lineHeight": "1.55",
+         "fontWeight": "800"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "UMBRAL"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "3a925bb21o",
+       "type": "text",
+       "name": "Fictional studio · WebEdiThor sample",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "13px",
+         "lineHeight": "1.55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Fictional studio · WebEdiThor sample"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

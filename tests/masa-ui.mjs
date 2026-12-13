@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
 import { Builder, By, Key } from 'selenium-webdriver';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
@@ -221,6 +221,19 @@ try {
   await $('#menu-archivo summary').click(); await $('#btn-masa').click(); await esperar(400);
   v((await columnasVistas()).join() === 'name,title,subtitle,photo,whatsapp', 'en inglés: ' + (await columnasVistas()).join(', '));
   v(await d.executeScript(`const t=document.querySelector('#lotes .lt-hoja thead').textContent;return t.includes('Hero › Title')&&!t.includes('Título')`), 'en inglés, «dónde sale» también: Hero › Title');
+  mkdirSync('tests/out', { recursive: true });
+  const archivoCSV = resolve('tests/out/masa-columnas-repetidas.csv');
+  writeFileSync(archivoCSV, 'Name;Title;title\r\nNiebla;Visible title;Tab only title\r\n');
+  await $('#lt-archivo').sendKeys(archivoCSV);
+  await d.wait(async () => (await columnasVistas()).includes('title_2'), 5000);
+  v((await celda(0, 'title').getAttribute('value')) === 'Visible title'
+    && (await celda(0, 'title_2').getAttribute('value')) === 'Tab only title', 'al subir el CSV, conserva las dos columnas del mismo nombre');
+  await $('#lotes [data-pop="title_2"]').click();
+  const idPagina = (await guardada()).id;
+  await $(`#lt-pop [data-k="${idPagina}:title"]`).click();
+  await $('#lt-pop-ok').click();
+  await d.wait(async () => (await srcdoc()).includes('<title>Tab only title</title>'), 5000);
+  v(sinEtiquetas(await srcdoc()).includes('Visible title'), 'se pueden conectar por separado el título visible y el de la pestaña');
   await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(200);
   v(await d.executeScript(`const n=[...document.querySelectorAll('#arbol span[title]')].map(s=>s.textContent);return n.includes('Questions')&&n.includes('Testimonials')&&n.includes('Navbar')&&!n.some(x=>/Preguntas|Testimonios|Galería|Título/.test(x))`), 'en inglés, Capas enseña los nombres en inglés');
   v(await d.executeScript(`return JSON.parse(localStorage.getItem('editor-landings:pagina')).children.some(s=>JSON.stringify(s).includes('"name":"Título"'))`), 'y la página guardada no cambia (los nombres siguen igual por dentro)');

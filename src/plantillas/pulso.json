@@ -1,0 +1,3943 @@
+{
+ "id": "pulso",
+ "coleccion": true,
+ "orden": 53,
+ "nombre": {
+  "es": "Pulso · Mesa de audio",
+  "en": "Pulso · Audio Workspace"
+ },
+ "descripcion": {
+  "es": "Portada oscura, mesa de audio en 3D, pestañas y botones con resplandor.",
+  "en": "Dark hero, a 3D audio workspace, tabs and glowing buttons."
+ },
+ "paginas": {
+  "es": {
+   "id": "49ba632547",
+   "type": "page",
+   "name": "Pulso · Mesa de audio",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, Arial, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Pulso · Mesa de audio",
+    "description": "Concepto de mesa de audio para capturar ideas y organizar pistas.",
+    "lang": "es"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "272f8f1b3a",
+     "type": "section",
+     "name": "menu",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "8px",
+       "padding": "15px max(5vw, calc((100% - 1240px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "backgroundColor": "#11151a",
+       "color": "#edf2f5",
+       "borderBottom": "1px solid #394650"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "menu",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "b4f5d1dd35",
+       "type": "text",
+       "name": "∿ PULSO",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "21px",
+         "lineHeight": "1.55",
+         "letterSpacing": ".05em",
+         "fontWeight": "850",
+         "color": "#edf2f5"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "∿ PULSO"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "272b458f39",
+       "type": "container",
+       "name": "Enlaces del menú",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "6px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "990f4ed836",
+         "type": "button",
+         "name": "Sesión",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#edf2f5",
+           "backgroundColor": "#202930",
+           "border": "1px solid #394650",
+           "borderRadius": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Sesión",
+          "href": "#sesion"
+         },
+         "animation": {
+          "variants": [
+           {
+            "name": "Borde de señal",
+            "trigger": "hover",
+            "duration": 0.18,
+            "props": {
+             "bg": "#33432a",
+             "borderColor": "#ccff70",
+             "shadow": "0 0 16px #ccff7044"
+            }
+           }
+          ],
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#ccff70"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "fd32d48937",
+         "type": "button",
+         "name": "Flujo",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#edf2f5",
+           "backgroundColor": "#202930",
+           "border": "1px solid #394650",
+           "borderRadius": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Flujo",
+          "href": "#flujo"
+         },
+         "animation": {
+          "variants": [
+           {
+            "name": "Borde de señal",
+            "trigger": "hover",
+            "duration": 0.18,
+            "props": {
+             "bg": "#33432a",
+             "borderColor": "#ccff70",
+             "shadow": "0 0 16px #ccff7044"
+            }
+           }
+          ],
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#ccff70"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "f190bde638",
+         "type": "button",
+         "name": "Acceso",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#edf2f5",
+           "backgroundColor": "#202930",
+           "border": "1px solid #394650",
+           "borderRadius": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Acceso",
+          "href": "#acceso"
+         },
+         "animation": {
+          "variants": [
+           {
+            "name": "Borde de señal",
+            "trigger": "hover",
+            "duration": 0.18,
+            "props": {
+             "bg": "#33432a",
+             "borderColor": "#ccff70",
+             "shadow": "0 0 16px #ccff7044"
+            }
+           }
+          ],
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#ccff70"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "628be62e3j",
+     "type": "section",
+     "name": "sesion",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#11151a",
+       "color": "#edf2f5"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "sesion"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "d33a76cf3i",
+       "type": "container",
+       "name": "Portada técnica",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1.03fr 1fr",
+         "gap": "clamp(32px,5vw,70px)",
+         "alignItems": "center"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "5c4cf84f3h",
+         "type": "container",
+         "name": "Introducción",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "22px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "9a5e2cf43b",
+           "type": "text",
+           "name": "Mesa de audio",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Mesa de audio"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "92cfa90e3c",
+           "type": "heading",
+           "name": "De una toma\na una idea.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "clamp(54px, 7.4vw, 108px)",
+             "letterSpacing": "-.07em",
+             "fontWeight": "800"
+            },
+            "mobile": {
+             "fontSize": "clamp(40px, 10.8vw, 68px)"
+            }
+           },
+           "content": {
+            "text": "De una toma\na una idea.",
+            "level": 1
+           },
+           "animation": {
+            "text": {
+             "mode": "lines",
+             "effect": "fade",
+             "trigger": "load",
+             "duration": 0.48,
+             "stagger": 0.075
+            }
+           },
+           "children": []
+          },
+          {
+           "id": "65663b093d",
+           "type": "text",
+           "name": "Capturá, ordená y escuchá tus pistas en un",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9",
+             "maxWidth": "540px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Capturá, ordená y escuchá tus pistas en una mesa de trabajo para producir sin perder el hilo."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "14e271443g",
+           "type": "container",
+           "name": "Acciones",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "5631d67a3e",
+             "type": "button",
+             "name": "Ver el flujo ↓",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "15px 22px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "color": "#172007",
+               "backgroundColor": "#ccff70",
+               "border": "1px solid #ccff70",
+               "borderRadius": "10px",
+               "sombra": "0 4px 22px #ccff703d"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Ver el flujo ↓",
+              "href": "#flujo"
+             },
+             "animation": {
+              "hover": {
+               "effect": "bgrow",
+               "duration": 0.24,
+               "color": "#e4ffa7"
+              },
+              "press": {
+               "effect": "dim"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#edf2f5"
+              }
+             },
+             "children": []
+            },
+            {
+             "id": "aee9361d3f",
+             "type": "button",
+             "name": "Sobre Pulso",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "13px 20px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "color": "#ccff70",
+               "backgroundColor": "#1d2821",
+               "border": "1px solid #51673a",
+               "borderRadius": "8px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Sobre Pulso",
+              "href": "#acceso"
+             },
+             "animation": {
+              "variants": [
+               {
+                "name": "Borde de señal",
+                "trigger": "hover",
+                "duration": 0.18,
+                "props": {
+                 "bg": "#34462b",
+                 "borderColor": "#ccff70",
+                 "shadow": "0 0 16px #ccff7044"
+                }
+               }
+              ],
+              "press": {
+               "effect": "dim"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#ccff70"
+              }
+             },
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "01fc926f2o",
+         "type": "container",
+         "name": "Vista de sesión",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "20px",
+           "padding": "26px",
+           "backgroundColor": "#1b2229",
+           "border": "1px solid #394650",
+           "borderRadius": "22px",
+           "sombra": "0 24px 70px #06080b"
+          },
+          "mobile": {
+           "padding": "17px"
+          }
+         },
+         "content": {},
+         "animation": {
+          "tresd": {
+           "effect": "raton",
+           "fuerza": "suave"
+          }
+         },
+         "children": [
+          {
+           "id": "3f3753ef2i",
+           "type": "container",
+           "name": "Cabecera de sesión",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "justifyContent": "space-between"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "1e5da73d2g",
+             "type": "text",
+             "name": "Pulso / Session",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#ccff70",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Pulso / Session"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "8cea4cd52h",
+             "type": "text",
+             "name": "● Sesión local",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "● Sesión local"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "76f79d3e2j",
+           "type": "text",
+           "name": "Sesión sin título",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "25px",
+             "lineHeight": "1.05",
+             "fontWeight": "750"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Sesión sin título"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b88958852f",
+           "type": "container",
+           "name": "Forma de onda",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "gridTemplateColumns": "repeat(24,minmax(0,1fr))",
+             "alignItems": "center",
+             "gap": "4px",
+             "height": "112px",
+             "padding": "8px 0",
+             "borderTop": "1px solid #394650",
+             "borderBottom": "1px solid #394650"
+            },
+            "mobile": {
+             "gap": "3px",
+             "height": "86px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "9191df161r",
+             "type": "container",
+             "name": "Pista 1",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "18%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "e7356f011s",
+             "type": "container",
+             "name": "Pista 2",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "28%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "6fd1b6701t",
+             "type": "container",
+             "name": "Pista 3",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "49%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0f414d341u",
+             "type": "container",
+             "name": "Pista 4",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "35%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "aaabc7401v",
+             "type": "container",
+             "name": "Pista 5",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "78%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "ccef3eac1w",
+             "type": "container",
+             "name": "Pista 6",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "55%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c92a61a41x",
+             "type": "container",
+             "name": "Pista 7",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "92%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "60e704b51y",
+             "type": "container",
+             "name": "Pista 8",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "48%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "36e997b81z",
+             "type": "container",
+             "name": "Pista 9",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "64%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "5b16d5b520",
+             "type": "container",
+             "name": "Pista 10",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "36%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0b63524321",
+             "type": "container",
+             "name": "Pista 11",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "81%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "281411b522",
+             "type": "container",
+             "name": "Pista 12",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "66%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d22f3efb23",
+             "type": "container",
+             "name": "Pista 13",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "43%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "4a131aba24",
+             "type": "container",
+             "name": "Pista 14",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "93%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "7de122ad25",
+             "type": "container",
+             "name": "Pista 15",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "66%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "f2546ca626",
+             "type": "container",
+             "name": "Pista 16",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "50%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "fb16619e27",
+             "type": "container",
+             "name": "Pista 17",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "31%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d5d5e20b28",
+             "type": "container",
+             "name": "Pista 18",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "56%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "8bc1499f29",
+             "type": "container",
+             "name": "Pista 19",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "38%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "b5b83e572a",
+             "type": "container",
+             "name": "Pista 20",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "19%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c6f777712b",
+             "type": "container",
+             "name": "Pista 21",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "33%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d48b889c2c",
+             "type": "container",
+             "name": "Pista 22",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "23%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "894abd162d",
+             "type": "container",
+             "name": "Pista 23",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "43%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0dd8cf622e",
+             "type": "container",
+             "name": "Pista 24",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "25%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "f515a7c82n",
+           "type": "container",
+           "name": "Pistas",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "8px",
+             "justifyContent": "space-between"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "48d277262k",
+             "type": "text",
+             "name": "01 Beats",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#ccff70",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "01 Beats"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c41c50d32l",
+             "type": "text",
+             "name": "02 Bajo",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "02 Bajo"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "24aebaf22m",
+             "type": "text",
+             "name": "03 Voces",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "03 Voces"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8005f7723m",
+     "type": "section",
+     "name": "flujo",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#172027",
+       "color": "#edf2f5",
+       "borderTop": "1px solid #394650"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "flujo"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "270810e73k",
+       "type": "text",
+       "name": "Proceso",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.55",
+         "color": "#ccff70",
+         "fontFamily": "ui-monospace, Consolas, monospace",
+         "fontWeight": "700",
+         "letterSpacing": ".11em",
+         "textTransform": "uppercase"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Proceso"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "da14790a3l",
+       "type": "heading",
+       "name": "Una sesión, tres pasos.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Una sesión, tres pasos.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "545875e134",
+       "type": "container",
+       "name": "Flujo de trabajo",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "18px",
+         "maxWidth": "760px",
+         "color": "#edf2f5"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "pestanas": {
+         "effect": "linea"
+        }
+       },
+       "children": [
+        {
+         "id": "c1c9c5df2t",
+         "type": "container",
+         "name": "Captura",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "a04d9d762p",
+           "type": "text",
+           "name": "Captura",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Captura"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c9cf8be32s",
+           "type": "container",
+           "name": "Capturá la primera toma",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "9px",
+             "padding": "18px 0 4px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "f0bdb2772q",
+             "type": "heading",
+             "name": "Capturá la primera toma",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.05",
+               "fontSize": "26px",
+               "color": "#edf2f5"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Capturá la primera toma",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "4909e64d2r",
+             "type": "text",
+             "name": "Grabá una idea y volvé al punto que te int",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Grabá una idea y volvé al punto que te interesa con marcadores."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "cfea832c2y",
+         "type": "container",
+         "name": "Capas",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "43a0f2ee2u",
+           "type": "text",
+           "name": "Capas",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Capas"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "058de2422x",
+           "type": "container",
+           "name": "Escuchá las capas juntas",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "9px",
+             "padding": "18px 0 4px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "20704b602v",
+             "type": "heading",
+             "name": "Escuchá las capas juntas",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.05",
+               "fontSize": "26px",
+               "color": "#edf2f5"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Escuchá las capas juntas",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c87d91cd2w",
+             "type": "text",
+             "name": "Agrupá ritmo, voz y texturas para probar d",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Agrupá ritmo, voz y texturas para probar distintas combinaciones."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "480cb08033",
+         "type": "container",
+         "name": "Salida",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "e5236f442z",
+           "type": "text",
+           "name": "Salida",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Salida"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d6f448cd32",
+           "type": "container",
+           "name": "Prepará una versión",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "9px",
+             "padding": "18px 0 4px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "9d069cd030",
+             "type": "heading",
+             "name": "Prepará una versión",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.05",
+               "fontSize": "26px",
+               "color": "#edf2f5"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Prepará una versión",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "232c4ebd31",
+             "type": "text",
+             "name": "Nombrá la mezcla y separá las pistas que q",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Nombrá la mezcla y separá las pistas que querés llevar a otra sesión."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "87fb6d9a40",
+     "type": "section",
+     "name": "prestaciones",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#11151a",
+       "color": "#edf2f5"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "prestaciones"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "fc37376a3z",
+       "type": "container",
+       "name": "Herramientas",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1,
+         "duration": 0.5,
+         "distance": 25
+        }
+       },
+       "children": [
+        {
+         "id": "4c1fd41a3q",
+         "type": "container",
+         "name": "Marcadores",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "borderTop": "1px solid #394650",
+           "paddingTop": "20px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "397ae82b3n",
+           "type": "text",
+           "name": "01",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "01"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "2d287b743o",
+           "type": "heading",
+           "name": "Marcadores",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "25px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Marcadores",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a6f7945d3p",
+           "type": "text",
+           "name": "Volvé a un detalle de la toma sin perder t",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Volvé a un detalle de la toma sin perder tu posición."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "cde927e63u",
+         "type": "container",
+         "name": "Capas",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "borderTop": "1px solid #394650",
+           "paddingTop": "20px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "762bd2b23r",
+           "type": "text",
+           "name": "02",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "02"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "5d42fec43s",
+           "type": "heading",
+           "name": "Capas",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "25px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Capas",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e49dab453t",
+           "type": "text",
+           "name": "Separá ritmo, voz y ambiente en pistas.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Separá ritmo, voz y ambiente en pistas."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "6ff073cc3y",
+         "type": "container",
+         "name": "Versiones",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "borderTop": "1px solid #394650",
+           "paddingTop": "20px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2f11ab163v",
+           "type": "text",
+           "name": "03",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "03"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d321621d3w",
+           "type": "heading",
+           "name": "Versiones",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "25px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Versiones",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "82394b843x",
+           "type": "text",
+           "name": "Compará dos ideas antes de elegir la mezcl",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Compará dos ideas antes de elegir la mezcla."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bf69db2143",
+     "type": "section",
+     "name": "acceso",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#1f2b25",
+       "color": "#edf2f5"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "acceso"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "f9bf106b41",
+       "type": "heading",
+       "name": "Dejá espacio para la idea.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Dejá espacio para la idea.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "f3c6742a42",
+       "type": "button",
+       "name": "Escribir a Pulso ↗",
+       "styles": {
+        "base": {
+         "display": "inline-flex",
+         "alignItems": "center",
+         "justifyContent": "center",
+         "width": "fit-content",
+         "minHeight": "44px",
+         "padding": "15px 22px",
+         "fontFamily": "system-ui, Arial, sans-serif",
+         "fontSize": "14px",
+         "lineHeight": "1.25",
+         "fontWeight": "700",
+         "textDecoration": "none",
+         "color": "#172007",
+         "backgroundColor": "#ccff70",
+         "border": "1px solid #ccff70",
+         "borderRadius": "10px",
+         "sombra": "0 4px 22px #ccff703d"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Escribir a Pulso ↗",
+        "href": "mailto:hola@pulso.example"
+       },
+       "animation": {
+        "hover": {
+         "effect": "bgrow",
+         "duration": 0.24,
+         "color": "#e4ffa7"
+        },
+        "press": {
+         "effect": "dim"
+        },
+        "focus": {
+         "effect": "ring",
+         "color": "#edf2f5"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "88fb104246",
+     "type": "section",
+     "name": "pie",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "12px",
+       "padding": "25px max(5vw, calc((100% - 1240px) / 2))",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "backgroundColor": "#11151a",
+       "color": "#b2c0c9"
+      },
+      "mobile": {
+       "padding": "22px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "pie"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "4f89cc6144",
+       "type": "text",
+       "name": "PULSO",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "16px",
+         "lineHeight": "1.55",
+         "fontWeight": "800"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "PULSO"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "9c4901cf45",
+       "type": "text",
+       "name": "Producto ficticio · muestra de WebEdiThor",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "13px",
+         "lineHeight": "1.55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Producto ficticio · muestra de WebEdiThor"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "id": "49ba632547",
+   "type": "page",
+   "name": "Pulso · Audio Workspace",
+   "styles": {
+    "base": {
+     "fontFamily": "system-ui, Arial, sans-serif"
+    },
+    "mobile": {}
+   },
+   "content": {
+    "title": "Pulso · Audio Workspace",
+    "description": "A concept audio workspace for capturing ideas and organizing tracks.",
+    "lang": "en"
+   },
+   "animation": null,
+   "children": [
+    {
+     "id": "272f8f1b3a",
+     "type": "section",
+     "name": "menu",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "8px",
+       "padding": "15px max(5vw, calc((100% - 1240px) / 2))",
+       "alignItems": "center",
+       "justifyContent": "space-between",
+       "flexWrap": "wrap",
+       "backgroundColor": "#11151a",
+       "color": "#edf2f5",
+       "borderBottom": "1px solid #394650"
+      },
+      "mobile": {
+       "padding": "10px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "menu",
+      "menuMovil": true
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "b4f5d1dd35",
+       "type": "text",
+       "name": "∿ PULSO",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "21px",
+         "lineHeight": "1.55",
+         "letterSpacing": ".05em",
+         "fontWeight": "850",
+         "color": "#edf2f5"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "∿ PULSO"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "272b458f39",
+       "type": "container",
+       "name": "Enlaces del menú",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "alignItems": "center",
+         "flexWrap": "wrap",
+         "gap": "6px"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "990f4ed836",
+         "type": "button",
+         "name": "Session",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#edf2f5",
+           "backgroundColor": "#202930",
+           "border": "1px solid #394650",
+           "borderRadius": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Session",
+          "href": "#session"
+         },
+         "animation": {
+          "variants": [
+           {
+            "name": "Borde de señal",
+            "trigger": "hover",
+            "duration": 0.18,
+            "props": {
+             "bg": "#33432a",
+             "borderColor": "#ccff70",
+             "shadow": "0 0 16px #ccff7044"
+            }
+           }
+          ],
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#ccff70"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "fd32d48937",
+         "type": "button",
+         "name": "Workflow",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#edf2f5",
+           "backgroundColor": "#202930",
+           "border": "1px solid #394650",
+           "borderRadius": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Workflow",
+          "href": "#workflow"
+         },
+         "animation": {
+          "variants": [
+           {
+            "name": "Borde de señal",
+            "trigger": "hover",
+            "duration": 0.18,
+            "props": {
+             "bg": "#33432a",
+             "borderColor": "#ccff70",
+             "shadow": "0 0 16px #ccff7044"
+            }
+           }
+          ],
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#ccff70"
+          }
+         },
+         "children": []
+        },
+        {
+         "id": "f190bde638",
+         "type": "button",
+         "name": "Access",
+         "styles": {
+          "base": {
+           "display": "inline-flex",
+           "alignItems": "center",
+           "justifyContent": "center",
+           "width": "fit-content",
+           "minHeight": "44px",
+           "padding": "10px 16px",
+           "fontFamily": "system-ui, Arial, sans-serif",
+           "fontSize": "14px",
+           "lineHeight": "1.25",
+           "fontWeight": "700",
+           "textDecoration": "none",
+           "color": "#edf2f5",
+           "backgroundColor": "#202930",
+           "border": "1px solid #394650",
+           "borderRadius": "8px"
+          },
+          "mobile": {}
+         },
+         "content": {
+          "text": "Access",
+          "href": "#access"
+         },
+         "animation": {
+          "variants": [
+           {
+            "name": "Borde de señal",
+            "trigger": "hover",
+            "duration": 0.18,
+            "props": {
+             "bg": "#33432a",
+             "borderColor": "#ccff70",
+             "shadow": "0 0 16px #ccff7044"
+            }
+           }
+          ],
+          "press": {
+           "effect": "dim"
+          },
+          "focus": {
+           "effect": "ring",
+           "color": "#ccff70"
+          }
+         },
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "628be62e3j",
+     "type": "section",
+     "name": "sesion",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#11151a",
+       "color": "#edf2f5"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "session"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "d33a76cf3i",
+       "type": "container",
+       "name": "Portada técnica",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "1.03fr 1fr",
+         "gap": "clamp(32px,5vw,70px)",
+         "alignItems": "center"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": null,
+       "children": [
+        {
+         "id": "5c4cf84f3h",
+         "type": "container",
+         "name": "Introducción",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "22px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "9a5e2cf43b",
+           "type": "text",
+           "name": "Audio workspace",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Audio workspace"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "92cfa90e3c",
+           "type": "heading",
+           "name": "From a take\nto an idea.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "clamp(54px, 7.4vw, 108px)",
+             "letterSpacing": "-.07em",
+             "fontWeight": "800"
+            },
+            "mobile": {
+             "fontSize": "clamp(40px, 10.8vw, 68px)"
+            }
+           },
+           "content": {
+            "text": "From a take\nto an idea.",
+            "level": 1
+           },
+           "animation": {
+            "text": {
+             "mode": "lines",
+             "effect": "fade",
+             "trigger": "load",
+             "duration": 0.48,
+             "stagger": 0.075
+            }
+           },
+           "children": []
+          },
+          {
+           "id": "65663b093d",
+           "type": "text",
+           "name": "Capture, organize and listen to your track",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "19px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9",
+             "maxWidth": "540px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Capture, organize and listen to your tracks in a workspace that helps you keep the thread."
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "14e271443g",
+           "type": "container",
+           "name": "Acciones",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "5631d67a3e",
+             "type": "button",
+             "name": "See the workflow ↓",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "15px 22px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "color": "#172007",
+               "backgroundColor": "#ccff70",
+               "border": "1px solid #ccff70",
+               "borderRadius": "10px",
+               "sombra": "0 4px 22px #ccff703d"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "See the workflow ↓",
+              "href": "#workflow"
+             },
+             "animation": {
+              "hover": {
+               "effect": "bgrow",
+               "duration": 0.24,
+               "color": "#e4ffa7"
+              },
+              "press": {
+               "effect": "dim"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#edf2f5"
+              }
+             },
+             "children": []
+            },
+            {
+             "id": "aee9361d3f",
+             "type": "button",
+             "name": "About Pulso",
+             "styles": {
+              "base": {
+               "display": "inline-flex",
+               "alignItems": "center",
+               "justifyContent": "center",
+               "width": "fit-content",
+               "minHeight": "44px",
+               "padding": "13px 20px",
+               "fontFamily": "system-ui, Arial, sans-serif",
+               "fontSize": "14px",
+               "lineHeight": "1.25",
+               "fontWeight": "700",
+               "textDecoration": "none",
+               "color": "#ccff70",
+               "backgroundColor": "#1d2821",
+               "border": "1px solid #51673a",
+               "borderRadius": "8px"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "About Pulso",
+              "href": "#access"
+             },
+             "animation": {
+              "variants": [
+               {
+                "name": "Borde de señal",
+                "trigger": "hover",
+                "duration": 0.18,
+                "props": {
+                 "bg": "#34462b",
+                 "borderColor": "#ccff70",
+                 "shadow": "0 0 16px #ccff7044"
+                }
+               }
+              ],
+              "press": {
+               "effect": "dim"
+              },
+              "focus": {
+               "effect": "ring",
+               "color": "#ccff70"
+              }
+             },
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "01fc926f2o",
+         "type": "container",
+         "name": "Vista de sesión",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "20px",
+           "padding": "26px",
+           "backgroundColor": "#1b2229",
+           "border": "1px solid #394650",
+           "borderRadius": "22px",
+           "sombra": "0 24px 70px #06080b"
+          },
+          "mobile": {
+           "padding": "17px"
+          }
+         },
+         "content": {},
+         "animation": {
+          "tresd": {
+           "effect": "raton",
+           "fuerza": "suave"
+          }
+         },
+         "children": [
+          {
+           "id": "3f3753ef2i",
+           "type": "container",
+           "name": "Cabecera de sesión",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "12px",
+             "justifyContent": "space-between"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "1e5da73d2g",
+             "type": "text",
+             "name": "Pulso / Session",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#ccff70",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Pulso / Session"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "8cea4cd52h",
+             "type": "text",
+             "name": "● Local session",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "● Local session"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "76f79d3e2j",
+           "type": "text",
+           "name": "Untitled session",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "25px",
+             "lineHeight": "1.05",
+             "fontWeight": "750"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Untitled session"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "b88958852f",
+           "type": "container",
+           "name": "Forma de onda",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "grid",
+             "gridTemplateColumns": "repeat(24,minmax(0,1fr))",
+             "alignItems": "center",
+             "gap": "4px",
+             "height": "112px",
+             "padding": "8px 0",
+             "borderTop": "1px solid #394650",
+             "borderBottom": "1px solid #394650"
+            },
+            "mobile": {
+             "gap": "3px",
+             "height": "86px"
+            }
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "9191df161r",
+             "type": "container",
+             "name": "Pista 1",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "18%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "e7356f011s",
+             "type": "container",
+             "name": "Pista 2",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "28%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "6fd1b6701t",
+             "type": "container",
+             "name": "Pista 3",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "49%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0f414d341u",
+             "type": "container",
+             "name": "Pista 4",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "35%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "aaabc7401v",
+             "type": "container",
+             "name": "Pista 5",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "78%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "ccef3eac1w",
+             "type": "container",
+             "name": "Pista 6",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "55%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c92a61a41x",
+             "type": "container",
+             "name": "Pista 7",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "92%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "60e704b51y",
+             "type": "container",
+             "name": "Pista 8",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "48%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "36e997b81z",
+             "type": "container",
+             "name": "Pista 9",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "64%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "5b16d5b520",
+             "type": "container",
+             "name": "Pista 10",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "36%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0b63524321",
+             "type": "container",
+             "name": "Pista 11",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "81%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "281411b522",
+             "type": "container",
+             "name": "Pista 12",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "66%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d22f3efb23",
+             "type": "container",
+             "name": "Pista 13",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "43%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "4a131aba24",
+             "type": "container",
+             "name": "Pista 14",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "93%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "7de122ad25",
+             "type": "container",
+             "name": "Pista 15",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "66%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "f2546ca626",
+             "type": "container",
+             "name": "Pista 16",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "50%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "fb16619e27",
+             "type": "container",
+             "name": "Pista 17",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "31%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d5d5e20b28",
+             "type": "container",
+             "name": "Pista 18",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "56%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "8bc1499f29",
+             "type": "container",
+             "name": "Pista 19",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "38%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "b5b83e572a",
+             "type": "container",
+             "name": "Pista 20",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "19%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c6f777712b",
+             "type": "container",
+             "name": "Pista 21",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "33%",
+               "backgroundColor": "#ccff70",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "d48b889c2c",
+             "type": "container",
+             "name": "Pista 22",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "23%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "894abd162d",
+             "type": "container",
+             "name": "Pista 23",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "43%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "0dd8cf622e",
+             "type": "container",
+             "name": "Pista 24",
+             "styles": {
+              "base": {
+               "minWidth": "0",
+               "height": "25%",
+               "backgroundColor": "#a6e36d",
+               "borderRadius": "2px"
+              },
+              "mobile": {}
+             },
+             "content": {},
+             "animation": null,
+             "children": []
+            }
+           ]
+          },
+          {
+           "id": "f515a7c82n",
+           "type": "container",
+           "name": "Pistas",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "alignItems": "center",
+             "flexWrap": "wrap",
+             "gap": "8px",
+             "justifyContent": "space-between"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "48d277262k",
+             "type": "text",
+             "name": "01 Beats",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#ccff70",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "01 Beats"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c41c50d32l",
+             "type": "text",
+             "name": "02 Bass",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "02 Bass"
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "24aebaf22m",
+             "type": "text",
+             "name": "03 Vocals",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "12px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9",
+               "fontFamily": "ui-monospace, Consolas, monospace",
+               "fontWeight": "700",
+               "letterSpacing": ".11em",
+               "textTransform": "uppercase"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "03 Vocals"
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8005f7723m",
+     "type": "section",
+     "name": "flujo",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#172027",
+       "color": "#edf2f5",
+       "borderTop": "1px solid #394650"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "workflow"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "270810e73k",
+       "type": "text",
+       "name": "Process",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "12px",
+         "lineHeight": "1.55",
+         "color": "#ccff70",
+         "fontFamily": "ui-monospace, Consolas, monospace",
+         "fontWeight": "700",
+         "letterSpacing": ".11em",
+         "textTransform": "uppercase"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Process"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "da14790a3l",
+       "type": "heading",
+       "name": "One session, three steps.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "One session, three steps.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "545875e134",
+       "type": "container",
+       "name": "Flujo de trabajo",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "flex",
+         "flexDirection": "column",
+         "gap": "18px",
+         "maxWidth": "760px",
+         "color": "#edf2f5"
+        },
+        "mobile": {}
+       },
+       "content": {},
+       "animation": {
+        "pestanas": {
+         "effect": "linea"
+        }
+       },
+       "children": [
+        {
+         "id": "c1c9c5df2t",
+         "type": "container",
+         "name": "Captura",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "a04d9d762p",
+           "type": "text",
+           "name": "Capture",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Capture"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "c9cf8be32s",
+           "type": "container",
+           "name": "Capturá la primera toma",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "9px",
+             "padding": "18px 0 4px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "f0bdb2772q",
+             "type": "heading",
+             "name": "Record the first take",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.05",
+               "fontSize": "26px",
+               "color": "#edf2f5"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Record the first take",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "4909e64d2r",
+             "type": "text",
+             "name": "Record an idea and use markers to return t",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Record an idea and use markers to return to the parts that matter."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "cfea832c2y",
+         "type": "container",
+         "name": "Capas",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "43a0f2ee2u",
+           "type": "text",
+           "name": "Layers",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Layers"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "058de2422x",
+           "type": "container",
+           "name": "Escuchá las capas juntas",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "9px",
+             "padding": "18px 0 4px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "20704b602v",
+             "type": "heading",
+             "name": "Listen to the layers together",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.05",
+               "fontSize": "26px",
+               "color": "#edf2f5"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Listen to the layers together",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "c87d91cd2w",
+             "type": "text",
+             "name": "Group rhythm, vocals and textures to try d",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Group rhythm, vocals and textures to try different combinations."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "480cb08033",
+         "type": "container",
+         "name": "Salida",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "e5236f442z",
+           "type": "text",
+           "name": "Export",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "fontWeight": "700"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Export"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d6f448cd32",
+           "type": "container",
+           "name": "Prepará una versión",
+           "styles": {
+            "base": {
+             "minWidth": "0",
+             "display": "flex",
+             "flexDirection": "column",
+             "gap": "9px",
+             "padding": "18px 0 4px"
+            },
+            "mobile": {}
+           },
+           "content": {},
+           "animation": null,
+           "children": [
+            {
+             "id": "9d069cd030",
+             "type": "heading",
+             "name": "Prepare a version",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "lineHeight": "1.05",
+               "fontSize": "26px",
+               "color": "#edf2f5"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Prepare a version",
+              "level": 3
+             },
+             "animation": null,
+             "children": []
+            },
+            {
+             "id": "232c4ebd31",
+             "type": "text",
+             "name": "Name the mix and separate the tracks you w",
+             "styles": {
+              "base": {
+               "margin": "0",
+               "fontSize": "16px",
+               "lineHeight": "1.55",
+               "color": "#b2c0c9"
+              },
+              "mobile": {}
+             },
+             "content": {
+              "text": "Name the mix and separate the tracks you want to take into another session."
+             },
+             "animation": null,
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "87fb6d9a40",
+     "type": "section",
+     "name": "prestaciones",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#11151a",
+       "color": "#edf2f5"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "features"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "fc37376a3z",
+       "type": "container",
+       "name": "Herramientas",
+       "styles": {
+        "base": {
+         "minWidth": "0",
+         "display": "grid",
+         "gridTemplateColumns": "repeat(3,minmax(0,1fr))",
+         "gap": "24px"
+        },
+        "mobile": {
+         "gridTemplateColumns": "minmax(0,1fr)"
+        }
+       },
+       "content": {},
+       "animation": {
+        "stagger": {
+         "effect": "up",
+         "step": 0.1,
+         "duration": 0.5,
+         "distance": 25
+        }
+       },
+       "children": [
+        {
+         "id": "4c1fd41a3q",
+         "type": "container",
+         "name": "Marcadores",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "borderTop": "1px solid #394650",
+           "paddingTop": "20px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "397ae82b3n",
+           "type": "text",
+           "name": "01",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "01"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "2d287b743o",
+           "type": "heading",
+           "name": "Markers",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "25px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Markers",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "a6f7945d3p",
+           "type": "text",
+           "name": "Return to a detail in a take without losin",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Return to a detail in a take without losing your place."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "cde927e63u",
+         "type": "container",
+         "name": "Capas",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "borderTop": "1px solid #394650",
+           "paddingTop": "20px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "762bd2b23r",
+           "type": "text",
+           "name": "02",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "02"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "5d42fec43s",
+           "type": "heading",
+           "name": "Layers",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "25px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Layers",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "e49dab453t",
+           "type": "text",
+           "name": "Keep rhythm, vocals and ambience on separa",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Keep rhythm, vocals and ambience on separate tracks."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        },
+        {
+         "id": "6ff073cc3y",
+         "type": "container",
+         "name": "Versiones",
+         "styles": {
+          "base": {
+           "minWidth": "0",
+           "display": "flex",
+           "flexDirection": "column",
+           "gap": "18px",
+           "borderTop": "1px solid #394650",
+           "paddingTop": "20px"
+          },
+          "mobile": {}
+         },
+         "content": {},
+         "animation": null,
+         "children": [
+          {
+           "id": "2f11ab163v",
+           "type": "text",
+           "name": "03",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "12px",
+             "lineHeight": "1.55",
+             "color": "#ccff70",
+             "fontFamily": "ui-monospace, Consolas, monospace",
+             "fontWeight": "700",
+             "letterSpacing": ".11em",
+             "textTransform": "uppercase"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "03"
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "d321621d3w",
+           "type": "heading",
+           "name": "Versions",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "lineHeight": "1.05",
+             "fontSize": "25px"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Versions",
+            "level": 3
+           },
+           "animation": null,
+           "children": []
+          },
+          {
+           "id": "82394b843x",
+           "type": "text",
+           "name": "Compare two ideas before choosing a mix.",
+           "styles": {
+            "base": {
+             "margin": "0",
+             "fontSize": "16px",
+             "lineHeight": "1.55",
+             "color": "#b2c0c9"
+            },
+            "mobile": {}
+           },
+           "content": {
+            "text": "Compare two ideas before choosing a mix."
+           },
+           "animation": null,
+           "children": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bf69db2143",
+     "type": "section",
+     "name": "acceso",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "column",
+       "gap": "30px",
+       "padding": "72px max(5vw, calc((100% - 1240px) / 2))",
+       "backgroundColor": "#1f2b25",
+       "color": "#edf2f5"
+      },
+      "mobile": {
+       "padding": "44px 20px",
+       "gap": "24px"
+      }
+     },
+     "content": {
+      "anchor": "access"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "f9bf106b41",
+       "type": "heading",
+       "name": "Make room for the idea.",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "lineHeight": "1.05",
+         "fontSize": "clamp(36px, 5vw, 62px)",
+         "letterSpacing": "-.05em"
+        },
+        "mobile": {
+         "fontSize": "38px"
+        }
+       },
+       "content": {
+        "text": "Make room for the idea.",
+        "level": 2
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "f3c6742a42",
+       "type": "button",
+       "name": "Email Pulso ↗",
+       "styles": {
+        "base": {
+         "display": "inline-flex",
+         "alignItems": "center",
+         "justifyContent": "center",
+         "width": "fit-content",
+         "minHeight": "44px",
+         "padding": "15px 22px",
+         "fontFamily": "system-ui, Arial, sans-serif",
+         "fontSize": "14px",
+         "lineHeight": "1.25",
+         "fontWeight": "700",
+         "textDecoration": "none",
+         "color": "#172007",
+         "backgroundColor": "#ccff70",
+         "border": "1px solid #ccff70",
+         "borderRadius": "10px",
+         "sombra": "0 4px 22px #ccff703d"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Email Pulso ↗",
+        "href": "mailto:hola@pulso.example"
+       },
+       "animation": {
+        "hover": {
+         "effect": "bgrow",
+         "duration": 0.24,
+         "color": "#e4ffa7"
+        },
+        "press": {
+         "effect": "dim"
+        },
+        "focus": {
+         "effect": "ring",
+         "color": "#edf2f5"
+        }
+       },
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "88fb104246",
+     "type": "section",
+     "name": "pie",
+     "styles": {
+      "base": {
+       "display": "flex",
+       "flexDirection": "row",
+       "gap": "12px",
+       "padding": "25px max(5vw, calc((100% - 1240px) / 2))",
+       "flexWrap": "wrap",
+       "justifyContent": "space-between",
+       "backgroundColor": "#11151a",
+       "color": "#b2c0c9"
+      },
+      "mobile": {
+       "padding": "22px 20px",
+       "gap": "6px"
+      }
+     },
+     "content": {
+      "anchor": "footer"
+     },
+     "animation": null,
+     "children": [
+      {
+       "id": "4f89cc6144",
+       "type": "text",
+       "name": "PULSO",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "16px",
+         "lineHeight": "1.55",
+         "fontWeight": "800"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "PULSO"
+       },
+       "animation": null,
+       "children": []
+      },
+      {
+       "id": "9c4901cf45",
+       "type": "text",
+       "name": "Fictional product · WebEdiThor sample",
+       "styles": {
+        "base": {
+         "margin": "0",
+         "fontSize": "13px",
+         "lineHeight": "1.55"
+        },
+        "mobile": {}
+       },
+       "content": {
+        "text": "Fictional product · WebEdiThor sample"
+       },
+       "animation": null,
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

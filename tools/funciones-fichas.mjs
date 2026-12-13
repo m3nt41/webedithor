@@ -63,14 +63,14 @@ export const ANIM = {
   'drag:libre': { cuando: 'Fotos o stickers sueltos en un hero o un manifiesto: resbalan y rebotan en los bordes.' },
   'drag:iman': { cuando: 'Una pieza que el visitante puede mover y vuelve sola a su sitio (sellos, fotos de producto).' },
 
-  carrusel: 'Una fila de tarjetas o fotos que se pasa de lado (dedo, trackpad, flechas, puntos). Funciona sin JS.',
+  carrusel: 'Una fila de tarjetas o fotos que se pasa de lado. El desplazamiento con dedo o trackpad funciona sin JavaScript. Las flechas y los puntos necesitan JavaScript.',
   'carrusel:tarjeta': { cuando: 'Servicios, opiniones o productos: se para en cada tarjeta. Mejor con 4 o más.' },
   'carrusel:libre': { cuando: 'Galerías de fotos de distinto ancho: se para donde la sueltes.' },
 
   mazo: 'Cartas apiladas que se lanzan para ver la siguiente. Muy visual: una vez por página.',
   'mazo:abajo': { cuando: 'Opiniones o promociones: asoman por debajo.' },
   'mazo:lado': { cuando: 'Fotos de trabajos (barbería, tatuajes, uñas) que asoman de lado.' },
-  'mazo:abanico': { cuando: 'Pocas cartas (3–5) con algo que enseñar de un vistazo: productos, cortes.' },
+  'mazo:abanico': { cuando: 'Pocas cartas (3–5) con algo que enseñar de un vistazo: productos, cortes.', ojo: 'Deja los botones activados si quieres que se pueda pasar de carta sin arrastrar.' },
 
   filtro: 'Galería con botones por categoría: al elegir una, las demás se van y las que quedan se recolocan.',
   'filtro:fundido': { cuando: 'Portafolios y cartas con categorías claras (bodas / retratos; café / pan).' },
@@ -84,14 +84,14 @@ export const ANIM = {
   'pestanas:linea': { cuando: 'Servicios o tratamientos con detalle: sobria, de despacho o clínica.' },
   'pestanas:pildoras': { cuando: 'Cartas por categoría o planes: más de tienda o cafetería.' },
 
-  historia: 'Historias al hacer scroll: pasos (foto + texto) que se cuentan mientras bajas.',
+  historia: 'Historias al hacer scroll: pasos con foto y texto. Con «Reducir movimiento», las tres variantes muestran todos los pasos en orden, sin fijarlos ni recortarlos.',
   'historia:apila': { cuando: 'Procesos de 3–4 pasos (cómo trabajamos, del grano a la taza): las tarjetas se apilan.' },
-  'historia:fija': { cuando: 'Un proceso con una foto por paso: la foto se queda y el texto pasa. Con imán ayuda a leer.' },
+  'historia:fija': { cuando: 'Un proceso con una foto por paso. En escritorio la foto se queda y el texto pasa. En móvil las fotos y los textos se leen en orden.', ojo: 'El imán acerca el desplazamiento al paso más próximo cuando usas ratón y el sistema permite movimiento.' },
   'historia:destapa': { cuando: 'Un antes / después o una presentación de local: cada foto destapa la siguiente.' },
 
   tresd: '3D: fotos e iconos que se inclinan. En tarjetas con texto solo «Se inclina hacia el ratón» (única excepción de la regla del texto).',
   'tresd:fija': { cuando: 'Una foto de producto inclinada, quieta: da profundidad sin moverse.' },
-  'tresd:raton': { cuando: 'Tarjetas de precios o fotos de producto que siguen al ratón.' },
+  'tresd:raton': { cuando: 'Tarjetas de precios o fotos de producto que siguen al ratón.', ojo: 'En pantallas táctiles, asegúrate de que todo el contenido se entienda sin la inclinación.' },
   'tresd:scroll': { cuando: 'Una foto grande que se endereza al bajar (pantalla de una app, plato estrella).' },
   'tresd:entra': { cuando: 'Fotos que entran girando al llegar.', ojo: 'No se combina con Al aparecer en el mismo elemento.' },
 
@@ -106,7 +106,7 @@ export const ANIM = {
   'scrolllink:fade-out': { cuando: 'El contenido del hero que se apaga al bajar.' },
   'scrolllink:zoom-in': { cuando: 'Una foto que crece hasta su tamaño al llegar.', ojo: 'Escala: solo fotos.' },
   'scrolllink:zoom-out': { cuando: 'Una foto de hero que se aleja al bajar.', ojo: 'Escala: solo fotos.' },
-  'scrolllink:rotate': { cuando: 'Un sello o icono que gira hasta enderezarse.', ojo: 'Gira: solo sin texto.' },
+  'scrolllink:rotate': { cuando: 'Un sello o icono que gira hasta enderezarse.', ojo: 'Gira elementos sin texto. Deja margen alrededor en móvil para que la pieza no desborde al girar.' },
 
   scene: 'Escena por scroll (la de siempre): la sección se queda fija y cambia por pasos mientras bajas. Para algo más visual, mejor las historias.',
   'scene:2': { cuando: 'Un antes y un después.' },

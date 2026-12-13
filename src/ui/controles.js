@@ -272,10 +272,12 @@ export function modeloControl(f, v, modo = 'desktop') {
     return { opciones, personalizado: l.tipo === 'otro', min: null };
   }
   // Imagen de fondo: botones simples (valor vacío = el por defecto: Cubrir / centro). Todos escriben un valor explícito.
-  if (f.kind === 'fondoAjuste' || f.kind === 'fondoPosicion') {
+  if (f.kind === 'fondoAjuste' || f.kind === 'fondoPosicion' || f.kind === 'encuadreFoto') {
     const lista = f.kind === 'fondoAjuste' ? FONDO_AJUSTES_UI : FONDO_POSICIONES_UI;
     const actual = norm(v) || lista[0][0];
-    return { opciones: lista.map(([val, txt]) => ({ txt, val, on: actual === val })), personalizado: false, min: null, sinOtro: true };
+    const admiteOtro = f.kind === 'encuadreFoto';
+    return { opciones: lista.map(([val, txt]) => ({ txt, val, on: actual === val })),
+      personalizado: admiteOtro && !lista.some(([val]) => val === actual), min: null, sinOtro: !admiteOtro };
   }
   throw new Error('kind de control desconocido: ' + f.kind);
 }
@@ -284,7 +286,7 @@ const FONDO_AJUSTES_UI = [['cover', tr('control.cubrir')], ['contain', tr('contr
 const FONDO_POSICIONES_UI = [['center', tr('comun.centro')], ['top', tr('comun.arriba')], ['bottom', tr('comun.abajo')], ['left', tr('comun.izquierda')], ['right', tr('comun.derecha')]];
 export const KINDS_BOTONES = ['fondoAjuste', 'fondoPosicion'];
 
-export const KINDS_CONTROL = ['columnas', 'anchoMax', 'centrar', 'proporcion', 'forma', 'tamanoBoton'];
+export const KINDS_CONTROL = ['columnas', 'anchoMax', 'centrar', 'proporcion', 'forma', 'tamanoBoton', 'encuadreFoto'];
 
 // ---- ¿Botones o lista? (UNA regla para todo el panel) ----
 // Cada control es una fila: la etiqueta a la izquierda y sus opciones a la derecha. Si las opciones caben en esa fila se dibujan

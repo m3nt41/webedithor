@@ -34,9 +34,10 @@ try {
   const ids = await js(`return [...document.querySelectorAll('#gal-fabrica .gal-tarjeta')].map((t) => t.dataset.plantilla)`);
   comprueba(JSON.stringify(ids) === JSON.stringify(['cafeteria', 'barberia', 'yoga', 'agencia']), `se conservan las cuatro clásicas: ${ids}`);
   const nuevas = await js(`return [...document.querySelectorAll('#gal-coleccion .gal-tarjeta')].map((t) => t.dataset.plantilla)`);
-  comprueba(JSON.stringify(nuevas) === JSON.stringify(['barva', 'navaja', 'respira', 'trazo']), `se muestran primero las cuatro colecciones: ${nuevas}`);
+  const colecciones = ['barva', 'navaja', 'respira', 'trazo', 'bruma', 'umbral', 'pulso', 'margen'];
+  comprueba(JSON.stringify(nuevas) === JSON.stringify(colecciones), `se muestran primero las colecciones: ${nuevas}`);
   comprueba(await d.findElement(By.id('gal-blanco')).isDisplayed(), 'empezar en blanco sigue a mano');
-  comprueba(await js(`return document.querySelectorAll('#gal-coleccion .gal-mini').length`) === 4, 'cada colección con su miniatura');
+  comprueba(await js(`return document.querySelectorAll('#gal-coleccion .gal-mini').length`) === colecciones.length, 'cada colección con su miniatura');
   comprueba((await d.findElement(By.css('#gal-mias')).getText()).includes('Guardar como plantilla'), 'Mis plantillas vacía explica cómo guardar una');
   await d.findElement(By.css('#gal-cerrar')).click(); await esperar(300);
   comprueba(!(await abierta()), 'la X la cierra');

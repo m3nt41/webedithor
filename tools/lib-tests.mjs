@@ -58,6 +58,7 @@ export const SUITE = [ // [nombre, comando, timeout en segundos]
   ['inspector-acordeon', 'node tests/inspector-acordeon.mjs', 180],
   ['inspector-page-plano', 'node tests/inspector-page-plano.mjs', 180],
   ['inspector-page-espaciado', 'node tests/inspector-page-espaciado.mjs', 180],
+  ['estilos-pagina', 'node tests/estilos-pagina.mjs', 120],
   ['tiradores', 'node tests/tiradores.mjs', 240],
   ['tiradores-interruptor', 'node tests/tiradores-interruptor.mjs', 240],
   ['panel-animacion', 'node tests/panel-animacion.mjs', 240],

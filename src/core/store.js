@@ -227,10 +227,9 @@ export function addSection(node) {
   select(node.id);
 }
 
-/** Cambia una propiedad CSS. En vista móvil escribe en styles.mobile, si no en base.
- *  value vacío = borra la propiedad. */
-export function setStyle(id, key, value) {
-  const modo = state.viewMode;
+/** Cambia una propiedad CSS. Por defecto escribe en la vista actual.
+ *  Una acción asíncrona puede pasar la vista en la que empezó. value vacío = borra la propiedad. */
+export function setStyle(id, key, value, modo = state.viewMode) {
   mutate((page) => {
     const n = findNode(page, id);
     if (!n) return;

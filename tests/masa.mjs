@@ -154,6 +154,13 @@ await t('emparejar(): por nombre, por parecido (Teléfono → whatsapp) y con si
   assert.deepEqual(r2.nuevas, [{ col: 'telefono', en: ['whatsapp'] }]);
 });
 
+await t('emparejar(): la cabecera exacta conserva su conexión aunque un sinónimo aparezca primero', () => {
+  const p = conectada(plantilla(), { titulo: ['Título'] });
+  const r = emparejar(['Titular', 'Título'], p);
+  assert.deepEqual(r.mapa, { titular: 'titular', titulo: 'titulo' });
+  assert.deepEqual(r.sueltas, ['titular']);
+});
+
 await t('leerCSV(): Excel en español (;), comas, tabuladores (copiado de Sheets), comillas, saltos dentro y BOM', () => {
   const a = leerCSV('﻿Nombre;Ciudad\r\nCafé Barva;"San José; centro"\r\n\r\n"La ""Esquina""";Heredia\r\n');
   assert.deepEqual(a.columnas, ['nombre', 'ciudad']);
@@ -162,6 +169,16 @@ await t('leerCSV(): Excel en español (;), comas, tabuladores (copiado de Sheets
   assert.equal(b.filas[0].texto, 'línea 1\nlínea 2');
   assert.deepEqual(celdasDe('Barva\tCafé de Barva\nRosa\tSoda Rosa\n'), [['Barva', 'Café de Barva'], ['Rosa', 'Soda Rosa']]);
   assert.deepEqual(leerCSV(''), { columnas: [], titulos: [], filas: [] });
+});
+
+await t('leerCSV(): comas entre comillas y encabezados que normalizan igual conservan todas las celdas', () => {
+  const separador = leerCSV('Nombre;"Título, meta, web"\nNiebla;"Acá, o allá"');
+  assert.deepEqual(separador.filas, [{ nombre: 'Niebla', titulo_meta_web: 'Acá, o allá' }]);
+  const hoja = leerCSV('Nombre;"Título, meta, web";Título;Titulo;Titulo_2\nNiebla;"Acá, o allá";Visible;Navegador;Reservado');
+  assert.deepEqual(hoja.columnas, ['nombre', 'titulo_meta_web', 'titulo', 'titulo_3', 'titulo_2']);
+  assert.deepEqual(hoja.filas, [{
+    nombre: 'Niebla', titulo_meta_web: 'Acá, o allá', titulo: 'Visible', titulo_3: 'Navegador', titulo_2: 'Reservado',
+  }]);
 });
 
 await t('extraerCSV(): la respuesta de una IA con ``` y frases alrededor', () => {
@@ -261,6 +278,16 @@ await t('generarPaginas(): una por fila con datos, en orden', () => {
   const paginas = generarPaginas(p, columnasDe(p), [{ nombre: 'Uno' }, {}, { nombre: 'Dos' }]);
   assert.deepEqual(paginas.map((x) => x.nombre), ['01-uno.html', '03-dos.html']);
   assert.ok(paginas[1].html.includes('Dos'));
+});
+
+await t('la demo solo renderiza las tres páginas que entrega en el ZIP', () => {
+  const p = conectada(plantilla(), { nombre: ['Logo'] });
+  let renderizadas = 0;
+  p.toJSON = () => { renderizadas++; return { ...p, toJSON: undefined }; };
+  const filas = [{ nombre: 'Uno' }, {}, { nombre: 'Dos' }, { nombre: 'Tres' }, { nombre: 'Cuatro' }];
+  const paginas = generarPaginas(p, columnasDe(p), filas, MAX_DEMO);
+  assert.deepEqual(paginas.map((x) => x.nombre), ['01-uno.html', '03-dos.html', '04-tres.html']);
+  assert.equal(renderizadas, MAX_DEMO);
 });
 
 await t('la instrucción para la IA: solo las columnas conectadas, con sus máximos y el ejemplo', () => {

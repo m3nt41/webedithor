@@ -25,6 +25,9 @@ export const MAPA = {
   // ---- Sombra en reposo ----
   'src/core/sombra.js': ['sombra-reposo', 'xss-import', 'hover'],
   'src/core/seo.js': ['seo-pagina', 'xss-import', 'export-igual-vista'],
+  'src/core/estilos-pagina.js': ['estilos-pagina'],
+  'src/ui/estilos-pagina.js': ['estilos-pagina'],
+  'tests/estilos-pagina.mjs': ['estilos-pagina'],
   // etapa C de versatilidad: botón flotante de WhatsApp, texto en círculo y reserva rápida
   'src/core/waflotante.js': ['funciones', 'etapa-c', 'xss-import', 'validar'],
   'src/core/curva.js': ['funciones', 'etapa-c', 'xss-import', 'fondo', 'validar'],
@@ -56,7 +59,7 @@ export const MAPA = {
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
   'src/ui/fields.js': ['lienzo-quieto', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado'],
-  'src/ui/inspector.js': ['contexto', 'reparto', 'este-bloque', 'bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'panel-animacion'],
+  'src/ui/inspector.js': ['contexto', 'reparto', 'este-bloque', 'bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'estilos-pagina', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'panel-animacion'],
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   // Modo Esencial / Completo: qué se ofrece en el inspector y en Archivo

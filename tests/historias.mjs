@@ -99,7 +99,7 @@ async function medir(d) {
       opacidad: pasos.map((p) => +getComputedStyle(p.children[0]).opacity),
       fotoArriba: Math.round(pasos[2].children[0].getBoundingClientRect().top) };
     scrollTo(0, arriba(de) + (de.offsetHeight - innerHeight) * 0.5); await marco(); await esperar(80);
-    R.destapa = { pantallas: Math.round(de.offsetHeight / innerHeight), clip: [...de.children].map((c) => c.style.clipPath),
+    R.destapa = { pantallas: Math.round(de.offsetHeight / innerHeight), clip: [...de.children].map((c) => getComputedStyle(c).clipPath),
       arriba: [...de.children].map((c) => Math.round(c.getBoundingClientRect().top)) };
     listo(R);
     })();`);
@@ -170,17 +170,21 @@ try {
   ok++; console.log('OK   Firefox 390: sin desbordes, foto fija uno bajo otro, destape igual');
 } finally { await d.quit(); }
 
-// Reducir movimiento: nada pegado en el destape ni en la foto fija sin transición; todo visible
+// Reducir movimiento: las tres historias quedan en el flujo normal con todo visible.
 const o = opcionesFirefox();
 o.setPreference('ui.prefersReducedMotion', 1);
 const d2 = await new Builder().forBrowser('firefox').setFirefoxOptions(o).build();
 try {
   await d2.manage().window().setRect({ width: 1280, height: 860 });
   await d2.get(url); await new Promise((r) => setTimeout(r, 600));
-  const r = await d2.executeScript(`const de = document.querySelectorAll('[data-hs]')[2];
-    return { pegado: getComputedStyle(de.children[1]).position, clip: getComputedStyle(de.children[1]).clipPath, alto: Math.round(de.offsetHeight / innerHeight) }`);
-  assert.equal(r.pegado, 'static'); assert.equal(r.clip, 'none');
-  ok++; console.log('OK   Reducir movimiento: el destape se ve entero, paso tras paso');
+  const r = await d2.executeScript(`return [...document.querySelectorAll('[data-hs]')].map((historia) =>
+    [...historia.children].every((paso) => {
+      const foto = getComputedStyle(paso.children[0]), texto = getComputedStyle(paso.children[1]);
+      return getComputedStyle(paso).position !== 'sticky' && getComputedStyle(paso).clipPath === 'none'
+        && foto.position !== 'sticky' && foto.opacity === '1' && texto.opacity === '1';
+    }))`);
+  assert.deepEqual(r, [true, true, true], 'los pasos, fotos y textos de todas las historias quedan visibles');
+  ok++; console.log('OK   Reducir movimiento: las tres historias se ven enteras, paso tras paso');
 } finally { await d2.quit(); }
 
 // En el editor (Esencial): al seleccionar la caja «Historia», la pestaña Animación enseña el grupo con su imán

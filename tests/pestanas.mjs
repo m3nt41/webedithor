@@ -68,9 +68,25 @@ try {
   await cargar(d, pagina(P()));
   // Cambiar a la 2 (más alta): a medio camino el alto va creciendo, nada escala (salvo la rayita) y el texto mide lo mismo
   const h0 = await d.executeScript(`return document.querySelector('[data-tb]').getBoundingClientRect().height`);
-  const medio = await d.executeScript(`const c=document.querySelector('[data-tb]'),t=c.querySelectorAll(':scope>[data-tp]')[1].children[1];document.querySelectorAll('.tb-o')[1].click();
-    return new Promise(r=>setTimeout(()=>{const an=c.getAnimations({subtree:true}).filter(a=>a.constructor.name!=='CSSTransition');
-      r({h:c.getBoundingClientRect().height,escala:an.filter(a=>a.effect.pseudoElement!=='::after').flatMap(a=>a.effect.getKeyframes()).filter(k=>'scale' in k||'rotate' in k||'transform' in k).length,mueve:an.filter(a=>a.effect.target.matches('[data-tp]')).flatMap(a=>a.effect.getKeyframes()).filter(k=>'translate' in k).length,rayita:an.some(a=>a.effect.pseudoElement==='::after'),lh:t.getBoundingClientRect().height})},90))`);
+  const medio = await d.executeScript(`
+    const c = document.querySelector('[data-tb]');
+    const t = c.querySelectorAll(':scope>[data-tp]')[1].children[1];
+    document.querySelectorAll('.tb-o')[1].click();
+    const animaciones = c.getAnimations({ subtree: true }).filter(a => a.constructor.name !== 'CSSTransition');
+    // Muestrea el mismo instante aunque Firefox tarde en ejecutar el siguiente temporizador.
+    for (const a of animaciones) { a.pause(); a.currentTime = 90; }
+    const muestra = {
+      h: c.getBoundingClientRect().height,
+      escala: animaciones.filter(a => a.effect.pseudoElement !== '::after').flatMap(a => a.effect.getKeyframes())
+        .filter(k => 'scale' in k || 'rotate' in k || 'transform' in k).length,
+      mueve: animaciones.filter(a => a.effect.target.matches('[data-tp]')).flatMap(a => a.effect.getKeyframes())
+        .filter(k => 'translate' in k).length,
+      rayita: animaciones.some(a => a.effect.pseudoElement === '::after'),
+      lh: t.getBoundingClientRect().height
+    };
+    for (const a of animaciones) a.play();
+    return muestra;
+  `);
   await esperar(500);
   const h1 = await d.executeScript(`return document.querySelector('[data-tb]').getBoundingClientRect().height`);
   medio.lh0 = await d.executeScript(`return document.querySelectorAll('[data-tb]>[data-tp]')[1].children[1].getBoundingClientRect().height`);

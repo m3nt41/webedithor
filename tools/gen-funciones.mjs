@@ -122,6 +122,7 @@ pre{margin:0 0 20px;padding:12px 14px;background:#16181d;color:#e6e8ee;border-ra
 .ficha{padding:16px 18px;background:#fff;border:1px solid var(--linea);border-radius:8px}.ficha h4{margin:0 0 6px;font:600 17px/1.3 var(--titulo)}
 .ficha code{display:block;color:var(--sec);font-size:12px;margin-bottom:8px;word-break:break-word}.ficha p{margin:0;font-size:14px}.ficha .ojo{margin-top:8px;color:#8a5a12}
 .nota{color:var(--sec)}
+.guia{padding:32px 0;border-bottom:1px solid var(--linea)}.guia h2{font:700 26px/1.2 var(--titulo);margin:0 0 16px}.guia h3{font:700 17px/1.3 var(--titulo);margin:14px 0 4px}.guia p{margin:0;max-width:760px}
 .pie{padding:40px max(24px,calc((100% - 1280px)/2));color:var(--sec);font-size:14px}
 @media (max-width:860px){.cuerpo{grid-template-columns:1fr}nav{position:static;max-height:none;padding:24px 0 0}nav ul{display:flex;flex-wrap:wrap;gap:4px 14px}}
 </style></head><body>
@@ -133,8 +134,17 @@ pre{margin:0 0 20px;padding:12px 14px;background:#16181d;color:#e6e8ee;border-ra
   <div class="cifras"><div><b>${GRUPOS_ANIM.length}</b><span>grupos de animación</span></div><div><b>${nOpciones}</b><span>opciones de animación</span></div><div><b>${BLOCKS.length}</b><span>bloques</span></div><div><b>${nVariantes}</b><span>variantes de bloque</span></div><div><b>${EXTRAS_IDS.length}</b><span>extras</span></div><div><b>${Object.keys(ICONOS).length}</b><span>iconos</span></div></div>
 </header>
 <div class="cuerpo">
-<nav aria-label="Índice">${nav('Animaciones', indice.anim)}${nav('Extras', indice.extras)}${nav('Bloques', indice.bloques)}</nav>
+<nav aria-label="Índice"><ul><li><a href="#probar">Probar en el editor</a></li></ul>${nav('Animaciones', indice.anim)}${nav('Extras', indice.extras)}${nav('Bloques', indice.bloques)}</nav>
 <main>
+<section class="guia" id="probar">
+  <h2>Probar en el editor</h2>
+  <h3>Editar y exportar</h3>
+  <p>Usa Tab para recorrer Capas y Enter para seleccionar un elemento. Abre Vista previa y elige Móvil para probar a 390 px. Guarda el JSON si quieres volver a editar y exporta el HTML para abrir la página aparte.</p>
+  <h3>Generar varias páginas con una hoja</h3>
+  <p>Abre una página que sirva de plantilla y ve a Archivo → Páginas en masa → Subir hoja. Conecta los encabezados con el contenido de la plantilla y revisa las vistas previas de varias filas. Descarga el ZIP y abre los HTML. La demo exporta como máximo las primeras tres páginas.</p>
+  <h3>Comprobar el movimiento</h3>
+  <p>Usa Repetir para volver a ver una entrada. Para <a href="#anim-historia">historias</a>, parallax y escenas, desplázate dentro de la muestra o ábrela aparte. Si activas «Reducir movimiento» en el sistema, vuelve a abrir la vista previa o recarga el HTML para comprobar cómo se lee la página.</p>
+</section>
 ${secciones.join('\n')}
 </main>
 </div>

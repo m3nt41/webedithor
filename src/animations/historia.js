@@ -53,15 +53,17 @@ function css(g, sel, node) {
     // Fondo: una tarjeta tapa a la de detrás, así que tiene que ser opaca. Si el paso no trae fondo propio (los de "Foto fija" no
     // lo traen y al cambiar a "Se apilan" los textos se veían todos a la vez; m3nt41, 2026-12-04), toma el de su sección
     // (--hs-fondo lo mide el script; sin script, el del navegador). :where = especificidad 0: el fondo propio del paso manda.
-    return `:where(${sel}>*){background-color:var(--hs-fondo,Canvas)}`
+    return '@media (prefers-reduced-motion:no-preference){'
+      + `:where(${sel}>*){background-color:var(--hs-fondo,Canvas)}`
       + `${sel}>*{position:sticky;top:calc(var(--hs-arr,0px) + 8vh + var(--hs-k,0) * 22px)}`
-      + k((i) => `${sel}>:nth-child(${i + 1}){--hs-k:${i}}`);
+      + k((i) => `${sel}>:nth-child(${i + 1}){--hs-k:${i}}`)
+      + '}';
   }
   if (g.effect === 'fija') {
     // Ritmo: una pantalla de scroll por paso (con 70 % los pasos pasaban volando; m3nt41 eligió la B de tests/out/comparar-ritmo-fija.html)
     // dos columnas: los textos a la izquierda (una fila cada uno) y todas las fotos en la derecha, en la misma celda, pegadas.
     // El paso no tiene caja propia (display:contents) para que su foto y su texto sean piezas de la cuadrícula.
-    return `@media (min-width:${MOVIL + 1}px){`
+    return `@media (min-width:${MOVIL + 1}px) and (prefers-reduced-motion:no-preference){`
       + `${sel}{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-rows:repeat(${n},auto)!important;column-gap:clamp(32px,5vw,72px)!important;row-gap:0!important;align-items:start!important;flex-direction:initial!important}`
       + `${sel}>*{display:contents!important}`
       + `${sel}>*>:first-child{grid-column:2!important;grid-row:1/-1!important;position:sticky!important;top:calc(var(--hs-arr,0px) + 12vh)!important;height:calc(76vh - var(--hs-arr,0px))!important;width:100%!important;max-width:none!important;margin:0!important;align-self:start!important;object-fit:cover;opacity:0;scale:1.06;transition:opacity .7s ease,scale 1.2s cubic-bezier(.22,1,.36,1)}`
@@ -69,14 +71,13 @@ function css(g, sel, node) {
       + k((i) => `${sel}>:nth-child(${i + 1})>:nth-child(n+2){grid-row:${i + 1}!important}`)
       + `${sel}>.on>:first-child,${sel}:not(.hs-js)>:first-child>:first-child{opacity:1;scale:1}`
       + `${sel}>.on>:nth-child(n+2),${sel}:not(.hs-js)>:first-child>:nth-child(n+2){opacity:1}`
-      + '}'
-      + `@media (prefers-reduced-motion:reduce){${sel}>*>*{transition:none!important}}`;
+      + '}';
   }
   // destapa: el contenedor mide n pantallas; los pasos, en la misma celda y pegados arriba; el script los destapa (clip-path)
   return '@media (scripting:enabled) and (prefers-reduced-motion:no-preference){'
     + `${sel}{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;gap:0!important;height:calc(${n} * 100svh)!important;flex-direction:initial!important}`
     + `${sel}>*{grid-area:1/1!important;position:sticky!important;top:var(--hs-arr,0px)!important;height:calc(100svh - var(--hs-arr,0px))!important;min-height:0!important;align-self:start!important;margin:0!important;width:100%!important;max-width:none!important;box-sizing:border-box}`
-    + `${sel}>:not(:first-child){clip-path:inset(100% 0 0 0)}`
+    + `${sel}>:not(:first-child){clip-path:var(--hs-clip,inset(100% 0 0 0))}`
     + `:where(${sel}>*){background-color:var(--hs-fondo,Canvas)}` // el paso que se destapa tapa al de debajo: opaco (como en apila)
     + '}';
 }
@@ -99,7 +100,7 @@ export default {
 export function historia() {
   const cajas = [...document.querySelectorAll('[data-hs]')];
   if (!cajas.length) return;
-  const reducir = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const reducir = matchMedia('(prefers-reduced-motion:reduce)');
   const tipo = (c) => c.dataset.hs.split('|')[0];
   const conIman = (c) => c.dataset.hs.split('|')[1] === 'si';
   const ancho = () => innerWidth > 768;
@@ -151,8 +152,9 @@ export function historia() {
   });
 
   // Foto que se destapa: progreso dentro del contenedor (0 … nº de pasos − 1); el paso i se destapa en el tramo i
-  const destapa = reducir ? [] : cajas.filter((c) => tipo(c) === 'destapa');
+  const destapa = cajas.filter((c) => tipo(c) === 'destapa');
   const pintar = () => {
+    if (reducir.matches) return;
     destapa.forEach((c) => {
       const pasos = [...c.children];
       const rec = c.offsetHeight - innerHeight;
@@ -161,7 +163,7 @@ export function historia() {
       pasos.forEach((e, i) => {
         if (!i) return;
         const t = Math.min(1, Math.max(0, p - (i - 1)));
-        e.style.clipPath = t >= 1 ? 'none' : `inset(${((1 - t) * 100).toFixed(2)}% 0 0 0)`;
+        e.style.setProperty('--hs-clip', t >= 1 ? 'none' : `inset(${((1 - t) * 100).toFixed(2)}% 0 0 0)`);
       });
     });
   };
@@ -169,13 +171,14 @@ export function historia() {
   if (destapa.length) {
     addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; pintar(); }); } }, { passive: true });
     addEventListener('resize', pintar);
+    reducir.addEventListener('change', pintar);
     pintar();
   }
 
   // Imán: al parar entre dos pasos, termina de llevarte al más cercano (fuera de la historia, solo a menos de un tercio de
   // pantalla del primero o del último). Solo con ratón.
   const imanes = cajas.filter(conIman);
-  if (!imanes.length || reducir || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  if (!imanes.length || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   const arriba = (e) => e.getBoundingClientRect().top + scrollY;
   const puntos = () => {
     const p = [];
@@ -196,6 +199,7 @@ export function historia() {
   let espera = null;
   let asentando = false;
   const asentar = () => {
+    if (reducir.matches) return;
     const l = window.__lenis;
     if (l && l.isScrolling === 'smooth' && Math.abs(l.velocity) > 0.5) { espera = setTimeout(asentar, 90); return; } // aún se desliza
     const y = scrollY;

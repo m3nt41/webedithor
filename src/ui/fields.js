@@ -27,7 +27,7 @@ import { SVG_AVISO } from './iconos.js';
 const TEXTO = ['heading', 'text', 'button'];
 const CONTENEDOR = ['section', 'container'];
 
-const FUENTES = [
+export const FUENTES = [
   ['', t('campo.fuenteHeredada')],
   ['system-ui, sans-serif', t('campo.fuenteSistema')],
   ['Georgia, serif', 'Georgia (serif)'],
@@ -72,7 +72,10 @@ export const GRUPOS = [
     titulo: t('tipo.imagen'),
     acordeon: 'estilo',
     tipos: ['image'],
-    campos: [{ key: 'objectFit', label: t('campo.ajusteFoto'), kind: 'select', options: [['', '—'], ['cover', t('campo.cubrirRecorta')], ['contain', t('campo.entera')]], vacioMovil: 'fill', vacioTexto: t('campo.rellenar') }],
+    campos: [
+      { key: 'objectFit', label: t('campo.ajusteFoto'), kind: 'select', options: [['', '—'], ['cover', t('campo.cubrirRecorta')], ['contain', t('campo.entera')]], vacioMovil: 'fill', vacioTexto: t('campo.rellenar') },
+      { key: 'objectPosition', label: t('campo.encuadre'), kind: 'encuadreFoto', placeholder: '50% 50%' },
+    ],
   },
   {
     id: 'disposicion',

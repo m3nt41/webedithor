@@ -23,6 +23,7 @@ import { GRUPOS } from './fields.js';
 import { SVG_AVISO, SVG_PLAY, SVG_PLEGAR, SVG_COPIAR, SVG_ENLACE, SVG_PEGAR, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_OJO, SVG_MAS, SVG_PAGINA, SVG_LUPA, SVG_ARRIBA, SVG_ABAJO, SVG_DUPLICAR, SVG_BASURA, SVG_CERRAR, SVG_MARCADOR } from './iconos.js';
 import { copiarGuia, copiarInstruccion, abrirDialogoPlan, toast } from './plania.js';
 import { abrirVistaPrevia } from './vistaprevia.js';
+import { abrirEstilosPagina } from './estilos-pagina.js';
 import { NOMBRES_ESTILO, estiloDe } from '../blocks/tema.js';
 import { usaReserva } from '../core/reserva.js';
 import { ICONOS } from '../blocks/iconos-data.js';
@@ -434,6 +435,7 @@ function htmlEsteBloque(page, seccion) {
 const normal = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 export function initInspector(host) {
+  const subidasFondo = new Map();
   let todo = leerLS(LS_PESTANA, '') === 'todo'; // "Todo": las pestañas seguidas
   const pestanaDe = {}; // última pestaña usada con cada tipo de nodo (en memoria)
   let salto = null; // { id, nivel }: pestaña abierta por un salto (etiqueta, distintivo); vale solo mientras siga ese elemento
@@ -448,11 +450,24 @@ export function initInspector(host) {
   const anadidos = new Set(); // campos opcionales a la vista ("grupo.clave"): los puestos y los que se añadieron con «+» (solo memoria)
   const animAbiertas = new Set(); // tarjetas de animación desplegadas (por id de grupo; se borran al cambiar de elemento)
 
+  function selectorConFoco() {
+    const activo = document.activeElement;
+    if (!host.contains(activo) || activo.tagName !== 'SELECT') return null;
+    const atributo = (el, a) => `[${a}="${CSS.escape(el.getAttribute(a))}"]`;
+    const campo = activo.getAttributeNames().filter((a) => a.startsWith('data-')).map((a) => atributo(activo, a)).join('');
+    if (!campo) return null;
+    const grupos = ['data-vs', 'data-hijo', 'data-grupo-bloque', 'data-grupo'];
+    const ambito = activo.closest(grupos.map((a) => `[${a}]`).join(','));
+    const contexto = ambito ? atributo(ambito, grupos.find((a) => ambito.hasAttribute(a))) + ' ' : '';
+    return `${contexto}select${campo}`;
+  }
+
   function dibujar() {
     const { page, selectedId, viewMode } = getState();
     host.classList.toggle('movil', viewMode === 'mobile');
     const nodo = selectedId ? findNode(page, selectedId) : null;
     const idPrevio = idDibujado;
+    const restaurarSelect = nodo?.id === idPrevio ? selectorConFoco() : null;
     if ((nodo?.id ?? null) !== idDibujado) { abiertos.clear(); anadidos.clear(); animAbiertas.clear(); buscando = ''; salto = null; }
     idDibujado = nodo?.id ?? null;
     if (!nodo) {
@@ -492,7 +507,8 @@ export function initInspector(host) {
     if (nodo.type === 'page') {
       // con una historia al hacer scroll, el scroll suave va solo (Automático) salvo que se elija Sí o No (animations/scrollsuave.js)
       const hayHistoria = paginaUsaHistoria(nodo);
-      cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>`;
+      cont += `<div class="campo"><label>${tr('tipo.titulo')}</label><input data-c="title" value="${esc(c.title)}"></div>
+        <div class="ia-botones"><button type="button" data-estilos-pagina>${tr('estilosPagina.titulo')}</button></div>`;
       contAv += grupo('pagina', tr('tipo.pagina'), `<div><div class="campo"><label>${tr('pagina.scrollSuave')}</label><select data-c="smoothScroll" data-tri>${hayHistoria ? `<option value="" ${c.smoothScroll === undefined ? 'selected' : ''}>${tr('pagina.scrollAuto')}</option>` : ''}<option value="no" ${c.smoothScroll === false || (!hayHistoria && !c.smoothScroll) ? 'selected' : ''}>${tr('comun.no')}</option><option value="si" ${c.smoothScroll === true ? 'selected' : ''}>${tr('comun.si')}</option></select></div>
         <p class="modo">${tr('pagina.notaScroll')}</p></div>
         <div class="campo"><label>${tr('pagina.estilo')}</label><select data-c="estilo">${NOMBRES_ESTILO.map((k) => `<option value="${k}" ${estiloDe(nodo) === k ? 'selected' : ''}>${tr(`estilo.${k}`)}</option>`).join('')}</select></div>
@@ -795,6 +811,10 @@ export function initInspector(host) {
     mostrarPestana();
     if (buscando) filtrar();
     if (scrollPrevio) host.querySelector('.insp-cuerpo').scrollTo({ top: scrollPrevio, behavior: 'instant' }); // 'instant': sin animar desde 0 (rebote)
+    if (restaurarSelect) {
+      const campo = [...host.querySelectorAll(restaurarSelect)].find((el) => el.getClientRects().length && !el.disabled);
+      campo?.focus({ preventScroll: true });
+    }
   }
 
   /** Pestaña que toca: "Todo", la última usada con este tipo de nodo, o Contenido. */
@@ -1069,6 +1089,7 @@ export function initInspector(host) {
 
   // Controles visuales (botones de Columnas, Ancho máx., Centrar, Proporción): escriben el mismo string CSS que escribirías a mano.
   host.addEventListener('click', (e) => {
+    if (e.target.closest('[data-estilos-pagina]')) { abrirEstilosPagina(); return; }
     const otro = e.target.closest('[data-ctl-otro]');
     if (otro) { abrirAMano(otro.dataset.ctlOtro); return; }
     // «+ Nombre»: muestra el campo opcional vacío y lleva el cursor a él. No escribe nada en la página.
@@ -1277,11 +1298,29 @@ export function initInspector(host) {
     if (t.tagName === 'SELECT' && t.dataset.c) return; // ya manejado en 'input'
     if (t.tagName === 'SELECT' && t.dataset.s) forzar = true; // puede mostrar/ocultar campos
     if (t.dataset.fondoFile !== undefined && t.files[0]) {
+      const { page, viewMode } = getState();
       const id = idDibujado, archivo = t.files[0];
-      const msg = (txt, aviso = false) => { const p = host.querySelector('[data-fondo-msg]'); if (p) { if (aviso) p.innerHTML = avisoHtml(txt); else p.textContent = txt; p.hidden = !txt; } };
+      const nivel = viewMode === 'mobile' ? 'mobile' : 'base';
+      const clave = `${id}:${nivel}`;
+      const subida = Symbol();
+      const anterior = findNode(page, id)?.styles[nivel].fondoImagen;
+      subidasFondo.set(clave, subida);
+      const vigente = () => subidasFondo.get(clave) === subida;
+      const msg = (txt, aviso = false) => {
+        if (idDibujado !== id || getState().viewMode !== viewMode || !vigente()) return;
+        const p = host.querySelector('[data-fondo-msg]');
+        if (p) { if (aviso) p.innerHTML = avisoHtml(txt); else p.textContent = txt; p.hidden = !txt; }
+      };
       msg(tr('insp.procesando'));
-      reducirImagen(archivo).then((url) => { forzar = true; setStyle(id, 'fondoImagen', url); })
-        .catch((err) => msg(err.message, true));
+      t.value = '';
+      reducirImagen(archivo).then((url) => {
+        const actual = getState().page;
+        const nodo = findNode(actual, id);
+        if (!vigente() || actual.id !== page.id || !nodo || nodo.styles[nivel].fondoImagen !== anterior) { msg(''); return; }
+        forzar = true;
+        setStyle(id, 'fondoImagen', url, viewMode);
+      }).catch((err) => msg(err.message, true))
+        .finally(() => { if (vigente()) subidasFondo.delete(clave); });
       return;
     }
     if (t.dataset.file !== undefined && t.files[0]) {

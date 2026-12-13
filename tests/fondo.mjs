@@ -49,11 +49,21 @@ try {
   writeFileSync(archivo, Buffer.from(b64, 'base64'));
 
   const id = await seleccionar();
+  // La lectura se libera tras cambiar de vista: se tiene que guardar donde se inició la subida.
+  await d.executeScript(`const leer=FileReader.prototype.readAsDataURL;
+    FileReader.prototype.readAsDataURL=function(file){
+      window.__leerFondo=()=>{ FileReader.prototype.readAsDataURL=leer; leer.call(this,file); };
+    };`);
   await d.findElement(By.css('#inspector [data-fondo-file]')).sendKeys(archivo);
+  await d.wait(() => d.executeScript('return typeof window.__leerFondo === "function"'), 3000);
+  await d.findElement(By.css('#vista-mobile')).click();
+  await d.executeScript('window.__leerFondo(); delete window.__leerFondo;');
   await esperar(1200);
   let h = await hero();
   const src = h.styles.base.fondoImagen;
   assert.ok(src?.startsWith('data:image/jpeg'), 'la imagen subida debe quedar como JPEG: ' + src?.slice(0, 40));
+  assert.equal(h.styles.mobile.fondoImagen, undefined, 'cambiar a móvil mientras se sube no cambia el destino');
+  await d.findElement(By.css('#vista-desktop')).click();
   const dim = await d.executeAsyncScript(`const cb=arguments[arguments.length-1]; const i=new Image(); i.onload=()=>cb([i.naturalWidth,i.naturalHeight]); i.src=arguments[0];`, src);
   assert.deepEqual(dim, [1920, 960], 'se redimensiona a 1920 de ancho conservando la proporción: ' + dim);
   console.log(`OK subida: 3000x1500 PNG -> ${dim.join('x')} JPEG (${Math.round(src.length / 1024)} KB)`);

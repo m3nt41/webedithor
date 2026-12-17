@@ -89,3 +89,7 @@ They run the real CLI in temporary folders (13 tests, no dependencies, no browse
 - Saving from the editor straight into the project folder.
 - Real templates, and more audit rules (focus order, tap-target size, image dimensions).
 - Hosting adapters beyond "prepare a folder" (Vercel, Netlify, Cloudflare Pages), as opt-in.
+
+## License
+
+[MIT](LICENSE) © 2026 m3nt41. Third-party components retain their own licenses; see the [project documentation](../docs/README-completo.md#-license).

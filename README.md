@@ -34,4 +34,4 @@ Sin instalar nada y sin registrarte: **[webedithor.m3nt41.com](https://webeditho
 
 ---
 
-<sub>© 2026 m3nt41. All rights reserved. Technical details · Detalles técnicos: [docs/README-completo.md](docs/README-completo.md)</sub>
+<sub>© 2026 m3nt41. [MIT License · Licencia MIT](LICENSE). Technical details · Detalles técnicos: [docs/README-completo.md](docs/README-completo.md)</sub>

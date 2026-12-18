@@ -1,37 +1,30 @@
-<div align="center">
+# WebEdiThor
 
-# ⚡ WebEdiThor <sub>by [m3nt41](https://github.com/m3nt41)</sub>
+**Build an animated landing page in your browser. Export it as one HTML file.**  
+Editá una landing animada desde el navegador y llevate el HTML. Sin cuenta ni instalación.
 
-**A visual editor for animated landing pages. Build it in the browser, export one HTML file.**<br>
-**Un editor visual de landings animadas. Las armas en el navegador y te llevas un solo archivo HTML.**
+**[Open the editor · Abrir el editor](https://webedithor.m3nt41.com/editor)** · [See a finished page · Ver un ejemplo](https://webedithor.m3nt41.com/home/barva.html) · [Código y uso local](docs/README-completo.md)
 
-### [▶ webedithor.m3nt41.com](https://webedithor.m3nt41.com)
+![WebEdiThor: the layers panel, a landing page on the canvas, and the inspector](docs/assets/editor.jpg)
 
-</div>
+## Try it in a minute
 
-<p align="center">
-  <img src="docs/assets/editor.jpg" alt="The WebEdiThor editor: layers on the left, the page in the middle, the inspector on the right" width="100%">
-</p>
+1. Open the editor and click the headline on the sample page to change it.
+2. Click the **eye icon** to preview the page and see its animations.
+3. Click **Export HTML** and open the downloaded file in your browser.
 
-<table>
-  <tr>
-    <td width="62%"><img src="docs/assets/vista-previa.jpg" alt="Preview: the real exported HTML running in an iframe"></td>
-    <td width="38%"><img src="docs/assets/movil.jpg" alt="Mobile view of the editor"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Preview · Vista previa</sub></td>
-    <td align="center"><sub>Mobile · Móvil</sub></td>
-  </tr>
-</table>
+The HTML is for publishing. To keep editing the project later, use **File → Save JSON** and reopen that JSON in WebEdiThor.
 
-## 🚀 Try it now
+## Probalo en un minuto
 
-Nothing to install, no sign-up: **[webedithor.m3nt41.com](https://webedithor.m3nt41.com)**. It opens with a sample landing: click anything to edit it and press the eye button to see the animations. Your work stays in your browser, so use **Save JSON** to keep a copy.
+1. Abrí el editor y cambiá el título de la página de muestra.
+2. Tocá el **ícono del ojo** para ver la página con sus animaciones.
+3. Elegí **Exportar HTML** y abrí el archivo que descargaste.
 
-## 🚀 Pruébalo ya
+El HTML es para publicar. Si querés seguir editando después, usá **Archivo → Guardar JSON** y volvé a abrir ese JSON en el editor.
 
-Sin instalar nada y sin registrarte: **[webedithor.m3nt41.com](https://webedithor.m3nt41.com)**. Abre con una landing de muestra: toca cualquier cosa para editarla y pulsa el ojo para ver las animaciones. Lo que hagas se queda en tu navegador, así que usa **Guardar JSON** para quedarte una copia.
+## Feedback
 
----
+If something gets in the way, [open an issue](https://github.com/m3nt41/webedithor/issues/new/choose) and tell me what you were trying to edit, preview, or export. Reports in English or Spanish are welcome.
 
-<sub>© 2026 m3nt41. [MIT License · Licencia MIT](LICENSE). Technical details · Detalles técnicos: [docs/README-completo.md](docs/README-completo.md)</sub>
+[MIT license](LICENSE) · [Technical docs](docs/README-completo.md) · [Command-line tool](cli/README.md)

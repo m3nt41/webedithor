@@ -3,7 +3,7 @@
 **Build an animated landing page in your browser. Export it as one HTML file.**  
 Editá una landing animada desde el navegador y llevate el HTML. Sin cuenta ni instalación. El editor se usa en compu.
 
-**[Open the editor · Abrir el editor](https://webedithor.m3nt41.com/editor)** · [See a finished page · Ver un ejemplo](https://webedithor.m3nt41.com/home/barva.html) · [Código y uso local](docs/README-completo.md)
+**[Website · Conoce WebEdiThor](https://webedithor.m3nt41.com/)** · [Open the editor · Abrir el editor](https://webedithor.m3nt41.com/editor) · [See a finished page · Ver un ejemplo](https://webedithor.m3nt41.com/home/barva.html) · [Código y uso local](docs/README-completo.md)
 
 ![WebEdiThor: the layers panel, a landing page on the canvas, and the inspector](docs/assets/editor.jpg)
 

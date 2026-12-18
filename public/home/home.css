@@ -80,6 +80,14 @@ p + p { margin-top: 12px; }
   padding: clamp(24px, 4vw, 48px); background: var(--papel2); border: 1px solid var(--linea); border-radius: 14px; }
 .masa-panel p { margin-top: 8px; color: var(--gris); }
 
+/* ---- detalles del producto ---- */
+.detalles { padding-top: clamp(64px, 8vw, 96px); }
+.detalles-intro { max-width: 760px; }
+.detalles-intro p { margin: 16px 0; color: var(--gris); }
+.detalles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; margin-top: 36px; }
+.detalles-grid article { border-top: 1px solid var(--linea); padding-top: 18px; }
+.detalles-grid p { margin: 10px 0; color: var(--gris); }
+
 /* ---- final ---- */
 .final { text-align: center; padding: 120px 0 104px; }
 .final h2 { font-size: clamp(38px, 4.4vw, 62px); }
@@ -105,6 +113,7 @@ footer .autor { border-bottom: 1px solid var(--linea); } footer .autor:hover { b
   .como .envoltura { gap: 22px; }
   .pasos { grid-template-columns: 1fr; gap: 16px; }
   .masa-panel { grid-template-columns: 1fr; }
+  .detalles-grid { grid-template-columns: 1fr; gap: 24px; }
   footer .envoltura { flex-wrap: wrap; height: auto; padding: 20px; gap: 12px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -67,6 +67,7 @@ function hojaDeEstaPagina() {
   if (estado.id && temporizador) guardarYa();
   estado = cargar(id);
   filaVista = 0;
+  borradorIA = null;
   return true;
 }
 
@@ -75,6 +76,7 @@ let desuscribir = null;
 let filaVista = 0;       // la fila cuya página se ve a la derecha
 let movil = false;
 let iaAbierta = false;
+let borradorIA = null;   // la instrucción editada sobrevive al repintado de la hoja
 let pop = null;          // la lista para conectar: { col (null = columna nueva), filtro, verEnlaces, ancla }
 let tVista = 0;
 let vigia = null;        // ResizeObserver del escenario: reescala la vista previa si cambia el tamaño
@@ -149,7 +151,7 @@ export function abrirDialogoMasa() {
   const $ = (s) => capa.querySelector(s);
   $('#lt-cerrar').addEventListener('click', cerrarMasa);
   $('#lt-subir').addEventListener('click', () => $('#lt-archivo').click());
-  $('#lt-ia').addEventListener('click', () => { iaAbierta = !iaAbierta; pintar(); if (iaAbierta) capa.querySelector('#lt-ia-resp')?.focus(); });
+  $('#lt-ia').addEventListener('click', () => { iaAbierta = !iaAbierta; pintar(); if (iaAbierta) capa.querySelector('#lt-ia-txt')?.focus(); });
   $('#lt-bajar-csv').addEventListener('click', bajarHoja);
   $('#lt-zip').addEventListener('click', bajarZip);
   $('#lt-esc').addEventListener('click', () => { movil = false; pintarVista(); });
@@ -193,6 +195,7 @@ export function cerrarMasa() {
   vigia?.disconnect(); vigia = null;
   clearTimeout(tVista); clearTimeout(tDeshacer);
   capa.remove(); capa = null; pop = null;
+  borradorIA = null;
   document.querySelector('#menu-archivo summary')?.focus();
 }
 
@@ -273,9 +276,10 @@ function cajaIA(cols) {
   const conectadas = cols.filter((c) => c.conectada);
   if (!conectadas.length) return `<div class="lt-caja"><p>${tr('masa.iaSinColumnas')}</p></div>`;
   return `<div class="lt-caja" id="lt-caja-ia">
-    <p>${tr('masa.ia_a')}</p>
-    <div class="lt-fila-ia"><textarea id="lt-ia-txt" rows="4" readonly spellcheck="false">${esc(instruccionIA(cols))}</textarea>
-      <button type="button" id="lt-ia-copiar">${tr('masa.copiarInstruccion')}</button></div>
+    <p id="lt-ia-ayuda">${tr('masa.ia_a')}</p>
+    <div class="lt-fila-ia"><textarea id="lt-ia-txt" rows="6" spellcheck="false" aria-label="${esc(tr('masa.instruccionIA'))}" aria-describedby="lt-ia-ayuda"></textarea>
+      <button type="button" id="lt-ia-copiar">${tr('masa.copiarInstruccion')}</button>
+      <button type="button" id="lt-ia-restablecer">${tr('masa.restablecerInstruccion')}</button></div>
     <p>${tr('masa.ia_b')}</p>
     <textarea id="lt-ia-resp" rows="4" spellcheck="false" placeholder="${esc(conectadas.map((c) => c.col).join(';'))}"></textarea>
     <div class="lt-caja-bot"><button type="button" id="lt-ia-cerrar">${tr('comun.cerrar')}</button>
@@ -389,11 +393,27 @@ function enganchar(izq, cols) {
     izq.querySelector('[data-f="0"]')?.focus();
   });
   // caja de la IA
-  $('#lt-ia-copiar')?.addEventListener('click', async () => {
-    const txt = $('#lt-ia-txt');
-    try { await navigator.clipboard.writeText(txt.value); } catch { txt.select(); document.execCommand?.('copy'); }
-    toast(tr('masa.instruccionCopiada'), false, 4000);
-  });
+  const instruccion = $('#lt-ia-txt');
+  if (instruccion) {
+    const original = instruccionIA(cols);
+    const restablecer = $('#lt-ia-restablecer');
+    instruccion.value = borradorIA ?? original;
+    restablecer.disabled = instruccion.value === original;
+    instruccion.addEventListener('input', () => {
+      borradorIA = instruccion.value === original ? null : instruccion.value;
+      restablecer.disabled = borradorIA === null;
+    });
+    restablecer.addEventListener('click', () => {
+      borradorIA = null;
+      instruccion.value = original;
+      restablecer.disabled = true;
+      instruccion.focus();
+    });
+    $('#lt-ia-copiar').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(instruccion.value); } catch { instruccion.select(); document.execCommand?.('copy'); }
+      toast(tr('masa.instruccionCopiada'), false, 4000);
+    });
+  }
   $('#lt-ia-cerrar')?.addEventListener('click', () => { iaAbierta = false; pintar(); });
   $('#lt-ia-ok')?.addEventListener('click', () => importar($('#lt-ia-resp').value, 'pegado'));
   // el botón «Copiar a todas las filas» de la línea de abajo (se pinta y repinta con ella)

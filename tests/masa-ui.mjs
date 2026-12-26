@@ -114,6 +114,18 @@ try {
   await $('#lt-ia').click(); await esperar(200);
   const instruccion = await $('#lt-ia-txt').getAttribute('value');
   v(instruccion.includes('nombre;titulo;subtitulo;foto;whatsapp;linea_2') && /Máximo 25 caracteres/.test(instruccion), 'la instrucción trae las columnas exactas y los máximos');
+  const borrador = instruccion.replace('[pega aquí un párrafo por negocio]', 'La Esquina es una panadería de Heredia.');
+  await d.executeScript(`
+    const campo = document.querySelector('#lt-ia-txt');
+    campo.value = arguments[0];
+    campo.dispatchEvent(new Event('input'));
+  `, borrador);
+  v(await $('#lt-ia-txt').isEnabled() && !(await $('#lt-ia-txt').getAttribute('readonly')), 'la instrucción de IA es editable');
+  await $('#lt-ia-cerrar').click();
+  await $('#lt-ia').click();
+  v((await $('#lt-ia-txt').getAttribute('value')) === borrador, 'la instrucción editada se conserva al volver a abrir el panel');
+  await $('#lt-ia-restablecer').click();
+  v((await $('#lt-ia-txt').getAttribute('value')) === instruccion, 'Restablecer recupera la instrucción de la plantilla');
   await d.executeScript('document.getElementById("lt-ia-resp").value = arguments[0]', 'Claro, aquí está:\n```\nNombre del negocio;Teléfono;titulo;notas\nLa Esquina;50622223333;Panadería La Esquina;abre domingos\n```');
   await $('#lt-ia-ok').click(); await esperar(400);
   const filasAhora = await d.executeScript('return [...document.querySelectorAll("#lotes .lt-hoja tbody tr")].map((tr) => tr.querySelector("[data-c=nombre]").value)');

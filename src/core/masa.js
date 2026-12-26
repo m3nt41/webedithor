@@ -29,16 +29,9 @@ export const lotesDisponibles = () => true;
 
 export const MAX_FILAS = 500; // tope por ZIP: más filas = un archivo enorme y el navegador sufre
 
-// LA WEB PÚBLICA ES UNA DEMO (m3nt41, 2026-12-06). El editor de webedithor.m3nt41.com se compila con `build:demo`:
-// ahí Páginas en masa funciona de verdad, pero solo descarga las MAX_DEMO primeras páginas, y la cabecera lleva un
-// enlace para pedir la versión completa. El dist/editor.html normal (doble clic) no tiene tope.
-export const MAX_DEMO = 3;
+// La cabecera del editor público (build:demo) muestra los enlaces de contacto para empresas.
 export const CONTACTO_EMPRESAS = { correo: 'm3nt41.contacto@gmail.com', whatsapp: '50685914872' }; // los dio m3nt41 para la demo
 export const esDemo = () => import.meta.env?.MODE === 'demo';
-/** Cuántas páginas se pueden descargar (en total: ZIP y «Descargar esta»). */
-export const topeDescarga = (demo = esDemo()) => (demo ? MAX_DEMO : MAX_FILAS);
-/** Qué número de página es cada fila (0, 1, 2…; null si la fila no da página): para saber si entra en el tope. */
-export const indicesDePagina = (nombres) => { let k = 0; return nombres.map((x) => (x ? k++ : null)); };
 export const WA = 'whatsapp'; // la casilla especial: todos los números de WhatsApp de la página
 
 /** Nombre normalizado de una columna: "Teléfono fijo" → "telefono_fijo". */
@@ -432,10 +425,9 @@ export function nombresDeArchivo(columnas, filas) {
 export const paginaDeFila = (page, columnas, fila) => exportHTML(normalizePage(rellenar(page, columnas, filaLimpia(columnas, fila))));
 
 /** Todas las páginas: [{ nombre: 'cafe-barva.html', html: '<!doctype…' }, …] (sin las filas vacías). */
-export function generarPaginas(page, columnas, filas, tope = MAX_FILAS) {
+export function generarPaginas(page, columnas, filas) {
   const paginas = [];
   for (const [i, nombre] of nombresDeArchivo(columnas, filas).entries()) {
-    if (paginas.length >= tope) break;
     if (nombre) paginas.push({ nombre, html: paginaDeFila(page, columnas, filas[i]) });
   }
   return paginas;

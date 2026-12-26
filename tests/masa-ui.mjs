@@ -129,7 +129,18 @@ try {
   v(await d.executeScript('return Math.round(document.getElementById("lt-frame").getBoundingClientRect().width) === 390'), 'móvil: 390 px');
   await $('#lt-esc').click();
 
-  // ---- el ZIP (se intercepta el Blob y se abre aquí) ----
+  // ---- la cuarta página se puede bajar sola y también va en el ZIP ----
+  await celda(3, 'nombre').click();
+  const descarga = await d.executeScript(`
+    const click = HTMLAnchorElement.prototype.click;
+    let nombre;
+    HTMLAnchorElement.prototype.click = function () { nombre = this.download; };
+    try { document.querySelector('#lt-una').click(); }
+    finally { HTMLAnchorElement.prototype.click = click; }
+    return nombre;
+  `);
+  v(descarga === '04-la-esquina.html', 'la cuarta página se puede descargar por separado');
+  // Se intercepta el Blob del ZIP y se abre aquí.
   await d.executeScript(`window.__zip=null;const o=URL.createObjectURL;URL.createObjectURL=(b)=>{if(b.type==='application/zip')b.arrayBuffer().then(a=>{let s='';new Uint8Array(a).forEach(x=>s+=String.fromCharCode(x));window.__zip=btoa(s)});return o(b)};`);
   v((await $('#lt-zip').getText()).includes('(4)'), 'el botón dice cuántas páginas salen (las filas vacías no cuentan)');
   await $('#lt-zip').click();

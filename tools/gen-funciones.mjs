@@ -141,7 +141,7 @@ pre{margin:0 0 20px;padding:12px 14px;background:#16181d;color:#e6e8ee;border-ra
   <h3>Editar y exportar</h3>
   <p>Usa Tab para recorrer Capas y Enter para seleccionar un elemento. Abre Vista previa y elige Móvil para probar a 390 px. Guarda el JSON si quieres volver a editar y exporta el HTML para abrir la página aparte.</p>
   <h3>Generar varias páginas con una hoja</h3>
-  <p>Abre una página que sirva de plantilla y ve a Archivo → Páginas en masa → Subir hoja. Conecta los encabezados con el contenido de la plantilla y revisa las vistas previas de varias filas. Descarga el ZIP y abre los HTML. La demo exporta como máximo las primeras tres páginas.</p>
+  <p>Abre una página que sirva de plantilla y ve a Archivo → Páginas en masa → Subir hoja. Conecta los encabezados con el contenido de la plantilla y revisa las vistas previas de varias filas. Descarga el ZIP y abre los HTML. Puedes exportar hasta 500 páginas por ZIP.</p>
   <h3>Comprobar el movimiento</h3>
   <p>Usa Repetir para volver a ver una entrada. Para <a href="#anim-historia">historias</a>, parallax y escenas, desplázate dentro de la muestra o ábrela aparte. Si activas «Reducir movimiento» en el sistema, vuelve a abrir la vista previa o recarga el HTML para comprobar cómo se lee la página.</p>
 </section>

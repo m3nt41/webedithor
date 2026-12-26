@@ -8,7 +8,7 @@ import { createPage, createNode, normalizePage, walk } from '../src/core/tree.js
 import {
   clave, casillasDe, ponerCasilla, limiteDe, sugerirColumna, columnasDe, columnasAuto, lotesDe, usaWhatsapp, emparejar,
   leerCSV, celdasDe, extraerCSV, escribirCSV, problemaCelda, revisarHoja, rellenar, filaLimpia, filaVacia,
-  nombresDeArchivo, paginaDeFila, generarPaginas, instruccionIA, crearZip, MAX_FILAS, MAX_DEMO, esDemo, topeDescarga, indicesDePagina,
+  nombresDeArchivo, paginaDeFila, generarPaginas, instruccionIA, crearZip, MAX_FILAS,
 } from '../src/core/masa.js';
 
 let ok = 0;
@@ -265,14 +265,6 @@ await t('nombres de archivo: número de fila delante; «archivo», si no «nombr
   assert.equal(nombresDeArchivo(cols, [{ titulo: '¡!' }])[0], '01-pagina.html');
 });
 
-await t('la demo pública (build:demo) descarga solo las primeras páginas; el editor normal no tiene tope', () => {
-  assert.equal(esDemo(), false); // fuera de Vite (y en el build normal) no es la demo
-  assert.equal(topeDescarga(), MAX_FILAS);
-  assert.equal(topeDescarga(true), MAX_DEMO);
-  assert.equal(MAX_DEMO, 3);
-  assert.deepEqual(indicesDePagina(['01-a.html', null, '03-b.html', '04-c.html']), [0, null, 1, 2]);
-});
-
 await t('generarPaginas(): una por fila con datos, en orden', () => {
   const p = conectada(plantilla(), { nombre: ['Logo'] });
   const paginas = generarPaginas(p, columnasDe(p), [{ nombre: 'Uno' }, {}, { nombre: 'Dos' }]);
@@ -280,14 +272,15 @@ await t('generarPaginas(): una por fila con datos, en orden', () => {
   assert.ok(paginas[1].html.includes('Dos'));
 });
 
-await t('la demo solo renderiza las tres páginas que entrega en el ZIP', () => {
+await t('el ZIP admite 500 páginas con datos por lote', () => {
   const p = conectada(plantilla(), { nombre: ['Logo'] });
   let renderizadas = 0;
   p.toJSON = () => { renderizadas++; return { ...p, toJSON: undefined }; };
-  const filas = [{ nombre: 'Uno' }, {}, { nombre: 'Dos' }, { nombre: 'Tres' }, { nombre: 'Cuatro' }];
-  const paginas = generarPaginas(p, columnasDe(p), filas, MAX_DEMO);
-  assert.deepEqual(paginas.map((x) => x.nombre), ['01-uno.html', '03-dos.html', '04-tres.html']);
-  assert.equal(renderizadas, MAX_DEMO);
+  const filas = [{}, ...Array.from({ length: 501 }, (_, i) => ({ nombre: `Local ${i + 1}` }))];
+  const paginas = generarPaginas(p, columnasDe(p), filas);
+  assert.equal(paginas.length, 500);
+  assert.equal(paginas.at(-1).nombre, '501-local-500.html');
+  assert.equal(renderizadas, 500);
 });
 
 await t('la instrucción para la IA: solo las columnas conectadas, con sus máximos y el ejemplo', () => {

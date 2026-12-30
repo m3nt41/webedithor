@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! Firefox and Chrome behave differently in this project, so the browser details matter a lot.
+        Thanks for reporting! Firefox and Chrome behave differently in this project, so the browser details matter a lot. For the CLI, the Node version and the exact command matter instead.
   - type: textarea
     id: what
     attributes:
@@ -34,28 +34,35 @@ body:
         - Exported HTML
         - Inspector
         - Mobile view
+        - CLI (webedithor command)
         - Other
     validations:
       required: true
-  - type: input
-    id: browser
+  - type: textarea
+    id: environment
     attributes:
-      label: Browser and version
-      placeholder: Firefox 160 / Chrome 140 / Safari 18
+      label: Environment
+      description: |
+        **Editor, preview or exported page:** your browser and its version.
+        **CLI:** the output of `webedithor --version` and `node --version`, the exact command you ran and what it printed. No browser needed.
+      placeholder: |
+        Editor: Firefox 160 / Chrome 140 / Safari 18
+        CLI: webedithor 0.9.0, Node 22.12.0, webedithor check page.json
     validations:
       required: true
   - type: input
     id: os
     attributes:
-      label: Operating system and zoom
+      label: Operating system (and browser zoom for the editor)
       placeholder: Windows 11, 125 % zoom
   - type: dropdown
     id: how
     attributes:
-      label: How are you running the editor?
+      label: How are you running WebEdiThor?
       options:
         - npm run dev
         - dist/editor.html (double-click / file://)
+        - I'm using the CLI
         - Other
   - type: textarea
     id: json

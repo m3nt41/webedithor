@@ -634,3 +634,12 @@ En Chrome se probaron ambos sentidos de arrastre, Deshacer y el salto de línea 
 Tras la prueba manual se retiró el interruptor experimental. El editor de escritorio y la demo web usan el mismo lienzo por defecto. El zoom al 100 % queda disponible y su navegación está pendiente de revisión. El exportador no cambia.
 
 Se comprobó la demo de Pulso en Chrome y se ejecutó `npm run test:todo` sobre la compilación normal. Pasaron 79 grupos y fallaron cuatro, sin omisiones. Se corrigieron las mediciones que mezclaban tamaño visual y de diseño en carrusel, texto e iconos. En plantillas se elige la sección con el menú de capas y se verifica su identidad antes de guardarla. Los cuatro grupos pasaron al repetirlos individualmente (54, 39, 36 y 37 comprobaciones).
+
+## 2026-12-31 — Aplicar una plantilla desde la galería o su vista previa
+
+«Usar plantilla» abre directamente la portada en el lienzo, tanto desde Archivo → Página nueva como desde Archivo → Plantillas. Se retiró la opción de concatenar páginas enteras. «En blanco» mantiene la confirmación y «Mis secciones» sigue permitiendo insertar piezas. El aviso de Deshacer se oculta al editar o cambiar de versión para evitar que deshaga otra acción.
+
+La [revisión de las plantillas](plantillas.md) recoge el inventario, los hallazgos en móvil y escritorio, los límites del autoguardado y los siguientes pasos. El editor conserva la función interna de copia de secciones para estudiar más adelante la importación selectiva.
+
+Se verificó el recorrido Barva → vista previa de Trazo → Usar plantilla en Chrome con ambos idiomas, incluida la vuelta con Deshacer, Rehacer y la aplicación de una plantilla personal. En Firefox pasaron las 38 comprobaciones de la galería.
+La suite completa (`npm run test:todo`) pasó los 83 grupos, sin fallos ni omisiones.

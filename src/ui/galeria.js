@@ -5,9 +5,9 @@
 // La lógica (leer, guardar, importar, copiar con ids nuevos) es core/plantillas.js; aquí, diálogo y localStorage.
 
 import { t as tr, idioma } from '../i18n/index.js';
-import { getState, replacePage, newPage, mutate, select, undo, addElement, nadaGuardado, guardadoDanado, puedeDeshacer } from '../core/store.js';
+import { getState, replacePage, newPage, subscribe, undo, addElement, nadaGuardado, guardadoDanado, puedeDeshacer } from '../core/store.js';
 import {
-  leerMias, guardarPagina, guardarSeccion, quitar, paginaDesde, seccionesDesde, seccionDesde,
+  leerMias, guardarPagina, guardarSeccion, quitar, paginaDesde, seccionDesde,
   exportarMias, importarMias, deFabrica, CLAVE_MIAS, CLAVE_GALERIA_VISTA,
 } from '../core/plantillas.js';
 import { PLANTILLAS_GZ } from '../plantillas/plantillas-data.js';
@@ -121,7 +121,6 @@ function limpiarTarjetas(lista) {
 }
 
 // ---------------------------------------------------------------- aviso con "Deshacer"
-let tAviso = 0;
 function avisoDeshacer(texto) {
   let el = document.getElementById('toast-deshacer');
   if (!el) {
@@ -133,14 +132,20 @@ function avisoDeshacer(texto) {
   document.getElementById('toast-ia')?.setAttribute('hidden', ''); // saldría en el mismo sitio, encima
   el.innerHTML = `<span>${esc(texto)}</span><button type="button">${tr('galeria.deshacer')}</button>`;
   el.hidden = false;
-  el.querySelector('button').addEventListener('click', () => { undo(); el.hidden = true; clearTimeout(tAviso); });
-  clearTimeout(tAviso);
-  tAviso = setTimeout(() => { el.hidden = true; }, 8000);
+  el.querySelector('button').addEventListener('click', undo);
+  // Al editar o deshacer con el teclado, el aviso ya no corresponde al último cambio.
+  const aplicada = getState().page;
+  const cancelar = subscribe((s) => { if (s.page !== aplicada) cerrar(); });
+  const timer = setTimeout(cerrar, 8000);
+  function cerrar() {
+    clearTimeout(timer);
+    cancelar();
+    el.hidden = true;
+  }
 }
 
 // ---------------------------------------------------------------- la galería
 let dlg = null;
-let modo = 'nueva'; // 'nueva' (Página nueva) | 'plantillas' (Plantillas…: ofrece añadir sus secciones)
 let turnoPintado = 0;
 
 /** ¿Sale sola al abrir el editor? Solo la primera vez, con nada guardado (ni dañado). Los navegadores manejados por
@@ -154,10 +159,9 @@ export function debeSalirSola() {
 
 /** Abre la galería. m = 'nueva' o 'plantillas'. */
 export function abrirGaleria(m = 'nueva') {
-  modo = m;
   try { localStorage.setItem(CLAVE_GALERIA_VISTA, '1'); } catch { /* da igual */ }
   if (!dlg) crear();
-  dlg.querySelector('#gal-titulo').textContent = tr(modo === 'plantillas' ? 'galeria.tituloPlantillas' : 'galeria.titulo');
+  dlg.querySelector('#gal-titulo').textContent = tr(m === 'plantillas' ? 'galeria.tituloPlantillas' : 'galeria.titulo');
   pintar();
   if (!dlg.open) dlg.showModal();
 }
@@ -194,11 +198,10 @@ function crear() {
   document.body.append(dlg);
   dlg.querySelector('#gal-cerrar').addEventListener('click', () => dlg.close());
   const blanco = dlg.querySelector('#gal-blanco');
-  blanco.addEventListener('click', () => elegir(blanco, { nombre: tr('galeria.blanco') }));
+  blanco.addEventListener('click', () => elegir());
   dlg.addEventListener('close', () => {
     if (dlg.open) return;
     turnoPintado++;
-    dlg.querySelectorAll('.gal-opciones').forEach((op) => op.remove());
     for (const lista of dlg.querySelectorAll('.gal-rejilla')) {
       limpiarTarjetas(lista);
       lista.replaceChildren();
@@ -234,13 +237,13 @@ function tarjeta({ id, nombre, descripcion, page, origen }) {
   previa.innerHTML = `<span class="gal-nombre">${esc(nombre)}</span>${descripcion ? `<span class="gal-desc">${esc(descripcion)}</span>` : ''}<span class="gal-ver-texto">${tr('comun.vistaPrevia')}</span>`;
   previa.prepend(miniatura(page));
   previa.setAttribute('aria-label', tr('galeria.ver', { nombre }));
-  previa.addEventListener('click', () => verPlantilla(art, { nombre, page }));
+  previa.addEventListener('click', () => verPlantilla({ nombre, page }));
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'gal-elegir';
   btn.textContent = tr('galeria.usarPlantilla');
   btn.setAttribute('aria-label', tr('galeria.usarNombre', { nombre }));
-  btn.addEventListener('click', () => elegir(art, { nombre, page }));
+  btn.addEventListener('click', () => elegir(nombre, page));
   art.append(previa, btn);
   if (origen === 'mia') {
     const x = document.createElement('button');
@@ -260,7 +263,7 @@ function tarjeta({ id, nombre, descripcion, page, origen }) {
 async function pintar() {
   const turno = ++turnoPintado;
   const tiene = getState().page.children.length > 0;
-  dlg.querySelector('#gal-sub').textContent = tr(modo === 'plantillas' && tiene ? 'galeria.subAnadir' : 'galeria.sub');
+  dlg.querySelector('#gal-sub').textContent = tr(tiene ? 'galeria.subReemplazar' : 'galeria.sub');
   const lista = dlg.querySelector('#gal-mias');
   limpiarTarjetas(lista);
   const m = misPlantillas().paginas;
@@ -284,7 +287,7 @@ async function pintar() {
   coleccion.setAttribute('aria-busy', 'false');
 }
 
-function verPlantilla(art, { nombre, page }) {
+function verPlantilla({ nombre, page }) {
   const ventana = document.createElement('dialog');
   ventana.id = 'gal-previa';
   ventana.setAttribute('aria-labelledby', 'gal-previa-titulo');
@@ -318,7 +321,7 @@ function verPlantilla(art, { nombre, page }) {
   });
   ventana.querySelector('.gal-aplicar').addEventListener('click', () => {
     ventana.close();
-    elegir(art, { nombre, page });
+    elegir(nombre, page);
   });
   const volver = ventana.querySelector('.gal-volver');
   volver.addEventListener('click', () => ventana.close());
@@ -327,51 +330,17 @@ function verPlantilla(art, { nombre, page }) {
   volver.focus();
 }
 
-/** Al pulsar una tarjeta. */
-function elegir(art, { nombre, page }) {
-  const tiene = getState().page.children.length > 0;
-  const blanco = !page;
-  // Plantillas… con algo en la página: se pregunta cómo (la de "En blanco" solo puede reemplazar)
-  if (modo === 'plantillas' && tiene && !blanco) { preguntar(art, nombre, page); return; }
-  // la landing de muestra de la demo, sin tocar, no es trabajo de nadie: no se pregunta
-  const intacta = nadaGuardado() && !puedeDeshacer();
-  if (tiene && !intacta && !confirm(tr('barra.confirmaNueva'))) return;
-  usarComoNueva(nombre, page);
-}
-
-function usarComoNueva(nombre, page) {
-  if (!page) newPage();
-  else replacePage(paginaDesde(page));
+/** La tarjeta y la vista previa aplican la plantilla en un solo paso de Deshacer. */
+function elegir(nombre, page) {
+  if (page) {
+    replacePage(paginaDesde(page));
+  } else {
+    // En blanco conserva la confirmación salvo en la demo intacta o una página vacía.
+    const intacta = nadaGuardado() && !puedeDeshacer();
+    if (getState().page.children.length && !intacta && !confirm(tr('barra.confirmaNueva'))) return;
+    newPage();
+  }
   dlg.close();
+  document.querySelector('#preview').scrollTop = 0;
   avisoDeshacer(page ? tr('galeria.puesta', { nombre }) : tr('galeria.enBlancoPuesta'));
-}
-
-function anadirAlFinal(nombre, page) {
-  let primera = null;
-  mutate((actual) => {
-    const nuevas = seccionesDesde(page, actual);
-    primera = nuevas[0]?.id ?? null;
-    actual.children.push(...nuevas);
-  });
-  dlg.close();
-  if (primera) select(primera); // el lienzo baja a la primera sección añadida
-  avisoDeshacer(tr('galeria.anadidas', { nombre }));
-}
-
-/** Las dos opciones encima de la tarjeta. Esc o clic fuera de ellas = no hacer nada. */
-function preguntar(art, nombre, page) {
-  dlg.querySelectorAll('.gal-opciones').forEach((o) => o.remove());
-  const op = document.createElement('div');
-  op.className = 'gal-opciones';
-  op.innerHTML = `<button type="button" class="primario" data-op="nueva">${tr('galeria.usarNueva')}</button>
-    <button type="button" data-op="anadir">${tr('galeria.anadirFinal')}</button>
-    <button type="button" data-op="no" class="gal-no">${tr('comun.cancelar')}</button>`;
-  art.append(op);
-  op.querySelector('[data-op=nueva]').focus();
-  op.addEventListener('click', (e) => {
-    const o = e.target.closest('[data-op]')?.dataset.op;
-    if (o === 'nueva') usarComoNueva(nombre, page);
-    else if (o === 'anadir') anadirAlFinal(nombre, page);
-    else if (o === 'no') op.remove();
-  });
 }

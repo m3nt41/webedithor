@@ -1,5 +1,5 @@
 // Prueba: la galería de plantillas en el editor real (Firefox, dist/editor.html por file://).
-// Sale sola la primera vez, Página nueva / Plantillas…, usar como página nueva, añadir al final + Deshacer,
+// Sale sola la primera vez, Página nueva / Plantillas…, aplicación directa, Deshacer y Rehacer,
 // el botón del lienzo vacío, Mis secciones (guardar desde el inspector e insertar) y Guardar como plantilla.
 // Ejecutar: npm run build && node tests/plantillas-ui.mjs
 import assert from 'node:assert/strict';
@@ -74,28 +74,29 @@ try {
   comprueba((await d.findElement(By.css('#toast-deshacer')).getText()).includes('Barbería'), 'avisa con Deshacer');
   comprueba(await js(`return !!document.querySelector('#preview #servicios') && !document.querySelector('.lienzo-plantilla').checkVisibility()`), 'anclas en español y el botón del lienzo ya no se ve');
 
-  // 4. Página nueva con algo en la página: pregunta antes; cancelar no cambia nada
+  // 4. Solo "En blanco" pide confirmar si ya hay contenido.
   await enMenu('#btn-nuevo');
   comprueba((await d.findElement(By.css('#gal-titulo')).getText()) === 'Página nueva', 'Archivo → Página nueva abre la galería');
-  await tarjeta('yoga').click(); await confirmar(false);
-  comprueba(await secciones() === 12 && await abierta(), 'cancelar la pregunta no cambia la página');
-  await tarjeta('yoga').click(); await confirmar(true);
-  comprueba((await js(`return document.querySelector('#preview').textContent`)).includes('Yoga en grupos'), 'aceptar pone la de yoga');
+  await d.findElement(By.id('gal-blanco')).click(); await confirmar(false);
+  comprueba(await secciones() === 12 && await abierta(), 'cancelar En blanco no cambia la página');
+  await tarjeta('yoga').click(); await esperar(700);
+  comprueba(!(await abierta()) && await js("return document.querySelector('#preview').textContent.includes('Yoga en grupos')"), 'Página nueva aplica la tarjeta directamente');
 
-  // 5. Plantillas… con algo en la página: usar como nueva o añadir al final; añadir + Deshacer
+  // 5. Con trabajo abierto, una plantilla sustituye la página en un solo paso.
+  const guardada = () => js("return localStorage.getItem('editor-landings:pagina')");
+  const yoga = await guardada();
+  await js("document.querySelector('#preview').scrollTop = 600");
   await enMenu('#btn-plantillas');
   comprueba((await d.findElement(By.css('#gal-titulo')).getText()) === 'Plantillas', 'Archivo → Plantillas… abre la galería');
-  const antes = await secciones();
-  await tarjeta('agencia').click(); await esperar(300);
-  const ops = await js(`return [...document.querySelectorAll('#galeria .gal-opciones [data-op]')].map((b) => b.dataset.op)`);
-  comprueba(JSON.stringify(ops) === JSON.stringify(['nueva', 'anadir', 'no']), 'pregunta: usar como nueva, añadir al final o cancelar');
-  await d.findElement(By.css('#galeria [data-op=anadir]')).click(); await esperar(900);
-  const despues = await secciones();
-  comprueba(despues > antes, `añade sus secciones al final (${antes} → ${despues})`);
-  const anclas = await js(`return [...document.querySelectorAll('#preview [id]')].map((e) => e.id).filter((x) => /^(servicios|precios|preguntas|contacto)/.test(x))`);
-  comprueba(new Set(anclas).size === anclas.length, `sin anclas repetidas: ${anclas}`);
+  await tarjeta('trazo').click(); await esperar(700);
+  const trazo = await guardada();
+  comprueba(!(await abierta()) && await secciones() === 6 && JSON.parse(trazo).content.title.includes('Trazo'), 'Trazo reemplaza Yoga sin pasos intermedios');
+  comprueba(await js("return document.querySelector('#preview').scrollTop === 0"), 'el lienzo empieza en la portada');
   await d.findElement(By.css('#toast-deshacer button')).click(); await esperar(700);
-  comprueba(await secciones() === antes, 'Deshacer las quita');
+  comprueba(await guardada() === yoga, 'el aviso recupera la página anterior completa');
+  await d.findElement(By.id('btn-redo')).click(); await esperar(700);
+  comprueba(await guardada() === trazo, 'Rehacer recupera la plantilla aplicada');
+  await d.findElement(By.id('btn-undo')).click(); await esperar(700);
 
   // 6. Mis secciones: guardar la 2.ª sección desde el inspector e insertarla desde Añadir
   await js(`window.prompt = (m, def) => 'Mi ' + def`);
@@ -139,12 +140,14 @@ try {
 
   await enMenu('#btn-plantillas');
   await d.findElement(previaRespira).click();
-  const existente = await secciones();
+  const anterior = await guardada();
   await d.findElement(By.css('#gal-previa .gal-aplicar')).click();
-  await d.wait(until.elementIsVisible(await d.findElement(By.css('#galeria [data-op=anadir]'))));
-  comprueba(await secciones() === existente, 'desde la vista previa todavía se puede elegir cómo aplicarla');
-  await d.findElement(By.css('#galeria [data-op=nueva]')).click();
+  await d.wait(async () => !await js("return !!document.querySelector('#galeria[open], #gal-previa')"), 5000);
   comprueba(await js(`return !!document.querySelector('#preview #schedule') && document.querySelector('#preview h1').textContent === 'Yoga in groups of eight'`), 'la colección carga en inglés desde la vista previa');
+  await d.actions().keyDown(Key.CONTROL).sendKeys('z').keyUp(Key.CONTROL).perform();
+  await esperar(700);
+  comprueba(await guardada() === anterior, 'Ctrl+Z restaura la página previa en un paso');
+  comprueba(await js("return document.querySelector('#toast-deshacer').hidden"), 'tras Ctrl+Z no queda un segundo Deshacer en el aviso');
 } finally {
   await d.quit();
 }

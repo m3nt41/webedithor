@@ -93,7 +93,6 @@ export function initToolbar(host) {
   document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  // Página nueva = la galería (en blanco o una plantilla); Plantillas… además ofrece añadir sus secciones (ui/galeria.js)
   $('#btn-nuevo').addEventListener('click', () => abrirGaleria('nueva'));
   $('#btn-plantillas').addEventListener('click', () => abrirGaleria('plantillas'));
   $('#btn-guardar-plantilla').addEventListener('click', guardarComoPlantilla);

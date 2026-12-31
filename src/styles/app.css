@@ -740,10 +740,6 @@ button.primario:hover, #toolbar button.primario:hover:not(:disabled) { backgroun
 #galeria .gal-clasicas[open] .gal-rejilla { margin-top: 12px; }
 #galeria .gal-quitar { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; display: grid; place-items: center; background: rgba(14,15,18,.85); color: #e8e8ee; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; opacity: 0; }
 #galeria .gal-tarjeta:hover .gal-quitar, #galeria .gal-quitar:focus-visible { opacity: 1; }
-#galeria .gal-opciones { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 16px; background: rgba(14,15,18,.92); border: 1px solid var(--acento); border-radius: 10px; }
-#galeria .gal-opciones button { padding: 8px 12px; background: var(--boton); color: inherit; border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px; }
-#galeria .gal-opciones button.primario { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); font-weight: 700; }
-#galeria .gal-opciones button.gal-no { background: none; border-color: transparent; color: #a5a6b2; }
 #galeria .gal-vacia { grid-column: 1 / -1; margin: 0; padding: 18px; color: #9a9aa8; font-size: 13px; border: 1px dashed var(--borde); border-radius: 10px; }
 #galeria .gal-pie { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border-top: 1px solid var(--linea); }
 #galeria .gal-pie .espacio { flex: 1; }

@@ -187,8 +187,9 @@ const html = `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebEdiThor · ${t('Features and live examples', 'Funciones y ejemplos interactivos')}</title>
 <meta name="description" content="${t('Explore WebEdiThor animations, blocks and editing tools with live examples and JSON snippets.', 'Explora animaciones, bloques y herramientas de WebEdiThor con ejemplos interactivos y fragmentos JSON.')}">
-<link rel="alternate" hreflang="en" href="/features">
-<link rel="alternate" hreflang="es" href="/funciones">
+<link rel="canonical" href="https://webedithor.m3nt41.com${t('/features','/funciones')}">
+<link rel="alternate" hreflang="en" href="https://webedithor.m3nt41.com/features">
+<link rel="alternate" hreflang="es" href="https://webedithor.m3nt41.com/funciones">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/features/catalog.css">
 <style>${rules(GRUPOS_ANIM, opcionesDe)}</style>

@@ -60,7 +60,7 @@ p + p { margin-top: 12px; }
 .pie-foto { margin-top: 12px; font-size: 14px; color: var(--gris); }
 
 /* ---- cómo funciona ---- */
-.como { background: var(--papel2); padding: 72px 0; border-block: 1px solid var(--linea); }
+.como { scroll-margin-top: 88px; background: var(--papel2); padding: 72px 0; border-block: 1px solid var(--linea); }
 .como .envoltura { display: grid; gap: 28px; }
 .como-intro { display: grid; gap: 12px; }
 .como-intro p { color: var(--gris); max-width: 56ch; }

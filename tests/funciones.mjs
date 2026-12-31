@@ -75,6 +75,11 @@ for (const [lang, ruta] of [['en', '/features'], ['es', '/funciones']]) {
   assert.equal(destino, ruta + '/index.html');
   const html = archivos.get(destino.slice(1));
   assert.ok(html.includes(`<html lang="${lang}">`));
+  const sitio = 'https://webedithor.m3nt41.com';
+  assert.ok(html.includes(`<link rel="canonical" href="${sitio}${ruta}">`));
+  for (const [idioma, url] of [['en', '/features'], ['es', '/funciones']]) {
+    assert.ok(html.includes(`<link rel="alternate" hreflang="${idioma}" href="${sitio}${url}">`));
+  }
   assert.doesNotMatch(html, /undefined|\[object Object\]/);
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   const menu = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/)[1];

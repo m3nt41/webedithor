@@ -1,9 +1,38 @@
 # AGENTS.md — for AI coding agents
 
-This file is for agents (Claude Code, Codex, Cursor, Copilot…) working in this repository. There are two kinds of tasks:
+Read the section for the task at hand. For documentation and code, follow the language and style of the surrounding files.
 
-1. **Build a landing page** with WebEdiThor (the usual one) → read [Build a page](#build-a-page).
-2. **Change the editor's code** → read [`CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+- **Build a landing page** → [Build a page](#build-a-page).
+- **Review a PR or triage an issue** → [Community](#community).
+- **Investigate an alert or dependency** → [Security](#security).
+- **Change the editor, site or CLI** → [Development](#development).
+
+## Repository workflow
+
+- Start with `git status -sb`. Preserve unrelated edits and untracked files. Use a separate worktree if another task is changing the same checkout.
+- Check current code and open issues before treating an old note as pending. Search [the project history](docs/historial.md) for specific decisions.
+- Keep changes scoped. Get authorization before committing, pushing, merging, publishing or posting on GitHub. Respect authorization already given for the task.
+
+### Community
+
+Read the [contribution guide](.github/CONTRIBUTING.md). Check the current PR head, base, draft status and linked issue. For bug fixes, verify the reproduction and, where feasible, check that the regression test fails on the base and passes with the fix. Report what you actually tested, any gaps and a review recommendation.
+
+Review changes from forks before approving workflows. Workflow approval and code review are separate decisions. Draft GitHub replies in English as raw Markdown in a fenced block for copying.
+
+### Security
+
+Follow the [security policy](.github/SECURITY.md). Keep vulnerability details private. Trace affected inputs or dependencies and distinguish the editor, exported pages, npm package and development tools. For dependency updates, verify the patched version and review the lockfile diff. Run a relevant audit and targeted checks. After an authorized merge, verify the alert status on GitHub.
+
+### Development
+
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Use [architecture](docs/architecture.md) to find the source of a behavior and [development](docs/development.md) for commands and generated files.
+
+1. Reproduce the problem or clarify the intended behavior. Explain significant design trade-offs before implementation. Prefer a small change that fits the existing architecture.
+2. Keep the UI concise and update both languages. For visual changes, provide a local demo for review before pushing. Check Chrome and Firefox for browser-sensitive behavior. Distinguish simulated mobile sizes from physical devices.
+3. Start with focused checks. Preview test selection with `npm run test:cambios -- --ver`. The runner includes untracked files and can select the entire suite. **Ask before starting a full editor run**, including through `test:cambios`, unless already authorized for this run. If [required for shared code](.github/CONTRIBUTING.md#tests), run it before opening the PR or report it as pending. Docs-only edits need no suite.
+4. Update relevant docs and regenerate affected outputs from their sources. Record important decisions in [the history](docs/historial.md). Report test results, skips and changes made after testing.
+5. For authorized integration, use a focused branch from `main`, a PR targeting `main`, required checks, squash merge and a fast-forward sync of local `main`. Keep unrelated changes out of the commit.
+6. Check [CLI release guidance](docs/development.md#releasing-the-cli) when changing validation, export, the bundled editor or CLI behavior. Flag a release only when warranted. Test the source and installed archive, then provide PowerShell commands for the tested package. Publishing to npm needs its own authorization.
 
 ---
 
@@ -15,18 +44,18 @@ A WebEdiThor page is **one JSON file** (the same one the editor saves with *File
 
 ```bash
 # 1. write (or generate) pagina.json
-# 2. validate: what the editor would drop, where, and what is valid instead
-node cli/bin/webedithor.js check pagina.json          # add --json for machine-readable output
+# 2. validate and fail on warnings too
+node cli/bin/webedithor.js check pagina.json --strict  # add --json for machine-readable output
 # 3. fix every error and warning, repeat 2 until it says "Todo bien"
-# 4. export the final page (same bytes as the editor's export button)
+# 4. export the final page using the shared exporter
 node cli/bin/webedithor.js export pagina.json -o pagina.html
-# 5. optional: accessibility, links, weight, SEO
+# 5. audit accessibility, links, weight and SEO
 node cli/bin/webedithor.js audit pagina.json
 ```
 
-(With the published package: `npx webedithor check …`, from version 0.7.0 on. With an older install, prefer the repo copy.)
+With the published package, use `npx webedithor check pagina.json --strict`. Prefer the repo copy for features that have not shipped to npm yet.
 
-**The editor never fails on a bad JSON: it silently drops what is not valid.** That is why step 2 matters: `check` is the only way to know what would be lost. Do not hand over a page until `check` prints no errors and no warnings.
+Import can reject malformed JSON or discard unsupported values during normalization. Use `check` to identify what would be lost before handing over a page.
 
 ### What to read
 
@@ -83,16 +112,17 @@ Keep the script outside the repo (or delete it) unless the user wants it.
 | Words or lines appear | `text` on headings and texts (`mode: "linesm"` = the lines as rendered, `effect: "fade"`) |
 | Hover / press effects | `hover`, `press` (`"tint"` is the safe hover for buttons), `focus` on buttons |
 | Parallax, scroll-linked, sticky | `parallax`, `scrolllink`, style `position: "sticky"` |
-| Scroll story (steps told as you scroll) | `historia` on a container whose children are the steps, each a container with the photo FIRST and a text box second: `effect: "apila"` (stacking cards, pure CSS), `"fija"` (pinned photo, texts scroll past; desktop only), `"destapa"` (each step revealed bottom-up). `iman: "si"` = settles on each step. Easiest: the `scene` block, variants `apiladas` / `fija` / `destapa`. A page with one gets smooth scroll unless `smoothScroll: false` |
+| Scroll story | Use the `scene` block with `apiladas`, `fija` or `destapa`. For custom layouts put `historia` on a container. Each step is a container with a photo first and a text box second. Choose `effect: "apila"` (stacked cards), `"fija"` (pinned photo on desktop) or `"destapa"` (bottom-up reveal). Use `iman: "si"` to settle on each step. |
 | Old multi-step scene | `scene` on a section + `scenestep` on its children |
 | Draggable things | `drag` |
 | Carousel / deck of cards | `carrusel` / `mazo` on a container |
+| Expandable cards or photos | Set `agrandar: { effect: "normal", vel: "medio" }` on the list container. Direct child containers and images open in a dialog. Use `normal` (640 px) or `ancha` (960 px). Works with `filtro`. Try it in Preview. |
 | Filter gallery | the `gallery` / `filtro` variant, or `filtro` on the grid + `filtroitem` (`cats: "Web, Logos"`) on each item |
 | FAQ / accordion | the `faq` block, or `acordeon` on a container whose children are containers (question first, answer after) |
 | Tabs | the `tabs` block, or `pestanas` on a container whose children are containers (tab name first, content after) |
 | 3D | `tresd` (photos and icons: `fija`, `raton`, `scroll`, `entra`; cards: only `raton`) |
 | Custom states (hover, click, load, scroll) | `variants` (a list) |
-| Smooth scroll for the page | `page.content.smoothScroll: true` |
+| Page scrolling | Omit `page.content.smoothScroll` for automatic mode (smooth wheel scrolling only in desktop Firefox on pages with a scroll story). Set `true` for smooth wheel scrolling or `false` for native scrolling. Touch input and reduced motion keep native scrolling. |
 | Marquee | the `marquesina` block |
 | Practical sections of a real business | `aviso` (thin notice bar on top), `carta` (menu with prices next to a photo), `producto` (one product to order), `locales` (locations with hours and "how to get there"), `testimonials` / `nota` (rating + reviews), `contact` / `franja` (closing color band), `footer` / `gigante` (giant name) |
 | Full-screen photo hero, two-tone statement | `hero` / `foto` (photo behind, mixed heavy + italic title, bottom-left), `manifiesto` (big two-tone paragraph + figures) |

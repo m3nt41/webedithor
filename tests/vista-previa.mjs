@@ -94,6 +94,31 @@ try {
     assert.deepEqual(await tiradores(), antes[0] === 'true' ? ['false', '0'] : ['true', '1']);
   }
 
+  // Delete y Alt+Up/Down no deben borrar ni reordenar la sección seleccionada durante la vista previa.
+  const idsPagina = () => d.executeScript(`return JSON.parse(localStorage.getItem('editor-landings:pagina')).children.map(c => c.id)`);
+  const idsAntes = await idsPagina();
+  const primerId = idsAntes[0];
+  const segundoId = idsAntes[1];
+  const seleccionar = async (id) => {
+    await d.executeScript(`document.querySelector('[data-layer-id="${id}"]')?.click()`);
+    await esperar(150);
+  };
+  await seleccionar(primerId);
+  await d.findElement(By.css('#btn-vista-previa')).sendKeys(Key.ENTER); await esperar(400);
+  assert.equal(await foco(), 'vp-ojo');
+  await d.actions().sendKeys(Key.DELETE).perform();
+  await d.actions().keyDown(Key.ALT).sendKeys(Key.ARROW_DOWN).keyUp(Key.ALT).perform();
+  await esperar(250);
+  await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(200);
+  assert.deepEqual(await idsPagina(), idsAntes, 'Delete o Alt+Down modificó la página durante Vista previa');
+
+  await seleccionar(segundoId);
+  await d.findElement(By.css('#btn-vista-previa')).sendKeys(Key.ENTER); await esperar(400);
+  await d.actions().keyDown(Key.ALT).sendKeys(Key.ARROW_UP).keyUp(Key.ALT).perform();
+  await esperar(250);
+  await d.actions().sendKeys(Key.ESCAPE).perform(); await esperar(200);
+  assert.deepEqual(await idsPagina(), idsAntes, 'Alt+Up modificó la página durante Vista previa');
+
   await d.executeScript(`const previo = document.createElement('button'); previo.id='vp-inerte-previo'; previo.inert=true; document.body.append(previo);`);
   await d.findElement(By.css('#btn-vista-previa')).sendKeys(Key.ENTER); await esperar(700);
   assert.equal(await foco(), 'vp-ojo', 'el foco inicial no está en Volver');

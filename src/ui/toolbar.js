@@ -87,10 +87,11 @@ export function initToolbar(host) {
   $('#btn-ia-pegar').addEventListener('click', abrirDialogoPlan);
   $('#btn-masa').addEventListener('click', abrirDialogoMasa); // páginas en masa: plantilla + hoja CSV → ZIP (ui/masa.js)
 
-  // Menú Archivo: se cierra al elegir algo, al hacer clic fuera o con Esc
+  // Menú Archivo: se cierra al elegir algo, al salir con el foco o el puntero, o con Esc
   const menu = $('#menu-archivo');
   menu.addEventListener('click', (e) => { if (e.target.closest('.menu-caja button')) menu.open = false; });
   document.addEventListener('pointerdown', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener('focusout', (e) => { if (menu.open && !menu.contains(e.relatedTarget)) menu.open = false; });
   menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
   $('#btn-nuevo').addEventListener('click', () => abrirGaleria('nueva'));

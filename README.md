@@ -71,4 +71,6 @@ Explore the [feature catalog](https://webedithor.m3nt41.com/features) and choose
 
 [Report a bug](https://github.com/m3nt41/webedithor/issues/new?template=bug_report.yml) or share an idea in English or Spanish.
 
+If you like WebEdiThor, consider giving the project a star on GitHub.
+
 [Website](https://webedithor.m3nt41.com/) · [WebEdiThor Arena](https://github.com/m3nt41/Arena-WebEdiThor-competition) · [MIT license](LICENSE)

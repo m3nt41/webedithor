@@ -71,4 +71,6 @@ Explorá el [catálogo de funciones](https://webedithor.m3nt41.com/funciones) y 
 
 Podés [reportar un error](https://github.com/m3nt41/webedithor/issues/new?template=bug_report.yml) o compartir una idea en español o en inglés.
 
+Si te gusta WebEdiThor, podés darle una estrella al proyecto en GitHub.
+
 [Sitio web](https://webedithor.m3nt41.com/) · [WebEdiThor Arena](https://github.com/m3nt41/Arena-WebEdiThor-competition) · [Licencia MIT](LICENSE)

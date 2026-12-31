@@ -175,6 +175,30 @@ test('export: produce un HTML completo igual al del exportador del editor', asyn
   } finally { limpiar(d); }
 });
 
+test('check, export y publish conservan las tarjetas ampliables', () => {
+  const d = carpeta();
+  try {
+    const grid = nodo('container', { children: ['Casa', 'Jardín'].map(text =>
+      nodo('container', { children: [nodo('text', { content: { text } })] })) });
+    grid.animation = { agrandar: { effect: 'ancha', vel: 'lento' } };
+    const page = nodo('page', { children: [nodo('section', { children: [grid] })] });
+    const input = join(d, 'page.json');
+    const out = join(d, 'page.html');
+    const site = join(d, 'site');
+    writeFileSync(input, JSON.stringify({ app: 'editor-landings', version: 1, page }));
+    const check = run(['check', input, '--strict']);
+    assert.equal(check.status, 0, check.stdout + check.stderr);
+    const result = run(['export', input, '-o', out]);
+    assert.equal(result.status, 0, result.stderr);
+    const html = readFileSync(out, 'utf8');
+    assert.equal(html.match(/data-ag="960\|500"/g)?.length, 2);
+    assert.match(html, /\.showModal\(/);
+    const published = run(['publish', input, '--out', site]);
+    assert.equal(published.status, 0, published.stderr);
+    assert.equal(readFileSync(join(site, 'index.html'), 'utf8'), html);
+  } finally { limpiar(d); }
+});
+
 test('export y publish conservan el scroll adaptativo y la pausa de la marquesina', async () => {
   const { createPage, createBlock } = await import('../src/lib/editor.js');
   const d = carpeta();

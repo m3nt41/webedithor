@@ -4,9 +4,15 @@ A companion for the [WebEdiThor](https://github.com/m3nt41/webedithor) visual ed
 
 No runtime dependencies: just Node.js 20.19+. The package bundles the editor's plan importer, validator, blocks and exporter, along with the compiled editor in English and Spanish for `dev`.
 
-## What's new in 0.9.0
+## What's new in 0.10.0
 
-The bundled editor includes the updated canvas, direct resizing, drag-and-drop imports and the Candela template. Both `export` and `publish` use adaptive scrolling and the updated marquee behavior. See the [changelog](https://github.com/m3nt41/webedithor/blob/main/cli/CHANGELOG.md) and [interactive feature catalog](https://webedithor.m3nt41.com/features).
+Open a card or photo over its gallery without shifting the other items. In `dev`, select the list container, choose **Animation → Expandable cards** and try it in Preview. In JSON, add the following property to the container or merge `agrandar` into its existing animation settings.
+
+```json
+{ "animation": { "agrandar": { "effect": "normal", "vel": "medio" } } }
+```
+
+Choose `normal` for a 640 px dialog or `ancha` for 960 px. Both fit narrower screens. Press Escape to close the dialog and return focus to the item. [Try the examples](https://webedithor.m3nt41.com/features#anim-agrandar) or [read the changelog](https://github.com/m3nt41/webedithor/blob/main/cli/CHANGELOG.md).
 
 ## Try it
 

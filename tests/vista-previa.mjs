@@ -74,9 +74,28 @@ try {
   // 4a. La capa es modal para el teclado: el editor no recibe Tab/Mayús+Tab,
   // el iframe conserva su navegación y solo se restauran los estados inert propios de la capa.
   await d.findElement(By.css('#vp-ojo')).click(); await esperar(200);
+  const foco = () => d.executeScript('return document.activeElement.id');
+  // T no debe cambiar los tiradores desde la barra de Vista previa, ni siquiera en localStorage.
+  const tiradores = () => d.executeScript(`return [
+    document.querySelector('#btn-tiradores').getAttribute('aria-pressed'),
+    localStorage.getItem('editor-landings:tiradores')
+  ]`);
+  for (const cerrar of [Key.ESCAPE, Key.ENTER]) {
+    const antes = await tiradores();
+    await d.findElement(By.css('#btn-vista-previa')).sendKeys(Key.ENTER);
+    assert.equal(await foco(), 'vp-ojo');
+    await d.actions().sendKeys('t').perform();
+    assert.deepEqual(await tiradores(), antes, 'T cambió los tiradores durante la vista previa');
+    await d.actions().sendKeys(cerrar).perform();
+    assert.equal(await foco(), 'btn-vista-previa');
+    assert.deepEqual(await tiradores(), antes, 'cambió la preferencia al cerrar');
+    // En el editor T vuelve a funcionar y deja el estado contrario para la segunda vuelta.
+    await d.actions().sendKeys('t').perform();
+    assert.deepEqual(await tiradores(), antes[0] === 'true' ? ['false', '0'] : ['true', '1']);
+  }
+
   await d.executeScript(`const previo = document.createElement('button'); previo.id='vp-inerte-previo'; previo.inert=true; document.body.append(previo);`);
   await d.findElement(By.css('#btn-vista-previa')).sendKeys(Key.ENTER); await esperar(700);
-  const foco = () => d.executeScript('return document.activeElement.id');
   assert.equal(await foco(), 'vp-ojo', 'el foco inicial no está en Volver');
   assert.equal(await d.executeScript(`return document.querySelector('#app').inert`), true, 'el editor sigue activo debajo de la capa');
   assert.equal(await d.executeScript(`return document.querySelector('#vista-previa').getAttribute('aria-modal')`), 'true', 'falta semántica modal');

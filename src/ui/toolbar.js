@@ -9,7 +9,7 @@ import { walk } from '../core/tree.js';
 import { mutate, getState, subscribe, undo, redo, puedeDeshacer, puedeRehacer, setViewMode, replacePage, select } from '../core/store.js';
 import { abrirGaleria, guardarComoPlantilla } from './galeria.js';
 import { exportHTML, descargar } from '../export/exporter.js';
-import { abrirVistaPrevia } from './vistaprevia.js';
+import { abrirVistaPrevia, vistaPreviaAbierta } from './vistaprevia.js';
 import { toast, copiarGuia, copiarInstruccion, abrirDialogoPlan } from './plania.js';
 import { abrirDialogoMasa } from './masa.js';
 import { lotesDisponibles } from '../core/masa.js';
@@ -165,6 +165,7 @@ export function initToolbar(host) {
   // y sin Ctrl/Alt/Meta no es atajo del navegador (Ctrl+T sería "pestaña nueva"; la T sola no hace nada en Firefox ni Chrome).
   document.addEventListener('keydown', (e) => {
     if (e.key.toLowerCase() !== 't' || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.repeat) return;
+    if (vistaPreviaAbierta()) return;
     const t = e.target;
     if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.closest?.('dialog[open]')) return;
     e.preventDefault();

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas ampliables · WebEdiThor</title>
+<style>
+*{box-sizing:border-box}body{margin:0}img{max-width:100%;display:block}
+.n0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#0d2b33;background:#ffffff;min-height:100vh}
+.n1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#ffffff;color:#0d2b33}
+.n2{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n3{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#4a6670}
+.n4{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;width:100%}
+.n5{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5f6;border:1px solid #d3e3e6;border-radius:16px}
+.n6{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.n7{margin:0;font-family:"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-0.015em}
+.n8{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5f6;border:1px solid #d3e3e6;border-radius:16px}
+.n9{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.n10{margin:0;font-family:"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-0.015em}
+.n11{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5f6;border:1px solid #d3e3e6;border-radius:16px}
+.n12{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.n13{margin:0;font-family:"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-0.015em}
+.n14{display:flex;flex-direction:column;gap:12px;min-width:0}
+.n15{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#4a6670}
+.n16{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;width:100%}
+.n17{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.n18{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.n19{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+@media (max-width:768px){
+.n1{padding:36px 20px}
+.n4{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+.n16{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+}
+.ag-lista{cursor:zoom-in}.ag-lista:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html:has(dialog.ag[open]){overflow:hidden}
+dialog.ag{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;max-width:94vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog.ag::backdrop{background:rgba(10,12,18,.74)}
+@keyframes ag-entrada{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){dialog.ag[open]::backdrop{animation:ag-entrada var(--ag-entrada,420ms) ease-in-out}}
+dialog.ag>button{display:block;position:sticky;top:0;z-index:1;margin:0 0 8px auto;width:44px;height:44px;border:0;border-radius:50%;font:28px/1 system-ui;background:white;color:#171717;cursor:pointer}
+dialog.ag>button:focus-visible{outline:3px solid #2864ee;outline-offset:-4px}
+dialog.ag>[data-ag]{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;transform:none!important;animation:none!important;cursor:zoom-out}
+dialog.ag.ag-fondo>[data-ag]{background-color:var(--ag-fondo)}
+dialog.ag>img{object-fit:contain!important;max-height:calc(92dvh - 52px)!important;aspect-ratio:auto!important}
+</style>
+</head>
+<body>
+    <div class="n0">
+      <section class="n1">
+        <div class="n2">
+          <p class="n3">Detalle (640 px)</p>
+          <div class="n4">
+            <div class="n5" data-ag="640|300">
+              <img class="n6" src="/plantillas/bruma/bruma-fachada.webp" alt="Casa Bruma">
+              <h3 class="n7">Casa Bruma</h3>
+            </div>
+            <div class="n8" data-ag="640|300">
+              <img class="n9" src="/plantillas/bruma/bruma-balcon.webp" alt="Balcón">
+              <h3 class="n10">Balcón</h3>
+            </div>
+            <div class="n11" data-ag="640|300">
+              <img class="n12" src="/plantillas/bruma/bruma-jardin.webp" alt="Vista al jardín">
+              <h3 class="n13">Vista al jardín</h3>
+            </div>
+          </div>
+        </div>
+        <div class="n14">
+          <p class="n15">Panorámica (960 px)</p>
+          <div class="n16">
+            <img class="n17" data-ag="960|300" src="/plantillas/bruma/bruma-fachada.webp" alt="Casa Bruma">
+            <img class="n18" data-ag="960|300" src="/plantillas/bruma/bruma-balcon.webp" alt="Balcón">
+            <img class="n19" data-ag="960|300" src="/plantillas/bruma/bruma-jardin.webp" alt="Vista al jardín">
+          </div>
+        </div>
+      </section>
+    </div>
+<script>
+(function agrandar() {
+  if (!window.HTMLDialogElement?.prototype.showModal) return;
+  const en = document.documentElement.lang.startsWith('en');
+  const controles = 'a,button,input,select,textarea,label,[contenteditable],[data-dg],[role="button"]';
+  for (const el of document.querySelectorAll('[data-ag]:not(.ag-lista)')) {
+    const [ancho, ms] = el.dataset.ag.split('|').map(Number);
+    const nombre = el.alt || el.querySelector('h1,h2,h3,h4,h5,h6')?.textContent ||
+      el.textContent.trim().slice(0, 80) || el.querySelector('img')?.alt || (en ? 'Card' : 'Tarjeta');
+    function preparar() {
+      el.classList.add('ag-lista');
+      el.tabIndex = 0;
+      el.setAttribute('role', el.querySelector(controles) ? 'group' : 'button');
+      el.setAttribute('aria-haspopup', 'dialog');
+      el.setAttribute('aria-label', (en ? 'Expand: ' : 'Ampliar: ') + nombre);
+    }
+    preparar();
+    function abrir() {
+      if (el.closest('dialog.ag')) return;
+      const raiz = document.documentElement;
+      const gutter = raiz.style.scrollbarGutter;
+      const dialogo = document.createElement('dialog');
+      dialogo.className = 'ag';
+      dialogo.setAttribute('data-lenis-prevent', '');
+      dialogo.setAttribute('aria-label', nombre);
+      dialogo.style.width = ancho + 'px';
+      const cerrar = document.createElement('button');
+      cerrar.type = 'button';
+      cerrar.textContent = '×';
+      cerrar.setAttribute('aria-label', en ? 'Close' : 'Cerrar');
+      // La miniatura evita el destello de un hueco vacío al empezar el fundido.
+      const miniatura = el.cloneNode(true);
+      miniatura.inert = true;
+      miniatura.setAttribute('aria-hidden', 'true');
+      for (const n of [miniatura, ...miniatura.querySelectorAll('[id],[name],[data-ag]')]) {
+        n.removeAttribute('id');
+        n.removeAttribute('name');
+        n.removeAttribute('data-ag');
+      }
+      const estilo = getComputedStyle(el);
+      // Si la tarjeta era transparente, conservar el fondo sobre el que se leía.
+      if (el.tagName !== 'IMG' && estilo.backgroundColor === 'rgba(0, 0, 0, 0)') {
+        let fondo = el.parentElement;
+        while (fondo && getComputedStyle(fondo).backgroundColor === 'rgba(0, 0, 0, 0)') fondo = fondo.parentElement;
+        dialogo.classList.add('ag-fondo');
+        dialogo.style.setProperty('--ag-fondo', fondo ? getComputedStyle(fondo).backgroundColor : 'white');
+      }
+      dialogo.style.font = estilo.font;
+      dialogo.style.color = estilo.color;
+      dialogo.style.textAlign = estilo.textAlign;
+      el.replaceWith(miniatura);
+      dialogo.append(cerrar, el);
+      document.body.append(dialogo);
+      el.tabIndex = -1;
+      // Dentro del diálogo se puede leer el contenido completo, incluidos títulos y enlaces.
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+      el.removeAttribute('aria-haspopup');
+      dialogo.addEventListener('close', () => {
+        raiz.style.scrollbarGutter = gutter;
+        miniatura.replaceWith(el);
+        preparar();
+        dialogo.remove();
+        el.focus({ preventScroll: true });
+      });
+      // Escape pertenece al diálogo antes que al atajo global de Vista previa.
+      dialogo.addEventListener('keydown', e => {
+        if (e.key === 'Escape') e.stopPropagation();
+      });
+      dialogo.addEventListener('click', e => {
+        if (e.target === dialogo || e.target === cerrar) dialogo.close();
+        else if (e.target.closest('a[href^="#"]')) dialogo.close();
+      });
+      if (innerWidth > raiz.clientWidth) raiz.style.scrollbarGutter = 'stable';
+      const entrada = ms * 1.4;
+      dialogo.style.setProperty('--ag-entrada', entrada + 'ms');
+      dialogo.showModal();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dialogo.animate({ opacity: [0, 1] }, { duration: entrada, easing: 'cubic-bezier(.3,0,.25,1)' });
+        dialogo.animate({ clipPath: ['inset(6% 12% round 20px)', 'inset(0 round 0px)'] },
+          { duration: ms, easing: 'ease-out' });
+      }
+    }
+    el.addEventListener('click', e => {
+      const control = e.target.closest(controles);
+      if (e.target.closest('[data-ag]') !== el || (control && control !== el && el.contains(control))) return;
+      if (window.getSelection()?.isCollapsed === false) return;
+      const abierto = el.parentElement;
+      if (abierto.matches('dialog.ag')) abierto.close();
+      else abrir();
+    });
+    el.addEventListener('keydown', e => {
+      if (e.target !== el || el.tabIndex < 0 || !['Enter', ' '].includes(e.key)) return;
+      e.preventDefault();
+      abrir();
+    });
+  }
+})();
+</script>
+</body>
+</html>

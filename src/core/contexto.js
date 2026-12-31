@@ -40,7 +40,7 @@ export function pareceTarjeta(nodo, padre) {
 }
 
 // Efectos que ORGANIZAN una lista (la caja coloca a sus hijos): solo uno a la vez
-export const EFECTOS_LISTA = ['carrusel', 'mazo', 'filtro', 'acordeon', 'pestanas', 'historia'];
+export const EFECTOS_LISTA = ['carrusel', 'mazo', 'filtro', 'acordeon', 'agrandar', 'pestanas', 'historia'];
 const puesto = (nodo, id) => { const v = nodo?.animation?.[id]; return Array.isArray(v) ? v.length > 0 : !!v; };
 
 /**
@@ -50,7 +50,9 @@ const puesto = (nodo, id) => { const v = nodo?.animation?.[id]; return Array.isA
 export function ofreceAnim(id, nodo, { padre = null } = {}) {
   if (EFECTOS_LISTA.includes(id)) {
     if (!esLista(nodo)) return false; // una tarjeta suelta no es una lista
-    if (EFECTOS_LISTA.some((o) => o !== id && puesto(nodo, o))) return false; // ya la organiza otro efecto
+    // El filtro puede seguir organizando la lista mientras la ampliación se abre por encima.
+    const compatible = o => (id === 'agrandar' && o === 'filtro') || (id === 'filtro' && o === 'agrandar');
+    if (EFECTOS_LISTA.some((o) => o !== id && !compatible(o) && puesto(nodo, o))) return false; // ya la organiza otro efecto
     if (nodo.styles?.base?.apilar === 'si') return false; // superpuestos: los hijos ya están en la misma celda
     return true;
   }

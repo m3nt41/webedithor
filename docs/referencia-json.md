@@ -241,6 +241,14 @@ Principal: `effect`. Por defecto: `{"effect":"una","primera":"si","icono":"flech
 - Nota: Esto ya es una marquesina, un carrusel, un mazo, una galería con filtro o tiene lo de dentro superpuesto: no puede ser también un acordeón.
 - Nota: Dentro hacen falta cajas (contenedores) con la pregunta primero (un título o un texto) y la respuesta después.
 
+### `agrandar` — Tarjetas ampliables
+
+En: `container`.
+Principal: `effect`. Por defecto: `{"effect":"normal","vel":"medio"}`.
+- `effect` (Ancho al abrir): «vacío» = apagado · `normal` (Detalle (640 px)) · `ancha` (Panorámica (960 px))
+- `vel` (Velocidad): `rapido` (Rápida) · `medio` (Medio) · `lento` (Lenta)
+- Nota: Usa una lista de contenedores o imágenes sin otro efecto que controle su posición.
+
 ### `pestanas` — Pestañas
 
 En: `container`.

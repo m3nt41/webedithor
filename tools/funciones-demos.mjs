@@ -120,6 +120,15 @@ const ANIM = {
       anim(caja('Galería', { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '14px' }, cats.map((c, i) => anim(img(i + k, { aspectRatio: '1 / 1' }, 500), { filtroitem: { cats: c } }))), { filtro: { effect: v, todos: 'Todo' } })], k ? E.MODOS.claro2 : MC);
   }),
   acordeon: () => [sec([rejilla(opcionesDe('acordeon').map(([v, l]) => celda(l, anim(caja('Acordeón', {}, T.preguntas.map(([q, r]) => caja('Pregunta', { gap: '8px', padding: '16px 0', borderBottom: `1px solid ${MC.linea}` }, [tit(q, 3, { fontSize: '19px' }), txt(r, { color: MC.sec })]))), { acordeon: { effect: v, primera: 'si', icono: v === 'una' ? 'flecha' : 'mas' } }))), 2)])],
+  agrandar: () => [sec(opcionesDe('agrandar').map(([effect, label]) => {
+    const fotos = [['fachada', 'Casa Bruma'], ['balcon', 'Balcón'], ['jardin', 'Vista al jardín']];
+    const tarjetas = fotos.map(([archivo, alt]) => {
+      const foto = n('image', { content: { src: '/plantillas/bruma/bruma-' + archivo + '.webp', alt },
+        styles: { width: '100%', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: '12px' } });
+      return effect === 'ancha' ? foto : tarjeta([foto, tit(alt, 3, { fontSize: '18px' })], { padding: '12px' });
+    });
+    return celda(label, anim(rejilla(tarjetas), { agrandar: { effect } }));
+  }))],
   pestanas: () => [sec([rejilla(opcionesDe('pestanas').map(([v, l], k) => celda(l, anim(caja('Pestañas', {}, T.pestanas.map(([nom, t2], i) => caja('Pestaña', { gap: '12px' }, [txt(nom), caja('Contenido', { gap: '10px', paddingTop: '8px' }, [img(i + k * 3, { aspectRatio: '16 / 9' }, 600), txt(t2, { color: MC.sec })])]))), { pestanas: { effect: v } }))), 2)])],
   // sin franjas vacías: debajo, tarjetas con texto (la excepción de la regla) y fotos que se enderezan al bajar
   tresd: () => [sec([aviso('Desplázate para ver cómo las fotos recuperan su posición.')], MC, { minHeight: '70vh', justifyContent: 'flex-end' }),
@@ -218,7 +227,8 @@ export function muestraExtra(id) {
 // ---------- qué aspecto lleva cada muestra ----------
 // En el orden del catálogo (animaciones, extras, bloques), uno tras otro: dos muestras seguidas nunca se visten igual.
 function ponerAspecto(clave) {
-  const orden = [...GRUPOS_ANIM.filter((g) => ANIM[g.id]).map((g) => `a:${g.id}`), ...EXTRAS_IDS.map((x) => `e:${x}`), ...BLOCKS.map((b) => `b:${b.id}`)];
+  // Bruma usa sus propias fotos. No desplazar los temas de las muestras existentes.
+  const orden = [...GRUPOS_ANIM.filter((g) => ANIM[g.id] && g.id !== 'agrandar').map((g) => `a:${g.id}`), ...EXTRAS_IDS.map((x) => `e:${x}`), ...BLOCKS.map((b) => `b:${b.id}`)];
   A = ASPECTOS[Math.max(0, orden.indexOf(clave)) % ASPECTOS.length];
   T = A.textos;
 }

@@ -126,7 +126,7 @@ for (const [lang, ruta] of [['en', '/features'], ['es', '/funciones']]) {
     assert.equal(section.match(/class="stage"/g)?.length, options.length);
     for (const [effect] of options) assert.ok(section.includes('fx-' + id + '-' + effect));
   }
-  for (const id of ['carrusel','mazo','filtro','acordeon','pestanas','marquesina','marquesina-block']) {
+  for (const id of ['carrusel','mazo','filtro','acordeon','agrandar','pestanas','marquesina','marquesina-block']) {
     assert.ok(html.includes(`data-component="${id}"`), id);
   }
   if (lang === 'en') {

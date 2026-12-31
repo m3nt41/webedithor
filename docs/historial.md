@@ -643,3 +643,15 @@ La [revisión de las plantillas](plantillas.md) recoge el inventario, los hallaz
 
 Se verificó el recorrido Barva → vista previa de Trazo → Usar plantilla en Chrome con ambos idiomas, incluida la vuelta con Deshacer, Rehacer y la aplicación de una plantilla personal. En Firefox pasaron las 38 comprobaciones de la galería.
 La suite completa (`npm run test:todo`) pasó los 83 grupos, sin fallos ni omisiones.
+
+## 2026-12-31 — Tarjetas ampliables
+
+En el panel Animación, selecciona el contenedor de una lista de tarjetas o fotos y activa «Tarjetas ampliables». Elige Detalle (640 px) o Panorámica (960 px) y una velocidad. Ambos tamaños se limitan al espacio disponible. El lienzo sigue sirviendo para editar los elementos. La interacción se prueba en Vista previa o en el HTML exportado.
+
+La versión archivada en `f95da3f` cambiaba las columnas de la cuadrícula. Esta abre el elemento original en un diálogo nativo y mantiene una miniatura inerte en su sitio. El fundido del fondo y el recorte de entrada evitan escalar texto. Se respeta la preferencia de movimiento reducido. Los enlaces y botones conservan su función. Tab y Enter o Espacio abren la tarjeta. Escape cierra primero la tarjeta y devuelve el foco sin salir de Vista previa.
+
+El grupo `agrandar` admite una galería con filtro. Se omite en carruseles, mazos, acordeones, pestañas, historias, marquesinas y capas superpuestas. El exportador solo añade su CSS y su script si hay elementos ampliables. La prueba de regresión está en [tests/agrandar.mjs](../tests/agrandar.mjs).
+
+La entrada elegida conserva la miniatura visible. A velocidad media el fondo y la tarjeta aparecen en 420 ms, mientras que el recorte mantiene sus 300 ms. El cierre es inmediato. No se añadió un selector de versiones al editor.
+
+La ejecución de `npm run test:todo` (84 grupos, sin fallos ni omisiones) empezó antes del ajuste del fundido. La prueba de Firefox del HTML exportado ya comprobó la miniatura inerte. Se compararon aparte ambas entradas en Chrome y se recompiló el editor con la elegida. La CLI local pasó sus 17 pruebas antes del ajuste.

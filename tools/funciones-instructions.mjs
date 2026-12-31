@@ -41,11 +41,16 @@ const copy = new Map(Object.entries({
 export function translateDemo(page, id, english) {
   if (id.startsWith('bloque-')) return false;
   const labels = new Map();
+  if (id === 'agrandar') {
+    labels.set('Balcón', 'Balcony');
+    labels.set('Vista al jardín', 'Garden view');
+  }
   if (!id.startsWith('extra-')) {
     for (const [, label] of opcionesDe(id)) labels.set(label, english(label, id));
   }
   let i = 0, changed = false;
   function visit(node) {
+    if (id === 'agrandar' && labels.has(node.content.alt)) node.content.alt = labels.get(node.content.alt);
     const text = node.content.text;
     if (text) {
       let translation = labels.get(text) ?? copy.get(text);

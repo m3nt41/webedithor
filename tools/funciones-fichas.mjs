@@ -80,6 +80,9 @@ export const ANIM = {
   'acordeon:una': { cuando: 'Preguntas frecuentes: al abrir una se cierra la otra.' },
   'acordeon:varias': { cuando: 'Información de consulta (horarios por local, condiciones) que se quiere comparar.' },
 
+  agrandar: 'Haz clic en una tarjeta para verla sobre la página. Ciérrala con Escape o tocando fuera.',
+  'agrandar:normal': { cuando: 'Abre una ficha de producto sin perder tu lugar en la lista.' },
+  'agrandar:ancha': { cuando: 'Muestra una foto horizontal con más detalle.' },
   pestanas: 'Varias cajas que comparten el mismo sitio; botones arriba para cambiar.',
   'pestanas:linea': { cuando: 'Servicios o tratamientos con detalle: sobria, de despacho o clínica.' },
   'pestanas:pildoras': { cuando: 'Cartas por categoría o planes: más de tienda o cafetería.' },

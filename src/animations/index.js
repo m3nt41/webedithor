@@ -10,6 +10,8 @@ import mazoGrupo from './mazo.js';
 import carruselGrupo from './carrusel.js';
 import filtroGrupo, { filtroItem } from './filtro.js';
 import acordeonGrupo from './acordeon.js';
+import agrandarGrupo from './agrandar.js';
+export { atributoAgrandar, paginaUsaAgrandar, CSS_AGRANDAR, SCRIPT_AGRANDAR } from './agrandar.js';
 import pestanasGrupo from './pestanas.js';
 import historiaGrupo from './historia.js';
 import tresdGrupo from './tresd.js';
@@ -54,6 +56,7 @@ export const GRUPOS_ANIM = [
   { ...mazoGrupo, tipos: ['container'] },
   { ...filtroGrupo, tipos: ['container'] },
   { ...acordeonGrupo, tipos: ['container'] },
+  { ...agrandarGrupo, tipos: ['container'] },
   { ...pestanasGrupo, tipos: ['container'] },
   { ...historiaGrupo, tipos: ['container'] }, // escenas nuevas: tarjetas que se apilan, foto fija, foto que se destapa
   // 3D: fotos e iconos, los cuatro efectos; contenedores, solo "con el ratón" (ver tresd.js)

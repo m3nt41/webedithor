@@ -244,7 +244,7 @@
 <div id="directory">
   <label hidden class="search"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg><input type="search" placeholder="Buscar funciones" aria-label="Buscar funciones"><kbd>/</kbd></label>
   <nav aria-label="Funciones">
-    <details class="category" open><summary>Animaciones<span>15</span></summary>
+    <details class="category" open><summary>Animaciones<span>16</span></summary>
   <a href="#anim-appear">Al aparecer</a>
 <a href="#anim-hover">Al pasar el mouse</a>
 <a href="#anim-press">Al presionar</a>
@@ -254,6 +254,7 @@
 <a href="#anim-mazo">Mazo de cartas</a>
 <a href="#anim-filtro">Galería con filtro</a>
 <a href="#anim-acordeon">Acordeón (preguntas)</a>
+<a href="#anim-agrandar">Tarjetas ampliables</a>
 <a href="#anim-pestanas">Pestañas</a>
 <a href="#anim-tresd">3D</a>
 <a href="#anim-filtroitem">Categoría del filtro</a>
@@ -1137,6 +1138,83 @@
   <h3 class="subtitle">Opciones (2)</h3><div class="fichas"><article class="ficha"><h3>Solo una</h3><code>&quot;acordeon&quot;: { &quot;effect&quot;: &quot;una&quot; }</code>
       <p>Preguntas frecuentes: al abrir una se cierra la otra.</p></article><article class="ficha"><h3>Varias</h3><code>&quot;acordeon&quot;: { &quot;effect&quot;: &quot;varias&quot; }</code>
       <p>Información de consulta (horarios por local, condiciones) que se quiere comparar.</p></article></div>
+
+</section>
+<section class="grupo" id="anim-agrandar">
+  <header><div class="feature-bar"><p class="sup">Animaciones / <code>agrandar</code></p><a class="proposal" href="https://github.com/m3nt41/webedithor/issues/new?template=feature_request.yml&amp;kind=Improve+an+existing+feature&amp;feature=Tarjetas+ampliables+%C2%B7+https%3A%2F%2Fwebedithor.m3nt41.com%2Ffunciones%23anim-agrandar" target="_blank" rel="noopener">Proponer una mejora<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a></div><h2>Tarjetas ampliables</h2><p class="intro">Haz clic en una tarjeta para verla sobre la página. Ciérrala con Escape o tocando fuera.</p>
+  <details><summary>Ajustes y JSON</summary><p class="meta">Se aplica a · container · Ajustes · Velocidad</p><pre>&quot;animation&quot;: { &quot;agrandar&quot;: { &quot;effect&quot;: &quot;normal&quot; } }</pre></details></header>
+<div class="component" data-component="agrandar"><template>
+    <style>.demo-agrandar-0{font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;color:#0d2b33;background:#ffffff;min-height:0}
+.demo-agrandar-1{display:flex;flex-direction:column;gap:28px;padding:48px 40px;background:#ffffff;color:#0d2b33}
+.demo-agrandar-2{display:flex;flex-direction:column;gap:12px;min-width:0}
+.demo-agrandar-3{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#4a6670}
+.demo-agrandar-4{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;width:100%}
+.demo-agrandar-5{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5f6;border:1px solid #d3e3e6;border-radius:16px}
+.demo-agrandar-6{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.demo-agrandar-7{margin:0;font-family:"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-0.015em}
+.demo-agrandar-8{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5f6;border:1px solid #d3e3e6;border-radius:16px}
+.demo-agrandar-9{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.demo-agrandar-10{margin:0;font-family:"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-0.015em}
+.demo-agrandar-11{display:flex;flex-direction:column;gap:10px;padding:12px;background:#eef5f6;border:1px solid #d3e3e6;border-radius:16px}
+.demo-agrandar-12{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.demo-agrandar-13{margin:0;font-family:"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-0.015em}
+.demo-agrandar-14{display:flex;flex-direction:column;gap:12px;min-width:0}
+.demo-agrandar-15{margin:0;font-size:12px;line-height:1.5;letter-spacing:0.08em;text-transform:uppercase;color:#4a6670}
+.demo-agrandar-16{display:grid;flex-direction:column;grid-template-columns:repeat(3, minmax(0, 1fr));gap:28px;width:100%}
+.demo-agrandar-17{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.demo-agrandar-18{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+.demo-agrandar-19{width:100%;aspect-ratio:3 / 2;object-fit:cover;border-radius:12px}
+@media (max-width:768px){
+.demo-agrandar-1{padding:36px 20px}
+.demo-agrandar-4{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+.demo-agrandar-16{grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+}
+.ag-lista{cursor:zoom-in}.ag-lista:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html:has(dialog.ag[open]){overflow:hidden}
+dialog.ag{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;max-width:94vw;max-height:92vh;max-height:92dvh;overscroll-behavior:contain}
+dialog.ag::backdrop{background:rgba(10,12,18,.74)}
+@keyframes ag-entrada{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){dialog.ag[open]::backdrop{animation:ag-entrada var(--ag-entrada,420ms) ease-in-out}}
+dialog.ag>button{display:block;position:sticky;top:0;z-index:1;margin:0 0 8px auto;width:44px;height:44px;border:0;border-radius:50%;font:28px/1 system-ui;background:white;color:#171717;cursor:pointer}
+dialog.ag>button:focus-visible{outline:3px solid #2864ee;outline-offset:-4px}
+dialog.ag>[data-ag]{width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;transform:none!important;animation:none!important;cursor:zoom-out}
+dialog.ag.ag-fondo>[data-ag]{background-color:var(--ag-fondo)}
+dialog.ag>img{object-fit:contain!important;max-height:calc(92dvh - 52px)!important;aspect-ratio:auto!important}
+</style>
+    <div class="demo-agrandar-0">
+      <section class="demo-agrandar-1">
+        <div class="demo-agrandar-2">
+          <p class="demo-agrandar-3">Detalle (640 px)</p>
+          <div class="demo-agrandar-4">
+            <div class="demo-agrandar-5" data-ag="640|300">
+              <img loading="lazy" class="demo-agrandar-6" src="/plantillas/bruma/bruma-fachada.webp" alt="Casa Bruma">
+              <h3 class="demo-agrandar-7">Casa Bruma</h3>
+            </div>
+            <div class="demo-agrandar-8" data-ag="640|300">
+              <img loading="lazy" class="demo-agrandar-9" src="/plantillas/bruma/bruma-balcon.webp" alt="Balcón">
+              <h3 class="demo-agrandar-10">Balcón</h3>
+            </div>
+            <div class="demo-agrandar-11" data-ag="640|300">
+              <img loading="lazy" class="demo-agrandar-12" src="/plantillas/bruma/bruma-jardin.webp" alt="Vista al jardín">
+              <h3 class="demo-agrandar-13">Vista al jardín</h3>
+            </div>
+          </div>
+        </div>
+        <div class="demo-agrandar-14">
+          <p class="demo-agrandar-15">Panorámica (960 px)</p>
+          <div class="demo-agrandar-16">
+            <img loading="lazy" class="demo-agrandar-17" data-ag="960|300" src="/plantillas/bruma/bruma-fachada.webp" alt="Casa Bruma">
+            <img loading="lazy" class="demo-agrandar-18" data-ag="960|300" src="/plantillas/bruma/bruma-balcon.webp" alt="Balcón">
+            <img loading="lazy" class="demo-agrandar-19" data-ag="960|300" src="/plantillas/bruma/bruma-jardin.webp" alt="Vista al jardín">
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </template></div>
+  <h3 class="subtitle">Opciones (2)</h3><div class="fichas"><article class="ficha"><h3>Detalle (640 px)</h3><code>&quot;agrandar&quot;: { &quot;effect&quot;: &quot;normal&quot; }</code>
+      <p>Abre una ficha de producto sin perder tu lugar en la lista.</p></article><article class="ficha"><h3>Panorámica (960 px)</h3><code>&quot;agrandar&quot;: { &quot;effect&quot;: &quot;ancha&quot; }</code>
+      <p>Muestra una foto horizontal con más detalle.</p></article></div>
 
 </section>
 <section class="grupo" id="anim-pestanas">
@@ -3102,6 +3180,103 @@ const examples = {
     coloca(0);
   });
 })(["Anterior","Siguiente","Carta","de"]); },
+  agrandar() { (function agrandar() {
+  if (!window.HTMLDialogElement?.prototype.showModal) return;
+  const en = document.documentElement.lang.startsWith('en');
+  const controles = 'a,button,input,select,textarea,label,[contenteditable],[data-dg],[role="button"]';
+  for (const el of document.querySelectorAll('[data-ag]:not(.ag-lista)')) {
+    const [ancho, ms] = el.dataset.ag.split('|').map(Number);
+    const nombre = el.alt || el.querySelector('h1,h2,h3,h4,h5,h6')?.textContent ||
+      el.textContent.trim().slice(0, 80) || el.querySelector('img')?.alt || (en ? 'Card' : 'Tarjeta');
+    function preparar() {
+      el.classList.add('ag-lista');
+      el.tabIndex = 0;
+      el.setAttribute('role', el.querySelector(controles) ? 'group' : 'button');
+      el.setAttribute('aria-haspopup', 'dialog');
+      el.setAttribute('aria-label', (en ? 'Expand: ' : 'Ampliar: ') + nombre);
+    }
+    preparar();
+    function abrir() {
+      if (el.closest('dialog.ag')) return;
+      const raiz = document.documentElement;
+      const gutter = raiz.style.scrollbarGutter;
+      const dialogo = document.createElement('dialog');
+      dialogo.className = 'ag';
+      dialogo.setAttribute('data-lenis-prevent', '');
+      dialogo.setAttribute('aria-label', nombre);
+      dialogo.style.width = ancho + 'px';
+      const cerrar = document.createElement('button');
+      cerrar.type = 'button';
+      cerrar.textContent = '×';
+      cerrar.setAttribute('aria-label', en ? 'Close' : 'Cerrar');
+      // La miniatura evita el destello de un hueco vacío al empezar el fundido.
+      const miniatura = el.cloneNode(true);
+      miniatura.inert = true;
+      miniatura.setAttribute('aria-hidden', 'true');
+      for (const n of [miniatura, ...miniatura.querySelectorAll('[id],[name],[data-ag]')]) {
+        n.removeAttribute('id');
+        n.removeAttribute('name');
+        n.removeAttribute('data-ag');
+      }
+      const estilo = getComputedStyle(el);
+      // Si la tarjeta era transparente, conservar el fondo sobre el que se leía.
+      if (el.tagName !== 'IMG' && estilo.backgroundColor === 'rgba(0, 0, 0, 0)') {
+        let fondo = el.parentElement;
+        while (fondo && getComputedStyle(fondo).backgroundColor === 'rgba(0, 0, 0, 0)') fondo = fondo.parentElement;
+        dialogo.classList.add('ag-fondo');
+        dialogo.style.setProperty('--ag-fondo', fondo ? getComputedStyle(fondo).backgroundColor : 'white');
+      }
+      dialogo.style.font = estilo.font;
+      dialogo.style.color = estilo.color;
+      dialogo.style.textAlign = estilo.textAlign;
+      el.replaceWith(miniatura);
+      dialogo.append(cerrar, el);
+      document.body.append(dialogo);
+      el.tabIndex = -1;
+      // Dentro del diálogo se puede leer el contenido completo, incluidos títulos y enlaces.
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+      el.removeAttribute('aria-haspopup');
+      dialogo.addEventListener('close', () => {
+        raiz.style.scrollbarGutter = gutter;
+        miniatura.replaceWith(el);
+        preparar();
+        dialogo.remove();
+        el.focus({ preventScroll: true });
+      });
+      // Escape pertenece al diálogo antes que al atajo global de Vista previa.
+      dialogo.addEventListener('keydown', e => {
+        if (e.key === 'Escape') e.stopPropagation();
+      });
+      dialogo.addEventListener('click', e => {
+        if (e.target === dialogo || e.target === cerrar) dialogo.close();
+        else if (e.target.closest('a[href^="#"]')) dialogo.close();
+      });
+      if (innerWidth > raiz.clientWidth) raiz.style.scrollbarGutter = 'stable';
+      const entrada = ms * 1.4;
+      dialogo.style.setProperty('--ag-entrada', entrada + 'ms');
+      dialogo.showModal();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        dialogo.animate({ opacity: [0, 1] }, { duration: entrada, easing: 'cubic-bezier(.3,0,.25,1)' });
+        dialogo.animate({ clipPath: ['inset(6% 12% round 20px)', 'inset(0 round 0px)'] },
+          { duration: ms, easing: 'ease-out' });
+      }
+    }
+    el.addEventListener('click', e => {
+      const control = e.target.closest(controles);
+      if (e.target.closest('[data-ag]') !== el || (control && control !== el && el.contains(control))) return;
+      if (window.getSelection()?.isCollapsed === false) return;
+      const abierto = el.parentElement;
+      if (abierto.matches('dialog.ag')) abierto.close();
+      else abrir();
+    });
+    el.addEventListener('keydown', e => {
+      if (e.target !== el || el.tabIndex < 0 || !['Enter', ' '].includes(e.key)) return;
+      e.preventDefault();
+      abrir();
+    });
+  }
+})(); },
   acordeon() { (function acordeon() {
   const MS = { rapido: 220, medio: 320, lento: 480 };
   const CURVA = 'cubic-bezier(.22,1,.36,1)';

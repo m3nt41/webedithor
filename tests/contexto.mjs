@@ -33,6 +33,7 @@ t('efectos de lista: solo en cajas con lista, uno a la vez, y esa caja no se arr
     assert.equal(ofreceAnim(id, padreDe(serv, tarjeta), C), true, `${id} en la caja de tarjetas`);
   }
   const fotos = buscar(createBlock('gallery', 'filtro'), (n) => n.animation?.filtro);
+  assert.equal(ofreceAnim('agrandar', fotos, C), true, 'el filtro permite ampliar una foto');
   assert.equal(ofreceAnim('carrusel', fotos, C), false, 'ya la organiza el filtro');
   assert.equal(ofreceAnim('mazo', fotos, C), false);
   const historia = buscar(createBlock('scene', 'fija'), (n) => n.animation?.historia);

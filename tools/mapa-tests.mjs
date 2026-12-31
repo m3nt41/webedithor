@@ -60,14 +60,14 @@ export const MAPA = {
   // ---- Inspector y controles visuales ----
   'src/ui/controles.js': ['controles', 'inspector'],
   'src/ui/fields.js': ['lienzo-quieto', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado'],
-  'src/ui/inspector.js': ['contexto', 'reparto', 'este-bloque', 'bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'estilos-pagina', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'panel-animacion'],
+  'src/ui/inspector.js': ['agrandar', 'contexto', 'reparto', 'este-bloque', 'bloque', 'historias', 'mover', 'cruceta', 'arreglos-auditoria', 'tareas-basicas', 'escena-paso', 'imagen-elemento', 'seo-pagina', 'controles', 'inspector', 'inspector-niveles', 'inspector-inventario', 'inspector-acordeon', 'inspector-page-plano', 'inspector-page-espaciado', 'estilos-pagina', 'marquesina-ui', 'rebote-inspector', 'sliders-arrastre', 'undo-sliders', 'copiar-efectos', 'panel-animacion'],
   'src/ui/tiradores.js': ['tiradores', 'tiradores-interruptor', 'rebote-inspector', 'lienzo-vw'],
   'src/ui/gestos-lienzo.js': ['tiradores', 'tiradores-interruptor', 'mover', 'cruceta', 'editor-file', 'lienzo-vw'],
   'src/styles/gestos-lienzo.css': ['tiradores', 'tiradores-interruptor', 'mover', 'lienzo-vw'],
   'src/ui/tiradores-pref.js': ['tiradores-interruptor'],
   // Modo Esencial / Completo: qué se ofrece en el inspector y en Archivo
   // Contexto del inspector (P1, 2026-12-04): qué grupos se ofrecen según lo que ES la pieza
-  'src/core/contexto.js': ['contexto', 'reparto', 'este-bloque', 'inspector-inventario', 'panel-animacion', 'inspector', 'tareas-basicas', 'menu-movil', 'historias'],
+  'src/core/contexto.js': ['agrandar', 'contexto', 'reparto', 'este-bloque', 'inspector-inventario', 'panel-animacion', 'inspector', 'tareas-basicas', 'menu-movil', 'historias'],
   'tests/contexto.mjs': ['contexto'],
   'tests/reparto.mjs': ['reparto'],
   'tests/este-bloque.mjs': ['este-bloque'],
@@ -135,7 +135,7 @@ export const MAPA = {
   'src/animations/focus.js': ['funciones', 'lienzo-quieto', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'validar'],
   'src/animations/parallax.js': ['funciones', 'parallax-nativo', 'parallax-recorte', 'selenium', 'ronda7', 'validar'],
   'src/animations/scrollmotor.js': ['funciones', 'parallax-nativo', 'selenium', 'ronda7', 'validar'],
-  'src/animations/index.js': ['funciones', 'arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos', 'validar'],
+  'src/animations/index.js': ['agrandar', 'funciones', 'arrastrar', 'lienzo-quieto', 'hover-texto-fijo', 'parallax-nativo', 'hover', 'selenium', 'ronda7', 'fuga-estilos', 'validar'],
   'src/animations/base.js': ['funciones', 'entrada-lado', 'cascada-tope', 'inspector-inventario', 'panel-animacion', 'hover-texto-fijo', 'hover-crece', 'texto-capas', 'sombra-reposo', 'hover', 'hover-texto', 'hover-borde', 'hover-nuevos', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'],
   'src/animations/scene.js': ['funciones', 'escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'validar'], // el inspector usa pasosEscena
   'src/animations/scenestep.js': ['funciones', 'escena-paso', 'selenium', 'ronda7', 'inspector', 'vistaprevia', 'demo-inicial', 'validar'],
@@ -144,6 +144,7 @@ export const MAPA = {
   'src/animations/filtro.js': ['funciones', 'filtro', 'inspector-inventario', 'validar'],
   'src/animations/viaje.js': ['funciones', 'filtro', 'validar'],
   'src/animations/acordeon.js': ['funciones', 'acordeon', 'inspector-inventario', 'validar'],
+  'src/animations/agrandar.js': ['agrandar', 'funciones', 'inspector-inventario', 'validar'],
   'src/animations/pestanas.js': ['funciones', 'pestanas', 'inspector-inventario', 'validar'],
   // historias al hacer scroll (2026-12-04): se apilan, foto fija y se destapa
   'src/animations/historia.js': ['funciones', 'historias', 'inspector-inventario', 'plan-ia', 'validar', 'xss-import'],

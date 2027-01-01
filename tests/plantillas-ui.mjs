@@ -128,6 +128,38 @@ try {
   await d.findElement(By.css('#mis-secciones .mia-quitar')).click(); await esperar(300);
   comprueba(await js(`return document.querySelectorAll('#mis-secciones .mia-usar').length`) === 0, 'se puede quitar de Mis secciones');
 
+  // Importar desde el diálogo hasta llenar ambas listas. Ya hay una página guardada.
+  await enMenu('#btn-plantillas');
+  const importar = async (inicio, mensaje) => {
+    await js(`
+      const entrada = document.querySelector('#gal-archivo');
+      const nodo = { type: 'section', children: [] };
+      const page = { type: 'page', children: [nodo] };
+      const datos = {
+        app: 'editor-landings-plantillas', version: 1,
+        paginas: Array.from({ length: 59 }, (_, i) => ({ id: 'p' + (arguments[0] + i), page })),
+        secciones: Array.from({ length: 60 }, (_, i) => ({ id: 's' + i, nodo })),
+      };
+      const dt = new DataTransfer();
+      dt.items.add(new File([JSON.stringify(datos)], 'plantillas.json'));
+      entrada.files = dt.files;
+      entrada.dispatchEvent(new Event('change'));
+    `, inicio);
+    await d.wait(() => js("return document.querySelector('#galeria [role=status]').textContent.includes(arguments[0])", mensaje), 5000);
+  };
+  await importar(0, '119');
+  comprueba(await js("return document.querySelector('#gal-cuenta').textContent === '60/60' && document.querySelector('#mis-secciones small').textContent === '60/60'"), 'ambos contadores se actualizan tras importar');
+  const biblioteca = () => js("return localStorage.getItem('editor-landings:plantillas')");
+  const llena = await biblioteca();
+  await importar(0, 'No hay');
+  await importar(1, 'No se importó');
+  comprueba(await js("return document.querySelector('#galeria [role=status]').getBoundingClientRect().bottom <= innerHeight"), 'el aviso de capacidad queda visible dentro del diálogo');
+  await d.findElement(By.css('#gal-cerrar')).click();
+  await js('window.peticiones = 0; window.prompt = () => { window.peticiones++; return "Otra"; }');
+  await enMenu('#btn-guardar-plantilla');
+  await d.findElement(By.css('#inspector [data-act=mia]')).click();
+  comprueba(await js('return window.peticiones === 0') && await biblioteca() === llena, 'sin espacio no se pide nombre ni se modifica la biblioteca');
+
   // 9. En inglés: nombres de las tarjetas y la página de la plantilla en inglés
   await arrancar(EDITOR, 'en');
   await d.findElement(By.css('.lienzo-plantilla')).click(); await esperar(900);

@@ -655,3 +655,9 @@ El grupo `agrandar` admite una galería con filtro. Se omite en carruseles, mazo
 La entrada elegida conserva la miniatura visible. A velocidad media el fondo y la tarjeta aparecen en 420 ms, mientras que el recorte mantiene sus 300 ms. El cierre es inmediato. No se añadió un selector de versiones al editor.
 
 La ejecución de `npm run test:todo` (84 grupos, sin fallos ni omisiones) empezó antes del ajuste del fundido. La prueba de Firefox del HTML exportado ya comprobó la miniatura inerte. Se compararon aparte ambas entradas en Chrome y se recompiló el editor con la elegida. La CLI local pasó sus 17 pruebas antes del ajuste.
+
+## 2026-12-31 — Límite de plantillas y secciones guardadas
+
+Se mantienen 60 entradas por lista. Antes, añadir una entrada con la lista llena descartaba la más antigua. Ahora el límite se comprueba antes de guardar y, al importar, después de descontar duplicados por ID. Si una lista se desborda, ambas quedan intactas. Los contadores se muestran junto a los títulos y los avisos de importación dentro del diálogo. Se conserva el formato del archivo. Ver [plantillas](plantillas.md#mis-plantillas-y-mis-secciones).
+
+La regresión falló primero con el guardado anterior. Con el cambio pasaron las pruebas de plantillas en Node y Firefox y las de traducciones en Node. En Chrome se comprobó el pie de la galería a 1280 × 590, la importación hasta el límite, los duplicados, el rechazo por capacidad y un fallo simulado de escritura en el navegador.

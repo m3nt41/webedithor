@@ -8,7 +8,7 @@ import { t as tr, idioma } from '../i18n/index.js';
 import { getState, replacePage, newPage, subscribe, undo, addElement, nadaGuardado, guardadoDanado, puedeDeshacer } from '../core/store.js';
 import {
   leerMias, guardarPagina, guardarSeccion, quitar, paginaDesde, seccionDesde,
-  exportarMias, importarMias, deFabrica, CLAVE_MIAS, CLAVE_GALERIA_VISTA,
+  exportarMias, importarMias, deFabrica, CLAVE_MIAS, CLAVE_GALERIA_VISTA, MAX_MIAS,
 } from '../core/plantillas.js';
 import { PLANTILLAS_GZ } from '../plantillas/plantillas-data.js';
 import { renderNode } from '../render/renderer.js';
@@ -37,9 +37,17 @@ export function misPlantillas() {
 /** Avisa cuando cambian (la pestaña Añadir repinta "Mis secciones"). */
 export const alCambiarMias = (fn) => { oyentes.add(fn); };
 
+// Un aviso fuera del diálogo modal puede quedar oculto detrás del pie.
+function avisar(mensaje, error = true) {
+  if (!dlg?.open) return toast(mensaje, error, 7000);
+  const nota = dlg.querySelector('.gal-nota');
+  nota.textContent = mensaje;
+  nota.style.color = 'inherit';
+}
+
 function escribirMias(nuevas) {
   try { localStorage.setItem(CLAVE_MIAS, JSON.stringify(nuevas)); } catch {
-    toast(tr('galeria.sinSitio'), true, 7000); // localStorage lleno (fotos subidas dentro de la página, casi siempre)
+    avisar(tr('galeria.sinSitio'));
     return false;
   }
   mias = nuevas;
@@ -51,18 +59,20 @@ function escribirMias(nuevas) {
 export function guardarComoPlantilla() {
   const { page } = getState();
   if (!page.children.length) { toast(tr('galeria.vaciaNoSeGuarda'), true); return; }
+  if (misPlantillas().paginas.length >= MAX_MIAS) return avisar(tr('galeria.limitePaginas', { n: MAX_MIAS }));
   const nombre = prompt(tr('galeria.nombrePlantilla'), page.content?.title ?? '');
   if (nombre === null) return;
   const nuevas = guardarPagina(misPlantillas(), page, nombre);
-  if (escribirMias(nuevas)) toast(tr('galeria.plantillaGuardada', { nombre: nuevas.paginas[0].nombre }));
+  if (nuevas !== misPlantillas() && escribirMias(nuevas)) toast(tr('galeria.plantillaGuardada', { nombre: nuevas.paginas[0].nombre }));
 }
 
 /** Inspector de una sección → "Guardar en Mis secciones". */
 export function guardarEnMisSecciones(nodo) {
+  if (misPlantillas().secciones.length >= MAX_MIAS) return avisar(tr('galeria.limiteSecciones', { n: MAX_MIAS }));
   const nombre = prompt(tr('galeria.nombreSeccion'), nombreVisible(nodo.name));
   if (nombre === null) return;
   const nuevas = guardarSeccion(misPlantillas(), nodo, nombre);
-  if (escribirMias(nuevas)) toast(tr('galeria.seccionGuardada', { nombre: nuevas.secciones[0].nombre }));
+  if (nuevas !== misPlantillas() && escribirMias(nuevas)) toast(tr('galeria.seccionGuardada', { nombre: nuevas.secciones[0].nombre }));
 }
 
 /** Añadir → Mis secciones: la inserta como un bloque (tras la sección seleccionada o al final). */
@@ -185,11 +195,11 @@ function crear() {
         <summary>${tr('galeria.clasicas')}</summary>
         <div class="gal-rejilla" id="gal-fabrica"></div>
       </details>
-      <h3>${tr('galeria.mias')}</h3>
+      <h3>${tr('galeria.mias')} <small id="gal-cuenta"></small></h3>
       <div class="gal-rejilla" id="gal-mias"></div>
     </div>
     <footer class="gal-pie">
-      <span class="gal-nota">${tr('galeria.notaMias')}</span>
+      <span class="gal-nota" role="status">${tr('galeria.notaMias')}</span>
       <span class="espacio"></span>
       <button type="button" id="gal-importar">${tr('galeria.importar')}</button>
       <button type="button" id="gal-exportar">${tr('galeria.exportar')}</button>
@@ -211,7 +221,7 @@ function crear() {
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.querySelector('#gal-exportar').addEventListener('click', () => {
     const m = misPlantillas();
-    if (!m.paginas.length && !m.secciones.length) { toast(tr('galeria.nadaQueExportar'), true); return; }
+    if (!m.paginas.length && !m.secciones.length) return avisar(tr('galeria.nadaQueExportar'));
     descargar('mis-plantillas.json', exportarMias(m), 'application/json');
   });
   const archivo = dlg.querySelector('#gal-archivo');
@@ -220,9 +230,15 @@ function crear() {
     const f = archivo.files[0];
     archivo.value = '';
     if (!f) return;
-    const r = importarMias(misPlantillas(), await f.text());
-    if (r.error) { toast(tr(r.error), true, 6000); return; }
-    if (escribirMias(r.mias)) { toast(tr('galeria.importadas', { n: r.nuevas })); pintar(); }
+    let texto;
+    try { texto = await f.text(); } catch { return avisar(tr('galeria.archivoRaro')); }
+    const r = importarMias(misPlantillas(), texto);
+    if (r.error) return avisar(tr(r.error, r.faltan));
+    if (!r.nuevas) return avisar(tr('galeria.sinNuevas'), false);
+    if (escribirMias(r.mias)) {
+      pintar();
+      avisar(tr('galeria.importadas', { n: r.nuevas }), false);
+    }
   });
 }
 
@@ -267,6 +283,10 @@ async function pintar() {
   const lista = dlg.querySelector('#gal-mias');
   limpiarTarjetas(lista);
   const m = misPlantillas().paginas;
+  dlg.querySelector('#gal-cuenta').textContent = `${m.length}/${MAX_MIAS}`;
+  const nota = dlg.querySelector('.gal-nota');
+  nota.textContent = tr('galeria.notaMias');
+  nota.style.color = '';
   lista.replaceChildren(...m.map((x) => tarjeta({ id: x.id, nombre: x.nombre, page: x.page, origen: 'mia' })));
   if (!m.length) lista.innerHTML = `<p class="gal-vacia">${tr('galeria.miasVacia')}</p>`;
 

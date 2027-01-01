@@ -127,11 +127,48 @@ t('guardar una página y una sección; leer lo guardado de vuelta', () => {
   assert.equal(otra.secciones[0].nodo.type, 'section');
   // sin nombre: el título de la página
   assert.equal(guardarPagina(leerMias(null), pagina(), '   ').paginas[0].nombre, 'La de Ana');
-  // la más nueva primero, y con tope
-  let muchas = leerMias(null);
-  for (let i = 0; i < MAX_MIAS + 5; i++) muchas = guardarPagina(muchas, createPage(), `P${i}`);
-  assert.equal(muchas.paginas.length, MAX_MIAS);
-  assert.equal(muchas.paginas[0].nombre, `P${MAX_MIAS + 4}`);
+});
+
+t('el límite protege cada lista sin desplazar entradas ni bloquear la otra', () => {
+  let m = leerMias(null);
+  const p = pagina();
+  for (let i = 0; i < MAX_MIAS; i++) m = guardarPagina(m, createPage(), `P${i}`);
+  assert.equal(m.paginas.length, MAX_MIAS);
+  assert.equal(m.paginas[0].nombre, `P${MAX_MIAS - 1}`);
+  assert.ok(guardarPagina(m, p, 'Otra') === m);
+  assert.equal(m.paginas.at(-1).nombre, 'P0');
+  for (let i = 0; i < MAX_MIAS; i++) m = guardarSeccion(m, p.children[0], `S${i}`);
+  assert.equal(m.secciones.length, MAX_MIAS);
+  assert.ok(guardarSeccion(m, p.children[0], 'Otra') === m);
+  assert.equal(m.secciones.at(-1).nombre, 'S0');
+});
+
+t('importar descuenta IDs repetidos antes del límite y acepta o rechaza ambas listas juntas', () => {
+  const p = pagina();
+  const lote = (n) => ({
+    paginas: Array.from({ length: n }, (_, i) => ({ id: 'p' + i, page: p })),
+    secciones: Array.from({ length: n }, (_, i) => ({ id: 's' + i, nodo: p.children[0] })),
+  });
+  const m = lote(MAX_MIAS - 1);
+  const lleno = lote(MAX_MIAS);
+  const archivo = exportarMias({ ...lleno, paginas: [...lleno.paginas, ...lleno.paginas] });
+  const r = importarMias(m, archivo);
+  assert.equal(r.nuevas, 2);
+  assert.equal(r.mias.paginas.length, MAX_MIAS);
+  assert.equal(r.mias.secciones.length, MAX_MIAS);
+  assert.equal(importarMias(r.mias, archivo).nuevas, 0);
+  for (const tipo of ['paginas', 'secciones']) {
+    const grande = lote(MAX_MIAS + 1);
+    const antes = JSON.stringify(m);
+    const fallo = importarMias(m, exportarMias({ ...lleno, [tipo]: grande[tipo] }));
+    assert.ok(fallo.error);
+    assert.equal(fallo.nuevas, 0);
+    assert.equal(fallo.faltan[tipo], 1);
+    assert.ok(fallo.mias === m);
+    assert.equal(JSON.stringify(m), antes);
+  }
+  const ambos = importarMias(leerMias(null), exportarMias(lote(MAX_MIAS + 2)));
+  assert.deepEqual(ambos.faltan, { paginas: 2, secciones: 2 });
 });
 
 t('lo guardado roto o raro no rompe nada; solo secciones de verdad entran en Mis secciones', () => {

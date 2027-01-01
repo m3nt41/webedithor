@@ -47,7 +47,8 @@ function limpiarLista(lista, tipo) {
       ...(tipo === 'paginas' ? { page: cuerpo } : { nodo: cuerpo }),
     });
   }
-  return out.slice(0, MAX_MIAS);
+  // El límite se aplica al añadir, nunca al leer ni antes de descontar duplicados.
+  return out;
 }
 
 /** Lee "mis plantillas y secciones" de un texto guardado (o null). Nunca lanza. */
@@ -61,18 +62,20 @@ export function leerMias(texto) {
 
 /** Añade la página actual a "Mis plantillas" (la más nueva primero). Devuelve la lista nueva (no toca la de entrada). */
 export function guardarPagina(mias, page, nombre) {
+  if (mias.paginas.length >= MAX_MIAS) return mias;
   const copia = paginaSegura(page);
   if (!copia) return mias;
   const item = { id: newId(), nombre: nombreLimpio(nombre, copia.content?.title || copia.name), t: Date.now(), page: copia };
-  return { ...mias, paginas: [item, ...mias.paginas].slice(0, MAX_MIAS) };
+  return { ...mias, paginas: [item, ...mias.paginas] };
 }
 
 /** Añade una sección a "Mis secciones". */
 export function guardarSeccion(mias, nodo, nombre) {
+  if (mias.secciones.length >= MAX_MIAS) return mias;
   const copia = seccionSegura(nodo);
   if (!copia) return mias;
   const item = { id: newId(), nombre: nombreLimpio(nombre, copia.name), t: Date.now(), nodo: copia };
-  return { ...mias, secciones: [item, ...mias.secciones].slice(0, MAX_MIAS) };
+  return { ...mias, secciones: [item, ...mias.secciones] };
 }
 
 /** Quita una plantilla o sección por id. tipo = 'paginas' | 'secciones'. */
@@ -127,20 +130,29 @@ export function exportarMias(mias) {
 }
 
 /** Importa un archivo exportado y lo junta con lo que ya hay (lo que tenga el mismo id no se repite).
- *  Devuelve { mias, nuevas, error }: error = clave de i18n si el archivo no es de plantillas. */
+ *  Si falta espacio en alguna lista, devuelve ambas intactas y los huecos que faltan. */
 export function importarMias(mias, texto) {
   let d;
   try { d = JSON.parse(texto); } catch { return { mias, nuevas: 0, error: 'galeria.archivoRaro' }; }
   if (!d || d.app !== FORMATO_ARCHIVO) return { mias, nuevas: 0, error: 'galeria.archivoRaro' };
-  const leidas = { paginas: limpiarLista(d.paginas, 'paginas'), secciones: limpiarLista(d.secciones, 'secciones') };
-  let nuevas = 0;
-  const juntar = (tipo) => {
+  const extra = {};
+  const faltan = {};
+  for (const tipo of ['paginas', 'secciones']) {
     const ids = new Set(mias[tipo].map((x) => x.id));
-    const extra = leidas[tipo].filter((x) => !ids.has(x.id));
-    nuevas += extra.length;
-    return [...extra, ...mias[tipo]].slice(0, MAX_MIAS);
-  };
-  return { mias: { paginas: juntar('paginas'), secciones: juntar('secciones') }, nuevas, error: null };
+    extra[tipo] = limpiarLista(d[tipo], tipo).filter(({ id }) => {
+      if (ids.has(id)) return false;
+      ids.add(id);
+      return true;
+    });
+    const libres = Math.max(0, MAX_MIAS - mias[tipo].length);
+    faltan[tipo] = Math.max(0, extra[tipo].length - libres);
+  }
+  if (faltan.paginas || faltan.secciones) return { mias, nuevas: 0, error: 'galeria.faltanHuecos', faltan };
+  const nuevas = extra.paginas.length + extra.secciones.length;
+  if (!nuevas) return { mias, nuevas, error: null };
+  const paginas = [...extra.paginas, ...mias.paginas];
+  const secciones = [...extra.secciones, ...mias.secciones];
+  return { mias: { paginas, secciones }, nuevas, error: null };
 }
 
 /** De una plantilla de fábrica ({ id, nombre:{es,en}, descripcion:{es,en}, paginas:{es,en} }), lo del idioma pedido

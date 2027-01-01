@@ -16,6 +16,7 @@ import { conEstilo, estiloDe } from '../blocks/tema.js';
 import { iconoSvg } from '../core/icono.js';
 import { renderNode, effectiveStyles } from '../render/renderer.js';
 import { usaMarquesina } from '../core/marquesina.js';
+import { MAX_MIAS } from '../core/plantillas.js';
 import { SVG_MAS, SVG_CAPAS, SVG_TIPO, SVG_FIJO, SVG_ESCENA, SVG_CHISPA, SVG_DUPLICAR, SVG_BASURA } from './iconos.js';
 import { irAGrupo } from './inspector.js';
 import { misPlantillas, alCambiarMias, insertarMiSeccion, quitarMiSeccion } from './galeria.js';
@@ -207,7 +208,7 @@ export function initSidebar(host) {
   const cajaMias = host.querySelector('#mis-secciones');
   function pintarMias() {
     const lista = misPlantillas().secciones;
-    cajaMias.innerHTML = `<h2>${tr('lateral.misSecciones')}</h2>`
+    cajaMias.innerHTML = `<h2>${tr('lateral.misSecciones')} <small>${lista.length}/${MAX_MIAS}</small></h2>`
       + (lista.length ? '<div class="mis-secciones"></div>' : `<p class="sb-hint mias-vacia">${tr('lateral.misSeccionesVacia')}</p>`);
     const caja = cajaMias.querySelector('.mis-secciones');
     for (const s of lista) {

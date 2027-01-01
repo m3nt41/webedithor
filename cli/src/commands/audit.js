@@ -46,7 +46,8 @@ Exit code: 0 = no errors, 1 = errors found (or warnings with --strict), 2 = bad 
 
 Notes: it audits the page JSON (the source of truth) plus the HTML the editor would export.
 Contrast is approximate: only plain hex / rgb() colors are compared, gradients and images are skipped.`,
-  async run(values, [archivo]) {
+  async run(values, [archivo, extra]) {
+    if (extra !== undefined) throw new CliError('expected one <page.json>. Usage: webedithor audit <page.json> [--json] [--strict] [--check-external]', 2);
     if (!archivo) throw new CliError('missing <page.json>. Usage: webedithor audit <page.json>', 2);
     const { page, removed } = loadPage(archivo);
     if (values['check-external'] && !values.json) console.error('Checking external URLs...');

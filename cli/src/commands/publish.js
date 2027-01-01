@@ -20,7 +20,8 @@ export default {
 This command only prepares files. It makes no network calls and needs no account or token.
 Targets are adapters (cli/src/adapters/index.js); more hosts can be added there.
 ${Object.entries(ADAPTERS).map(([n, a]) => `  ${n.padEnd(14)}${a.summary}`).join('\n')}`,
-  run(values, [archivo]) {
+  run(values, [archivo, extra]) {
+    if (extra !== undefined) throw new CliError('expected one <page.json>. Usage: webedithor publish <page.json> [--to static] [--out site]', 2);
     if (values.list) {
       for (const [n, a] of Object.entries(ADAPTERS)) console.log(`${n.padEnd(14)}${a.summary}`);
       return 0;

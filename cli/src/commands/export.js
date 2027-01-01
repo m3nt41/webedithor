@@ -27,7 +27,8 @@ export default {
 
 Uses the same exporter as the editor's "Export HTML" button.
 Only static HTML is supported: there is no React/framework export by design.`,
-  run(values, [archivo]) {
+  run(values, [archivo, extra]) {
+    if (extra !== undefined) throw new CliError('expected one <page.json>. Usage: webedithor export <page.json> [-o out.html]', 2);
     if (!archivo) throw new CliError('missing <page.json>. Usage: webedithor export <page.json> [-o out.html]', 2);
     const salida = values.out ?? basename(archivo, extname(archivo)) + '.html';
     const { ruta, bytes, removed } = exportToFile(archivo, salida);

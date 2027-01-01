@@ -178,23 +178,50 @@ try {
   await recargar();
   ver(await estilo('Navbar', 'base', 'position') === undefined, '9d. tras recargar, position sigue sin sticky', String(await estilo('Navbar', 'base', 'position')));
 
-  // ===== 10. Dos pestañas del editor (mismo almacenamiento): la que quedó con datos viejos pisa a la otra =====
+  // ===== 10. Dos pestañas del editor con el mismo almacenamiento =====
   const pestA = await d.getWindowHandle();
+  const aviso = () => d.executeScript("return !document.getElementById('aviso-pestanas').hidden");
   await d.switchTo().newWindow('tab');
   await d.get(url); await esperar(700);                    // pestaña B: carga el estado actual (navbar SIN sticky)
+  const pestB = await d.getWindowHandle();
   await d.switchTo().window(pestA);
   await seleccionar('Navbar');
   await elegirOpcion('position', 'Sí, se queda fijo'); await esperar(500);   // A: vuelve a poner sticky y se guarda
-  const pestB = (await d.getAllWindowHandles()).find((h) => h !== pestA);
   await d.switchTo().window(pestB);
   await seleccionar('Grid');
-  await escribir('gap', '77px'); await esperar(500);        // B (con navbar viejo, sin sticky) guarda TODA la página
-  ver(await d.executeScript(`return !document.getElementById('aviso-pestanas').hidden`), '10a. la pestaña B muestra el aviso de cambios de otra pestaña');
+  await escribir('gap', '77px'); await esperar(500);        // el cambio local de B no debe pisar lo guardado por A
+  ver(await aviso(), '10a. la pestaña B muestra el aviso de cambios de otra pestaña');
   await d.switchTo().window(pestA);
-  ver(await d.executeScript(`return document.getElementById('aviso-pestanas').hidden`), '10b. la pestaña A (la que guardó) NO muestra aviso');
+  ver(!await aviso(), '10b. la pestaña A (la que guardó) NO muestra aviso');
   await recargar();
   const posTrasDosPestanas = await estilo('Navbar', 'base', 'position');
   ver(posTrasDosPestanas === 'sticky', '10. con 2 pestañas abiertas, el cambio de la pestaña A (sticky) sobrevive a un guardado de la pestaña B', String(posTrasDosPestanas));
+
+  // A guarda de nuevo con el aviso abierto en B. Recargar debe traer el segundo cambio.
+  await seleccionar('Grid');
+  await escribir('gap', '44px');
+  await d.wait(async () => await estilo('Grid', 'base', 'gap') === '44px', 3000);
+  await d.switchTo().window(pestB);
+  await d.findElement(By.id('aviso-recargar')).click();
+  await seleccionar('Grid');
+  ver(await valorCampo('gap') === '44px' && !await aviso(), '10c. B recarga el último cambio de A');
+
+  // A borra el navbar y deshace. Ni el aviso ni la copia del borrado deben sobrevivir.
+  await d.switchTo().window(pestA);
+  const antes = JSON.stringify(await guardada());
+  await seleccionar('Navbar');
+  await d.actions().sendKeys(Key.DELETE).perform();
+  await d.wait(async () => !buscar(await guardada(), 'Navbar'), 3000);
+  await d.switchTo().window(pestB);
+  await d.wait(aviso, 3000);
+  await d.switchTo().window(pestA);
+  await d.findElement(By.id('btn-undo')).click();
+  await d.wait(async () => JSON.stringify(await guardada()) === antes, 3000);
+  await d.switchTo().window(pestB);
+  ver(!await aviso(), '10d. al deshacer en A desaparece el aviso en B');
+  await d.executeScript("document.getElementById('aviso-recargar').click()");
+  await esperar(500);
+  ver(JSON.stringify(await guardada()) === antes, '10e. B ya no puede recargar y guardar el borrado deshecho');
 
   console.log(fallas ?`\n${fallas} observación(es) FALLARON` : '\nTodo guardado correctamente');
 } finally { await d.quit(); }

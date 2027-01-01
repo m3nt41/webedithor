@@ -116,8 +116,11 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 window.addEventListener('storage', (e) => {
   if (e.storageArea !== localStorage || (e.key !== CLAVE_LS && e.key !== null)) return;
   const otra = e.key === null ? null : e.newValue;
-  if (otra == null || otra === JSON.stringify(state.page)) return; // borrado o igual a lo nuestro
-  state.conflicto = otra;
+  if (otra == null) return;
+  // Si la otra pestaña deshizo su cambio, también hay que descartar la copia anterior.
+  const conflicto = otra === JSON.stringify(state.page) ? null : otra;
+  if (conflicto === state.conflicto) return;
+  state.conflicto = conflicto;
   emit('conflicto');
 });
 

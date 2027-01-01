@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createNode as n, createPage, normalizePage, walk } from '../src/core/tree.js';
 import { BLOCKS, createBlock } from '../src/blocks/index.js';
 import { ELEMENTS, createElement } from '../src/blocks/elements.js';
+import { estilosDeVista, tokensEfectivos } from '../src/core/lados.js';
 import { cintaDeSeccion, normalizarMarquesina, usaMarquesina, MQ_DEFECTO } from '../src/core/marquesina.js';
 import { exportHTML } from '../src/export/exporter.js';
 import { guiaIA } from '../src/core/guiaia.js';
@@ -16,6 +17,17 @@ const pagina = (...hijos) => { const p = createPage(); p.children.push(...hijos)
 const mq = (cfg, items = 3) => n('container', { name: 'Marq', content: { marquesina: cfg }, children: Array.from({ length: items }, (_, i) => n('text', { name: `t${i}`, content: { text: `Item ${i}` } })) });
 const sec = (...h) => n('section', { name: 'S', children: h });
 const exp = (cfg, items) => exportHTML(pagina(sec(mq(cfg, items))));
+
+t('el padding respeta el orden de las reglas sin alterar el proyecto', () => {
+  const base = Object.freeze({ paddingLeft: '64px', paddingRight: '64px' });
+  const lados = (base, mobile) => tokensEfectivos(estilosDeVista({ base, mobile }, true), 'padding');
+  assert.deepEqual(lados(base, { padding: '20px' }), Array(4).fill('20px'));
+  assert.deepEqual(lados({ padding: '64px' }, { paddingLeft: '20px', paddingRight: '12px' }), ['64px', '12px', '64px', '20px']);
+  assert.deepEqual(lados(base, { paddingLeft: '8px', padding: '20px', paddingRight: '0' }), ['20px', '0', '20px', '20px']);
+  const mixto = Object.freeze({ paddingLeft: '64px', padding: '32px 5vw' });
+  assert.deepEqual(lados(mixto, { paddingLeft: '0' }), ['32px', '5vw', '32px', '0']);
+  assert.deepEqual(tokensEfectivos(estilosDeVista({ base: mixto }, false), 'padding'), ['32px', '5vw', '32px', '5vw']);
+});
 
 t('ancho de borde a borde: opción persistente, sin cambiar el ancho de otras disposiciones', () => {
   const s = sec(mq({ ancho: 'borde' }));

@@ -696,6 +696,8 @@ En Margen, una marquesina entre Inicio y Lecturas dejaba ver el fondo oscuro del
 
 Solo se guarda `content.marquesina.ancho` cuando vale `"borde"`. Los porcentajes de la sección se miden sobre la página mediante unidades de contenedor para respetar expresiones como las de Margen. El HTML usa CSS sin JavaScript adicional. La opción queda sin efecto en filas, cuadrículas, capas superpuestas y cajas anidadas.
 
+El lienzo y la compensación de la cinta respetan el orden de las declaraciones CSS. Un `padding` móvil sustituye los cuatro lados de escritorio. Si en móvil solo se indica `paddingLeft`, se conservan los otros tres lados. Antes, con 64 px a cada lado en escritorio y `padding: 20px` en móvil, la cinta medía 474 px en una sección de 386 px. La regresión comprueba ambos sentidos en el lienzo, Vista previa y el HTML exportado.
+
 ### Color y transparencia de los bordes de la cinta
 
 En «Estilo → Fondo, borde y esquinas», «Borde de cinta» ofrece un selector de color y «Transparente» tanto al elegir la cinta como al seleccionar su sección independiente. Ocultar las líneas conserva el espacio que ocupan. Otro clic recupera el color. Los cambios afectan a la vista que se está editando y se pueden deshacer.

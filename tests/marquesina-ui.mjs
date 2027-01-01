@@ -254,6 +254,43 @@ try {
     ver(aBorde(medidas), 'D4. sin desborde en Vista previa ' + modo, JSON.stringify(medidas));
     await salir();
   }
+
+  // El atajo móvil sustituye los cuatro lados de escritorio. Un lado móvil solo cambia ese lado.
+  const casos = [
+    [{ paddingLeft: '64px', paddingRight: '64px' }, { padding: '20px' }, [20, 20]],
+    [{ padding: '64px' }, { paddingLeft: '20px', paddingRight: '12px' }, [20, 12]],
+    [{ padding: '64px', paddingLeft: '72px' }, { padding: '20px', paddingRight: '8px' }, [20, 8]],
+    [{ padding: '64px' }, { paddingLeft: '0' }, [0, 64]],
+  ];
+  const prueba = pag(...casos.map(([styles, mobile]) => n('section', { styles, mobile, children: [
+    n('container', { content: { marquesina: { ancho: 'borde' } }, children: [n('text', { content: { text: 'Cinta' } })] }),
+  ] })));
+  const comprobar = async (vista, selector) => {
+    const filas = await js(`return [...document.querySelectorAll(arguments[0])].map(s => {
+      const c = s.firstElementChild, css = getComputedStyle(s);
+      const r = s.getBoundingClientRect(), b = c.getBoundingClientRect();
+      return [parseFloat(css.paddingLeft), parseFloat(css.paddingRight), s.clientWidth, c.offsetWidth,
+        Math.abs(r.left - b.left) < 1 && Math.abs(r.right - b.right) < 1 && s.scrollWidth === s.clientWidth];
+    })`, selector);
+    ver(filas.length === casos.length && filas.every(([i, d, ancho, cinta, ajustada], j) =>
+      i === casos[j][2][0] && d === casos[j][2][1] && ancho === cinta && ajustada),
+    'E. cascada del padding móvil en ' + vista, JSON.stringify(filas));
+  };
+  guardar('mq-padding', exportHTML(prueba));
+  await abrir(386, 'mq-padding');
+  await comprobar('HTML exportado', 'section');
+  await salir();
+  await d.get(urlEd);
+  await js(`localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(prueba));
+  await d.get(urlEd);
+  await js("document.querySelector('#vista-mobile').click()");
+  await esperar(300);
+  await comprobar('lienzo', '.stage section');
+  await js("document.querySelector('#btn-vista-previa').click(); document.querySelector('#vp-mobile').click()");
+  await esperar(600);
+  await d.switchTo().frame(await d.findElement(By.css('#vp-frame')));
+  await comprobar('Vista previa', 'section');
+  await salir();
 } catch (e) {
   fallas++; console.log('FALLA excepción:', e.message);
 } finally {

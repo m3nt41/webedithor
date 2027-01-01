@@ -12,7 +12,7 @@
 // Sin movimiento: una sola tira estática (.mq-g) centrada y con wrap. prefers-reduced-motion = igual que la estática.
 // Editor: los items se ven UNA vez, quietos, con wrap (editables); la animación se ve en 👁 y en el export.
 import { t } from '../i18n/index.js';
-import { tokensEfectivos } from './lados.js';
+import { estilosDeVista, tokensEfectivos } from './lados.js';
 
 
 export const MQ_DEFECTO = { mov: true, vel: 25, dir: 'izq', pausa: true, gap: 48, copias: 4 };
@@ -54,8 +54,7 @@ export function cintaDeSeccion(nodo) {
 /** Solo en flujo vertical. Los márgenes negativos compensan el padding sin mover a los hermanos. */
 export function anchoDeCinta(seccion, movil = false) {
   if (seccion?.type !== 'section' || seccion.animation?.scene) return null;
-  const { base, mobile } = seccion.styles;
-  const est = movil ? { ...base, ...mobile } : base;
+  const est = estilosDeVista(seccion.styles, movil);
   if (est.apilar === 'si' || (est.display && est.display !== 'block' &&
       !(est.display === 'flex' && ['column', 'column-reverse'].includes(est.flexDirection)))) return null;
   const [, der, , izq] = tokensEfectivos(est, 'padding');

@@ -12,6 +12,7 @@ import { anchorValido, aspectoValido, CLAVES_PROPIAS, fondoDeclaraciones } from 
 import { iconoSvg, estilosIcono } from '../core/icono.js';
 import { usaMenuMovil, varsMenu, necesitaAncla } from '../core/menumovil.js';
 import { anchoDeCinta, paginaMideCintas, cintaDeSeccion, usaMarquesina, estilosMarquesinaEditor } from '../core/marquesina.js';
+import { estilosDeVista } from '../core/lados.js';
 import { hrefSeguro, srcSeguro, nivelValido } from '../core/seguridad.js';
 
 // Qué etiqueta HTML usa cada tipo de nodo (también la usa el exportador)
@@ -27,7 +28,7 @@ export const TIPOS_TEXTO = ['heading', 'text', 'button'];
 
 /** Estilos efectivos de un nodo según la vista: base + (mobile si toca). */
 export function effectiveStyles(node, viewMode) {
-  return viewMode === 'mobile' ? { ...node.styles.base, ...node.styles.mobile } : node.styles.base;
+  return estilosDeVista(node.styles, viewMode === 'mobile');
 }
 
 /** Menús hamburguesa abiertos en el editor (ids de navbar). Solo en memoria: no se guarda en el JSON. */

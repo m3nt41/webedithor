@@ -2,6 +2,28 @@ export const LADOS = ['Top', 'Right', 'Bottom', 'Left'];
 /** Claves por lado de "padding" o "margin": paddingTop, paddingRight... */
 export const largas = (prop) => LADOS.map((l) => prop + l);
 
+const ladosPadding = largas('padding');
+
+/** La regla móvil va después de la base. Un padding reinicia los cuatro lados y solo
+ * sobreviven los lados declarados después, en esa regla o en una posterior. */
+export function estilosDeVista({ base, mobile = {} }, movil) {
+  const est = movil ? { ...base, ...mobile } : base;
+  if (est.padding == null || !ladosPadding.some(k => k in est)) return est;
+
+  // Sobrescribir una clave con spread conserva su posición original. Reinsertar los
+  // lados efectivos tras el atajo mantiene el mismo orden al escribir estilos inline.
+  const resultado = movil ? est : { ...est };
+  const regla = movil && mobile.padding != null ? mobile : base;
+  const claves = Object.keys(regla);
+  const atajo = claves.indexOf('padding');
+  for (const lado of ladosPadding) {
+    delete resultado[lado];
+    if (movil && mobile.padding == null && lado in mobile) resultado[lado] = mobile[lado];
+    else if (claves.indexOf(lado) > atajo) resultado[lado] = regla[lado];
+  }
+  return resultado;
+}
+
 /** Parte "10px calc(1px + 2px) auto" en tokens sin romper los paréntesis. */
 export function partes(valor) {
   const out = []; let actual = ''; let prof = 0;

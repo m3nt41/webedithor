@@ -28,6 +28,46 @@ try {
     await d.get(url); await esperar(1200);
   };
 
+  // El pie tapaba los avisos externos al diálogo en ventanas bajas (#23).
+  const avisoVisible = async (texto, foco) => {
+    const nota = await d.findElement(By.css('#galeria[open] [role=status]'));
+    await d.wait(until.elementTextContains(nota, texto), 5000);
+    comprueba(await nota.isDisplayed() && await js(`
+      const nota = arguments[0], r = nota.getBoundingClientRect();
+      const pie = nota.closest('footer').getBoundingClientRect();
+      return document.activeElement.id === arguments[1] &&
+        r.left >= 0 && r.right <= innerWidth && r.top >= pie.top && r.bottom <= Math.min(pie.bottom, innerHeight) &&
+        nota.scrollHeight <= nota.clientHeight && nota.scrollWidth <= nota.clientWidth &&
+        [r.top + 1, r.bottom - 1].every(y => nota.contains(document.elementFromPoint(r.left + r.width / 2, y)));
+    `, nota, foco), 'aviso legible sin cambiar el foco: ' + texto);
+  };
+  for (const alto of [640, 768]) {
+    const [dw, dh] = await js('return [outerWidth - innerWidth, outerHeight - innerHeight]');
+    await d.manage().window().setRect({ width: 1366 + dw, height: alto + dh });
+    await arrancar(EDITOR + '?galeria=1');
+    comprueba(await js('return innerWidth === 1366 && innerHeight === arguments[0]', alto), 'ventana útil de 1366 × ' + alto);
+    const inicial = await js("return document.querySelector('#galeria .gal-nota').textContent");
+    await d.findElement(By.id('gal-exportar')).sendKeys(Key.ENTER);
+    await avisoVisible('Todavía no has guardado', 'gal-exportar');
+    const cargar = texto => js(`
+      document.querySelector('#gal-importar').focus();
+      const entrada = document.querySelector('#gal-archivo');
+      const datos = new DataTransfer();
+      datos.items.add(new File([arguments[0]], 'ejemplo.json'));
+      entrada.files = datos.files;
+      entrada.dispatchEvent(new Event('change'));
+    `, texto);
+    await cargar('{');
+    await avisoVisible('Ese archivo', 'gal-importar');
+    await cargar(JSON.stringify({ app: 'editor-landings-plantillas', version: 1,
+      paginas: [{ id: 'ejemplo', page: { type: 'page', children: [{ type: 'section', children: [] }] } }], secciones: [] }));
+    await avisoVisible('Entradas nuevas: 1', 'gal-importar');
+    await d.findElement(By.id('gal-cerrar')).click();
+    await enMenu('#btn-plantillas');
+    comprueba(await js("return document.querySelector('#galeria .gal-nota').textContent") === inicial, 'al reabrir no queda el aviso');
+  }
+  await d.manage().window().setRect({ width: 1440, height: 950 });
+
   // 1. Primera vez: colecciones, página en blanco y plantillas clásicas
   await arrancar(EDITOR + '?galeria=1');
   comprueba(await abierta(), 'la primera vez la galería sale sola');

@@ -661,3 +661,11 @@ La ejecución de `npm run test:todo` (84 grupos, sin fallos ni omisiones) empez�
 Se mantienen 60 entradas por lista. Antes, añadir una entrada con la lista llena descartaba la más antigua. Ahora el límite se comprueba antes de guardar y, al importar, después de descontar duplicados por ID. Si una lista se desborda, ambas quedan intactas. Los contadores se muestran junto a los títulos y los avisos de importación dentro del diálogo. Se conserva el formato del archivo. Ver [plantillas](plantillas.md#mis-plantillas-y-mis-secciones).
 
 La regresión falló primero con el guardado anterior. Con el cambio pasaron las pruebas de plantillas en Node y Firefox y las de traducciones en Node. En Chrome se comprobó el pie de la galería a 1280 × 590, la importación hasta el límite, los duplicados, el rechazo por capacidad y un fallo simulado de escritura en el navegador.
+
+## 2026-12-31 — Selección al ampliar el lienzo
+
+En VOLT, al pasar de Ajustar al 100 %, el centrado horizontal ocultaba casi todo el texto junto al logo. Elegir «Contacto» desde Capas tampoco movía el lienzo si el botón estaba a la altura correcta pero fuera del área visible a la derecha. Se reprodujeron ambos casos en Firefox y Chrome.
+
+Al cambiar de escala se mantiene la referencia vertical de lectura teniendo en cuenta el relleno y la barra horizontal. Si la selección estaba a la vista, se deja hasta 16 px de margen para los tiradores en cada eje donde quepa. Si el usuario se había desplazado a otra zona, el zoom no vuelve a buscar la selección. Capas comprueba también el desplazamiento horizontal. Las pruebas de [lienzo](../tests/lienzo-vw.mjs) cubren ambos extremos y el cambio de escala lejos de la selección.
+
+![VOLT al 100 % con el texto de marca seleccionado y el tirador visible junto al panel Capas.](assets/lienzo-100.png)

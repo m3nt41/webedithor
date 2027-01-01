@@ -133,6 +133,32 @@ try {
       await d.findElement(By.id('vp-ojo')).click();
     }
   }
+  // Dos extremos en la misma fila: cambiar de capa solo debe requerir scroll horizontal.
+  await d.findElement(By.id('vista-desktop')).click();
+  const botones = ['Izquierda', 'Derecha'].map(text => n('button', { content: { text }, styles: { padding: '12px' } }));
+  await abrir(n('page', { children: [
+    n('section', { styles: { display: 'flex', justifyContent: 'space-between', padding: '24px' }, children: botones }),
+    n('section', { styles: { height: '4000px' } }),
+  ] }));
+  const zoom = () => d.findElement(By.id('zoom-lienzo')).click();
+  const visible = (id) => d.executeScript(`
+    const h = document.querySelector('#preview'), el = h.querySelector('.stage .sel');
+    const r = el.getBoundingClientRect(), x = h.getBoundingClientRect().left;
+    return el.dataset.id === arguments[0] && r.left >= x + 8 && r.right <= x + h.clientWidth - 8 && h.scrollTop === 0;
+  `, id);
+  await d.executeScript("document.querySelector('.stage [data-type=button]').click()");
+  await zoom();
+  v(await visible(botones[0].id), 'al ampliar se conservan el botón izquierdo y el espacio de sus tiradores');
+  await d.executeScript("document.querySelector('li[data-id=\"' + arguments[0] + '\"]').click()", botones[1].id);
+  v(await visible(botones[1].id), 'Capas revela el botón derecho aunque ya estuviera a la altura correcta');
+  await zoom();
+  await zoom();
+  v(await visible(botones[1].id), 'al volver al 100 % se conserva el botón derecho');
+  await d.executeScript("document.querySelector('#preview').scrollTop = 1500");
+  await zoom();
+  await zoom();
+  v(await d.executeScript("return Math.abs(document.querySelector('#preview').scrollTop - 1500) <= 2"), 'el zoom respeta la lectura lejos de la selección');
+
   const pulso = JSON.parse(readFileSync('src/plantillas/pulso.json', 'utf8')).paginas.es;
   await d.executeScript("localStorage.setItem('editor-landings:pagina', arguments[0])", JSON.stringify(pulso));
   await d.get(url);

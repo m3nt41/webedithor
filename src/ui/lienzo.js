@@ -2,6 +2,20 @@ import { t } from '../i18n/index.js';
 import { BREAKPOINT_MOVIL } from '../export/exporter.js';
 import { escalaDe } from '../render/escala.js';
 
+// Desplaza lo mínimo para dejar sitio a los tiradores. Si el elemento no cabe,
+// conserva el encuadre en ese eje en vez de saltar a uno de sus extremos.
+export function encuadrarSeleccion(host, el) {
+  const h = host.getBoundingClientRect(), r = el.getBoundingClientRect();
+  function ajuste(inicio, largo, disponible) {
+    const margen = Math.min(16, (disponible - largo) / 2);
+    if (margen < 0) return 0;
+    return Math.min(0, inicio - margen) || Math.max(0, inicio + largo + margen - disponible);
+  }
+  const dx = ajuste(r.left - h.left, r.width, host.clientWidth);
+  const dy = ajuste(r.top - h.top, r.height, host.clientHeight);
+  if (dx || dy) host.scrollBy({ left: dx, top: dy, behavior: 'instant' });
+}
+
 // El marco ocupa el tamaño visible. La página se distribuye al tamaño de Vista previa.
 export function montarLienzo(host, stage) {
   const marco = document.createElement('div');
@@ -45,12 +59,19 @@ export function montarLienzo(host, stage) {
     stage.dispatchEvent(new Event('escala'));
   }
   control.addEventListener('click', () => {
-    const antes = escalaDe(stage), centro = host.clientHeight / 2;
-    const y = host.scrollTop ? (host.scrollTop + centro) / antes : 0;
+    const h = host.getBoundingClientRect();
+    const sel = stage.querySelector('.sel');
+    const r = sel?.getBoundingClientRect();
+    const visible = r && r.bottom > h.top && r.top < h.top + host.clientHeight
+      && r.right > h.left && r.left < h.left + host.clientWidth;
+    // El relleno del marco no se escala y la barra horizontal cambia el alto útil.
+    const y = host.scrollTop ? (h.top + host.clientHeight / 2 - stage.getBoundingClientRect().top) / escalaDe(stage) : 0;
     real = !real;
     ajustar();
-    host.scrollTop = y * escalaDe(stage) - centro;
+    const inicio = stage.getBoundingClientRect().top - h.top + host.scrollTop;
+    host.scrollTop = y ? inicio + y * escalaDe(stage) - host.clientHeight / 2 : 0;
     host.scrollLeft = (host.scrollWidth - host.clientWidth) / 2;
+    if (visible) encuadrarSeleccion(host, sel);
   });
   new ResizeObserver(altoVisible).observe(stage);
   new ResizeObserver(ajustar).observe(host);

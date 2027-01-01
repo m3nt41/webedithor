@@ -13,7 +13,7 @@ import { CSS_MENU_EDITOR } from '../core/menumovil.js';
 import { CSS_FILTRO } from '../animations/filtro.js';
 import { CSS_PESTANAS } from '../animations/pestanas.js';
 import { initTiradores } from './tiradores.js';
-import { montarLienzo } from './lienzo.js';
+import { encuadrarSeleccion, montarLienzo } from './lienzo.js';
 import { iniciarSeleccion } from './seleccion-lienzo.js';
 import { abrirGaleria } from './galeria.js';
 import { rolesReserva, opcionesDe } from '../core/reserva.js';
@@ -100,8 +100,10 @@ export function initPreview(host) {
     if (!el || !el.getClientRects().length) return;
     const r = el.getBoundingClientRect(), h = host.getBoundingClientRect();
     const alto = Math.min(r.height, h.height * 0.6); // de algo muy alto basta con que se vea un buen trozo
-    if (r.top >= h.top && r.top + alto <= h.bottom) return;
-    el.scrollIntoView({ block: r.height > h.height * 0.8 ? 'start' : 'center', behavior: 'instant' });
+    if (r.top < h.top || r.top + alto > h.top + host.clientHeight) {
+      el.scrollIntoView({ block: r.height > h.height * 0.8 ? 'start' : 'center', behavior: 'instant' });
+    }
+    if (host.scrollWidth > host.clientWidth) encuadrarSeleccion(host, el);
   }
 
   // Menú hamburguesa del editor: se abre solo si lo seleccionado es un hijo del panel (o está dentro de uno); si no, se cierra.

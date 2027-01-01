@@ -160,6 +160,27 @@ try {
   await d.findElement(By.css('#inspector [data-act=mia]')).click();
   comprueba(await js('return window.peticiones === 0') && await biblioteca() === llena, 'sin espacio no se pide nombre ni se modifica la biblioteca');
 
+  // Un fallo de escritura al quitar una plantilla debe dejar el aviso y la tarjeta visibles.
+  await enMenu('#btn-plantillas');
+  const quitarPrimera = () => js("document.querySelector('#gal-mias .gal-quitar').click()");
+  await js(`
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (clave, valor) {
+      if (clave === 'editor-landings:plantillas') throw new DOMException('Cuota', 'QuotaExceededError');
+      return original.call(this, clave, valor);
+    };
+    window.restaurarEscritura = () => { Storage.prototype.setItem = original; };
+  `);
+  try {
+    await quitarPrimera();
+    comprueba(await biblioteca() === llena && await js("return document.querySelectorAll('#gal-mias .gal-quitar').length === 60"), 'si falla la escritura se conserva la biblioteca y sus tarjetas');
+    comprueba((await d.findElement(By.css('#galeria [role=status]')).getText()).includes('No queda sitio'), 'el aviso de escritura sigue visible tras intentar quitar una plantilla');
+  } finally {
+    await js('window.restaurarEscritura()');
+  }
+  await quitarPrimera();
+  comprueba(JSON.parse(await biblioteca()).paginas.length === 59 && await js("return document.querySelector('#gal-cuenta').textContent === '59/60'"), 'al reintentar con éxito se actualizan la biblioteca y el contador');
+
   // 9. En inglés: nombres de las tarjetas y la página de la plantilla en inglés
   await arrancar(EDITOR, 'en');
   await d.findElement(By.css('.lienzo-plantilla')).click(); await esperar(900);

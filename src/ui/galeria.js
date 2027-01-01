@@ -269,7 +269,8 @@ function tarjeta({ id, nombre, descripcion, page, origen }) {
     x.setAttribute('aria-label', x.title);
     x.innerHTML = SVG_CERRAR;
     x.addEventListener('click', () => {
-      if (confirm(tr('galeria.confirmaQuitar', { nombre }))) { escribirMias(quitar(misPlantillas(), 'paginas', id)); pintar(); }
+      if (!confirm(tr('galeria.confirmaQuitar', { nombre }))) return;
+      if (escribirMias(quitar(misPlantillas(), 'paginas', id))) pintar();
     });
     art.append(x);
   }

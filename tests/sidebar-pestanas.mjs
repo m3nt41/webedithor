@@ -1,4 +1,4 @@
-// Prueba: panel izquierdo con pestañas, "Se añadirá dentro de", miniaturas, distintivos y teclado. Firefox real, editor compilado.
+// Prueba: panel izquierdo con pestañas, guía de inserción, miniaturas, distintivos y teclado. Firefox real, editor compilado.
 // Ejecutar: npm run test:sidebar  (hace build antes)
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -6,6 +6,8 @@ import { resolve } from 'node:path';
 import { Builder, By, Key } from 'selenium-webdriver';
 import firefox from 'selenium-webdriver/firefox.js';
 import { opcionesFirefox } from '../tools/lib-tests.mjs';
+import { createNode as n } from '../src/core/tree.js';
+import { guardarSeccion } from '../src/core/plantillas.js';
 
 const FIREFOX = process.env.FIREFOX_BIN || 'C:/Program Files/Mozilla Firefox/firefox.exe';
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,7 +31,20 @@ try {
   const ANCHO = await ancho('#sidebar');
   v(ANCHO >= 220 && ANCHO <= 280, 'ancho del panel: ' + ANCHO);
   v(await visible('#btn-pagina'), 'Ajustes de la página visible en la barra');
-  v((await $('#hint-elemento').getText()) === 'Se añadirá al final de la página', 'sin selección: al final de la página');
+  const aviso = () => $('#hint-elemento').getText();
+  const guia = tipo => d.wait(() => visible('.guia-insercion > .' + tipo), 2500);
+  v(await aviso() === 'En una sección nueva', 'página vacía: se explica la sección automática');
+  const texto = await d.executeScript("return [...document.querySelectorAll('#botones-elementos button')].find(b => b.textContent.trim() === 'Texto')");
+  await d.actions().move({ origin: texto }).perform();
+  await guia('caja');
+  v(!(await $('#btn-undo').isEnabled()), 'la guía no modifica el historial');
+  await texto.click();
+  v(await visible('.stage [data-type=section] > .sel[data-type=text]'), 'el primer texto queda seleccionado en la sección nueva');
+  await $('#btn-undo').click();
+  v((await $$('.stage [data-type=section]')).length === 0, 'un solo Deshacer deja la página vacía');
+  await $('#btn-redo').click();
+  v((await $$('.stage [data-type=section] > [data-type=text]')).length === 1, 'Rehacer recupera ambos nodos en un paso');
+  await $('#btn-undo').click();
   await $('#tab-capas').click();
   v(await visible('#arbol') && !(await visible('#botones-elementos')), 'Capas muestra solo su árbol');
   await $('#tab-anadir').click();
@@ -52,6 +67,8 @@ try {
   v(await d.executeScript('const c=document.querySelectorAll("#botones-bloques .bloque-cuerpo");return c[0].getBoundingClientRect().height===0&&c[1].getBoundingClientRect().height>20'), 'tras la animación: A mide 0 y B tiene altura');
   v(await d.executeScript('return [...document.querySelectorAll("#botones-bloques .bloque.abierto .variantes button")].every(b=>{const c=b.querySelector(".mini-caja");return c&&c.shadowRoot.querySelector(".m").children.length>0&&c.getBoundingClientRect().height>20})'), 'cada variante enseña su miniatura');
   v(await d.executeScript('return document.querySelectorAll("#botones-bloques .bloque:not(.abierto):last-child .mini-caja").length===0'), 'las miniaturas de un bloque cerrado no se dibujan');
+  await d.executeScript('arguments[0].focus()', await dets[1].findElement(By.css('.variantes button')));
+  v(await aviso() === 'Al inicio de la página', 'el foco de teclado anticipa la posición especial de Navbar');
   await dets[1].findElement(By.css('.variantes button')).click();
   await dets[1].findElement(By.css('.variantes button')).click(); // dos seguidos
   await esperar(200);
@@ -70,11 +87,32 @@ try {
   await $('#tab-capas').click();
   const nombre = await d.executeScript('return document.querySelector("#arbol li.activa span").textContent');
   await $('#tab-anadir').click();
-  v((await $('#hint-elemento').getText()) === `Se añadirá dentro de: ${nombre}`, `línea "Se añadirá dentro de: ${nombre}"`);
+  v(await aviso() === `Dentro de ${nombre} · al final`, 'se indica el contenedor de destino');
   const iTit = etiquetas.findIndex((t) => /Título/.test(t));
   await botonesEl[iTit].click(); await esperar(200);
-  const hintTit = await $('#hint-elemento').getText();
-  v(hintTit.startsWith('Se añadirá dentro de: '), 'con un título seleccionado la línea apunta a su contenedor: ' + hintTit);
+  v((await aviso()).startsWith('Después de '), 'con un título seleccionado se indica que irá después');
+  const estado = () => d.executeScript(`
+    const h = document.querySelector('#preview');
+    return [h.scrollLeft, h.scrollTop, h.scrollWidth, h.scrollHeight, h.querySelector('.sel').dataset.id];
+  `);
+  const antes = await estado();
+  await d.actions().move({ origin: texto }).perform();
+  await guia('horizontal');
+  assert.deepEqual(await estado(), antes, 'la guía no mueve el lienzo ni la selección');
+  await texto.click();
+  v(await d.executeScript("return document.querySelector('.stage .sel').previousElementSibling.dataset.id === arguments[0]", antes[4]), 'el clic inserta junto al título anunciado');
+  await $('#btn-undo').click();
+  v(!(await visible('.guia-insercion')), 'al salir del botón se oculta la guía');
+
+  // La sección vacía es un botón de Elementos, pero se inserta en la raíz.
+  const vacia = botonesEl[etiquetas.findIndex(t => /Sección/.test(t))];
+  const raiz = await d.executeScript("return document.querySelector('.stage .sel').closest('[data-type=section]').dataset.id");
+  await d.actions().move({ origin: vacia }).perform();
+  await guia('horizontal');
+  v((await aviso()).startsWith('Después de '), 'la sección indica su destino aunque se haya elegido una hoja');
+  await vacia.click();
+  v(await d.executeScript("const s=document.querySelector('.stage .sel'); return s.dataset.type==='section' && s.previousElementSibling.dataset.id===arguments[0]", raiz), 'la sección se inserta después de la rama seleccionada');
+  await $('#btn-undo').click();
 
   // 5. Teclado: flechas
   await $('#tab-anadir').click();
@@ -121,5 +159,74 @@ try {
   v(!(await d.executeScript('return localStorage.getItem("editor-landings:pagina")||""')).match(/"pestana(?!s")/), 'la pestaña activa no se guarda con la landing'); // "pestanas" sí puede estar: es la animación del bloque Pestañas
   const errs = await d.executeScript('return __err');
   assert.deepEqual(errs, [], 'errores JS: ' + errs.join(' | '));
+
+  // La guía sigue la distribución real y la escala, sin crear un elemento de prueba en la página.
+  const fila = n('container', {
+    styles: { display: 'flex', gap: '32px' }, mobile: { flexDirection: 'column' },
+    children: ['A', 'B'].map(text => n('text', { content: { text } })),
+  });
+  const pagina = n('page', { children: [
+    n('section', { name: 'Portada', styles: { padding: '40px' }, children: [fila] }),
+    n('section', { name: 'Servicios', styles: { minHeight: '160px' } }),
+  ] });
+  await d.executeScript("localStorage.setItem('editor-landings:pagina', arguments[0])", JSON.stringify(pagina));
+  const biblioteca = guardarSeccion({ paginas: [], secciones: [] }, pagina.children[1], 'Servicios guardados');
+  await d.executeScript("localStorage.setItem('editor-landings:plantillas', arguments[0])", JSON.stringify(biblioteca));
+  await d.get(url);
+  await $('#tab-anadir').click();
+  for (const [boton, tipo] of [['vista-desktop', 'vertical'], ['zoom-lienzo', 'vertical'], ['vista-mobile', 'horizontal']]) {
+    await $('#' + boton).click();
+    await d.executeScript(`
+      document.querySelector('.stage [data-type=text]').click();
+      document.querySelector('#botones-elementos button:nth-child(2)').focus();
+    `);
+    await guia(tipo);
+    const error = await d.executeScript(`
+      const [a, b] = [...document.querySelectorAll('.stage [data-type=text]')].map(e => e.getBoundingClientRect());
+      const g = document.querySelector('.guia-insercion > div').getBoundingClientRect();
+      return arguments[0] === 'vertical' ? (g.left + g.right - a.right - b.left) / 2
+                                         : (g.top + g.bottom - a.bottom - b.top) / 2;
+    `, tipo);
+    v(Math.abs(error) < 1, `${boton}: guía ${tipo} centrada entre los dos textos`);
+  }
+  // La posición elegida en el borde sirve una sola vez y no altera la página al cancelarla.
+  const borde = async () => {
+    const punto = await d.executeScript(`
+      const r = document.querySelector('.stage [data-type=section]').getBoundingClientRect();
+      return { x: Math.round(r.left + 90), y: Math.round(r.bottom - 3) };
+    `);
+    await d.actions().move({ x: punto.x, y: punto.y - 32 }).move(punto).perform();
+    await d.wait(() => visible('.insertar-entre'), 2500);
+    await $('.insertar-entre').click();
+    v(await $('.menu-insercion').getAttribute('aria-label') === 'Entre Portada y Servicios', 'el menú identifica ambas secciones');
+  };
+  await $('#tab-capas').click();
+  await borde();
+  await d.actions().sendKeys(Key.ESCAPE).perform();
+  v(!(await visible('.insertar-entre')) && !(await $('#btn-undo').isEnabled()), 'Esc cancela sin historial');
+  await borde();
+  const arriba = () => d.executeScript("return document.querySelector('.menu-insercion').getBoundingClientRect().top");
+  const inicial = await arriba();
+  await $('.mas-lista button:nth-child(3)').click();
+  v(await arriba() === inicial, 'la cabecera se mantiene al abrir la lista de secciones');
+  await d.actions().sendKeys(Key.ARROW_LEFT).perform();
+  await $('.mas-lista button:last-child').click();
+  await $('.mas-tarjeta').click();
+  v(await d.executeScript("return document.querySelectorAll('.stage [data-type=section]')[1].matches('.sel')"), 'inserta una sección guardada en el hueco');
+  await $('#btn-undo').click();
+  await borde();
+  await $('.mas-lista button:nth-child(2)').click();
+  const cinta = await d.executeScript("return [...document.querySelectorAll('.mas-lista button')].find(b => b.textContent.trim() === 'Marquesina')");
+  await cinta.click();
+  v(await d.executeScript(`
+    const secciones = document.querySelectorAll('.stage [data-type=section]');
+    const caja = secciones[1], cinta = caja.firstElementChild;
+    return secciones.length === 3 && caja.matches('.sel') && cinta.offsetWidth === caja.offsetWidth && cinta.offsetHeight === caja.offsetHeight;
+  `), 'la marquesina selecciona su sección propia sin relleno adicional');
+  await $('#btn-undo').click();
+  v((await $$('.stage [data-type=section]')).length === 2, 'Deshacer elimina la cinta y su sección en un paso');
+  await borde();
+  await $('.mas-lista button:first-child').click();
+  v((await $$('.stage [data-type=section]')).length === 3 && await visible('.stage [data-type=page] > .sel:empty'), 'una sección se inserta directamente, sin otra envoltura');
   console.log(`\n${ok} comprobaciones OK, sin errores de JS`);
 } finally { await d.quit(); }

@@ -75,11 +75,11 @@ export function guardarEnMisSecciones(nodo) {
   if (nuevas !== misPlantillas() && escribirMias(nuevas)) toast(tr('galeria.seccionGuardada', { nombre: nuevas.secciones[0].nombre }));
 }
 
-/** Añadir → Mis secciones: la inserta como un bloque (tras la sección seleccionada o al final). */
-export function insertarMiSeccion(id) {
+/** Añadir → Mis secciones: usa el mismo destino que los bloques de fábrica. */
+export function insertarMiSeccion(id, antesDe) {
   const s = misPlantillas().secciones.find((x) => x.id === id);
   const nodo = s && seccionDesde(s.nodo);
-  if (nodo) addElement(nodo);
+  if (nodo) addElement(nodo, antesDe);
 }
 
 /** Quita una de Mis secciones (pregunta antes: no se puede deshacer). */

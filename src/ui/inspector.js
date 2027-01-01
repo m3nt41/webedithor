@@ -40,7 +40,7 @@ import { htmlAtajos, initRecetas, verGrupo, VISIBLES } from './recetas.js';
 import { TIEMPOS, tiemposDe, leerTiempoGrupo, ponerTiempoGrupo } from '../animations/recetas.js';
 import { modeloControl, columnasAuto, kebab, KINDS_CONTROL, KINDS_BOTONES, TAMANOS_BOTON, leerEstiloBoton, valoresEstiloBoton, cabeEnFila, OTRO_LISTA } from './controles.js';
 import { guardarEnMisSecciones } from './galeria.js';
-import { usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
+import { anchoDeCinta, cintaDeSeccion, usaMarquesina, MQ_VELOCIDADES, MQ_GAPS, MQ_COPIAS, MQ_VEL_MIN, MQ_VEL_MAX } from '../core/marquesina.js';
 import { GRUPOS_ANIM, paginaUsaHistoria } from '../animations/index.js';
 import { pareceBarra, ofreceAnim, ofreceEstilo, GRUPOS_REPARTO, hijosReparto, datosDeHijos, cajasDelBloque } from '../core/contexto.js'; // qué se ofrece según lo que ES la pieza (P1)
 import { accionCopiarEfectos, accionPegarEfectos, accionPegarEnHermanos, accionRecomendados } from './efectos.js';
@@ -202,6 +202,36 @@ function htmlSombra(f, v, modo, ov, tieneValor, nodo) {
   return h;
 }
 
+// Cada lado mantiene su grosor, trazo y color. La mezcla conserva incluso currentColor y colores semitransparentes.
+function lineasCinta(nodo, vista) {
+  const est = effectiveStyles(nodo, vista);
+  if (est.borderColor) return [];
+  const css = document.createElement('div').style;
+  const lineas = [];
+  for (const key of ['border', ...LADOS_BORDE]) {
+    if (!est[key]) continue;
+    css.border = '';
+    const guardado = String(est[key]).match(/ color-mix\(in srgb, transparent 100%, (.+)\)$/);
+    css.border = guardado ? est[key].slice(0, guardado.index) + ' ' + guardado[1] : est[key];
+    if (!css.borderStyle || ['none', 'hidden'].includes(css.borderStyle)) continue;
+    const rgb = css.borderColor.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
+    const hex = rgb ? '#' + rgb.slice(1, 4).map(n => Number(n).toString(16).padStart(2, '0')).join('') : aHex(est.color) ?? '#000000';
+    const transparente = css.borderColor === 'transparent' || rgb?.[4] === '0';
+    const color = guardado?.[1] ?? (transparente ? hex : rgb && !rgb[4] ? hex : css.borderColor || 'currentColor');
+    lineas.push({ key, trazo: [css.borderWidth, css.borderStyle].filter(Boolean).join(' '), hex, color, oculto: !!guardado || transparente });
+  }
+  return lineas;
+}
+
+function htmlBordeCinta(nodo, vista) {
+  const lineas = lineasCinta(nodo, vista);
+  if (!lineas.length) return '';
+  const oculto = lineas.every(l => l.oculto);
+  return `<div class="campo ctl" data-destino="${nodo.id}"><label>${tr('mq.bordeCinta')}</label><div class="botones">
+    <input type="color" data-color-cinta value="${lineas[0].hex}" aria-label="${tr('anim.color_de_borde')}">
+    <button type="button" data-transparente-cinta aria-pressed="${oculto}" class="${oculto ? 'on' : ''}">${tr('mq.transparente')}</button></div></div>`;
+}
+
 /** Grupo "Marquesina": controles visuales (botones). Cada botón lleva data-mq="campo" y data-val; "Repetición" va en Avanzado. */
 function htmlMarq(mq, abierto) {
   const b = (k, val, txt, on, title = '') => `<button type="button" data-mq="${k}" data-val="${val}" class="${on ? 'on' : ''}"${title ? ` title="${esc(title)}"` : ''}>${txt}</button>`;
@@ -288,7 +318,7 @@ function activos(nodo, estilos) {
     const op = (f?.opcionesNodo ? f.opcionesNodo(nodo) : f?.options ?? []).find(([v]) => v === String(datos[g.principal]));
     l.push({ grupo: g.id, texto: `${g.titulo}: ${op ? op[1] : ''}`, svg: ICONO_GRUPO[g.id] ?? SVG_CHISPA, quitar: true });
   }
-  if (usaMarquesina(nodo)) l.push({ grupo: 'marquesina', texto: tr('tipo.marquesina'), svg: SVG_TIPO.marquesina, quitar: false });
+  if (usaMarquesina(nodo) || cintaDeSeccion(nodo)) l.push({ grupo: 'marquesina', texto: tr('tipo.marquesina'), svg: SVG_TIPO.marquesina, quitar: false });
   if (estilos.fondoImagen) l.push({ grupo: 'fondoImagen', texto: tr('campo.fondoImagen'), svg: SVG_TIPO.image, quitar: false });
   return l;
 }
@@ -575,7 +605,11 @@ export function initInspector(host) {
     let planoCab = '', planoEstilos = '';
     if (planoPage) planoCab = (cont ? grupo('contenido', tr('insp.contenido'), cont) : '') + contAv + iaPage;
 
-    if (mqDe) N.movimiento += grupo('marquesina', tr('tipo.marquesina'), htmlMarq(mqDe, abiertos.has('Marquesina'))); // la marquesina ES movimiento
+    const cinta = cintaDeSeccion(nodo);
+    if (mqDe || cinta) {
+      const mandos = htmlMarq(mqDe ?? usaMarquesina(cinta), abiertos.has('Marquesina'));
+      N.movimiento += grupo('marquesina', tr('tipo.marquesina'), cinta ? `<div data-destino="${cinta.id}">${mandos}</div>` : mandos);
+    }
 
     // ---- Estilos: cada grupo va ENTERO a la pestaña que dice su `acordeon` en fields.js ----
     const tarjetas = {}; // Animación: id de grupo -> HTML de su tarjeta (se montan por categorías)
@@ -583,6 +617,9 @@ export function initInspector(host) {
     // Superponer: para decidir qué campos se ven cuenta como una disposición más ('apilar'); flex y columnas quedan guardados sin usarse
     const estilosCuando = apila(nodo, estilos) ? { ...estilos, display: 'apilar' } : estilos;
     const padreNodo = findParent(page, nodo.id);
+    const tira = cinta ?? (mqDe && nodo);
+    const borde = tira?.content?.marquesina?.ancho === 'borde';
+    const mostrarAncho = tira && (borde || anchoDeCinta(cinta ? nodo : padreNodo, viewMode === 'mobile'));
     const estPadre = padreNodo && effectiveStyles(padreNodo, viewMode);
     const enApilado = padreNodo && apila(padreNodo, estPadre);
     const enRejilla = padreNodo && !enApilado && estPadre.display === 'grid' && !usaCarrusel(padreNodo) && !usaMarquesina(padreNodo) && !padreNodo.animation?.scene?.steps;
@@ -598,7 +635,8 @@ export function initInspector(host) {
         masChips[pest].push([`grupo.${g.id}`, g.titulo]);
         continue;
       }
-      const ofrecidos = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando)));
+      const ofrecidos = g.campos.filter((f) => (!f.tipos || f.tipos.includes(nodo.type)) && (!f.cuando || f.cuando(estilosCuando))
+        && !(mqDe && borde && ['width', 'maxWidth', 'margin'].includes(f.key)));
       // Campos opcionales (fields.js): se ven si ya tienen valor o si se añadieron con «+»; los demás quedan como «+ Nombre» al final.
       // Una vez a la vista no se esconden mientras el elemento siga elegido (vaciar el campo no lo hace desaparecer bajo el cursor).
       const porAnadir = [];
@@ -611,6 +649,11 @@ export function initInspector(host) {
       });
       const acordeon = (typeof g.acordeon === 'function' ? g.acordeon(nodo.type) : g.acordeon) ?? 'estilo'; // el grupo entero vive en UNA pestaña
       let G = ''; // HTML de este grupo
+      if (g.id === 'fondo' && cinta) G += htmlBordeCinta(cinta, viewMode);
+      if (g.id === 'medidas' && mostrarAncho) {
+        const opcion = (valor, texto, activo) => `<button type="button" data-ancho-cinta="${valor}" aria-pressed="${activo}" class="${activo ? 'on' : ''}">${texto}</button>`;
+        G += `<div class="campo ctl" data-destino="${tira.id}"><label>${tr('mq.ancho')}</label><div class="botones">${opcion('contenido', tr('insp.contenido'), !borde)}${opcion('borde', tr('mq.borde'), borde)}</div></div>`;
+      }
       const conControl = []; // campos con control visual: su valor CSS crudo va en "Escribir el valor a mano" al final del grupo
       for (const f of visibles) {
         const v = estilos[f.key] ?? '';
@@ -660,7 +703,9 @@ export function initInspector(host) {
           const { valor, lados } = leerBordes(estilos);
           const ovB = viewMode === 'mobile' && ['border', ...LADOS_BORDE].some((k) => k in nodo.styles.mobile);
           const nombres = ['comun.arriba', 'comun.derecha', 'comun.abajo', 'comun.izquierda'];
-          h = htmlTexto(f.key, valor, f.placeholder, f.label, ovB)
+          const control = mqDe && htmlBordeCinta(nodo, viewMode);
+          if (control) conControl.push({ f, estilos: { border: valor }, ov: ovB });
+          h = (control || htmlTexto(f.key, valor, f.placeholder, f.label, ovB))
             + `<div class="campo campo-lados"><label>${tr('campo.bordeLados')}</label><div class="botones" data-bordes="${lados.map(Number).join('')}">`
             + lados.map((on, i) => `<button type="button" data-borde-lado="${i}" class="lado l${i}${on ? ' on' : ''}" aria-pressed="${on}" title="${tr(nombres[i])}" aria-label="${tr('campo.borde')}: ${tr(nombres[i])}"><i></i></button>`).join('') + '</div></div>';
         } else if (f.kind === 'cruceta') {
@@ -702,7 +747,7 @@ export function initInspector(host) {
       if (conControl.length) {
         // campos de texto crudos de cada control (tamanoBoton tiene dos: padding y fontSize)
         const crudosDe = (c) => (c.f.crudos ?? [{ key: c.f.key, label: c.f.crudo ?? c.f.label, placeholder: c.f.placeholder }])
-          .map((r) => ({ ...r, v: c.estilos[r.key] ?? '', ov: viewMode === 'mobile' && r.key in nodo.styles.mobile }));
+          .map((r) => ({ ...r, v: c.estilos[r.key] ?? '', ov: c.f.kind === 'bordes' ? c.ov : viewMode === 'mobile' && r.key in nodo.styles.mobile }));
         const abrir = abiertos.has(g.titulo) || conControl.some((c) => c.personalizado || crudosDe(c).some((r) => avisoCss(r.key, r.v)));
         G += `<details class="avanzado" data-g="${esc(g.titulo)}"${abrir ? ' open' : ''}><summary>${tr('insp.aMano')}</summary>` +
           // botones: la cruceta vive aquí (arriba ya tienen Chico / Mediano / Grande)
@@ -947,6 +992,20 @@ export function initInspector(host) {
   const claveDeSlider = (id) => (claveSlider ??= `gesto:rng:${id}:${++contSliders}`);
 
   // ---- Eventos (delegados: un solo listener para todo el panel) ----
+  function cambiarBordeCinta(control, color) {
+    const [id] = destinos(control);
+    const { page, viewMode } = getState();
+    const lineas = lineasCinta(findNode(page, id), viewMode);
+    const ocultar = !color && lineas.some(l => !l.oculto);
+    const cambios = Object.fromEntries(lineas.map(l => {
+      const invisible = aHex(l.color) ? l.color + '00' : `color-mix(in srgb, transparent 100%, ${l.color})`;
+      const tinta = ocultar ? invisible : color || l.color;
+      return [l.key, `${l.trazo} ${tinta}`];
+    }));
+    forzar = true;
+    setStyles(id, cambios);
+  }
+
   host.addEventListener('input', (e) => {
     const t = e.target;
     const id = idDibujado;
@@ -970,7 +1029,7 @@ export function initInspector(host) {
     }
     if (t.dataset.mqNum !== undefined) { // Marquesina: segundos por vuelta libres (no se reconstruye el panel: se perdería el foco)
       const x = +t.value;
-      if (x >= MQ_VEL_MIN && x <= MQ_VEL_MAX) setMarquesina(id, { vel: x });
+      if (x >= MQ_VEL_MIN && x <= MQ_VEL_MAX) setMarquesina(destinos(t)[0], { vel: x });
       return;
     }
     if (t.dataset.iszNum !== undefined) { // Icono: tamaño libre (no se reconstruye el panel: se perdería el foco)
@@ -1156,11 +1215,19 @@ export function initInspector(host) {
       setStyles(idDibujado, valoresBordes(v || '1px solid currentColor', lados, movil));
       return;
     }
+    const transparente = e.target.closest('[data-transparente-cinta]');
+    if (transparente) { cambiarBordeCinta(transparente); return; }
+    const anchoCinta = e.target.closest('[data-ancho-cinta]');
+    if (anchoCinta) {
+      forzar = true;
+      setMarquesina(destinos(anchoCinta)[0], { ancho: anchoCinta.dataset.anchoCinta });
+      return;
+    }
     const mqb = e.target.closest('[data-mq]'); // Marquesina: botones visuales
     if (mqb && idDibujado) {
       const raw = mqb.dataset.val;
       forzar = true;
-      setMarquesina(idDibujado, { [mqb.dataset.mq]: raw === '1' && ['mov', 'pausa'].includes(mqb.dataset.mq) ? true : raw === '0' && ['mov', 'pausa'].includes(mqb.dataset.mq) ? false : Number.isNaN(+raw) ? raw : +raw });
+      setMarquesina(destinos(mqb)[0], { [mqb.dataset.mq]: raw === '1' && ['mov', 'pausa'].includes(mqb.dataset.mq) ? true : raw === '0' && ['mov', 'pausa'].includes(mqb.dataset.mq) ? false : Number.isNaN(+raw) ? raw : +raw });
       return;
     }
     const ic = e.target.closest('[data-icono]'); // Icono: elegir de la cuadrícula
@@ -1298,6 +1365,7 @@ export function initInspector(host) {
 
   host.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.hasAttribute('data-color-cinta')) { cambiarBordeCinta(t, t.value); return; }
     if (t.type === 'range') { // soltar el slider (o una flecha): fin del gesto; UNA reconstrucción para dejar botones y '✕ quitar' al día, devolviendo foco y scroll (cada flecha = un paso de Undo)
       claveSlider = null;
       if (!huboGesto) return;

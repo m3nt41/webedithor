@@ -2,42 +2,10 @@
 // Lados siempre en este orden: 0 = arriba, 1 = derecha, 2 = abajo, 3 = izquierda (como el atajo CSS padding/margin).
 // Un "token" es el texto CSS de un lado ("24px", "2rem", "auto"...). Los lados que el usuario no toca CONSERVAN su token.
 
-export const LADOS = ['Top', 'Right', 'Bottom', 'Left'];
+import { partes } from '../core/lados.js';
+export { LADOS, largas, partes, expandir, tokensEfectivos } from '../core/lados.js';
 const NOMBRES = ['arriba', 'derecha', 'abajo', 'izquierda'];
 export const nombreLado = (i) => NOMBRES[i];
-
-/** Claves por lado de "padding" o "margin": paddingTop, paddingRight... */
-export const largas = (prop) => LADOS.map((l) => prop + l);
-
-/** Parte "10px calc(1px + 2px) auto" en tokens sin romper los paréntesis. */
-export function partes(valor) {
-  const out = []; let actual = ''; let prof = 0;
-  for (const c of String(valor ?? '').trim()) {
-    if (c === '(') prof++;
-    if (c === ')') prof = Math.max(0, prof - 1);
-    if (/\s/.test(c) && prof === 0) { if (actual) out.push(actual); actual = ''; } else actual += c;
-  }
-  if (actual) out.push(actual);
-  return out;
-}
-
-/** Atajo CSS de 1 a 4 partes -> [arriba, derecha, abajo, izquierda]; null si no tiene 1-4 partes. */
-export function expandir(valor) {
-  const p = partes(valor);
-  if (p.length < 1 || p.length > 4) return null;
-  const [a, b = a, c = a, d = b] = p;
-  return [a, b, c, d];
-}
-
-/** Tokens efectivos [t, r, b, l] de `prop` ("padding"|"margin") en unos estilos ya fusionados (base + móvil).
- *  Atajo primero y encima lo que tenga cada lado suelto (paddingTop...). Un lado sin valor = null. */
-export function tokensEfectivos(est, prop) {
-  const t = (est?.[prop] != null && String(est[prop]).trim() !== '' ? expandir(est[prop]) : null) ?? [null, null, null, null];
-  return t.map((v, i) => {
-    const l = est?.[prop + LADOS[i]];
-    return l != null && String(l).trim() !== '' ? String(l).trim() : v;
-  });
-}
 
 /** [t, r, b, l] -> atajo CSS lo más corto posible. */
 export function componer([t, r, b, l]) {

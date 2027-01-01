@@ -669,3 +669,37 @@ En VOLT, al pasar de Ajustar al 100 %, el centrado horizontal ocultaba casi todo
 Al cambiar de escala se mantiene la referencia vertical de lectura teniendo en cuenta el relleno y la barra horizontal. Si la selección estaba a la vista, se deja hasta 16 px de margen para los tiradores en cada eje donde quepa. Si el usuario se había desplazado a otra zona, el zoom no vuelve a buscar la selección. Capas comprueba también el desplazamiento horizontal. Las pruebas de [lienzo](../tests/lienzo-vw.mjs) cubren ambos extremos y el cambio de escala lejos de la selección.
 
 ![VOLT al 100 % con el texto de marca seleccionado y el tirador visible junto al panel Capas.](assets/lienzo-100.png)
+
+## 2027-01-01 — Destino de inserción en Añadir
+
+Con «Portada» seleccionada en VOLT, una marquesina de Elementos entra en la portada y una de Secciones ya hechas se coloca después. Para anticipar esa diferencia, la indicación del panel, la guía visual y el clic consultan `destinoInsercion` en [store.js](../src/core/store.js). La primera inserción en una página vacía crea la sección y el elemento en un solo paso de Deshacer.
+
+La [guía](../src/ui/guia-insercion.js) usa las medidas del lienzo al pasar el puntero por un botón de inserción o darle foco. La línea señala el límite entre elementos. En una caja vacía, una cuadrícula o una distribución con salto de línea se resalta el contenedor. Si el destino está fuera de la vista, se conserva la posición de lectura y la indicación sigue visible en el panel. Se mantienen las reglas de los componentes especiales.
+
+Al detener el puntero entre dos secciones aparece un + hacia la izquierda, dejando libre el tirador de altura. Abre un menú junto al punto de inserción con sección vacía, elementos, secciones ya hechas y Mis secciones. La cabecera conserva su posición al recorrer listas largas. Esc, la ×, un clic fuera o perder el foco de la ventana cierran el menú. Se conserva la selección al cancelar. El destino explícito se usa una sola vez, también para la barra de navegación y los avisos. Una marquesina suelta recibe una sección sin relleno adicional. Las secciones guardadas y prediseñadas entran directamente.
+
+En Añadir, «Mis secciones» se puede plegar sin ocultar el contador. El navegador recuerda la preferencia y el menú del + sigue dando acceso a toda la lista.
+
+### Selección de marquesinas independientes
+
+Cuando la cinta es el único hijo directo de una sección, el clic simple selecciona toda la sección. Así las flechas, Alt + ↑/↓, Duplicar y Eliminar actúan sobre la misma pieza. La pestaña Animación edita la cinta mediante los controles existentes. El doble clic edita el texto y tanto Capas como el menú contextual permiten seleccionar partes de la cinta. Si hay otros elementos en la sección, cada uno mantiene su selección habitual.
+
+Se reconoce la estructura sin exigir metadatos de bloque para admitir tanto Candela como Cafetería. Al insertar una marquesina en una página vacía o entre secciones se crea una sección sin relleno extra. Se conservan los estilos de las secciones existentes, el JSON y la exportación.
+
+### Fondo de Vista previa en zonas transparentes
+
+En Margen, una marquesina entre Inicio y Lecturas dejaba ver el fondo oscuro del editor en Vista previa. En el lienzo y el HTML abierto en una pestaña se veía blanca. El iframe ahora tiene una base blanca cuando se muestra. Durante la carga sigue transparente y oculto para evitar destellos. Los fondos definidos por la página o por sus secciones se conservan.
+
+### Ancho de una marquesina dentro de una sección
+
+«Estilo → Medidas y espacios → Ancho de cinta» permite elegir entre «Contenido» y «De borde a borde» para cintas que son hijas directas de una sección de bloque o flex en columna con relleno lateral. La elección se comparte entre escritorio y móvil. El lienzo y el exportador calculan la compensación de cada lado con el relleno de la vista correspondiente. Se conserva el ancho guardado al volver a «Contenido».
+
+Solo se guarda `content.marquesina.ancho` cuando vale `"borde"`. Los porcentajes de la sección se miden sobre la página mediante unidades de contenedor para respetar expresiones como las de Margen. El HTML usa CSS sin JavaScript adicional. La opción queda sin efecto en filas, cuadrículas, capas superpuestas y cajas anidadas.
+
+El lienzo y la compensación de la cinta respetan el orden de las declaraciones CSS. Un `padding` móvil sustituye los cuatro lados de escritorio. Si en móvil solo se indica `paddingLeft`, se conservan los otros tres lados. Antes, con 64 px a cada lado en escritorio y `padding: 20px` en móvil, la cinta medía 474 px en una sección de 386 px. La regresión comprueba ambos sentidos en el lienzo, Vista previa y el HTML exportado.
+
+### Color y transparencia de los bordes de la cinta
+
+En «Estilo → Fondo, borde y esquinas», «Borde de cinta» ofrece un selector de color y «Transparente» tanto al elegir la cinta como al seleccionar su sección independiente. Ocultar las líneas conserva el espacio que ocupan. Otro clic recupera el color. Los cambios afectan a la vista que se está editando y se pueden deshacer.
+
+El control edita los bordes existentes de la cinta. En Capas se puede elegir la cinta para cambiar los lados o escribir el valor CSS en las opciones manuales. Las combinaciones con una propiedad `borderColor` separada conservan la edición manual.

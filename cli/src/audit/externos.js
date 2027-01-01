@@ -1,5 +1,4 @@
-// Comprobación OPCIONAL de enlaces e imágenes externas (--check-external). Es lo único de la CLI que usa la red,
-// y solo pide las URL que ya están en tu página. Sin dependencias: fetch de Node.
+// Comprobación opcional de enlaces e imágenes (--check-external). El fetch de Node sigue redirecciones.
 const TIMEOUT_MS = 8000;
 const EN_PARALELO = 5;
 const IMG_AVISO_BYTES = 500 * 1024;

@@ -72,7 +72,9 @@ Open `page.json` with **File › Open JSON** to edit it visually. With no `-o`, 
 | **assets** | Embedded images over 150 KB (warning) or 500 KB (error) · total HTML over 1 MB / 3 MB · external images over 500 KB (with `--check-external`) |
 | **seo** | Missing, default, too short or too long title · missing, short (< 50) or long (> 160) meta description · Open Graph tags and share image · `<html lang>` (a note when the page doesn't set a language). The editor writes all of these from the page settings. |
 
-It audits the page JSON (the source of truth) plus the HTML the editor would export, so it needs no HTML parser. `--check-external` is the only thing in the CLI that touches the network, and it only requests the URLs already in your page.
+It audits the page JSON (the source of truth) plus the HTML the editor would export, so it needs no HTML parser.
+
+`audit` makes no network requests by default. With `--check-external`, it requests HTTP and HTTPS links and images from the page and follows redirects, which can lead to other hosts. Leave this option off when checking untrusted projects, including pull requests from forks in CI.
 
 ## Editing a local project
 

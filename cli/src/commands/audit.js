@@ -39,8 +39,8 @@ export default {
   help: `Options:
   --json             Print the result as JSON (for CI and scripts)
   --strict           Treat warnings as failures (exit code 1)
-  --check-external   Also request the external links and images found in the page
-                     (the only option that uses the network; it only contacts those URLs)
+  --check-external   Request external links and images and follow redirects to other hosts.
+                     Off by default. Use only with trusted projects.
 
 Exit code: 0 = no errors, 1 = errors found (or warnings with --strict), 2 = bad usage.
 

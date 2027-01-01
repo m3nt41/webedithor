@@ -1,5 +1,12 @@
 # WebEdiThor CLI changelog
 
+## 0.11.0
+
+- `check` accepts `content.marquesina.ancho: "borde"`. In `export` and `publish`, a marquee directly inside a block or column flex section can span its horizontal padding. Desktop and mobile use their own padding. Existing marquees keep their previous width.
+- `dev` shows where new items will go and lets you insert them between sections. You can move a standalone marquee as a section, change its border color or hide its lines without changing its height.
+- The bundled editor keeps selections visible at 100% zoom, clears stale reload prompts after undo in another tab and protects existing templates and saved sections when either list reaches 60 items.
+- The `audit` help now explains that optional external checks follow redirects and should only be used with trusted projects.
+
 ## 0.10.0
 
 - `check` recognizes `animation.agrandar` on containers. Choose `normal` (640 px) or `ancha` (960 px) and an optional `vel` of `rapido`, `medio` or `lento`.

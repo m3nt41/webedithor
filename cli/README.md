@@ -4,7 +4,15 @@ A companion for the [WebEdiThor](https://github.com/m3nt41/webedithor) visual ed
 
 No runtime dependencies: just Node.js 20.19+. The package bundles the editor's plan importer, validator, blocks and exporter, along with the compiled editor in English and Spanish for `dev`.
 
-## What's new in 0.10.0
+## What's new in 0.11.0
+
+Let a marquee reach both edges of a section while the text beside it keeps its padding. In `dev`, select the marquee and choose **Style → Marquee width → Edge to edge**. In JSON, add `"ancho": "borde"` to the existing `content.marquesina` object.
+
+The marquee must be a direct child of a block or column flex section. Both `export` and `publish` use the section's desktop and mobile padding independently. Omit `ancho` to keep the original width.
+
+To insert a standalone marquee, hover between two sections and click **+**. Choose **Elements → Marquee**. Undo removes the marquee and its new section in one step.
+
+### Expandable cards (0.10.0)
 
 Open a card or photo over its gallery without shifting the other items. In `dev`, select the list container, choose **Animation → Expandable cards** and try it in Preview. In JSON, add the following property to the container or merge `agrandar` into its existing animation settings.
 

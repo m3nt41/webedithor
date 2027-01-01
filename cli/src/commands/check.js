@@ -26,7 +26,8 @@ Errors stop the page from opening (wrong structure, repeated ids). Warnings are 
 silently drop or that would have no effect (unknown styles, invalid animation options, a deck with one card…).
 Each one says where it is and what is valid instead. Messages are in Spanish, like the AI guide.
 Format reference: docs/referencia-json.md in the repository.`,
-  run(values, [archivo]) {
+  run(values, [archivo, extra]) {
+    if (extra !== undefined) throw new CliError('expected one <page.json>. Usage: webedithor check <page.json> [--json] [--strict]', 2);
     if (!archivo) throw new CliError('missing <page.json>. Usage: webedithor check <page.json>', 2);
     let texto, datos;
     try { texto = readFileSync(archivo, 'utf8'); } catch (e) { throw new CliError(`cannot read "${archivo}": ${e.code === 'ENOENT' ? 'file not found' : e.message}`); }

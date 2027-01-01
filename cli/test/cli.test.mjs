@@ -14,6 +14,21 @@ const run = (args, opts = {}) => spawnSync(process.execPath, [BIN, ...args], { e
 const carpeta = () => mkdtempSync(join(tmpdir(), 'webedithor-cli-'));
 const limpiar = (d) => rmSync(d, { recursive: true, force: true });
 
+test('page commands reject extra paths before reading or writing', () => {
+  const d = carpeta();
+  try {
+    const page = fileURLToPath(new URL('../../docs/ejemplo-pagina.json', import.meta.url));
+    for (const command of ['check', 'audit', 'export', 'publish']) {
+      const out = join(d, command);
+      const options = command === 'export' ? ['-o', out] : command === 'publish' ? ['--out', out] : [];
+      const result = run([command, page, 'missing.json', ...options]);
+      assert.equal(result.status, 2, command);
+      assert.match(result.stderr, /Usage: webedithor/);
+      assert.equal(existsSync(out), false, command);
+    }
+  } finally { limpiar(d); }
+});
+
 // Una página a mano (con el envoltorio del editor) llena de problemas conocidos.
 const nodo = (type, extra = {}) => ({ id: 'x' + Math.random().toString(36).slice(2, 8), type, name: extra.name ?? type, styles: { base: {}, mobile: {}, ...(extra.styles ?? {}) }, content: extra.content ?? {}, animation: null, children: extra.children ?? [] });
 function paginaMala() {

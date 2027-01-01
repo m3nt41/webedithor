@@ -199,6 +199,35 @@ test('check, export y publish conservan las tarjetas ampliables', () => {
   } finally { limpiar(d); }
 });
 
+test('check, export y publish respetan el relleno móvil de la marquesina de borde a borde', () => {
+  const d = carpeta();
+  try {
+    const cinta = nodo('container', {
+      content: { marquesina: { ancho: 'borde' } },
+      children: [nodo('text', { content: { text: 'Cinta' } })],
+    });
+    const section = nodo('section', {
+      styles: { base: { paddingLeft: '64px', paddingRight: '64px' }, mobile: { padding: '20px' } },
+      children: [cinta],
+    });
+    const page = nodo('page', { children: [section] });
+    const input = join(d, 'page.json'), out = join(d, 'page.html'), site = join(d, 'site');
+    writeFileSync(input, JSON.stringify({ app: 'editor-landings', version: 1, page }));
+    const check = run(['check', input, '--strict']);
+    assert.equal(check.status, 0, check.stdout + check.stderr);
+    const result = run(['export', input, '-o', out]);
+    assert.equal(result.status, 0, result.stderr);
+    const html = readFileSync(out, 'utf8');
+    for (const lado of ['left', 'right']) {
+      assert.ok(html.includes(`margin-${lado}:calc(-1 * (64px))`));
+      assert.ok(html.includes(`margin-${lado}:calc(-1 * (20px))`));
+    }
+    const published = run(['publish', input, '--out', site]);
+    assert.equal(published.status, 0, published.stderr);
+    assert.equal(readFileSync(join(site, 'index.html'), 'utf8'), html);
+  } finally { limpiar(d); }
+});
+
 test('export y publish conservan el scroll adaptativo y la pausa de la marquesina', async () => {
   const { createPage, createBlock } = await import('../src/lib/editor.js');
   const d = carpeta();

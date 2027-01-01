@@ -147,6 +147,34 @@ try {
   ver(mov.cw === 390 && mov.sw <= mov.cw && mov.anim === 0, 'C3. vista móvil del editor: sin desborde horizontal ni animación', JSON.stringify(mov));
   await d.findElement(By.css('#vista-desktop')).click(); await esperar(300);
 
+  // El clic simple y el resaltado apuntan a la sección incluso sobre una palabra.
+  ver(await js(`
+    const palabra = document.querySelector('#preview [data-id="${idMq}"]').firstElementChild;
+    palabra.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    palabra.click();
+    return palabra.closest('section').matches('.sel.hov');
+  `), 'C3b. la palabra resalta y selecciona la sección');
+  const orden = () => js(`return [...document.querySelectorAll('.stage [data-type=section]')].map(s => s.dataset.id)`);
+  const inicial = await orden();
+  await js(`document.querySelector('#inspector [data-act=down]').click()`);
+  ver((await orden())[1] === inicial[0], 'C3c. bajar desplaza la sección entera');
+  await js(`document.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, altKey: true, key: 'ArrowUp' }))`);
+  ver((await orden())[0] === inicial[0], 'C3d. Alt + ↑ devuelve la sección a su lugar');
+  const borde = () => js(`const el=document.querySelector('#preview [data-id="${idMq}"]'), s=getComputedStyle(el);
+    return [s.borderTopColor,s.borderBottomColor,el.offsetHeight,s.borderLeftWidth];`);
+  const ocultar = () => js("document.querySelector('[data-transparente-cinta]').click()");
+  const original = await borde();
+  await ocultar();
+  const invisible = await borde();
+  ver(invisible[0].endsWith(', 0)') && invisible[1] === invisible[0] && invisible[2] === original[2],
+    'C3e. la sección permite ocultar los dos bordes de la cinta sin cambiar su altura', JSON.stringify(invisible));
+  await ocultar();
+  ver(JSON.stringify(await borde()) === JSON.stringify(original), 'C3f. el segundo clic recupera los colores');
+  await js(`const p=document.querySelector('[data-color-cinta]');p.value='#cc0033';p.dispatchEvent(new Event('change',{bubbles:true}))`);
+  const rojo = await borde();
+  ver(rojo[0] === 'rgb(204, 0, 51)' && rojo[1] === rojo[0] && rojo[3] === '0px', 'C3g. el selector conserva los lados');
+  await js("document.querySelector('#btn-undo').click()");
+  ver(JSON.stringify(await borde()) === JSON.stringify(original), 'C3h. un Deshacer restaura los bordes');
   // inspector
   await js(`document.querySelector('#preview [data-id="${idMq}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`); await esperar(300);
   const panel = () => js(`return document.querySelector('#inspector, .inspector, aside:last-of-type')?.innerText || document.body.innerText`);
@@ -190,6 +218,42 @@ try {
   const tras = await guardada();
   let cuenta = 0; walk(tras, (x) => { if (x.content?.marquesina) cuenta++; });
   ver(cuenta === 3 && tras.children.length === nAntes, 'C15. Añadir → Marquesina añade un contenedor con content.marquesina', `marquesinas: ${cuenta}`);
+  ver(await js(`return document.querySelector('.stage .sel')?.dataset.type === 'container' && !document.querySelector('.stage .sel').closest('[data-seccion-marquesina]')`),
+    'C16. al compartir sección con otra cinta se selecciona solo el contenedor');
+
+  // El porcentaje de la portada se calcula sobre la página. Móvil cambia a dos lados asimétricos.
+  const portada = n('section', { styles: { display: 'flex', flexDirection: 'column', padding: '32px max(5vw, calc((100% - 960px) / 2))' },
+    mobile: { padding: '20px 12px 20px 24px' }, children: [n('text', { content: { text: 'Título' } }), p0.children[0].children[0]] });
+  await js(`localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(pag(portada)));
+  await d.get(urlEd); await esperar(500);
+  const medir = (selector) => js(`
+    const s=document.querySelector('.stage section') || document.querySelector('section'), c=s.querySelector(arguments[0]);
+    const r=s.getBoundingClientRect(), b=c.getBoundingClientRect();
+    return [b.left-r.left,r.right-b.right,s.firstElementChild.offsetWidth,s.scrollWidth-s.clientWidth];
+  `, selector);
+  const aBorde = ([i,d,,extra]) => Math.abs(i)<1 && Math.abs(d)<1 && extra<=0;
+  const sel = '[data-type=container]';
+  await js(`document.querySelector('.stage section [data-type=container]').click()`);
+  const contenido = await medir(sel);
+  ver(await js(`return !!document.querySelector('[data-color-cinta]') && !!document.querySelector('details.avanzado [data-s=border]')`),
+    'D0. la cinta integrada ofrece el selector y mantiene el CSS manual en avanzado');
+  await js(`document.querySelector('[data-ancho-cinta=borde]').click()`);
+  const despues = await medir(sel);
+  ver(contenido[0]>0 && aBorde(despues) && contenido[2]===despues[2], 'D1. la cinta llega a los bordes sin ensanchar el título', JSON.stringify(despues));
+  await js(`document.querySelector('#btn-undo').click()`);
+  ver((await medir(sel))[0] === contenido[0], 'D2. Deshacer recupera el ancho del contenido');
+  await js(`document.querySelector('#btn-redo').click(); document.querySelector('#vista-mobile').click()`);
+  await esperar(250);
+  ver(aBorde(await medir(sel)), 'D3. Rehacer y cambio a móvil respetan los dos lados');
+  await js(`document.querySelector('#vista-desktop').click(); document.querySelector('#btn-vista-previa').click()`);
+  await esperar(600);
+  for (const modo of ['desktop', 'mobile']) {
+    if (modo === 'mobile') { await js(`document.querySelector('#vp-mobile').click()`); await esperar(250); }
+    await d.switchTo().frame(await d.findElement(By.css('#vp-frame')));
+    const medidas = await medir(':scope > div');
+    ver(aBorde(medidas), 'D4. sin desborde en Vista previa ' + modo, JSON.stringify(medidas));
+    await salir();
+  }
 } catch (e) {
   fallas++; console.log('FALLA excepción:', e.message);
 } finally {

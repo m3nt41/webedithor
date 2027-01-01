@@ -10,7 +10,7 @@ import { tagFor, TIPOS_TEXTO } from '../render/renderer.js';
 import { iconoSvg, estilosIcono } from '../core/icono.js';
 import { propiedadPermitida, valorCss, valorSombraOk, hrefSeguro, srcSeguro } from '../core/seguridad.js';
 import { usaMenuMovil, paginaUsaMenuMovil, cssMenuMovil, varsMenu, necesitaAncla, scriptMenu, textosMenu } from '../core/menumovil.js';
-import { usaMarquesina, cssMarquesina, htmlMarquesina, keyframesMarquesina } from '../core/marquesina.js';
+import { anchoDeCinta, paginaMideCintas, usaMarquesina, cssMarquesina, htmlMarquesina, keyframesMarquesina } from '../core/marquesina.js';
 import { cssApilar } from '../core/apilar.js';
 import { langDePagina, metaSeoHtml } from '../core/seo.js';
 import { cssFuentes } from '../fuentes/index.js';
@@ -71,6 +71,7 @@ export function exportHTML(page) {
     const dBase = unir(declaraciones(node.type === 'icon' ? estilosIcono(node.styles.base) : node.styles.base), fondo(fondoDeclaraciones(node.styles.base)), fondo(declaracionesSombra(node, node.styles.base)));
     const dMovil = unir(declaraciones(node.styles.mobile), tocaFondo(node.styles.mobile) ? fondo(fondoDeclaraciones({ ...node.styles.base, ...node.styles.mobile })) : '', 'sombra' in node.styles.mobile ? fondo(declaracionesSombra(node, node.styles.mobile)) : '');
     if (dBase) css.push(`.${clase}{${dBase}}`);
+    if (node.type === 'page' && paginaMideCintas(node)) css.push(`.${clase}{container-type:inline-size}`);
     if (dMovil) cssMovil.push(`.${clase}{${dMovil}}`);
     const ap = cssApilar(`.${clase}`, node); // superponer
     css.push(...ap.base);
@@ -152,6 +153,12 @@ export function exportHTML(page) {
     if (mq) { // Marquesina: pista y grupos GENERADOS (no son nodos); ver core/marquesina.js
       const m = cssMarquesina(`.${clase}`, mq);
       css.push(...m.base);
+      if (mq.ancho === 'borde') {
+        const escritorio = declaraciones(anchoDeCinta(padre) ?? {});
+        const movil = declaraciones(anchoDeCinta(padre, true) ?? {});
+        if (escritorio) css.push(`@media (width > ${BREAKPOINT_MOVIL}px){.${clase}{${escritorio}}}`);
+        if (movil) cssMovil.push(`.${clase}{${movil}}`);
+      }
       cssMqReducido.push(...m.reducido);
       if (mq.mov) kfMarquesina.add(mq.copias);
     }

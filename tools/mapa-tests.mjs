@@ -88,12 +88,15 @@ export const MAPA = {
   'src/ui/mover.js': ['apilar', 'mover', 'inspector', 'inspector-inventario'],
   'src/ui/cruceta.js': ['mover', 'cruceta', 'inspector', 'inspector-niveles', 'tiradores'],
   'src/ui/espaciado.js': ['mover', 'tiradores', 'cruceta'],
+  'src/core/lados.js': ['mover', 'tiradores', 'cruceta', 'marquesina', 'marquesina-ui'],
   'src/ui/imagen.js': ['fondo', 'imagen-elemento'],
   'src/ui/soltar.js': ['editor-file', 'imagen-elemento', 'fondo', 'sidebar', 'plantillas-ui', 'xss-import'],
   'src/styles/soltar.css': ['editor-file', 'imagen-elemento', 'fondo'],
   'src/ui/iconos.js': ['inspector', 'vistaprevia', 'sidebar', 'iconos'],
   'src/ui/toolbar.js': ['masa-ui', 'arreglos-auditoria', 'tareas-basicas', 'sidebar', 'demo-inicial', 'vistaprevia', 'persistencia', 'editor-file', 'tiradores-interruptor', 'undo-sliders', 'panel-animacion'],
   'src/ui/sidebar.js': ['arreglos-auditoria', 'tareas-basicas', 'sidebar', 'editor-file', 'fuga-estilos'],
+  'src/ui/menu-insercion.js': ['sidebar', 'plantillas-ui', 'i18n'],
+  'src/ui/guia-insercion.js': ['sidebar', 'plantillas-ui', 'lienzo-vw', 'i18n'],
   'src/ui/vistaprevia.js': ['vistaprevia', 'xss-import'],
 
   // ---- IA: guía y plan ----

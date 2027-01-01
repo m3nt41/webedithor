@@ -193,14 +193,20 @@ try {
   assert.equal(await enFrame(() => d.executeScript('return innerWidth')), 390, '↻ perdió el modo Móvil');
   assert.equal(await d.executeScript(`return document.querySelector('#vp-mobile').getAttribute('aria-pressed')`), 'true', '↻ cambió el botón de modo');
   await d.findElement(By.css('#vp-ojo')).click(); await esperar(200);
-  // 7. Sin parpadeo blanco: el iframe nace con opacity 0 y pasa a 1 tras el load (al abrir y al Reiniciar); el overlay es oscuro y el iframe nunca tiene fondo blanco
+  // 7. Fondo oscuro al cargar. Una vez visible, las zonas transparentes descansan sobre blanco como en el lienzo.
   await d.executeScript(`window.__rastro=[];const reg=(et)=>{const f=document.querySelector('#vp-frame');const c=document.querySelector('#vista-previa');const cs=getComputedStyle(f);__rastro.push({et,op:cs.opacity,listo:f.classList.contains('listo'),bgF:cs.backgroundColor,bgC:getComputedStyle(c).backgroundColor,rs:f.contentDocument&&f.contentDocument.readyState});};
     new MutationObserver((m)=>{for(const x of m)for(const nd of x.addedNodes)if(nd.id==='vista-previa'){reg('abre');const f=nd.querySelector('#vp-frame');f.addEventListener('load',()=>reg('load'));new MutationObserver(()=>reg('clase')).observe(f,{attributes:true,attributeFilter:['class']});}}).observe(document.body,{childList:true});`);
+  const fondos = (r, que) => {
+    for (const x of r) {
+      assert.equal(x.bgC, 'rgb(20, 20, 26)', que + ': el overlay no es oscuro');
+      assert.equal(x.bgF, x.listo ? 'rgb(255, 255, 255)' : 'rgba(0, 0, 0, 0)', que + ': fondo del iframe en ' + x.et);
+    }
+  };
   const sinBlanco = (r, que) => {
     assert.ok(r.length >= 2, que + ': sin rastro');
     assert.equal(r[0].op, '0', que + ': el iframe no empieza con opacity 0');
     assert.equal(r[0].listo, false, que + ': empieza ya visible');
-    r.forEach((x) => { assert.notEqual(x.bgF, 'rgb(255, 255, 255)', que + ': fondo blanco del iframe'); assert.equal(x.bgC, 'rgb(20, 20, 26)', que + ': el overlay no es oscuro'); });
+    fondos(r, que);
     const li = r.findIndex((x) => x.et === 'load'), vi = r.findIndex((x) => x.listo);
     assert.ok(li >= 0 && vi >= li, que + ': se mostró antes del load');
   };
@@ -214,7 +220,7 @@ try {
   await esperar(900);
   const r2 = await d.executeScript('return __rastro');
   assert.ok(r2.some((x) => x.et === 'load') && r2.some((x) => x.listo), 'Reiniciar: no hubo load/visible');
-  r2.filter((x) => x.et === 'clase' || x.et === 'load').forEach((x) => assert.notEqual(x.bgF, 'rgb(255, 255, 255)', 'Reiniciar: fondo blanco'));
+  fondos(r2, 'Reiniciar');
   assert.equal(await opF(), '1', 'Reiniciar: no quedó visible');
   await d.findElement(By.css('#vp-ojo')).click(); await esperar(200);
 

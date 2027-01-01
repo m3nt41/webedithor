@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createNode as n, createPage, normalizePage, walk } from '../src/core/tree.js';
 import { BLOCKS, createBlock } from '../src/blocks/index.js';
 import { ELEMENTS, createElement } from '../src/blocks/elements.js';
-import { normalizarMarquesina, usaMarquesina, MQ_DEFECTO } from '../src/core/marquesina.js';
+import { cintaDeSeccion, normalizarMarquesina, usaMarquesina, MQ_DEFECTO } from '../src/core/marquesina.js';
 import { exportHTML } from '../src/export/exporter.js';
 import { guiaIA } from '../src/core/guiaia.js';
 import { construirPlan } from '../src/core/plan.js';
@@ -16,6 +16,32 @@ const pagina = (...hijos) => { const p = createPage(); p.children.push(...hijos)
 const mq = (cfg, items = 3) => n('container', { name: 'Marq', content: { marquesina: cfg }, children: Array.from({ length: items }, (_, i) => n('text', { name: `t${i}`, content: { text: `Item ${i}` } })) });
 const sec = (...h) => n('section', { name: 'S', children: h });
 const exp = (cfg, items) => exportHTML(pagina(sec(mq(cfg, items))));
+
+t('ancho de borde a borde: opción persistente, sin cambiar el ancho de otras disposiciones', () => {
+  const s = sec(mq({ ancho: 'borde' }));
+  s.styles.base.padding = '20px 5%';
+  s.styles.mobile = { padding: '12px 20px' };
+  const p = normalizePage(pagina(s));
+  assert.equal(p.children[0].children[0].content.marquesina.ancho, 'borde');
+  const html = exportHTML(p);
+  assert.match(html, /container-type:inline-size/);
+  assert.match(html, /margin-left:calc\(-1 \* \(5cqw\)\)/);
+  assert.match(html, /margin-right:calc\(-1 \* \(20px\)\)/);
+  for (const display of ['grid', 'flex']) {
+    s.styles.base.display = display;
+    assert.doesNotMatch(exportHTML(pagina(s)), /container-type:inline-size|5cqw/);
+  }
+  assert.deepEqual(normalizarMarquesina({ ancho: 'otro' }), MQ_DEFECTO);
+});
+
+t('solo una cinta directa sin hermanos define la sección, incluso sin metadatos de bloque', () => {
+  const cinta = mq({});
+  assert.equal(cintaDeSeccion(sec(cinta)), cinta);
+  assert.equal(cintaDeSeccion(sec(cinta, n('text'))), null);
+  assert.equal(cintaDeSeccion(sec(n('container', { children: [cinta] }))), null);
+  assert.equal(cintaDeSeccion(sec()), null);
+  assert.equal(cintaDeSeccion(createBlock('marquesina', 'logosClaro'))?.type, 'container');
+});
 
 t('normalizarMarquesina: completa defaults y descarta lo raro', () => {
   assert.deepEqual(normalizarMarquesina({}), MQ_DEFECTO);

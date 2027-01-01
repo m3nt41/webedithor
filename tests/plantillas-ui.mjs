@@ -150,6 +150,15 @@ try {
   await d.findElement(By.css('#tab-anadir')).click(); await esperar(300);
   const mias = await js(`return [...document.querySelectorAll('#mis-secciones .mia-usar')].map((b) => b.textContent)`);
   comprueba(mias.length === 1 && mias[0].startsWith('Mi '), `aparece en Mis secciones: ${mias}`);
+  const plegarMias = await d.findElement(By.css('#mis-secciones h2 button'));
+  await plegarMias.sendKeys(Key.SPACE);
+  comprueba(await js("return document.querySelector('#lista-mias').hidden && document.querySelector('#mis-secciones small').textContent === '1/60'"),
+    'plegar Mis secciones conserva el contador');
+  await d.findElement(By.css('#tab-capas')).click();
+  await d.findElement(By.css('#tab-anadir')).click();
+  comprueba(await plegarMias.getAttribute('aria-expanded') === 'false', 'volver a Añadir conserva Mis secciones plegada');
+  await plegarMias.sendKeys(Key.ENTER);
+  comprueba(await plegarMias.getAttribute('aria-expanded') === 'true', 'Intro vuelve a mostrar las secciones');
   const n0 = await secciones();
   await d.findElement(By.css('#mis-secciones .mia-usar')).click(); await esperar(500);
   comprueba(await secciones() === n0 + 1, 'pulsarla la inserta en la página');

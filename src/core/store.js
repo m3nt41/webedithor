@@ -10,7 +10,7 @@ import { traducirMuestras } from '../i18n/muestras.js';
 import { DEFAULTS, PRINCIPAL } from '../animations/index.js';
 import { crearEstado } from '../animations/variants.js';
 import { copiarAnimacion, efectosParaNodo } from '../animations/copiar.js';
-import { normalizarMarquesina } from './marquesina.js';
+import { normalizarMarquesina, usaMarquesina } from './marquesina.js';
 import { verInicial } from '../animations/carrusel.js';
 import { efectosRecomendados } from '../animations/recomendados.js';
 import { bloqueDe, cambiarForma, formaDeHistoria } from './bloque.js';
@@ -564,7 +564,7 @@ export function puedeMover(page, id, parentId) {
 }
 
 /** Inserta un nodo nuevo dentro de parentId en la posición index (por defecto al final) y lo selecciona. */
-export function addNode(node, parentId, index) {
+export function addNode(node, parentId, index, seleccionar = node.id) {
   const destino = findNode(state.page, parentId);
   if (!destino || !canContain(destino.type, node.type)) return false;
   mutate((page) => {
@@ -573,47 +573,51 @@ export function addNode(node, parentId, index) {
     anclasUnicas(page, node); // p. ej. un segundo bloque Precios: su ancla pasa a precios-2
     d.children.splice(i, 0, node);
   });
-  select(node.id);
+  select(seleccionar);
   return true;
 }
 
-/** Añade un elemento nuevo según lo seleccionado:
- *  - contenedor/sección seleccionado → dentro, al final;
- *  - elemento hoja seleccionado → justo después de él;
- *  - nada (o la página) → en la última sección (se crea una si no hay). */
-export function addElement(node) {
-  const page = state.page;
-  const sel = state.selectedId ? findNode(page, state.selectedId) : null;
-
-  if (node.type === 'section') { // las secciones solo viven en la página
-    let idx = page.children.length;
-    if (node.content?.alInicio) { delete node.content.alInicio; return addNode(node, page.id, 0); } // navbar: arriba de todo
-    if (sel && sel.type !== 'page') {
-      let raiz = sel;
-      while (findParent(page, raiz.id)?.type !== 'page') raiz = findParent(page, raiz.id);
-      idx = page.children.indexOf(raiz) + 1;
+/** Mismas reglas para el panel, la guía y el clic. Consultar no crea nodos ni consume IDs. */
+export function destinoInsercion({ page, selectedId }, tipo, alInicio = false, antesDe = null) {
+  // Una posición explícita entre secciones tiene prioridad sobre el destino por defecto.
+  if (antesDe) {
+    const indice = page.children.findIndex(s => s.id === antesDe);
+    if (indice > 0) return { padre: page, indice, modo: 'entre' };
+  }
+  if (tipo === 'section' && alInicio) return { padre: page, indice: 0, modo: 'inicio' };
+  let actual = selectedId && findNode(page, selectedId);
+  if (actual && actual !== page) {
+    if (canContain(actual.type, tipo)) return { padre: actual, indice: actual.children.length, modo: 'dentro' };
+    // Tras la hoja o, para una sección, tras la rama entera que la contiene.
+    let padre = findParent(page, actual.id);
+    while (padre && !canContain(padre.type, tipo)) {
+      actual = padre;
+      padre = findParent(page, actual.id);
     }
-    return addNode(node, page.id, idx);
+    if (padre) return { padre, indice: padre.children.indexOf(actual) + 1, modo: 'despues' };
   }
+  if (tipo === 'section') return { padre: page, indice: page.children.length, modo: 'final' };
+  const ultima = page.children.at(-1);
+  if (ultima) return { padre: ultima, indice: ultima.children.length, modo: 'dentro' };
+  return { padre: page, indice: 0, modo: 'nueva' };
+}
 
-  if (sel && canContain(sel.type, node.type)) return addNode(node, sel.id);
-  if (sel && sel.type !== 'page') {
-    // buscar el ancestro más cercano que pueda contenerlo, colocándolo tras la rama actual
-    let hijo = sel;
-    let padre = findParent(page, hijo.id);
-    while (padre && !canContain(padre.type, node.type)) { hijo = padre; padre = findParent(page, hijo.id); }
-    if (padre) return addNode(node, padre.id, padre.children.indexOf(hijo) + 1);
-  }
-  let ultima = page.children[page.children.length - 1];
-  if (!ultima) {
-    ultima = createNode('section', {
-      name: 'Sección',
-      styles: { display: 'flex', flexDirection: 'column', gap: '16px', padding: '64px 32px' },
-      mobile: { padding: '40px 20px' },
+export function addElement(node, antesDe = null) {
+  const { padre, indice, modo } = destinoInsercion(state, node.type, node.content?.alInicio, antesDe);
+  if (node.type === 'section' && node.content?.alInicio) delete node.content.alInicio;
+  if (modo === 'nueva' || (modo === 'entre' && node.type !== 'section')) {
+    // La sección automática y su primer elemento forman un único paso de Deshacer.
+    const cinta = usaMarquesina(node);
+    const seccion = createNode('section', {
+      name: cinta ? 'Marquesina' : 'Sección',
+      styles: cinta ? { padding: '0' } : { display: 'flex', flexDirection: 'column', gap: '16px', padding: '64px 32px' },
+      mobile: cinta ? {} : { padding: '40px 20px' },
+      children: [node],
     });
-    mutate((p) => p.children.push(ultima));
+    return addNode(seccion, padre.id, indice, cinta ? seccion.id : node.id);
   }
-  return addNode(node, ultima.id);
+  const ocupaSeccion = padre.type === 'section' && !padre.children.length && usaMarquesina(node);
+  return addNode(node, padre.id, indice, ocupaSeccion ? padre.id : node.id);
 }
 
 /** Mueve un nodo a parentId en la posición index (índice contando con el nodo aún en su sitio). */

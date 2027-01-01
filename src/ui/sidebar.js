@@ -9,7 +9,9 @@ import { t as tr } from '../i18n/index.js';
 import { nombreVisible } from '../i18n/nombres.js';
 import { traducirMuestras } from '../i18n/muestras.js';
 import { getState, subscribe, select, addElement, removeNode, duplicateNode, moveNode, puedeMover } from '../core/store.js';
-import { findNode, findParent, canContain, walk } from '../core/tree.js';
+import { findNode, findParent, walk } from '../core/tree.js';
+import { abrirMenuInsercion } from './menu-insercion.js';
+import { iniciarGuiaInsercion } from './guia-insercion.js';
 import { BLOCKS, createBlock } from '../blocks/index.js';
 import { ELEMENTS } from '../blocks/elements.js';
 import { conEstilo, estiloDe } from '../blocks/tema.js';
@@ -34,9 +36,12 @@ export function initSidebar(host) {
   host.innerHTML = `
     <div class="sb-contenido">
       <div class="sb-barra"><div class="sb-tabs" role="tablist" aria-label="${tr('lateral.paneles')}"></div></div>
-      <div class="sb-panel" role="tabpanel" id="panel-anadir" aria-labelledby="tab-anadir">
-        <p class="sb-hint" id="hint-elemento"></p>
-        <div id="mis-secciones"></div>
+      <p class="sb-hint" id="hint-elemento" role="status"></p>
+      <div class="sb-panel" role="tabpanel" id="panel-anadir" aria-labelledby="tab-anadir" hidden>
+        <div id="mis-secciones">
+          <h2><button type="button" aria-controls="lista-mias">${tr('lateral.misSecciones')} <small></small></button></h2>
+          <div id="lista-mias"></div>
+        </div>
         <h2>${tr('lateral.elementos')}</h2>
         <div class="bloques paleta" id="botones-elementos"></div>
         <h2>${tr('lateral.bloques')}</h2>
@@ -52,6 +57,8 @@ export function initSidebar(host) {
   const botonesEl = host.querySelector('#botones-elementos');
   const botonesBl = host.querySelector('#botones-bloques');
   const hint = host.querySelector('#hint-elemento');
+  const guia = iniciarGuiaInsercion(hint, (boton, id, titulo, cerrar) =>
+    abrirMenuInsercion(boton, id, titulo, cerrar, { miniatura, crearElemento, estilo: estiloPagina() }));
 
   // ---- Pestañas ----
   const listaTabs = host.querySelector('.sb-tabs');
@@ -79,6 +86,8 @@ export function initSidebar(host) {
   });
   function activar(id) {
     pestanaActiva = id;
+    hint.hidden = id !== 'anadir';
+    guia.ocultar();
     PESTANAS.forEach((p, i) => {
       const on = p.id === id;
       tabs[i].setAttribute('aria-selected', String(on));
@@ -86,28 +95,23 @@ export function initSidebar(host) {
       host.querySelector(`#panel-${p.id}`).hidden = !on;
     });
     if (id === 'capas') verActiva();
+    else mostrarMias();
   }
 
   // Estilo de la página (Ajustes de la página): con él se crean los bloques, los elementos y sus miniaturas
   const estiloPagina = () => estiloDe(getState().page);
+
+  const crearElemento = e => traducirMuestras(conEstilo(estiloPagina(), () => e.crear()));
 
   // ---- Elementos sueltos ----
   ELEMENTS.forEach((e) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.innerHTML = `${SVG_TIPO[e.id] ?? SVG_TIPO[e.type]}<span>${e.label}</span>`;
-    btn.addEventListener('click', () => addElement(traducirMuestras(conEstilo(estiloPagina(), () => e.crear())))); // texto de muestra en el idioma del editor
+    guia.registrar(btn, e.type);
+    btn.addEventListener('click', () => addElement(crearElemento(e)));
     botonesEl.appendChild(btn);
   });
-
-  // Línea "Se añadirá dentro de: …" (según la selección; se actualiza con subscribe)
-  function actualizarHint() {
-    const { page, selectedId } = getState();
-    let n = selectedId ? findNode(page, selectedId) : null;
-    while (n && n.type !== 'page' && !canContain(n.type, 'text')) n = findParent(page, n.id);
-    const destino = n && n.type !== 'page' ? n : null;
-    hint.textContent = destino ? tr('lateral.dentroDe', { nombre: nombreVisible(destino.name) }) : tr('lateral.alFinal');
-  }
 
   // ---- Bloques: acordeón de UN solo bloque abierto a la vez ----
   // Antes era <details>: su evento "toggle" llega un fotograma tarde, así que al abrir B el A seguía
@@ -147,7 +151,7 @@ export function initSidebar(host) {
   // Miniatura: la variante real dibujada a 1100 px y encogida. Va en un shadow DOM (ni los estilos del editor entran, ni los suyos salen)
   // y solo se dibuja la primera vez que se abre su bloque.
   const ANCHO_MINI = 1100, ALTO_MINI = 130;
-  function miniatura(nodo) {
+  function miniatura(nodo, compacta = false) {
     const caja = document.createElement('span');
     caja.className = 'mini-caja';
     caja.setAttribute('aria-hidden', 'true');
@@ -157,8 +161,15 @@ export function initSidebar(host) {
     const m = raiz.querySelector('.m');
     m.appendChild(renderNode(nodo, 'desktop'));
     requestAnimationFrame(() => {
+      if (!caja.isConnected) return;
       const k = caja.clientWidth / ANCHO_MINI;
       m.style.transform = `scale(${k})`;
+      if (compacta) {
+        const fondo = getComputedStyle(m.firstElementChild).backgroundColor;
+        if (fondo !== 'rgba(0, 0, 0, 0)') caja.style.backgroundColor = fondo;
+        m.style.translate = '0 ' + Math.max(0, (caja.clientHeight - m.offsetHeight * k) / 2) + 'px';
+        return;
+      }
       caja.style.height = `${Math.max(34, Math.min(ALTO_MINI, m.offsetHeight * k))}px`;
     });
     return caja;
@@ -185,7 +196,7 @@ export function initSidebar(host) {
       vb.append(nombre);
       // la miniatura se (re)dibuja con el estilo de la página: si cambia, se tira la vieja
       pendientes.push(() => { vb.querySelector('.mini-caja')?.remove(); vb.prepend(miniatura(createBlock(b.id, clave, estiloPagina()))); });
-      // los bloques son secciones: se añaden tras la sección seleccionada (o al final)
+      guia.registrar(vb, 'section', b.alInicio);
       vb.addEventListener('click', () => addElement(createBlock(b.id, clave, estiloPagina())));
       vars.appendChild(vb);
     });
@@ -206,11 +217,27 @@ export function initSidebar(host) {
   // ---- Mis secciones: las que el usuario guardó (cabecera del inspector de una sección → marcador). Arriba del todo:
   // es su acceso rápido a lo que ya hizo. Se insertan como un bloque. Lo guardado vive en ui/galeria.js (localStorage).
   const cajaMias = host.querySelector('#mis-secciones');
+  const desplegarMias = cajaMias.querySelector('h2 button');
+  const listaMias = cajaMias.querySelector('#lista-mias');
+  const claveMias = 'editor-landings:mis-secciones-plegadas';
+  try { listaMias.hidden = localStorage.getItem(claveMias) === '1'; } catch { /* sin almacenamiento */ }
+  desplegarMias.addEventListener('click', () => {
+    listaMias.hidden = !listaMias.hidden;
+    try { localStorage.setItem(claveMias, listaMias.hidden ? '1' : '0'); } catch { /* solo esta sesión */ }
+    mostrarMias();
+  });
   function pintarMias() {
+    cajaMias.querySelector('small').textContent = `${misPlantillas().secciones.length}/${MAX_MIAS}`;
+    listaMias.replaceChildren();
+    mostrarMias();
+  }
+  function mostrarMias() {
+    desplegarMias.setAttribute('aria-expanded', String(!listaMias.hidden));
+    // Las miniaturas necesitan el ancho real del panel. Se crean al abrirlo por primera vez.
+    if (listaMias.hidden || panelBl.hidden || listaMias.childElementCount) return;
     const lista = misPlantillas().secciones;
-    cajaMias.innerHTML = `<h2>${tr('lateral.misSecciones')} <small>${lista.length}/${MAX_MIAS}</small></h2>`
-      + (lista.length ? '<div class="mis-secciones"></div>' : `<p class="sb-hint mias-vacia">${tr('lateral.misSeccionesVacia')}</p>`);
-    const caja = cajaMias.querySelector('.mis-secciones');
+    listaMias.innerHTML = lista.length ? '<div class="mis-secciones"></div>' : `<p class="sb-hint mias-vacia">${tr('lateral.misSeccionesVacia')}</p>`;
+    const caja = listaMias.querySelector('.mis-secciones');
     for (const s of lista) {
       const fila = document.createElement('div');
       fila.className = 'mia';
@@ -222,6 +249,7 @@ export function initSidebar(host) {
       const nombre = document.createElement('span');
       nombre.textContent = s.nombre;
       usar.append(miniatura(s.nodo), nombre);
+      guia.registrar(usar, 'section');
       usar.addEventListener('click', () => insertarMiSeccion(s.id));
       const x = document.createElement('button');
       x.type = 'button';
@@ -440,10 +468,9 @@ export function initSidebar(host) {
   activar(getState().page.children.length ? 'capas' : 'anadir');
 
   subscribe(() => {
-    dibujar(); actualizarHint();
+    dibujar(); guia.actualizar();
     // si cambió el estilo de la página, el bloque abierto rehace sus miniaturas (los cerrados, al abrirse)
     bloques.forEach((bl) => { if (bl.el.classList.contains('abierto')) bl.miniaturas(); });
   });
   dibujar();
-  actualizarHint();
 }

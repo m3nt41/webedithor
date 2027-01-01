@@ -11,7 +11,7 @@ import { apila, ESTILOS_APILAR } from '../core/apilar.js';
 import { anchorValido, aspectoValido, CLAVES_PROPIAS, fondoDeclaraciones } from '../core/tree.js';
 import { iconoSvg, estilosIcono } from '../core/icono.js';
 import { usaMenuMovil, varsMenu, necesitaAncla } from '../core/menumovil.js';
-import { usaMarquesina, estilosMarquesinaEditor } from '../core/marquesina.js';
+import { anchoDeCinta, paginaMideCintas, cintaDeSeccion, usaMarquesina, estilosMarquesinaEditor } from '../core/marquesina.js';
 import { hrefSeguro, srcSeguro, nivelValido } from '../core/seguridad.js';
 
 // Qué etiqueta HTML usa cada tipo de nodo (también la usa el exportador)
@@ -47,9 +47,11 @@ export function renderNode(node, viewMode = 'desktop') {
   const el = document.createElement(tagFor(node));
   el.dataset.id = node.id;
   el.dataset.type = node.type;
+  if (cintaDeSeccion(node)) el.dataset.seccionMarquesina = '';
   // Ancla (content.anchor) -> id="..." solo si es válida (mismo criterio que el exportador)
   if (anchorValido(node.content?.anchor)) el.id = node.content.anchor;
   const est = effectiveStyles(node, viewMode);
+  if (node.type === 'page' && paginaMideCintas(node)) el.style.containerType = 'inline-size';
   if (node.type === 'icon') { // caja con tamaño/color del nodo + el mismo SVG que usa el export
     Object.assign(el.style, estilosIcono({}));
     el.innerHTML = iconoSvg(node.content.name);
@@ -81,6 +83,10 @@ export function renderNode(node, viewMode = 'desktop') {
   const hijosAspecto = node.type !== 'image' && est.display === 'grid' && aspectoValido(est.hijosAspectRatio) ? est.hijosAspectRatio.trim() : null;
   node.children.forEach((hijo) => {
     const h = renderNode(hijo, viewMode);
+    if (hijo.content?.marquesina?.ancho === 'borde') {
+      const ancho = anchoDeCinta(node, viewMode === 'mobile');
+      for (const [k, v] of Object.entries(ancho ?? {})) h.style[k] = vwDeLienzo(v);
+    }
     if (carr) {
       Object.assign(h.style, { flex: 'none', minWidth: '0' });
       const w = anchoHijo(node.animation.carrusel, est, viewMode === 'mobile', node.children.length);

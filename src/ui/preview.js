@@ -162,7 +162,8 @@ export function initPreview(host) {
   }
   if ('showPopover' in HTMLElement.prototype) iniciarSeleccion(stage, elegir);
 
-  // Clic: selecciona el elemento más profundo bajo el cursor.
+  // Solo para clic simple y resaltado. El menú contextual y el doble clic conservan el destino exacto.
+  const objetivo = (el) => el.closest('[data-seccion-marquesina]') ?? el.closest('[data-id]');
   stage.addEventListener('click', (e) => {
     e.preventDefault(); // evita seguir enlaces de los botones
     const ham = e.target.closest('.mm-btn');
@@ -173,7 +174,7 @@ export function initPreview(host) {
       return;
     }
     if (e.target.isContentEditable) return; // clic dentro del texto que se edita
-    elegir(e.target.closest('[data-id]'));
+    elegir(objetivo(e.target));
   });
 
   // Clic en el margen que rodea la página = deseleccionar (solo si también se pulsó ahí: un arrastre que termina fuera no cuenta)
@@ -197,7 +198,7 @@ export function initPreview(host) {
   // Hover: resalta lo que se va a seleccionar
   stage.addEventListener('mouseover', (e) => {
     stage.querySelector('.hov')?.classList.remove('hov');
-    const el = e.target.closest('[data-id]');
+    const el = objetivo(e.target);
     if (el && el.dataset.type !== 'page') el.classList.add('hov');
   });
   stage.addEventListener('mouseleave', () => stage.querySelector('.hov')?.classList.remove('hov'));

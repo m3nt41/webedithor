@@ -13,6 +13,8 @@ Revisión del 31 de diciembre de 2026 sobre `e6dc63e`. El primer cambio es acort
 
 ## Mis plantillas y Mis secciones
 
+En «Añadir», pulsa el encabezado «Mis secciones» para plegar o desplegar la lista. El contador sigue visible y el navegador recuerda tu elección. También puedes usar Intro o Espacio con el encabezado enfocado.
+
 Cada lista admite 60 entradas. El contador junto al título indica cuántas hay guardadas. Si la lista está llena, el editor avisa antes de pedir un nombre. Puedes exportar una copia de ambas listas y quitar una entrada de la lista llena. Exportar por sí solo conserva todas las entradas y no libera espacio.
 
 Al importar, cada lista descarta los identificadores ya guardados y los repetidos dentro del archivo. Si las entradas nuevas no caben, se cancela toda la importación y el pie de la galería indica cuántos espacios faltan en cada lista. El navegador puede agotar su almacenamiento antes de llegar a 60, especialmente con fotos incrustadas. En ese caso se muestra un aviso distinto y se conserva la biblioteca anterior.

@@ -12,6 +12,7 @@
 // Sin movimiento: una sola tira estática (.mq-g) centrada y con wrap. prefers-reduced-motion = igual que la estática.
 // Editor: los items se ven UNA vez, quietos, con wrap (editables); la animación se ve en 👁 y en el export.
 import { t } from '../i18n/index.js';
+import { tokensEfectivos } from './lados.js';
 
 
 export const MQ_DEFECTO = { mov: true, vel: 25, dir: 'izq', pausa: true, gap: 48, copias: 4 };
@@ -36,11 +37,39 @@ export function normalizarMarquesina(v) {
     pausa: v.pausa !== false,
     gap: num(v.gap, 0, 200, MQ_DEFECTO.gap, true),
     copias: num(v.copias, 2, 6, MQ_DEFECTO.copias, true),
+    ...(v.ancho === 'borde' ? { ancho: 'borde' } : {}),
   };
 }
 
 /** Config efectiva de un nodo, o null si no es una marquesina. */
 export const usaMarquesina = (node) => (node.type === 'container' && node.content?.marquesina ? normalizarMarquesina(node.content.marquesina) ?? null : null);
+
+/** Cinta que ocupa por sí sola una sección, incluso en proyectos sin content.bloque. */
+export function cintaDeSeccion(nodo) {
+  if (nodo.type !== 'section' || nodo.children.length !== 1) return null;
+  const cinta = nodo.children[0];
+  return usaMarquesina(cinta) ? cinta : null;
+}
+
+/** Solo en flujo vertical. Los márgenes negativos compensan el padding sin mover a los hermanos. */
+export function anchoDeCinta(seccion, movil = false) {
+  if (seccion?.type !== 'section' || seccion.animation?.scene) return null;
+  const { base, mobile } = seccion.styles;
+  const est = movil ? { ...base, ...mobile } : base;
+  if (est.apilar === 'si' || (est.display && est.display !== 'block' &&
+      !(est.display === 'flex' && ['column', 'column-reverse'].includes(est.flexDirection)))) return null;
+  const [, der, , izq] = tokensEfectivos(est, 'padding');
+  // El porcentaje del padding se mide sobre la página, el del margen sobre la sección ya estrechada.
+  const margen = v => !v || parseFloat(v) === 0 ? '0' : `calc(-1 * (${v.replaceAll('%', 'cqw')}))`;
+  const marginLeft = margen(izq), marginRight = margen(der);
+  if (marginLeft === '0' && marginRight === '0') return null;
+  return { width: 'auto', maxWidth: 'none', alignSelf: 'stretch', marginLeft, marginRight };
+}
+
+export function paginaMideCintas(page) {
+  return page.children.some(s => s.children.some(h => h.content?.marquesina?.ancho === 'borde') &&
+    [false, true].some(movil => Object.values(anchoDeCinta(s, movil) ?? {}).some(v => v.includes('cqw'))));
+}
 
 export const paginaUsaMarquesina = (page) => { let u = false; (function rec(n) { if (usaMarquesina(n)) u = true; n.children.forEach(rec); })(page); return u; };
 

@@ -38,7 +38,7 @@ If you plan to submit a change and don't have write access, [fork WebEdiThor](ht
 ```bash
 git clone https://github.com/m3nt41/webedithor.git
 cd webedithor
-npm install
+npm ci
 npm run dev          # http://localhost:5173
 ```
 
@@ -70,6 +70,17 @@ The guide has a length cap that `tests/plan-ia.mjs` enforces.
 **An animation.** Create a module in `src/animations/`, register it in `animations/index.js`, and make sure `normalizar.js` validates its data. Export it as CSS when possible.
 
 ## Tests
+
+Run these commands from the repository root, depending on what you changed:
+
+| What you changed | Command(s) | Notes |
+| --- | --- | --- |
+| CLI only (`cli/`) | `npm --prefix cli test` | No browser needed. `test:cambios` skips `cli/` by design, so a successful no-tests result does **not** mean the CLI tests ran. |
+| Editor-specific files | `npm run test:cambios -- --ver`<br>`npm run test:cambios` | `--ver` only lists the selected tests; the second command runs them. |
+| Shared editor code | `npm run test:todo` | Builds the editor and runs the full suite. Also run `npm --prefix cli test` if you changed `exporter.js`, `tree.js` or blocks, since the CLI imports them. |
+| Documentation only | Review rendered docs, links and diff | Application tests generally are not needed for docs-only changes. |
+
+Browser tests use Firefox, mostly through Selenium. See [Run tests in the development guide](../docs/development.md#run-tests) for Firefox, `FIREFOX_BIN` and browser setup. On Windows PowerShell 5.1, quote the argument separator as `'--'` when passing flags to `npm run test:cambios` (for example, `npm run test:cambios '--' --ver`).
 
 Pull requests to `main` run **Node and CLI checks** in GitHub Actions. Open the PR's **Checks** tab to see the results for page validation, AI plan import, themes, translations and the CLI. You can run the same checks locally from the repository root.
 

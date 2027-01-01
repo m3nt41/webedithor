@@ -2,22 +2,29 @@
 
 ## Supported versions
 
-WebEdiThor is early-stage software. Only the latest code on the `main` branch is supported.
+Only the latest code on `main` is supported. Please also report problems in the published `webedithor` npm package. Include the CLI version even if you haven't tested `main`.
 
-## What counts as a security issue here
+## Files and network access
 
-The editor runs entirely in your browser and has no server, accounts or network calls of its own, so the realistic risks are about **untrusted content**:
+The standalone editor runs in your browser without an application server or account. Projects can reference remote images, so opening a project or viewing an exported page can trigger network requests. The hosted demo also loads analytics.
 
-- **Importing JSON or an AI "plan"** (**Abrir JSON**, **Pegar plan o JSON**) that injects script or markup into the editor or into an export.
-- **Exported HTML** that executes something the author did not write (XSS through text, links, image sources, styles or animation values).
-- Anything that makes the editor read or send data you did not intend.
+The CLI reads and writes local files. `webedithor dev` serves the editor on `127.0.0.1`. With `--check-external`, `webedithor audit` requests links and images from the project. Review those URLs before enabling this option on an unfamiliar project.
 
-Import validation is covered by `tests/xss-import.mjs`. If you find a way around it, that is exactly what we want to hear about.
+## Examples of security issues
+
+- **Imports** that inject markup or run unintended code when opening project JSON, pasting an AI plan, loading an image or extracting animation effects from HTML.
+- **Preview or export** problems such as a page accessing the editor's private data from the sandboxed preview or an exported page running unintended scripts (XSS).
+- **CLI or editor** behavior that reads, overwrites or sends data without the user's intent.
+- **Dependencies, builds or GitHub Actions** that put contributors, users or distributed files at risk. If you have a dependency advisory, include its ID and where the affected code runs, if known. A test dependency can affect developers even when it never ships in the editor, CLI or exported HTML.
+
+The [XSS regression test](../tests/xss-import.mjs) covers JSON import, preview isolation and exported HTML. Please report any bypass privately.
 
 ## How to report
 
 Please **don't open a public issue** for a vulnerability.
 
-Use GitHub's private reporting: go to the repository's **Security** tab and choose **Report a vulnerability**. Include what you did, what you expected, what happened, and (if possible) a minimal JSON that reproduces it.
+Use GitHub's **Security** tab and choose **Report a vulnerability**. Describe what you did, what you expected, what happened and the impact.
+
+Include the affected version or commit, the browser or Node.js version and the exact CLI command where relevant. If possible, attach a minimal JSON, plan, HTML file or image that reproduces the problem. Remove credentials and private data from examples and logs.
 
 You can expect a first answer within about a week. This is maintained by one person, so please be patient; fixes are credited unless you prefer otherwise.

@@ -703,3 +703,7 @@ El lienzo y la compensación de la cinta respetan el orden de las declaraciones 
 En «Estilo → Fondo, borde y esquinas», «Borde de cinta» ofrece un selector de color y «Transparente» tanto al elegir la cinta como al seleccionar su sección independiente. Ocultar las líneas conserva el espacio que ocupan. Otro clic recupera el color. Los cambios afectan a la vista que se está editando y se pueden deshacer.
 
 El control edita los bordes existentes de la cinta. En Capas se puede elegir la cinta para cambiar los lados o escribir el valor CSS en las opciones manuales. Las combinaciones con una propiedad `borderColor` separada conservan la edición manual.
+
+### Pausa de la marquesina con teclado (#46)
+
+Si el enlace ya está cortado cuando recibe el foco, pausar la animación lo deja cortado. Con la pausa activa y sin reducción de movimiento, la pista ocupa el ancho del marco y el navegador desplaza la fila hasta el enlace con `:focus-visible`. Así se conserva la altura y se retoma la animación en el mismo punto al salir. Usar `:focus-within` también movería la fila al pulsar con el ratón.

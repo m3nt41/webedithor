@@ -117,6 +117,15 @@ t('pausa al pasar el ratón: por defecto sí; apagada no emite la regla', () => 
   assert.ok(!exp({ pausa: false }).includes('animation-play-state'));
 });
 
+t('pausa con teclado: solo en la pista animada, con pausa y sin reducir movimiento', () => {
+  const html = exp({});
+  assert.match(html, /@media \(prefers-reduced-motion:no-preference\)\{\.n\d+>\.mq-p:has\(:focus-visible\)\{animation-play-state:paused/);
+  assert.ok(html.includes('scroll-snap-align:center'));
+  for (const cfg of [{ pausa: false }, { mov: false }]) {
+    assert.ok(!exp(cfg).includes(':focus-visible'));
+  }
+});
+
 t('prefers-reduced-motion: quieta, centrada y sin copias', () => {
   const html = exp({});
   const bloque = html.split('@media (prefers-reduced-motion:reduce){').filter((x) => x.includes('.mq-p{animation:none'))[0];

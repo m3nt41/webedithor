@@ -93,8 +93,16 @@ export function cssMarquesina(sel, cfg) {
     `${sel}>.mq-p{display:flex;width:max-content;animation:${anim}}`,
     `${sel} .mq-g{display:flex;flex:none;align-items:center;gap:${g};padding-inline-end:${g}}`,
   ];
-  // Un toque puede dejar :hover activo hasta el siguiente toque en pantallas táctiles.
-  if (cfg.pausa) base.push(`@media (hover:hover) and (pointer:fine){${sel}:hover>.mq-p{animation-play-state:paused}}`);
+  if (cfg.pausa) {
+    // Un toque puede dejar :hover activo hasta el siguiente toque en pantallas táctiles.
+    base.push(`@media (hover:hover) and (pointer:fine){${sel}:hover>.mq-p{animation-play-state:paused}}`);
+    // Pausar no basta si el enlace ya está recortado. Con teclado, la pista se ajusta al marco
+    // y se desplaza hasta el foco. !important anula el translate de los keyframes sin reiniciar la vuelta.
+    const pista = `${sel}>.mq-p`;
+    base.push(`@media (prefers-reduced-motion:no-preference){` +
+      `${pista}:has(:focus-visible){animation-play-state:paused;translate:none!important;width:auto;overflow:hidden;scroll-snap-type:x mandatory}` +
+      `:where(${pista}) :focus-visible{scroll-snap-align:center;outline:2px solid currentColor;outline-offset:-4px}}`);
+  }
   const reducido = [
     `${sel}>.mq-p{animation:none;width:auto;justify-content:center}`,
     estatica.replace('flex:none;', 'flex:0 1 auto;') + `${sel} .mq-g{padding-inline-end:0}`,

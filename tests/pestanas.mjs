@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { Builder, Key } from 'selenium-webdriver';
+import { Builder, By, Key } from 'selenium-webdriver';
 import { createNode as n, walk } from '../src/core/tree.js';
 import { exportHTML } from '../src/export/exporter.js';
 import { normalizarAnimacion } from '../src/animations/normalizar.js';
@@ -51,6 +51,46 @@ const cargar = async (d, p) => { writeFileSync(f, exportHTML(p)); await d.get('d
 /** Qué pestaña se ve (1-based), qué botón está activo y si se ven los títulos. */
 const estado = (d) => d.executeScript(`const c=document.querySelector('[data-tb]'),ps=[...c.querySelectorAll(':scope>[data-tp]')];return [ps.map((p,i)=>getComputedStyle(p).display!=='none'?i+1:0).filter(Boolean).join(),[...c.querySelectorAll('.tb-o')].map((b,i)=>b.getAttribute('aria-selected')==='true'?i+1:0).filter(Boolean).join(),ps.some(p=>getComputedStyle(p.firstElementChild).display!=='none')]`);
 const pulsar = (d, i) => d.executeScript(`document.querySelectorAll('.tb-o')[${i}].click()`);
+
+// #50: la página inicial cabe en la ventana; el ancla sólo aparece al abrir un panel mucho más alto.
+const paginaAncla = () => {
+  const p = panel(3);
+  p.children.splice(2, 0, n('container', { styles: { height: '1600px', minHeight: '1600px' } }));
+  const pg = pagina(P(), { hijos: [panel(1), p] });
+  pg.children[0].children.unshift(n('button', { content: { text: 'Ir al ancla', href: '#dentro' } }));
+  return pg;
+};
+const comprobarAnclaProfunda = async (d, modo) => {
+  await d.findElement(By.css('a[href="#dentro"]')).click();
+  await d.wait(() => d.executeScript(`return !document.querySelector('[data-tb]').tbAn &&
+    document.querySelectorAll('.tb-o')[1].getAttribute('aria-selected')==='true'`), 2000);
+  await d.wait(() => d.executeScript(`const r=document.getElementById('dentro').getBoundingClientRect();
+    return r.height>0 && r.top>=0 && r.bottom<=innerHeight`), 2000, modo + ': el ancla quedó fuera de la ventana');
+  v(true, modo + ': abre la pestaña y desplaza hasta el ancla profunda');
+};
+const probarAnclasProfundas = async (d, movimiento) => {
+  await d.manage().window().setRect({ width: 1366, height: 700 });
+  const pg = paginaAncla();
+  await cargar(d, pg);
+  await comprobarAnclaProfunda(d, 'export (' + movimiento + ')');
+  // Misma URL tras cerrar el panel: un nuevo clic debe volver a abrirlo.
+  await pulsar(d, 0); await esperar(500);
+  await comprobarAnclaProfunda(d, 'export, mismo hash (' + movimiento + ')');
+  const url = pathToFileURL(resolve('dist/editor.html')).href;
+  await d.get(url);
+  await d.executeScript(`localStorage.setItem('${LS}', arguments[0])`, JSON.stringify(pg));
+  await d.get(url); await esperar(700);
+  const antes = await d.executeScript(`return localStorage.getItem('${LS}')`);
+  await d.findElement(By.css('#btn-vista-previa')).click();
+  await d.switchTo().frame(await d.findElement(By.css('#vp-frame')));
+  try {
+    await comprobarAnclaProfunda(d, 'Vista previa (' + movimiento + ')');
+    v((await d.executeScript('return location.href')).startsWith('about:srcdoc'), 'el ancla no sale del iframe');
+  } finally { await d.switchTo().defaultContent(); }
+  v((await d.getCurrentUrl()) === url, 'el ancla no cambia la URL del editor');
+  igual(await d.executeScript(`return localStorage.getItem('${LS}')`), antes, 'el ancla no modifica la página guardada');
+  await d.findElement(By.css('#vp-ojo')).click();
+};
 const limpio = (d) => d.executeScript(`const c=document.querySelector('[data-tb]');return !c.getAnimations({subtree:true}).filter(a=>a.constructor.name!=='CSSTransition').length&&!c.style.cssText&&[...c.querySelectorAll('[data-tp]')].every(p=>!p.style.cssText)`);
 
 let d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
@@ -130,6 +170,7 @@ try {
   { let r; walk(JSON.parse(await d.executeScript(`return localStorage.getItem('${LS}')`)), (x) => { if (x.name === 'TB') r = x; }); igual(r.animation.pestanas, { effect: 'pildoras', vel: 'medio' }, 'inspector: se guarda con sus valores'); }
   igual(await d.executeScript(`return [...document.querySelectorAll('#preview .tb-b .tb-o')].map(e=>e.textContent).join()`), 'Pestaña 1,Pestaña 2,Pestaña 3', 'lienzo: la barra se ve con los nombres');
   v(await d.executeScript(`return [...document.querySelectorAll('#preview [data-id="${ids.TB}"] [data-type=heading],#preview [data-id="${ids.TB}"] [data-type=text]')].every(e=>e.offsetHeight>0)`), 'lienzo: todas las pestañas y sus nombres se ven, para editarlos');
+  await probarAnclasProfundas(d, 'normal');
 } finally { await d.quit(); }
 
 for (const [pref, val, que] of [['javascript.enabled', false, 'nojs'], ['ui.prefersReducedMotion', 1, 'quieto']]) {
@@ -144,6 +185,7 @@ for (const [pref, val, que] of [['javascript.enabled', false, 'nojs'], ['ui.pref
     } else {
       await pulsar(d, 1); await esperar(40);
       v((await estado(d))[0] === '2' && await limpio(d), 'reducir movimiento: cambia al instante, sin animaciones');
+      await probarAnclasProfundas(d, 'reducido');
     }
   } finally { await d.quit(); }
 }

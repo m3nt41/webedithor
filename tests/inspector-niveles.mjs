@@ -20,6 +20,7 @@ pagina.children.push(n('section', { name: 'Sec', styles: { base: { padding: '10p
     n('heading', { name: 'Tit', content: { text: 'Hola', level: 2 } }),
     n('text', { name: 'Txt', content: { text: 'Texto' } }),
     n('button', { name: 'Btn', content: { text: 'Pulsa', href: '#' } }),
+    n('button', { name: 'Otro', content: { text: 'Abre', href: '' } }),
     n('image', { name: 'Img', content: { src: '', alt: '' } }),
     n('icon', { name: 'Ico', content: { name: 'star' } }),
   ] }),
@@ -37,7 +38,7 @@ try {
   const nodo = async (nombre) => { let r = null; walk(await guardada(), (x) => { if (x.name === nombre) r = x; }); return r; };
   const seleccionar = async (nombre) => {
     const id = (await nodo(nombre)).id;
-    await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);
+    await d.executeScript(`document.querySelector('#preview [data-id="${id}"]').dispatchEvent(new MouseEvent('click',{bubbles:true, cancelable:true}))`);
     await esperar(150);
   };
   const estado = () => d.executeScript(`return [...document.querySelectorAll('#inspector .nivel')].map(x=>x.dataset.nivel+':'+(x.offsetParent?1:0)).join(' ')`);
@@ -52,7 +53,17 @@ try {
 
   // 2. Cada tipo muestra solo lo suyo: una sección no tiene el grupo "Botón"; un botón sí
   assert.ok(!(await titulos()).includes('Botón'), 'la sección no muestra opciones de botón');
-  await seleccionar('Btn');
+  for (const nombre of ['Btn', 'Otro']) {
+    await seleccionar(nombre);
+    for (const [clave, texto] of [['text', 'Texto'], ['href', 'Enlace']]) {
+      const campo = await d.findElement(By.css(`#inspector [data-c="${clave}"]`));
+      const etiquetas = await d.executeScript('return Array.from(arguments[0].labels)', campo);
+      assert.equal(etiquetas.length, 1, `${nombre}: etiqueta de ${texto}`);
+      assert.equal(await campo.getAccessibleName(), texto);
+      await etiquetas[0].click();
+      assert.ok(await d.executeScript('return document.activeElement === arguments[0]', campo), `foco en ${texto}`);
+    }
+  }
   assert.ok((await titulos()).includes('Botón'), 'el botón muestra su grupo');
 
   // 3. Cada tipo recuerda su pestaña; "Todo" se guarda y sobrevive a recargar

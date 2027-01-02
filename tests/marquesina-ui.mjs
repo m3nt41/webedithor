@@ -1,5 +1,5 @@
 // Prueba: Marquesina en Firefox real.
-//  A) HTML exportado en un iframe de 390px y en uno de 1300px: la animación corre (izq/der), pausa con el ratón, bucle exacto,
+//  A) HTML exportado en un iframe de 390px y en uno de 1300px: la animación corre (izq/der), pausa con el ratón y el teclado, bucle exacto,
 //     sin desborde horizontal (contorno, cinta, logos), estática sin animación.
 //  B) Con "reducir movimiento" (perfil de prueba): queda quieta, sin copias y sin desborde.
 //  C) Editor compilado (dist/editor.html): se ve QUIETA y editable, el inspector cambia los campos (Undo), Elem. la añade, Vista previa la anima.
@@ -7,7 +7,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
-import { Builder, By } from 'selenium-webdriver';
+import { Builder, By, Key } from 'selenium-webdriver';
 import firefox from 'selenium-webdriver/firefox.js';
 import { createNode as n, walk } from '../src/core/tree.js';
 import { createBlock } from '../src/blocks/index.js';
@@ -111,6 +111,41 @@ try {
   await d.switchTo().frame(await d.findElement(By.css('#f')));
   ver((await js(`const p=document.querySelector('.mq-p'); return p.parentElement.matches(':hover') && p.getAnimations()[0].playState`)) === 'running', 'A12. con "Pausa" apagada no se detiene al pasar el ratón');
   await salir();
+
+  // El enlace ya está cortado al recibir el foco. Congelar la pista en ese punto no basta.
+  const enlace = (id) => n('button', { content: { text: id, anchor: id, href: '#ir-' + id }, styles: { display: 'block', width: '150px' } });
+  const cinta = n('container', { content: { marquesina: { vel: 40, gap: 20 } }, children: ['uno', 'dos', 'tres', 'cuatro'].map(enlace) });
+  guardar('mq-teclado', exportHTML(pag(n('section', { children: [enlace('antes'), cinta, enlace('despues')] }))));
+  await d.actions().move({ origin: 'viewport', x: 600, y: 100 }).perform();
+  for (const atras of [false, true]) {
+    await abrir(390, 'mq-teclado');
+    const tecla = atras ? 'Shift+Tab' : 'Tab', id = atras ? 'cuatro' : 'uno';
+    const tab = () => atras ? d.actions().keyDown(Key.SHIFT).sendKeys(Key.TAB).keyUp(Key.SHIFT).perform() : d.actions().sendKeys(Key.TAB).perform();
+    const medir = () => js(`
+      const p=document.querySelector('.mq-p'), marco=p.parentElement, m=marco.getBoundingClientRect();
+      const a=document.getElementById(arguments[0]), r=a.getBoundingClientRect();
+      return { izq:r.left-m.left, der:m.right-r.right, foco:a.matches(':focus-visible'), hover:marco.matches(':hover') }`, id);
+    await js(`
+      const [atras,id]=arguments, p=document.querySelector('.mq-p'), g=p.firstElementChild.getBoundingClientRect();
+      document.getElementById(atras?'despues':'antes').focus();
+      const fin=document.getElementById(id).getBoundingClientRect().right-g.left;
+      const px=atras?fin-p.parentElement.clientWidth-40:40, anim=p.getAnimations()[0];
+      anim.currentTime=anim.effect.getTiming().duration*px/g.width`, atras, id);
+    const inicio = await medir();
+    ver(!inicio.hover && (atras ? inicio.der : inicio.izq) < 0, `A13. antes de ${tecla} el enlace está recortado`, JSON.stringify(inicio));
+    await tab(); await esperar(100);
+    const a = await medir(); await esperar(400); const b = await medir();
+    ver([a, b].every(r => r.foco && r.izq >= -1 && r.der >= -1) && Math.abs(a.izq - b.izq) < 1,
+      `A14. ${tecla} deja el enlace entero y quieto`, JSON.stringify([a, b]));
+    await d.actions().sendKeys(Key.ENTER).perform(); await esperar(100);
+    ver(await js('return location.hash') === '#ir-' + id, `A15. Enter activa el enlace ${id}`);
+    for (let i = 0; i < 4; i++) await tab();
+    await esperar(100);
+    ver(await js('return document.activeElement.id') === (atras ? 'antes' : 'despues') &&
+      await js("return document.querySelector('.mq-p').getAnimations()[0].playState") === 'running',
+      `A16. ${tecla} salta las copias y la pista vuelve a moverse`);
+    await salir();
+  }
   await d.quit();
 
   // ===================== B. REDUCED MOTION =====================

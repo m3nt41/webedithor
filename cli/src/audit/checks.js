@@ -104,6 +104,13 @@ export function checkAccesibilidad(page) {
 }
 
 // ---------- enlaces ----------
+// Como el navegador, busca primero el ID literal y luego el fragmento decodificado una sola vez.
+function existeAncla(anclas, fragmento) {
+  if (anclas.has(fragmento)) return true;
+  try { return anclas.has(decodeURIComponent(fragmento)); }
+  catch { return false; } // un escape inválido no debe interrumpir la auditoría
+}
+
 /** Devuelve { hallazgos, externos: [{ url, donde }] }. Los externos solo se comprueban con --check-external. */
 export function checkEnlaces(page) {
   const out = [];
@@ -124,7 +131,7 @@ export function checkEnlaces(page) {
     if (typeof href !== 'string' || roles.get(n.id)?.rol === 'enviar') return;
     const h = href.trim();
     if (h === '' || h === '#') add('warn', 'link-placeholder', `${nombre(n)} has a placeholder link ("${h}")`);
-    else if (h.startsWith('#')) { if (!anclas.has(h.slice(1))) add('error', 'anchor-broken', `${nombre(n)} links to ${h}, but no element has that anchor`); }
+    else if (h.startsWith('#')) { if (!existeAncla(anclas, h.slice(1))) add('error', 'anchor-broken', `${nombre(n)} links to ${h}, but no element has that anchor`); }
     else if (/^https?:\/\//i.test(h)) externos.push({ url: h, donde: nombre(n) });
     else if (!/^(mailto:|tel:)/i.test(h)) add('info', 'link-relative', `${nombre(n)} links to "${h}", a relative path that cannot be verified from the page alone`);
   });

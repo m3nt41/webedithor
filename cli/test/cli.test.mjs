@@ -303,6 +303,30 @@ test('audit: detecta los problemas conocidos de una página mala', () => {
   } finally { limpiar(d); }
 });
 
+test('audit: reconoce anclas codificadas y conserva el enlace original en los errores', () => {
+  const d = carpeta();
+  try {
+    const f = join(d, 'enlaces.json');
+    const auditar = (...enlaces) => {
+      const children = enlaces.map((href) => nodo('button', { content: { text: 'Ir', href } }));
+      const seccion = nodo('section', { content: { anchor: 'details' }, children });
+      writeFileSync(f, JSON.stringify({ app: 'editor-landings', version: 1, page: nodo('page', { children: [seccion] }) }));
+      return run(['audit', f, '--json']);
+    };
+    const ok = auditar('#details', '#%64etails', '', '#');
+    assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+    const enlaces = JSON.parse(ok.stdout).findings.filter((x) => x.area === 'links');
+    assert.deepEqual(enlaces.map((x) => x.rule), ['link-placeholder', 'link-placeholder']);
+
+    for (const href of ['#%6Dissing', '#%ZZ', '#%2564etails']) {
+      const roto = auditar(href);
+      assert.equal(roto.status, 1, href);
+      const error = JSON.parse(roto.stdout).findings.find((x) => x.rule === 'anchor-broken');
+      assert.ok(error?.message.includes(href), href);
+    }
+  } finally { limpiar(d); }
+});
+
 test('audit: la meta description, el Open Graph y el idioma del editor se reconocen', () => {
   const d = carpeta();
   try {

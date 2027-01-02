@@ -569,11 +569,11 @@ export function initInspector(host) {
       const botones = Object.entries(ICONOS).map(([k, ic]) => `<button type="button" data-icono="${k}" title="${esc(ic.t)}" aria-label="${esc(ic.t)}" aria-pressed="${c.name === k}" class="${c.name === k ? 'on' : ''}">${iconoSvg(k, 18)}</button>`).join('');
       cont += `<div class="campo"><label>${tr('tipo.icono')}</label></div><div class="icono-grid" role="group" aria-label="${tr('insp.elegirIcono')}">${botones}</div>`;
     }
-    if (TIPOS_TEXTO.includes(nodo.type)) cima += `<div class="campo v"><label>${tr('tipo.texto')}</label><textarea data-c="text" rows="3">${esc(c.text)}</textarea></div>`;
+    if (TIPOS_TEXTO.includes(nodo.type)) cima += `<div class="campo v"><label for="insp-texto">${tr('tipo.texto')}</label><textarea data-c="text" id="insp-texto" rows="3">${esc(c.text)}</textarea></div>`;
     if (nodo.type === 'heading') {
       cima += `<div class="campo"><label>${tr('insp.nivel')}</label><select data-c="level" data-num>${[1, 2, 3, 4].map((n) => `<option value="${n}" ${+c.level === n ? 'selected' : ''}>H${n}</option>`).join('')}</select></div>`;
     }
-    if (nodo.type === 'button') cima += `<div class="campo"><label>${tr('insp.enlace')}</label><input data-c="href" value="${esc(c.href)}" placeholder="https://wa.me/506..."></div>`;
+    if (nodo.type === 'button') cima += `<div class="campo"><label for="insp-enlace">${tr('insp.enlace')}</label><input data-c="href" id="insp-enlace" value="${esc(c.href)}" placeholder="https://wa.me/506..."></div>`;
     if (nodo.type === 'image') {
       cima += `<div class="img-pick">${c.src ? `<img src="${esc(srcSeguro(c.src))}" alt="">` : ''}<label class="subir">${SVG_TIPO.image}${tr('insp.cambiarImagen')}<input type="file" accept="image/*" data-file class="oculto"></label></div>
         <p class="fondo-msg" data-img-msg ${imagenPesada(c.src) ? '' : 'hidden'}>${imagenPesada(c.src) ? avisoHtml(tr('imagen.pesada', { mb: pesoMB(c.src) })) : ''}</p>

@@ -97,7 +97,7 @@ export const MAPA = {
   'src/ui/sidebar.js': ['arreglos-auditoria', 'tareas-basicas', 'sidebar', 'editor-file', 'fuga-estilos'],
   'src/ui/menu-insercion.js': ['sidebar', 'plantillas-ui', 'i18n'],
   'src/ui/guia-insercion.js': ['sidebar', 'plantillas-ui', 'lienzo-vw', 'i18n'],
-  'src/ui/vistaprevia.js': ['vistaprevia', 'xss-import'],
+  'src/ui/vistaprevia.js': ['vistaprevia', 'pestanas', 'xss-import'],
 
   // ---- IA: guía y plan ----
   'src/core/plan.js': ['plan-ia', 'plan-ia-ui', 'validar', 'historias'],

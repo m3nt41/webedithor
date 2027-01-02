@@ -703,3 +703,7 @@ El lienzo y la compensación de la cinta respetan el orden de las declaraciones 
 En «Estilo → Fondo, borde y esquinas», «Borde de cinta» ofrece un selector de color y «Transparente» tanto al elegir la cinta como al seleccionar su sección independiente. Ocultar las líneas conserva el espacio que ocupan. Otro clic recupera el color. Los cambios afectan a la vista que se está editando y se pueden deshacer.
 
 El control edita los bordes existentes de la cinta. En Capas se puede elegir la cinta para cambiar los lados o escribir el valor CSS en las opciones manuales. Las combinaciones con una propiedad `borderColor` separada conservan la edición manual.
+
+### Escritura de archivos de la CLI
+
+`export` y `publish` comparten la política de salida. Se puede crear un archivo con cualquier extensión y regenerar HTML existente (.html o .htm). Los adaptadores declaran todas las salidas antes de escribir. Se conserva el marcador vacío de GitHub Pages. `create` usa creación exclusiva como `plan`. Las pruebas de escritura se ejecutan con archivos temporales desde el código fuente y el paquete instalado.

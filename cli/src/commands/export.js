@@ -1,19 +1,18 @@
 // webedithor export <page.json> [-o salida.html]
 // Genera el .html estático con el MISMO exportador del editor (botón "Exportar HTML").
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { basename, dirname, extname, resolve } from 'node:path';
+import { basename, extname, resolve } from 'node:path';
+import { writeOutputs } from '../lib/output.js';
 import { exportHTML } from '../lib/editor.js';
 import { loadPage } from '../lib/page.js';
 import { CliError } from '../lib/errors.js';
 import { kb } from '../lib/fmt.js';
 
-/** Exporta una página a un archivo y devuelve { ruta, bytes, removed }. Lo usa también `publish`. */
+/** Exporta una página a un archivo y devuelve { ruta, bytes, removed }. */
 export function exportToFile(file, salida) {
   const { page, removed } = loadPage(file);
   const html = exportHTML(page);
   const ruta = resolve(salida);
-  mkdirSync(dirname(ruta), { recursive: true });
-  writeFileSync(ruta, html);
+  writeOutputs(file, [{ path: ruta, content: html }]);
   return { ruta, bytes: Buffer.byteLength(html), removed };
 }
 
@@ -25,6 +24,8 @@ export default {
   help: `Options:
   -o, --out <file>   Output file (default: <page name>.html in the current folder)
 
+Use a new file or replace a writable .html or .htm file.
+The input and symbolic link destinations are protected.
 Uses the same exporter as the editor's "Export HTML" button.
 Only static HTML is supported: there is no React/framework export by design.`,
   run(values, [archivo, extra]) {

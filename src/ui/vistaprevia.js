@@ -45,7 +45,10 @@ const PUENTE = `<script>
 addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage({vp:'esc'},'*')});
 addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
 var id='';try{id=decodeURIComponent(a.getAttribute('href').slice(1))}catch(x){}
-var d=id?document.getElementById(id):null;if(d)d.scrollIntoView();else if(!id)scrollTo(0,0)});
+var d=id?document.getElementById(id):null;if(d){
+var panels=[],p=d;while(p){if(p.getAttribute('role')==='tabpanel')panels.unshift(p);p=p.parentElement}
+panels.forEach(function(panel){var tab=document.getElementById(panel.getAttribute('aria-labelledby'));if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click()});
+d.scrollIntoView()}else if(!id)scrollTo(0,0)});
 <\/script>`;
 const SOLO_ANCLAS = `<script>
 addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&a.getAttribute('href').charAt(0)!=='#')e.preventDefault()},true);

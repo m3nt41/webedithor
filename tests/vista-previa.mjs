@@ -19,6 +19,14 @@ pagina.children.push(createBlock('navbar', 'oscuro'), createBlock('hero'), creat
 const pie = pagina.children[pagina.children.length - 1];
 pie.content = { ...(pie.content || {}), anchor: 'pie' };
 pagina.children[0].children.push(n('button', { name: 'IrAlPie', content: { text: 'IrAlPie', href: '#pie' } }));
+const panel = (name, anchor) => n('container', { children: [
+  n('heading', { content: { text: name, level: 3 } }),
+  n('text', { content: { text: name, ...(anchor ? { anchor } : {}) } }),
+] });
+const tabs = n('container', { children: [panel('Primera'), panel('Segunda', 'tab-target')] });
+tabs.animation = { pestanas: { effect: 'linea', vel: 'medio' } };
+pagina.children[0].children.push(n('button', { content: { text: 'IrATab', href: '#tab-target' } }));
+pagina.children.splice(1, 0, n('section', { children: [tabs] }));
 
 const d = await new Builder().forBrowser('firefox').setFirefoxOptions(opcionesFirefox()).build();
 try {
@@ -61,6 +69,12 @@ try {
     assert.ok(/^about:srcdoc/.test(await d.executeScript('return location.href')), 'el ancla sacó al iframe de srcdoc: ' + await d.executeScript('return location.href'));
   });
   assert.ok(await abierta(), 'el ancla cerró la capa');
+  await enFrame(async () => {
+    await d.findElement(By.xpath(`//a[normalize-space(text())='IrATab']`)).click(); await esperar(600);
+    assert.ok(await d.executeScript(`const t=document.getElementById('tab-target'),p=t.closest('[role=tabpanel]');
+      return p && !p.classList.contains('tb-x') && document.getElementById(p.getAttribute('aria-labelledby')).getAttribute('aria-selected')==='true' && t.getBoundingClientRect().height>0`),
+    'el enlace debe activar la pestaña que contiene el destino');
+  });
   assert.ok(/editor\.html/.test(await d.getCurrentUrl()), 'el ancla navegó la ventana del editor');
 
   // 3. Móvil: 390px de ancho real dentro del iframe y alto de la ventana

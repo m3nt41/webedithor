@@ -61,6 +61,19 @@ try {
 
   // ---- 0. Al abrir: nada seleccionado, la guía dice qué hay ----
   await abrir(); await foto('0-inicio');
+  await pulsar('#menu-archivo > summary');
+  await js("document.querySelector('#sel-idioma').focus()");
+  await d.actions().keyDown(Key.SHIFT).sendKeys(Key.TAB).keyUp(Key.SHIFT).perform();
+  v(await js("document.querySelector('#menu-archivo').open && document.activeElement.id === 'btn-ia-pegar'"), 'Mayús+Tab dentro de Archivo mantiene abierto el menú');
+  await d.actions().sendKeys(Key.TAB).perform();
+  v(await js("document.querySelector('#menu-archivo').open && document.activeElement.id === 'sel-idioma'"), 'Tab dentro de Archivo mantiene abierto el menú');
+  await d.actions().sendKeys(Key.TAB).perform();
+  v(await js("!document.querySelector('#menu-archivo').open && document.activeElement.id === 'vista-desktop'"), 'Tab al salir de Archivo cierra el menú sin mover el foco de Escritorio');
+  await pulsar('#menu-archivo > summary');
+  await js("document.querySelector('#sel-idioma').focus()");
+  await d.actions().sendKeys(Key.ESCAPE).perform();
+  v(await js("!document.querySelector('#menu-archivo').open && document.activeElement.matches('#menu-archivo > summary')"), 'Escape cierra Archivo y devuelve el foco a su resumen');
+  clics = 0;
   v(/Navbar/.test(await texto('.guia')) && /Proceso/.test(await texto('.guia')), 'la guía de inicio lista lo fijo (Navbar) y las escenas (Proceso)');
   v(await visible(`.guia [data-sel="${imagen.id}"] img`), 'y las imágenes, con miniatura');
   v(await visible(`#arbol li[data-id="${navbar.id}"] .marca-capa`) && await visible(`#arbol li[data-id="${escena.id}"] .marca-capa`), 'Capas marca el navbar fijo y la escena sin abrir nada');

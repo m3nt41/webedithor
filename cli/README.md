@@ -58,6 +58,18 @@ node cli/bin/webedithor.js create my-site --template landing
 
 Every command supports `--help`.
 
+### Writing files
+
+- `create` needs a new or empty project folder. `plan -o` needs a new file.
+- `export` can create a new file with any extension. It can replace a writable regular file ending in `.html` or `.htm` (case insensitive). This applies to the default output path too. The extension determines eligibility, so check the destination before replacing it.
+- `publish` can regenerate `index.html` in an existing site. For GitHub Pages it creates an empty `.nojekyll` if needed, leaves an empty marker alone and refuses a nonempty one. Other files in the folder stay untouched.
+
+**Migrating existing scripts.** If you repeatedly export to a custom name such as `landing.tpl`, switch to `-o landing.html` and rename it in your deployment step, or choose a fresh output path each time. Existing custom files are now protected.
+
+`export` and `publish` refuse to replace the input file, including aliases and hard links to it. A symbolic link at a destination file is rejected, even if its target is missing. A write conflict prints an error to standard error and exits with code 1. Invalid command syntax exits with code 2.
+
+Regenerating HTML replaces the file in its directory. Use a folder with the intended access permissions. Custom access control lists and other file-specific metadata may need to be reapplied. Publication checks all destinations first, but an I/O failure can still leave a partially prepared folder.
+
 ### From an AI plan to HTML
 
 Save a plan from the [AI guide](https://github.com/m3nt41/webedithor/blob/main/docs/guia-ia.md) as `plan.json`. The command uses the same importer as **Paste plan or JSON** and accepts the current plan 2 format and legacy plan 1.
@@ -113,7 +125,7 @@ Candela is available in the visual editor served by `dev`. Run `webedithor creat
 
 ## Adding a publish target
 
-Targets are adapters in [`src/adapters/index.js`](https://github.com/m3nt41/webedithor/blob/main/cli/src/adapters/index.js): an object with a `summary` and a `prepare({ html, outDir })` that writes files and returns what to do next. Adding Vercel or Netlify config files is a few lines. Anything that talks to a network or needs a token should be an explicit opt-in and discussed first.
+Targets are adapters in [`src/adapters/index.js`](https://github.com/m3nt41/webedithor/blob/main/cli/src/adapters/index.js). Each provides a `summary` and a `prepare({ html })` function returning `{ outputs, next }`. Declare fixed file names and their contents in `outputs` as `{ name, content }`. Leave validation and writing to `publish`. Anything that talks to a network or needs a token should be an explicit opt-in and discussed first.
 
 ## Tests
 

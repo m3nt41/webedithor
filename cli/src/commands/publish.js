@@ -1,7 +1,7 @@
 // webedithor publish <page.json> [--to static] [--out site]
 // Exporta la página y deja una carpeta lista para subir. NO sube nada (sin red, sin tokens): ver adapters/index.js.
-import { mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
+import { writeOutputs } from '../lib/output.js';
 import { exportHTML } from '../lib/editor.js';
 import { loadPage } from '../lib/page.js';
 import { CliError } from '../lib/errors.js';
@@ -17,7 +17,8 @@ export default {
   -o, --out <dir>     Output folder (default: site)
       --list          List the available targets
 
-This command only prepares files. It makes no network calls and needs no account or token.
+This command prepares files locally. It can replace index.html and keeps an empty .nojekyll.
+It refuses to replace the input, symbolic links or a nonempty GitHub Pages marker.
 Targets are adapters (cli/src/adapters/index.js); more hosts can be added there.
 ${Object.entries(ADAPTERS).map(([n, a]) => `  ${n.padEnd(14)}${a.summary}`).join('\n')}`,
   run(values, [archivo, extra]) {
@@ -33,8 +34,9 @@ ${Object.entries(ADAPTERS).map(([n, a]) => `  ${n.padEnd(14)}${a.summary}`).join
 
     const { page } = loadPage(archivo);
     const outDir = resolve(values.out ?? 'site');
-    mkdirSync(outDir, { recursive: true });
-    const { files, next } = adaptador.prepare({ html: exportHTML(page), outDir });
+    const { outputs, next } = adaptador.prepare({ html: exportHTML(page) });
+    writeOutputs(archivo, outputs.map(({ name, ...output }) => ({ ...output, path: join(outDir, name) })));
+    const files = outputs.map(output => output.name);
     console.log(`Prepared ${outDir} for "${destino}":\n  ${files.join('\n  ')}\n\nNext:\n${next.map((s) => `  - ${s}`).join('\n')}`);
     console.log('\nTip: run "webedithor audit" first.');
     return 0;

@@ -44,13 +44,18 @@ ${Object.entries(TEMPLATES).map(([n, t]) => `  ${n.padEnd(9)}${t.summary}`).join
     if (values.style && !STYLES.includes(values.style)) throw new CliError(`unknown style "${values.style}". Available: ${STYLES.join(', ')}`, 2);
 
     const destino = resolve(carpeta);
-    if (existsSync(destino) && readdirSync(destino).length) throw new CliError(`"${carpeta}" already exists and is not empty. Nothing was written.`);
-    mkdirSync(destino, { recursive: true });
-
     const titulo = basename(destino).replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
-    writeFileSync(join(destino, 'page.json'), JSON.stringify(buildTemplate(plantilla, titulo, values.style), null, 2) + '\n');
-    writeFileSync(join(destino, 'README.md'), LEEME(titulo));
-    writeFileSync(join(destino, '.gitignore'), 'dist/\nsite/\n');
+    try {
+      if (existsSync(destino) && readdirSync(destino).length) throw new CliError(`"${carpeta}" already exists and is not empty. Nothing was written.`);
+      mkdirSync(destino, { recursive: true });
+      const options = { flag: 'wx' };
+      writeFileSync(join(destino, 'page.json'), JSON.stringify(buildTemplate(plantilla, titulo, values.style), null, 2) + '\n', options);
+      writeFileSync(join(destino, 'README.md'), LEEME(titulo), options);
+      writeFileSync(join(destino, '.gitignore'), 'dist/\nsite/\n', options);
+    } catch (e) {
+      if (e instanceof CliError || !e.code) throw e;
+      throw new CliError(`cannot create "${carpeta}": ${e.message}`);
+    }
 
     console.log(`Created ${destino} from the "${plantilla}" template:\n  page.json  README.md  .gitignore\n\nNext:\n  cd ${carpeta}\n  webedithor dev`);
     return 0;

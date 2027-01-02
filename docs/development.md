@@ -39,6 +39,12 @@ Open `volt.html` in a browser. Compare it with the same JSON in **Preview** at t
 
 Use the [CLI guide](../cli/README.md) for project scaffolding, plan conversion, local editing and preparing a static deployment directory.
 
+### CLI output checks
+
+Run `node --test cli/test/file-safety.test.mjs` from the repository root. The tests use disposable directories and honor `WEBEDITHOR_TEST_BIN`. Check the skip count on Windows, where file symlinks can require additional privileges. Run on Linux too for case-sensitive paths, symbolic links and POSIX permissions.
+
+Keep the [write policy](../cli/README.md#writing-files) in [output.js](../cli/src/lib/output.js). New files use exclusive creation. For existing HTML, the CLI checks file identity and write access, writes a temporary sibling and rechecks the destination before renaming. POSIX replacements preserve the owner, group and ordinary permission bits or fail. On Windows the replacement inherits directory permissions. Replacing a file requires a writable directory and breaks any other hard links to the old output. Use a trusted output directory with one writer at a time. The final check and rename are separate operations.
+
 ## Run tests
 
 The browser suite uses Firefox. Set `FIREFOX_BIN` to the Firefox executable if it is outside the default Windows location. The [test runner](../tools/lib-tests.mjs) creates temporary profiles and uses the repository's `tmp-tests` directory for downloads.

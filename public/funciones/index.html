@@ -3350,6 +3350,7 @@ const examples = {
   const CURVA = 'cubic-bezier(.22,1,.36,1)';
   const quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let n = 0;
+  const abrirPanel = new Map();
   document.querySelectorAll('[data-tb]').forEach((caja) => {
     const [estilo, vel] = caja.dataset.tb.split('|');
     const ms = MS[vel] || 300;
@@ -3403,17 +3404,46 @@ const examples = {
       e.preventDefault();
       ir((k + botones.length) % botones.length, true);
     });
-    // un enlace a algo de dentro de una pestaña (#ancla) la abre
-    const abrirAncla = (anima) => {
-      const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      const k = el ? paneles.findIndex((p) => p.contains(el)) : -1;
-      if (k >= 0 && k !== act) pon(k, anima);
-    };
+    paneles.forEach((panel, i) => abrirPanel.set(panel, (anima) => {
+      if (i !== act) pon(i, anima);
+      return caja.tbAn;
+    }));
     pon(act, false);
     caja.classList.add('tb-js'); // el script toma el relevo del CSS de primer pintado, sin que nada se mueva
-    abrirAncla(false);
-    addEventListener('hashchange', () => abrirAncla(true));
   });
+
+  // Tanto el hash del export como el puente de Vista previa abren los paneles
+  // de fuera hacia dentro. El destino aún puede quedar recortado durante el cambio de alto.
+  let solicitud = 0;
+  const abrirAncla = (el, anima) => {
+    const actual = ++solicitud;
+    const paneles = [];
+    for (let p = el; p; p = p.parentElement) if (abrirPanel.has(p)) paneles.unshift(p);
+    if (!paneles.length) return false;
+    const animaciones = paneles.map((p) => abrirPanel.get(p)(anima)).filter(Boolean);
+    const desplazar = () => {
+      if (actual === solicitud && el.isConnected && paneles.every((p) => !p.classList.contains('tb-x'))) el.scrollIntoView();
+    };
+    // finished rechaza al cancelar la animación: no desplazamos hacia un panel abandonado.
+    // Esperar otro frame deja que onfinish quite el recorte, también en paneles anidados.
+    if (animaciones.length) Promise.all(animaciones.map((a) => a.finished)).then(() => requestAnimationFrame(desplazar), () => {});
+    else desplazar();
+    return true;
+  };
+  const abrirHash = (anima) => {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
+    abrirAncla(id ? document.getElementById(id) : null, anima);
+  };
+  abrirHash(false);
+  addEventListener('hashchange', () => abrirHash(true));
+  // Volver a pulsar el mismo hash no dispara hashchange.
+  addEventListener('click', (e) => {
+    const a = e.target?.closest?.('a[href^="#"]');
+    if (a && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey &&
+        a.getAttribute('href') === location.hash) abrirHash(true);
+  });
+  addEventListener('tb-anchor', (e) => { if (abrirAncla(e.detail, true)) e.preventDefault(); });
 })(); },
   filtro() { (function filtro(viaje) {
   const MS = { rapido: 300, medio: 450, lento: 650 };

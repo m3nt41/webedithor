@@ -1,5 +1,12 @@
 # WebEdiThor CLI changelog
 
+## 0.11.1
+
+- `export` and `publish` refuse to replace the input file, including hard links to it, and reject symbolic links at output files. Existing writable `.html` and `.htm` files can still be regenerated. For other extensions, choose a fresh path or rename the generated HTML during deployment.
+- `publish` checks all destinations before writing. The GitHub Pages target keeps an empty `.nojekyll` and rejects a nonempty or incompatible marker before changing `index.html`. `create` uses exclusive creation for project files.
+- `check`, `audit`, `export` and `publish` exit with code 2 when given more than one page path.
+- Preview in `dev` opens inactive tabs for same-page links. Preview and generated HTML wait for the panel to expand before scrolling to a target deep inside it.
+
 ## 0.11.0
 
 - `check` accepts `content.marquesina.ancho: "borde"`. In `export` and `publish`, a marquee directly inside a block or column flex section can span its horizontal padding. Desktop and mobile use their own padding. Existing marquees keep their previous width.
